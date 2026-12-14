@@ -1980,11 +1980,17 @@ void MainWindow::keyPressEvent(QKeyEvent* event) {
 }
 
 void MainWindow::closeEvent(QCloseEvent* event) {
-    QSettings settings(qimen::paths::settingsFile(), QSettings::IniFormat);
-    settings.setValue(QStringLiteral("theme"), static_cast<int>(Theme::instance().mode()));
-    settings.setValue(QStringLiteral("geometry"), saveGeometry());
-    if (splitter_) settings.setValue(QStringLiteral("splitter"), splitter_->saveState());
+    if (!transient_) {
+        QSettings settings(qimen::paths::settingsFile(), QSettings::IniFormat);
+        settings.setValue(QStringLiteral("theme"), static_cast<int>(Theme::instance().mode()));
+        settings.setValue(QStringLiteral("geometry"), saveGeometry());
+        if (splitter_) settings.setValue(QStringLiteral("splitter"), splitter_->saveState());
+    }
     QMainWindow::closeEvent(event);
+}
+
+void MainWindow::setTransient(bool transient) {
+    transient_ = transient;
 }
 
 void MainWindow::onPanTypeChanged(int row) {

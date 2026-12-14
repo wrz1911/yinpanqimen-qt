@@ -2,7 +2,11 @@
 #include <QGuiApplication>
 #include <QDateTime>
 #include <QIcon>
+#include <QStyleHints>
 #include <QTimer>
+
+#include <cstdio>
+#include <optional>
 
 #if defined(QIMEN_HAS_DBUS)
 #include "instance_server.h"
@@ -22,27 +26,56 @@ int main(int argc, char** argv) {
     // 配置/历史统一放到 <文档>/奇门；旧 QSettings 首次迁移过去。
     qimen::paths::migrateLegacySettings();
     Theme::instance().initialize();
-    // 开发参数 --theme 需在窗口构造前生效，否则自绘/内联样式会沿用旧主题。
+    // 开发参数 --theme 先记下，窗口构造后统一覆盖（构造会读取 settings 主题）。
+    std::optional<Theme::Mode> theme_override;
     for (int i = 1; i + 1 < argc; ++i) {
         if (QString::fromLocal8Bit(argv[i]) != QStringLiteral("--theme")) continue;
         const QString mode = QString::fromLocal8Bit(argv[i + 1]);
-        if (mode == QStringLiteral("dark")) Theme::instance().setMode(Theme::Mode::Dark);
-        else if (mode == QStringLiteral("light")) Theme::instance().setMode(Theme::Mode::Light);
+        if (mode == QStringLiteral("dark")) theme_override = Theme::Mode::Dark;
+        else if (mode == QStringLiteral("light")) theme_override = Theme::Mode::Light;
     }
     // 截图模式不复用实例；正常启动时第二个实例只激活已有窗口。
     bool screenshot_mode = false;
+    bool theme_dump = false;
     for (int i = 1; i < argc; ++i) {
-        if (QString::fromLocal8Bit(argv[i]) == QStringLiteral("--screenshot")) {
-            screenshot_mode = true;
-            break;
-        }
+        const QString arg = QString::fromLocal8Bit(argv[i]);
+        if (arg == QStringLiteral("--screenshot")) screenshot_mode = true;
+        if (arg == QStringLiteral("--theme-dump")) theme_dump = true;
     }
 #if defined(QIMEN_HAS_DBUS)
-    if (!screenshot_mode && InstanceServer::activateExisting()) return 0;
+    if (!screenshot_mode && !theme_dump && InstanceServer::activateExisting()) return 0;
 #endif
 
     MainWindow window;
+    window.setTransient(screenshot_mode || theme_dump);
+    if (theme_override) Theme::instance().setMode(*theme_override);
     window.show();
+
+    if (theme_dump) {
+        const Theme& theme = Theme::instance();
+        const Qt::ColorScheme scheme = QGuiApplication::styleHints()->colorScheme();
+        const char* scheme_name = scheme == Qt::ColorScheme::Dark
+                                      ? "dark"
+                                      : (scheme == Qt::ColorScheme::Light ? "light" : "unknown");
+        std::printf("platform=%s dpr=%.3f colorScheme=%s mode=%d\n",
+                    QGuiApplication::platformName().toUtf8().constData(),
+                    window.devicePixelRatioF(), scheme_name,
+                    static_cast<int>(theme.mode()));
+        std::printf("window=%s surface=%s card=%s subtle=%s border=%s\n",
+                    theme.window().name().toUtf8().constData(),
+                    theme.surface().name().toUtf8().constData(),
+                    theme.card().name().toUtf8().constData(),
+                    theme.surfaceSubtle().name().toUtf8().constData(),
+                    theme.border().name().toUtf8().constData());
+        std::printf("text=%s text2=%s text3=%s gold=%s accent=%s\n",
+                    theme.textPrimary().name().toUtf8().constData(),
+                    theme.textSecondary().name().toUtf8().constData(),
+                    theme.textTertiary().name().toUtf8().constData(),
+                    theme.gold().name().toUtf8().constData(),
+                    theme.theme().name().toUtf8().constData());
+        std::printf("font=%s\n", QApplication::font().family().toUtf8().constData());
+        return 0;
+    }
 
 #if defined(QIMEN_HAS_DBUS)
     InstanceServer instance_server(&window);
@@ -83,10 +116,6 @@ int main(int argc, char** argv) {
         } else if (arg == QStringLiteral("--size")) {
             const QStringList parts = QString::fromLocal8Bit(argv[i + 1]).split(QLatin1Char('x'));
             if (parts.size() == 2) window_size = QSize(parts[0].toInt(), parts[1].toInt());
-        } else if (arg == QStringLiteral("--theme")) {
-            const QString mode = QString::fromLocal8Bit(argv[i + 1]);
-            if (mode == QStringLiteral("dark")) Theme::instance().setMode(Theme::Mode::Dark);
-            else if (mode == QStringLiteral("light")) Theme::instance().setMode(Theme::Mode::Light);
         }
     }
     if (window_size.isValid()) window.resize(window_size);

@@ -61,6 +61,8 @@ public:
     // Mini 模式：双击中宫切换。只保留顶栏（输入框）、信息栏、盘面与工具列，
     // 隐藏导航与右侧面板；盘面固定用 MINI（预览）渲染比例。
     void setMiniMode(bool on);
+    // 诊断/截图运行：关闭时不写主题、几何与分隔条，避免污染用户设置。
+    void setTransient(bool transient);
     void applyMiniMode(bool on);
     void animatePageIn(QWidget* page);
     void updateNavIndicator();
@@ -160,6 +162,7 @@ private:
     InfoRows* info_right_rows_ = nullptr;
     QByteArray pre_mini_geometry_;
     bool mini_mode_ = false;
+    bool transient_ = false;
     bool mode_transitions_ready_ = false;
     bool mode_switch_animating_ = false;
     int mode_fade_pending_ = 0;

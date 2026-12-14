@@ -46,6 +46,7 @@
 #include "qimen/reflect.h"
 #include "qimen/utf8.h"
 #include "tyme/core/util.h"
+#include "tyme/calendar/tables.h"
 #include "tyme/tyme.h"
 
 namespace {
@@ -744,6 +745,13 @@ void test_delta_t_model() {
            "dt_calc 2100 SHM 2016");
 }
 
+void test_calendar_table_fingerprint() {
+    using tyme::calendar_table::kTableFingerprint;
+    using tyme::calendar_table::table_fingerprint;
+    expect(table_fingerprint() == kTableFingerprint, "calendar table fingerprint");
+    expect(kTableFingerprint != 0, "calendar table fingerprint nonzero");
+}
+
 int main() {
     using namespace qimen;
     using namespace qimen::utf8;
@@ -987,6 +995,7 @@ int main() {
     test_tyme_lunar_year_months();
     test_tyme_regression();
     test_delta_t_model();
+    test_calendar_table_fingerprint();
 
     if (failures == 0) {
         std::cout << "qimen_unit_tests: all passed\n";

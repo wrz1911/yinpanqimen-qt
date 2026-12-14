@@ -87,7 +87,8 @@ Stephenson–Morrison–Hohenkerk 2016 长期式，详见回归报告。
 - 修正 `dt_calc` 的 `DT_AT` 表长度硬编码 122，并将 2012–2024 ΔT 节点改为
   PCHIP、远期改为 SHM 2016 长期式（2024–2036 平滑过渡）；精确节气表按新算法
   重生成，日期/农历表保持 HKO 兼容口径；`tools/gen_calendar_tables.cpp`
-  从当前表既有 cursory 值重算 accurate 行，避免重新生成日期层；
+  从当前表既有 cursory 值重算 accurate 行，避免重新生成日期层；生成器同时输出
+  FNV-1a 64 位表指纹，`tables.h` 编译期 `static_assert` 校验；
 
 ## 性能与回归
 

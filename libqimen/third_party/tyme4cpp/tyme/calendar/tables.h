@@ -4,7 +4,9 @@
 // with the current dt_calc.
 #pragma once
 #include <array>
+#include <bit>
 #include <cstddef>
+#include <cstdint>
 
 namespace tyme::calendar_table {
 inline constexpr int kFirstYear = 1890;
@@ -658,4 +660,24 @@ inline constexpr std::array<LunarRow, kYearCount> kLunar = {{
   {{0x1.349568p+21,0x1.34965p+21,0x1.349738p+21,0x1.349828p+21,0x1.34991p+21,0x1.349ap+21,0x1.349ae8p+21,0x1.349bd8p+21,0x1.349cc8p+21,0x1.349dbp+21,0x1.349eap+21,0x1.349f9p+21,0.0,},{29,29,30,29,30,29,30,30,29,30,30,29,0,},0},
   {{0x1.34a078p+21,0x1.34a168p+21,0x1.34a25p+21,0x1.34a338p+21,0x1.34a51p+21,0x1.34a6p+21,0x1.34a6e8p+21,0x1.34a7d8p+21,0x1.34a8c8p+21,0x1.34a9bp+21,0x1.34aaap+21,0x1.34ab9p+21,0x1.34a428p+21,},{30,29,29,30,30,29,30,30,29,30,30,29,29,},4},
 }};
+
+inline constexpr std::uint64_t table_fingerprint() noexcept {
+    std::uint64_t hash = 14695981039346656037ULL;
+    const auto mix = [&](std::uint64_t value) {
+        hash ^= value;
+        hash *= 1099511628211ULL;
+    };
+    for (const auto& row : kTerms) {
+        for (double value : row.cursory) mix(std::bit_cast<std::uint64_t>(value));
+        for (double value : row.accurate) mix(std::bit_cast<std::uint64_t>(value));
+    }
+    for (const auto& row : kLunar) {
+        for (double value : row.starts) mix(std::bit_cast<std::uint64_t>(value));
+        for (unsigned char value : row.days) mix(static_cast<std::uint64_t>(value));
+        mix(static_cast<std::uint64_t>(row.leap));
+    }
+    return hash;
+}
+inline constexpr std::uint64_t kTableFingerprint = 0x0ce0a12cc3bc08e6ULL;
+static_assert(table_fingerprint() == kTableFingerprint, "generated calendar table fingerprint mismatch");
 }  // namespace tyme::calendar_table

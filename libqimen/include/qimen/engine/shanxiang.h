@@ -2,7 +2,7 @@
 // 山向排盘（按向角度；一次 13 张副盘）
 #pragma once
 
-#include <map>
+#include <array>
 #include <string>
 #include <vector>
 
@@ -28,7 +28,13 @@ struct ShanXiangExpect {
     std::string men;
 };
 
-/// 13 张副盘中的一张。
+/// 山向盘的一张副盘。
+///
+/// 下标约定：
+/// - `palaces` / `expectations` 使用宫号 1–9；
+/// - 下标 0 保留不用；
+/// - 中宫 5 不参与山向八宫，默认空对象；
+/// - `kong_palaces[g] == true` 表示该宫空亡。
 struct ShanXiangItem {
     int deg = 0;
     int deg_start = 0;
@@ -47,9 +53,12 @@ struct ShanXiangItem {
     std::string zhi_fu;
     std::string zhi_shi;
     std::string sx_hq;
-    std::map<std::string, ShanXiangPalace> pals_t;  // gong1…gong9
-    std::map<std::string, bool> kong_gongs_t;       // 宫号字符串 → true
-    std::map<int, ShanXiangExpect> exp;             // _exp
+    /// 九宫内容，下标 1–9；0 未用。
+    std::array<ShanXiangPalace, 10> palaces{};
+    /// 宫号 1–9 的空亡标记；0 未用。
+    std::array<bool, 10> kong_palaces{};
+    /// 九宫渲染辅助值，下标 1–9；0 未用。
+    std::array<ShanXiangExpect, 10> expectations{};
 };
 
 /// 按向角度计算 13 张副盘（偏移 −30°…+30°，步长 5°）。

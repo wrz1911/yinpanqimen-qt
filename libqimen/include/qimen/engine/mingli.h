@@ -27,10 +27,12 @@ struct MingLiResult {
     std::optional<ChartResult> qr;
     std::optional<BaZiDaYunResult> bz;
     std::optional<BaziChart> bz_full;
+    /// 四柱，键固定为 "nian" / "yue" / "ri" / "shi"。
     std::map<std::string, std::string> si_zhu;
     std::string gender;
     std::string sheng_xiao;
     std::string name;
+    /// 四柱旬空，键与 si_zhu 相同。
     std::map<std::string, std::string> kong;
     std::string yue_jiang;
     std::string ju_label;

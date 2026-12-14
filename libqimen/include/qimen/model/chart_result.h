@@ -56,6 +56,15 @@ struct GzResult {
     std::string gz;
 };
 
+/// 算法层完整结果。
+///
+/// 下标约定：
+/// - `palaces` / `hidden_stems` 使用传统宫号 1–9；
+/// - 下标 0 保留不用；
+/// - `palaces[5]` 为中宫，按约定可为 `std::nullopt`。
+/// - `tian_men` / `di_hu` 使用 0–11 的十二位索引。
+///
+/// 这是值对象；`std::array` 保证固定大小，调用方可直接按宫号索引。
 struct ChartResult {
     std::string gongli;
     std::string nongli;
@@ -70,18 +79,33 @@ struct ChartResult {
     MaResult ma;
     LocatedResult zf;
     LocatedResult zs;
-    std::array<std::string, 10> ag_m{};  // 1–9 宫；0 未用
+    /// 九宫暗干，下标 1–9；0 未用。
+    std::array<std::string, 10> hidden_stems{};
     int dgg = 0;
     int sgg = 0;
     int mg = 0;
-    std::array<std::string, 12> tian_men{};  // 0–11 位
+    /// 十二位天门，下标 0–11。
+    std::array<std::string, 12> tian_men{};
+    /// 十二位地户，下标 0–11。
     std::array<std::string, 12> di_hu{};
 
-    /// 九宫；键 1–9，中宫 5 为 nullopt（约定显式 null）。
-    std::array<std::optional<PalaceResult>, 10> pals{};  // 1–9 宫；0 未用
+    /// 九宫结果，下标 1–9；中宫 5 允许为 nullopt，下标 0 未用。
+    std::array<std::optional<PalaceResult>, 10> palaces{};
 
     bool is_fu_all = false;
     bool is_y = false;
+
+    /// 安全的宫号访问器；越界返回 nullptr。
+    const PalaceResult *palace(int palace_number) const noexcept {
+        if (palace_number < 1 || palace_number > 9) return nullptr;
+        const auto &value = palaces[static_cast<std::size_t>(palace_number)];
+        return value ? &*value : nullptr;
+    }
+    PalaceResult *palace(int palace_number) noexcept {
+        if (palace_number < 1 || palace_number > 9) return nullptr;
+        auto &value = palaces[static_cast<std::size_t>(palace_number)];
+        return value ? &*value : nullptr;
+    }
 };
 
 }  // namespace qimen

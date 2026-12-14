@@ -203,9 +203,9 @@ ShanXiangItem compute_one(int sx_deg, int sx_year, int offset) {
         p.men = men;
         p.an_gan = an_gan[g];
         p.is_men_po = false;
-        item.pals_t["gong" + std::to_string(g)] = p;
+        item.palaces[static_cast<std::size_t>(g)] = p;
 
-        item.exp[g] = ShanXiangExpect{shen, tian, di, xing, men};
+        item.expectations[static_cast<std::size_t>(g)] = ShanXiangExpect{shen, tian, di, xing, men};
     }
 
     item.xun_shou_gz = std::string(names::kHeavenStems[0]) +
@@ -218,8 +218,8 @@ ShanXiangItem compute_one(int sx_deg, int sx_year, int offset) {
         names::palace_of_branch(names::kEarthBranches[static_cast<std::size_t>(xun_kong1)]);
     const int kong_palace2 =
         names::palace_of_branch(names::kEarthBranches[static_cast<std::size_t>(xun_kong2)]);
-    item.kong_gongs_t[std::to_string(kong_palace1)] = true;
-    item.kong_gongs_t[std::to_string(kong_palace2)] = true;
+    item.kong_palaces[static_cast<std::size_t>(kong_palace1)] = true;
+    item.kong_palaces[static_cast<std::size_t>(kong_palace2)] = true;
 
     item.ma_gong = names::palace_of_branch(item.ma_str);
     item.ma_pos_id = names::ma_marker_id(item.ma_gong);

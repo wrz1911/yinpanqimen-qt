@@ -56,12 +56,12 @@ void build_pillars(ChartData& chart, const ChartResult& r, bool is_ke) {
 void build_palaces(ChartData& chart, const ChartResult& r) {
     for (int g = 1; g <= 9; ++g) {
         PalaceData& palace = chart.palaces[static_cast<std::size_t>(g - 1)];
-        if (!r.pals[static_cast<std::size_t>(g)]) {
+        if (!r.palaces[static_cast<std::size_t>(g)]) {
             palace = PalaceData::empty(g);
             continue;
         }
 
-        const PalaceResult& src = *r.pals[static_cast<std::size_t>(g)];
+        const PalaceResult& src = *r.palaces[static_cast<std::size_t>(g)];
         palace.palace_number = g;
         palace.deity = null_if_empty(src.shen);
         palace.heaven_stem = null_if_empty(src.tian);
@@ -79,7 +79,7 @@ void build_palaces(ChartData& chart, const ChartResult& r) {
 
     for (int g = 1; g <= 9; ++g) {
         chart.hidden_stems[static_cast<std::size_t>(g - 1)] =
-            r.ag_m[static_cast<std::size_t>(g)];
+            r.hidden_stems[static_cast<std::size_t>(g)];
     }
 
     std::array<std::string, 4> markers{};
@@ -152,9 +152,8 @@ ChartData create_shanxiang(const ChartDataOptions& options) {
     for (int g = 1; g <= 9; ++g) {
         PalaceData& palace = chart.palaces[static_cast<std::size_t>(g - 1)];
         palace = PalaceData::empty(g);
-        const auto it = item.pals_t.find("gong" + std::to_string(g));
-        if (it == item.pals_t.end()) continue;
-        const auto& src = it->second;
+        if (g == 5) continue;
+        const auto& src = item.palaces[static_cast<std::size_t>(g)];
         palace.deity = null_if_empty(src.shen);
         palace.heaven_stem = null_if_empty(src.tian);
         palace.earth_stem = null_if_empty(src.di);
@@ -168,9 +167,8 @@ ChartData create_shanxiang(const ChartDataOptions& options) {
     }
 
     for (int g = 1; g <= 9; ++g) {
-        const auto it = item.pals_t.find("gong" + std::to_string(g));
         chart.hidden_stems[static_cast<std::size_t>(g - 1)] =
-            it == item.pals_t.end() ? std::string() : it->second.an_gan;
+            item.palaces[static_cast<std::size_t>(g)].an_gan;
     }
 
     std::array<std::string, 4> markers{};

@@ -62,6 +62,8 @@ struct ChuanRenResult {
 
     std::array<std::optional<std::string>, 13> tian_pan;   // 下标 1–12
     std::array<std::optional<std::string>, 13> tian_gans;  // 下标 1–12
+
+    /// 以下 map 以地支为键，供 UI/外部按名称查找；新代码优先用上面的数组。
     std::map<std::string, std::string> tian_gans_map;
     NobleInfo gui_ren;
     std::array<std::optional<std::string>, 13> tian_jiangs;

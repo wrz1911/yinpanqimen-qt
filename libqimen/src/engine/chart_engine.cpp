@@ -245,7 +245,7 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
 
     for (int g = 1; g < 10; ++g) {
         if (g == 5) {
-            result.pals[g] = std::nullopt;
+            result.palaces[g] = std::nullopt;
             continue;
         }
 
@@ -288,7 +288,7 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
         p.dx = dx;
         p.dm = dm;
         p.mp = mp;
-        result.pals[g] = p;
+        result.palaces[g] = p;
     }
 
     const int start_pos = t.hour_branch_index;
@@ -317,7 +317,7 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
     result.zs.palace = mg;
 
     for (int g = 1; g < 9; ++g) {
-        result.ag_m[g] = hidden[g];
+        result.hidden_stems[g] = hidden[g];
     }
     result.dgg = dgg;
     result.sgg = sgg;

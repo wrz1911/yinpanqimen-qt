@@ -670,11 +670,6 @@ namespace tyme {
         static const std::string CHARS;
 
         /**
-         * @brief 数据匹配的正则表达式
-         */
-        static const std::string REGEX;
-
-        /**
          * @brief 全量事件数据
          */
         static std::string DATA;

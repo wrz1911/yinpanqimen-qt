@@ -113,3 +113,16 @@ python3 tools/cross_validate_astronomy.py
 完整实现/性能/上游 tyme 对拍见
 [`tyme 回归报告`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)；
 本文件只记录 libqimen 自身的 ABI 与维护边界，不重复报告数字。
+
+## 7. 后续静态/边界审计发现
+
+- `parse_gongli` 对超长数字使用 `std::stoi` 会抛 `out_of_range`；已改为
+  `std::from_chars`，维持“返回 optional、不抛”的契约；
+- `compute_xiaoyun` 迁移到 tyme 后，空/非法干支可能抛出；qimen 适配层捕获并
+  返回空列表；
+- `compute_dayun_from_chart` 对缺柱/缺大运的公共输入会越界；已加最小结构校验，
+  不足时返回空结果；
+- `tyme::EventManager::update_data` 原先只写 9 字符数据、不保留名称；已改为
+  写入 `data + name`，保证 `Event::from_name` 可查；
+- `chuanren.cpp` 删除未使用 `kw_diff`；
+- `EventManager::REGEX` 已无使用，删除死接口。

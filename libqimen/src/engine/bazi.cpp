@@ -131,6 +131,7 @@ std::expected<BaZiDaYunResult, std::string> compute_dayun(const BaZiRequest& req
 
 BaZiDaYunResult compute_dayun_from_chart(const BaziChart& chart, const BaZiRequest& request) {
     BaZiDaYunResult out;
+    if (chart.pillars.size() < 4) return out;
     for (const auto& p : chart.pillars) {
         out.bz.push_back(BaZiDaYunPillar{p.gz, p.gan, p.zhi, names::gan_index(p.gan),
                                          names::zhi_index(p.zhi)});
@@ -158,7 +159,7 @@ BaZiDaYunResult compute_dayun_from_chart(const BaziChart& chart, const BaZiReque
     const std::string last_gz = chart.da_yun.empty() ? std::string() : chart.da_yun.back().gz;
     for (int i = 0; i < 10; ++i) {
         std::string gz;
-        if (i < 9) {
+        if (i < 9 && static_cast<std::size_t>(i + 1) < chart.da_yun.size()) {
             gz = chart.da_yun[static_cast<std::size_t>(i + 1)].gz;
         } else {
             gz = next_gz(last_gz, step);
@@ -194,7 +195,11 @@ BaZiDaYunResult compute_dayun_from_chart(const BaziChart& chart, const BaZiReque
 std::vector<std::string> compute_xiaoyun(const std::vector<BaziPillar>& pillars,
                                          const std::string& gender, int count) {
     if (pillars.size() < 4) return {};
-    return time::compute_xiaoyun(pillars[0].gan, pillars[3].gan, pillars[3].zhi, gender, count);
+    try {
+        return time::compute_xiaoyun(pillars[0].gan, pillars[3].gan, pillars[3].zhi, gender, count);
+    } catch (const std::exception&) {
+        return {};
+    }
 }
 
 std::pair<std::vector<std::string>, std::vector<std::string>> compute_yun_shensha(

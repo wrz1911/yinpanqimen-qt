@@ -136,9 +136,6 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
         tgs[static_cast<std::size_t>(i)] = value;
     }
 
-    // 6. 空亡
-    const int kw_diff =
-        ((names::zhi_index(ys_zhi_char) - names::gan_index(ys_gan_char)) % 12 + 12) % 12;
     // 7. 建除：按地支索引存十二神。
     std::array<std::string, 12> duty_by_branch{};
     for (int i = 0; i < 12; ++i) {

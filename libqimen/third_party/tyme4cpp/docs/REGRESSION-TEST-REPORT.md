@@ -408,3 +408,16 @@ ctest --test-dir build --output-on-failure -j24
 ```
 
 再按第 9 节重建上游与 fork probe；不要只引用本报告的表格数字而不重建。
+
+## 12. 报告后的静态/边界审计修复
+
+本报告提交后继续用 clang-tidy、ASan 和边界探针复核，发现并修复：
+
+- `parse_gongli` 超长数字改为 `from_chars`，不再抛 `out_of_range`；
+- qimen `compute_xiaoyun` 对空/非法输入改为返回空列表，不让 tyme 异常穿透；
+- `compute_dayun_from_chart` 对缺柱/缺大运输入做守卫，避免公共入口越界；
+- `tyme::EventManager::update_data` 追加名称，修复 `from_name` 查不到事件的
+  上游遗留问题；
+- 删除无用的 `chuanren` 局部变量和 `EventManager::REGEX`。
+
+这些修复不改变本报告已记录的正常输入结果；对应回归已加入 `qimen_unit_tests`。

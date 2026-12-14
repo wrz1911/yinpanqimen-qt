@@ -383,8 +383,10 @@ std::optional<std::string> parse_gongli(std::string_view gongli) {
         std::size_t start = pos;
         while (pos < gongli.size() && std::isdigit(static_cast<unsigned char>(gongli[pos]))) ++pos;
         if (pos == start) return false;
-        out = std::stoi(std::string(gongli.substr(start, pos - start)));
-        return true;
+        const char* begin = gongli.data() + start;
+        const char* end = gongli.data() + pos;
+        const auto [ptr, ec] = std::from_chars(begin, end, out);
+        return ec == std::errc{} && ptr == end;
     };
     auto expect = [&](std::string_view token) -> bool {
         if (gongli.substr(pos, token.size()) != token) return false;

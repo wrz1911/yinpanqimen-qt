@@ -428,6 +428,47 @@ int main() {
         const auto ri = qimen::compute_liu_ri(2026, 9, "丙午");
         expect(!ri.has_value(), "invalid liu-ri month returns error");
     }
+    {
+        const auto parsed = qimen::parse_gongli(
+            "999999999999999999999999999999999999999999年1月1日0时0分");
+        expect(!parsed.has_value(), "parse_gongli overflow returns nullopt");
+    }
+    {
+        const auto parsed = qimen::parse_gongli("2026年9月23日0时06分");
+        expect(parsed.has_value() && *parsed == "2026-09-23 00:06:00",
+               "parse_gongli valid input");
+    }
+    {
+        std::vector<qimen::BaziPillar> empty(4);
+        expect(qimen::compute_xiaoyun(empty, "男", 3).empty(),
+               "compute_xiaoyun invalid input returns empty");
+    }
+    {
+        std::vector<qimen::BaziPillar> pillars(4);
+        pillars[0].gan = "甲";
+        pillars[3].gan = "丙";
+        pillars[3].zhi = "子";
+        const auto xiaoyun = qimen::compute_xiaoyun(pillars, "男", 3);
+        expect(xiaoyun.size() == 3 && xiaoyun[0] == "丁丑" &&
+                   xiaoyun[1] == "戊寅" && xiaoyun[2] == "己卯",
+               "compute_xiaoyun tyme result");
+    }
+    {
+        qimen::BaZiRequest req;
+        req.now_year = 2026;
+        qimen::BaziChart empty;
+        expect(qimen::compute_dayun_from_chart(empty, req).dayun.empty(),
+               "compute_dayun_from_chart rejects empty chart");
+    }
+    {
+        const auto saved = tyme::EventManager::DATA;
+        tyme::EventManager::DATA.clear();
+        tyme::EventManager::update_data("回归测试", "@00000000");
+        const auto event = tyme::Event::from_name("回归测试");
+        expect(event.has_value(), "EventManager update_data keeps name");
+        if (event) expect(event->get_data() == "@00000000", "EventManager event data");
+        tyme::EventManager::DATA = saved;
+    }
 
     qimen::ChartDataOptions sx;
     sx.time = {2026, 10, 18, 14, 58, 0};

@@ -956,7 +956,6 @@ namespace tyme {
     }
 
     const std::string EventManager::CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTU_VWXYZabcdefghijklmnopqrstuvwxyz";
-    const std::string EventManager::REGEX = "(@[0-9A-Za-z_]{8})";
     std::string EventManager::DATA;
 
     void EventManager::remove(const std::string &name) {
@@ -980,7 +979,8 @@ namespace tyme {
 
     void EventManager::update_data(const std::string &name, const std::string &data) {
         Event::validate(data);
-        save_or_update(name, data);
+        // 持久化记录 = 9 字符事件数据 + 名称；不能只写 data 否则 from_name 找不到。
+        save_or_update(name, data + name);
     }
 
     void HijriYear::validate(const int year) {

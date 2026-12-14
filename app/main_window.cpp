@@ -680,6 +680,11 @@ QWidget* MainWindow::buildTopBar() {
     reset_button_->setVisible(false);
     xin_edit_ = addButton(QStringLiteral("布盘"), &MainWindow::openXinPanDialog);
     xin_edit_->setVisible(false);
+    step_back_->setAccessibleName(QStringLiteral("上局"));
+    step_forward_->setAccessibleName(QStringLiteral("下局"));
+    now_button_->setAccessibleName(QStringLiteral("此刻"));
+    reset_button_->setAccessibleName(QStringLiteral("重置布盘"));
+    xin_edit_->setAccessibleName(QStringLiteral("布盘"));
 
     // 右侧固定操作组：保存 / 导出 / 导入 / 历史；主题切换移到左下用户菜单。
     layout->addStretch(1);

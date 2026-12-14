@@ -5,6 +5,8 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <format>
+#include <random>
 #include <string_view>
 
 #if __cpp_lib_flat_map
@@ -357,6 +359,67 @@ void test_compute_chart_pan_scope() {
         request.pan_type = type;
         expect(qimen::compute_chart(request).has_value(),
                "compute_chart accepts main pan types");
+    }
+}
+
+void test_parse_gongli_properties() {
+    std::mt19937 rng(20261214U);
+    const std::string valid = "2026年9月23日0时06分";
+
+    for (int i = 0; i < 500; ++i) {
+        const int y = static_cast<int>(rng() % 10000);
+        const int m = 1 + static_cast<int>(rng() % 12);
+        const int d = 1 + static_cast<int>(rng() % 31);
+        const int h = static_cast<int>(rng() % 24);
+        const int mi = static_cast<int>(rng() % 60);
+        const std::string raw = std::format("{}年{}月{}日{}时{}分", y, m, d, h, mi);
+        const auto parsed = qimen::parse_gongli(raw);
+        const std::string expected =
+            std::format("{:04}-{:02}-{:02} {:02}:{:02}:00", y, m, d, h, mi);
+        expect(parsed.has_value() && *parsed == expected, "parse_gongli valid round trip");
+    }
+
+    const std::string alphabet = "0123456789年月日时分-:+ abcXYZ";
+    for (int i = 0; i < 4000; ++i) {
+        std::string input = valid;
+        const int edits = 1 + static_cast<int>(rng() % 4);
+        for (int edit = 0; edit < edits; ++edit) {
+            const int op = static_cast<int>(rng() % 3);
+            if (op == 0 && !input.empty()) {
+                input.erase(rng() % input.size(), 1);
+            } else if (op == 1) {
+                input.insert(input.begin() + static_cast<std::ptrdiff_t>(rng() % (input.size() + 1)),
+                             alphabet[rng() % alphabet.size()]);
+            } else if (!input.empty()) {
+                input[rng() % input.size()] = alphabet[rng() % alphabet.size()];
+            }
+        }
+        const auto first = qimen::parse_gongli(input);
+        const auto second = qimen::parse_gongli(input);
+        expect(first.has_value() == second.has_value() && (!first || *first == *second),
+               "parse_gongli deterministic under mutation");
+        if (first) {
+            expect(first->ends_with(":00") && first->size() >= 19,
+                   "parse_gongli mutated output shape");
+        }
+    }
+
+    const std::string huge(200000, '9');
+    expect(!qimen::parse_gongli(huge).has_value(), "parse_gongli huge digits rejected");
+    expect(!qimen::parse_gongli("").has_value(), "parse_gongli empty rejected");
+    expect(!qimen::parse_gongli("2026年9月23日0时06").has_value(),
+           "parse_gongli missing token rejected");
+    for (int i = 0; i < 500; ++i) {
+        std::string bytes;
+        const std::size_t size = rng() % 64;
+        bytes.reserve(size);
+        for (std::size_t j = 0; j < size; ++j) {
+            bytes.push_back(static_cast<char>(rng() % 256));
+        }
+        const auto first = qimen::parse_gongli(bytes);
+        const auto second = qimen::parse_gongli(bytes);
+        expect(first.has_value() == second.has_value() && (!first || *first == *second),
+               "parse_gongli deterministic on random bytes");
     }
 }
 
@@ -784,6 +847,7 @@ int main() {
     test_manual_examples();
     test_other_pan_examples();
     test_compute_chart_pan_scope();
+    test_parse_gongli_properties();
     test_public_api_golden();
     {
         qimen::ChartData data;

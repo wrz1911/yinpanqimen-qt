@@ -31,7 +31,11 @@ ctest --test-dir build --output-on-failure
 
 测试范围：
 
-- `tests/unit`：核心单测与 C++26 库特性；
+- `tests/unit`：核心单测、C++26 库特性与 `parse_gongli` 随机/变异性质测试；
+- `tests/app`：历史/存档、会话状态与 `HistoryEntry::fromJson` 模糊性质测试；
+- `tests/ui`：离屏 QtTest 交互回归（主题、山向角度、心盘弹窗、金口诀、历史保存/加载，
+  以及 `help_text::parse` 性质测试）；
+- `tests/python`：ABI 生成器字段解析回归（`qimen_abi_docs_selftest`）；
 - `qimen_ui_smoke_*`：六盘型离屏截图；
 - `qimen_ui_smoke_mini_full`：mini → 完整模式切换回归；
 - 原生 Wayland 验收：真实会话运行主程序；xcb 启动必须失败；

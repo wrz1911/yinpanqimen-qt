@@ -86,6 +86,7 @@ ctest -j24               全量通过
   qimen_abi_docs         ABI 门禁
   qimen_abi_docs_selftest ABI 生成器解析自测
   qimen_unit_tests       核心 + golden
+  qimen_ui_interaction_tests UI 交互回归（离屏 QtTest）
   6 × UI smoke           六盘
   mini/full smoke
 HKO / Zenodo             日期级 0 差异

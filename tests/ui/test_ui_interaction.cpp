@@ -1,0 +1,301 @@
+#include <QApplication>
+#include <QDialog>
+#include <QLabel>
+#include <QLineEdit>
+#include <QPalette>
+#include <QPushButton>
+#include <QSpinBox>
+#include <QStringList>
+#include <QTimer>
+#include <QtTest>
+
+#include <memory>
+#include <random>
+#include <utility>
+
+#include "main_window.h"
+#include "panels/jinkou_view.h"
+#include "panels/native_combo_box.h"
+#include "panels/native_list.h"
+#include "render/help_parser.h"
+#include "services/history_store.h"
+#include "services/session_controller.h"
+#include "theme/theme.h"
+
+namespace {
+
+template <typename T>
+T* findByAccessibleName(QObject& root, const QString& name) {
+    for (T* child : root.findChildren<T*>()) {
+        if (child->accessibleName() == name) return child;
+    }
+    return nullptr;
+}
+
+QPushButton* findButtonByText(QWidget& root, const QString& text) {
+    for (QPushButton* button : root.findChildren<QPushButton*>()) {
+        if (button->text() == text) return button;
+    }
+    return nullptr;
+}
+
+QWidget* activeDialog() {
+    if (QWidget* modal = QApplication::activeModalWidget()) return modal;
+    for (QWidget* widget : QApplication::topLevelWidgets()) {
+        auto* dialog = qobject_cast<QDialog*>(widget);
+        if (dialog && dialog->isVisible()) return dialog;
+    }
+    return nullptr;
+}
+
+template <typename Fn>
+void whenNextModal(Fn fn) {
+    QTimer::singleShot(0, qApp, [fn = std::move(fn)] {
+        QWidget* modal = activeDialog();
+        if (!modal) return;
+        // 交互失败时兜底关闭，避免测试卡在嵌套事件循环里。
+        QTimer::singleShot(1500, modal, [modal] {
+            if (auto* dialog = qobject_cast<QDialog*>(modal)) dialog->reject();
+        });
+        fn(modal);
+    });
+}
+
+std::unique_ptr<MainWindow> makeWindow() {
+    auto window = std::make_unique<MainWindow>(true);
+    window->setTransient(true);
+    window->show();
+    QCoreApplication::processEvents();
+    QTest::qWait(10);
+    return window;
+}
+
+bool clickNavRow(MainWindow& window, int row) {
+    NativeList* nav = findByAccessibleName<NativeList>(window, QStringLiteral("盘型导航"));
+    if (!nav || row < 0 || row >= nav->count()) return false;
+    const QRect rect = nav->itemRect(row);
+    if (!rect.isValid()) return false;
+    QTest::mouseClick(nav->viewport(), Qt::LeftButton, Qt::NoModifier, rect.center());
+    QCoreApplication::processEvents();
+    return true;
+}
+
+}  // namespace
+
+class UiInteractionTests : public QObject {
+    Q_OBJECT
+
+private slots:
+    void initTestCase() {
+        QCoreApplication::setOrganizationName(QStringLiteral("DiTianTai"));
+        QCoreApplication::setApplicationName(QStringLiteral("YinPanQiMen"));
+        Theme::instance().initialize();
+    }
+
+    void init() {
+        HistoryStore::save({});
+        Theme::instance().setMode(Theme::Mode::Light);
+        QCoreApplication::processEvents();
+    }
+
+    void helpTextParserProperties() {
+        const UiDocument known =
+            help_text::parse(QStringLiteral("# 标题\n正文\n· 条目\n\n"));
+        QCOMPARE(static_cast<int>(known.blocks.size()), 3);
+        for (const UiBlock& block : known.blocks) QVERIFY(!block.runs.isEmpty());
+
+        std::mt19937 rng(20261214U);
+        const QStringList prefixes = {QStringLiteral(""), QStringLiteral("# "),
+                                      QStringLiteral("## "), QStringLiteral("· ")};
+        const QStringList pieces = {QStringLiteral("甲"), QStringLiteral("乙"),
+                                    QStringLiteral("abc"), QStringLiteral("  "),
+                                    QStringLiteral("\r"), QStringLiteral("丙丁"),
+                                    QStringLiteral("123"), QStringLiteral("\t")};
+        for (int iter = 0; iter < 500; ++iter) {
+            QString text;
+            const int lines = static_cast<int>(rng() % 8);
+            for (int i = 0; i < lines; ++i) {
+                if (i > 0 && (rng() % 2) != 0) text += QLatin1Char('\n');
+                text += prefixes.at(static_cast<int>(rng() % prefixes.size()));
+                const int parts = static_cast<int>(rng() % 4);
+                for (int j = 0; j < parts; ++j) {
+                    text += pieces.at(static_cast<int>(rng() % pieces.size()));
+                }
+                if ((rng() % 2) != 0) text += QLatin1Char('\n');
+            }
+            int expected = 0;
+            for (const QString& line : text.split(QLatin1Char('\n'))) {
+                if (!line.trimmed().isEmpty()) ++expected;
+            }
+            const UiDocument document = help_text::parse(text);
+            QCOMPARE(static_cast<int>(document.blocks.size()), expected);
+            for (const UiBlock& block : document.blocks) QVERIFY(!block.runs.isEmpty());
+        }
+
+        const QString long_line = QStringLiteral("## ") + QString(20000, QChar(0x7532));
+        const UiDocument huge = help_text::parse(long_line);
+        QCOMPARE(static_cast<int>(huge.blocks.size()), 1);
+    }
+
+    void themeCycleRefreshesPanels() {
+        auto window = makeWindow();
+        Theme& theme = Theme::instance();
+        theme.setMode(Theme::Mode::Light);
+        QCoreApplication::processEvents();
+        QWidget* side_panel = window->findChild<QWidget*>(QStringLiteral("sidePanel"));
+        QVERIFY(side_panel);
+        QTRY_VERIFY(side_panel->palette().color(QPalette::Window) == theme.window());
+        const QColor light_window = side_panel->palette().color(QPalette::Window);
+
+        QVERIFY(QMetaObject::invokeMethod(window.get(), "onTheme", Qt::DirectConnection));
+        QTRY_VERIFY(theme.mode() == Theme::Mode::Dark);
+        QVERIFY(theme.isDark());
+        QTRY_VERIFY(side_panel->palette().color(QPalette::Window) == theme.window());
+        QVERIFY(side_panel->palette().color(QPalette::Window) != light_window);
+        QTRY_VERIFY(QApplication::palette().color(QPalette::Window) == theme.window());
+    }
+
+    void shanxiangAngleUpdatesSession() {
+        auto window = makeWindow();
+        auto* controller = window->findChild<SessionController*>();
+        QVERIFY(controller);
+        QVERIFY(clickNavRow(*window, 3));
+        QTRY_VERIFY(controller->panType() == qimen::PanType::ShanXiang);
+
+        QSpinBox* degree = findByAccessibleName<QSpinBox>(*window, QStringLiteral("山向角度"));
+        QLabel* summary =
+            findByAccessibleName<QLabel>(*window, QStringLiteral("山向当前山名与局数"));
+        QVERIFY(degree);
+        QVERIFY(summary);
+        const QString before = summary->text();
+        degree->setValue(123);
+        QCoreApplication::processEvents();
+        QCOMPARE(controller->shanXiangDegree(), 123);
+        QTRY_VERIFY(summary->text() != before);
+    }
+
+    void xinpanDialogAppliesFill() {
+        auto window = makeWindow();
+        auto* controller = window->findChild<SessionController*>();
+        QVERIFY(controller);
+        QVERIFY(clickNavRow(*window, 2));
+        QTRY_VERIFY(controller->panType() == qimen::PanType::Xin);
+        window->selectPalace(4);
+        QPushButton* edit = findByAccessibleName<QPushButton>(*window, QStringLiteral("布盘"));
+        QVERIFY(edit);
+        QTRY_VERIFY(edit->isVisible());
+
+        whenNextModal([](QWidget* modal) {
+            for (const QString& name : {QStringLiteral("八神 · 地"),
+                                        QStringLiteral("天盘干 · 庚"),
+                                        QStringLiteral("地盘干 · 癸"),
+                                        QStringLiteral("九星 · 蓬"),
+                                        QStringLiteral("八门 · 惊")}) {
+                if (QPushButton* chip =
+                        findByAccessibleName<QPushButton>(*modal, name)) {
+                    QTest::mouseClick(chip, Qt::LeftButton);
+                }
+            }
+            if (QPushButton* compute =
+                    findButtonByText(*modal, QStringLiteral("以此宫推算全盘"))) {
+                QTest::mouseClick(compute, Qt::LeftButton);
+            } else if (auto* dialog = qobject_cast<QDialog*>(modal)) {
+                dialog->reject();
+            }
+        });
+        QTest::mouseClick(edit, Qt::LeftButton);
+        QTRY_VERIFY(controller->xinPanFill().has_value());
+        QVERIFY(controller->chartError().isEmpty());
+    }
+
+    void jinkouInputsUpdateSession() {
+        auto window = makeWindow();
+        auto* controller = window->findChild<SessionController*>();
+        QVERIFY(controller);
+        QVERIFY(controller->chart().jin_kou.has_value());
+
+        NativeComboBox* combo =
+            findByAccessibleName<NativeComboBox>(*window, QStringLiteral("金口诀换将口径"));
+        QVERIFY(combo);
+        const int old_mode = controller->options().jinkou_jiang_mode;
+        combo->setCurrentIndex(old_mode == 0 ? 1 : 0);
+        QCoreApplication::processEvents();
+        QCOMPARE(controller->options().jinkou_jiang_mode, old_mode == 0 ? 1 : 0);
+
+        window->selectTab(4);
+        QCoreApplication::processEvents();
+        JinKouView* view = findByAccessibleName<JinKouView>(*window, QStringLiteral("金口诀盘"));
+        QVERIFY(view);
+        QTRY_VERIFY(view->isVisible());
+        QTRY_VERIFY(view->width() > 64);
+
+        const int cell = qBound(64, (view->width() - 16) / 4, 96);
+        const qreal left = (view->width() - cell * 4.0) / 2.0;
+        const qreal top = 54.0;
+        const QPoint target(static_cast<int>(left + cell / 2.0),
+                            static_cast<int>(top + 3 * cell + cell / 2.0));
+        QTest::mouseClick(view, Qt::LeftButton, Qt::NoModifier, target);
+        QTRY_VERIFY(controller->chart().jin_kou.has_value());
+        QCOMPARE(controller->chart().jin_kou->current_index, 2);
+    }
+
+    void historySaveAndLoadRoundTrip() {
+        auto window = makeWindow();
+        auto* controller = window->findChild<SessionController*>();
+        QVERIFY(controller);
+        QVERIFY(clickNavRow(*window, 3));
+        QTRY_VERIFY(controller->panType() == qimen::PanType::ShanXiang);
+        QSpinBox* degree = findByAccessibleName<QSpinBox>(*window, QStringLiteral("山向角度"));
+        QVERIFY(degree);
+        degree->setValue(123);
+        QCoreApplication::processEvents();
+        QCOMPARE(controller->shanXiangDegree(), 123);
+
+        QPushButton* save =
+            findByAccessibleName<QPushButton>(*window, QStringLiteral("保存当前盘到历史"));
+        QVERIFY(save);
+        whenNextModal([](QWidget* modal) {
+            if (auto* title =
+                    findByAccessibleName<QLineEdit>(*modal, QStringLiteral("事项名称"))) {
+                title->setText(QStringLiteral("UI 交互回归"));
+            }
+            if (QPushButton* accept = findButtonByText(*modal, QStringLiteral("保存"))) {
+                QTest::mouseClick(accept, Qt::LeftButton);
+            } else if (auto* dialog = qobject_cast<QDialog*>(modal)) {
+                dialog->reject();
+            }
+        });
+        QTest::mouseClick(save, Qt::LeftButton);
+
+        const QList<HistoryEntry> saved = HistoryStore::load();
+        QCOMPARE(saved.size(), 1);
+        QCOMPARE(saved.first().title, QStringLiteral("UI 交互回归"));
+        QCOMPARE(saved.first().options.degree, 123);
+
+        degree->setValue(321);
+        QCoreApplication::processEvents();
+        QCOMPARE(controller->shanXiangDegree(), 321);
+        QPushButton* history =
+            findByAccessibleName<QPushButton>(*window, QStringLiteral("历史记录"));
+        QVERIFY(history);
+        whenNextModal([](QWidget* modal) {
+            NativeList* list =
+                findByAccessibleName<NativeList>(*modal, QStringLiteral("历史记录列表"));
+            QPushButton* open = findButtonByText(*modal, QStringLiteral("打开"));
+            if (list && open) {
+                list->setCurrentRow(0);
+                QTest::mouseClick(open, Qt::LeftButton);
+            } else if (auto* dialog = qobject_cast<QDialog*>(modal)) {
+                dialog->reject();
+            }
+        });
+        QTest::mouseClick(history, Qt::LeftButton);
+        QTRY_VERIFY(controller->shanXiangDegree() == 123);
+        QVERIFY(controller->panType() == qimen::PanType::ShanXiang);
+        QTRY_VERIFY(degree->value() == 123);
+    }
+};
+
+QTEST_MAIN(UiInteractionTests)
+
+#include "test_ui_interaction.moc"

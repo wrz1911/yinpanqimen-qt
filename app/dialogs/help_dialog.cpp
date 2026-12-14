@@ -7,7 +7,7 @@
 #include "native_button_row.h"
 #include "native_document.h"
 #include "native_text_view.h"
-#include "typography.h"
+#include "help_parser.h"
 #include "theme.h"
 
 HelpDialog::HelpDialog(const QString& title, const QString& resource, QWidget* parent)
@@ -25,21 +25,7 @@ HelpDialog::HelpDialog(const QString& title, const QString& resource, QWidget* p
     QFile file(resource);
     UiDocument document;
     if (file.open(QIODevice::ReadOnly)) {
-        const QStringList lines =
-            QString::fromUtf8(file.readAll()).split(QLatin1Char('\n'));
-        for (const QString& raw : lines) {
-            const QString line = raw.trimmed();
-            if (line.isEmpty()) continue;
-            if (line.startsWith(QStringLiteral("# "))) {
-                ui_text::add_heading(document, line.mid(2), 20, Theme::instance().gold());
-            } else if (line.startsWith(QStringLiteral("## "))) {
-                ui_text::add_heading(document, line.mid(3), 16);
-            } else if (line.startsWith(QStringLiteral("· "))) {
-                ui_text::add_bullet(document, line.mid(2));
-            } else {
-                ui_text::add_body(document, line, 14, 4);
-            }
-        }
+        document = help_text::parse(QString::fromUtf8(file.readAll()));
     } else {
         UiBlock block;
         UiRun run;

@@ -1,78 +1,10 @@
 qt_standard_project_setup()
 set(CMAKE_AUTORCC ON)
+include("${CMAKE_CURRENT_SOURCE_DIR}/ui_common.cmake")
 
 qt_add_executable(qimen_app
     main.cpp
-    arch/cpu_features.cpp
-    arch/cpu_features.h
-    theme/theme.cpp
-    theme/wuxing_lookup.cpp
-    services/history_store.cpp
-    theme/theme.h
-    panels/time_selector.cpp
-    dialogs/xinpan_dialog.cpp
-    dialogs/chuanren_dialog.cpp
-    dialogs/detail_dialog.cpp
-    dialogs/help_dialog.cpp
-    dialogs/help_dialog.h
-    assets/app.qrc
-    dialogs/term_dialog.cpp
-    dialogs/message_dialog.cpp
-    dialogs/message_dialog.h
-    dialogs/text_input_dialog.cpp
-    dialogs/text_input_dialog.h
-    panels/time_selector.h
-    panels/native_button_row.cpp
-    panels/native_button_row.h
-    panels/native_menu.cpp
-    panels/native_menu.h
-    panels/native_list.cpp
-    panels/native_list.h
-    panels/native_tab_bar.cpp
-    panels/native_tab_bar.h
-    panels/native_tab_view.cpp
-    panels/native_tab_view.h
-    panels/native_combo_box.cpp
-    panels/native_combo_box.h
-    services/session_controller.cpp
-    services/session_controller.h
-    render/board_widget.cpp
-    render/board_widget.h
-    main_window.cpp
-    main_window.h
-    services/app_paths.cpp
-    services/app_limits.h
-    services/app_paths.h
-    panels/tool_button.cpp
-    panels/tool_button.h
-    render/mingli_view.cpp
-    render/mingli_view.h
-    render/software_backdrop.cpp
-    render/software_backdrop.h
-    render/backdrop_image.cpp
-    render/backdrop_image.h
-    render/mingli_tables.cpp
-    render/detail_documents.cpp
-    render/mingli_tables.h
-    render/detail_documents.h
-    panels/pillar_strip.cpp
-    panels/pillar_strip.h
-    panels/info_rows.cpp
-    panels/info_rows.h
-    render/native_text_view.cpp
-    render/native_text_view.h
-    theme/native_style.cpp
-    theme/native_style.h
-    theme/label_role_filter.cpp
-    theme/label_role_filter.h
-    panels/jinkou_view.cpp
-    panels/jinkou_view.h
-    render/native_document.h
-    render/typography.h
-    render/text_shadow.h
-    render/motion.h
-    panels/nav_indicator.cpp
-    panels/nav_indicator.h
+    ${QIMEN_UI_COMMON_SOURCES}
 )
 
 target_link_libraries(qimen_app PRIVATE

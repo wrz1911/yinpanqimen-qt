@@ -29,4 +29,5 @@ if(TARGET qimen_app)
     set_tests_properties(qimen_ui_smoke_mini_full PROPERTIES
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
         TIMEOUT 30)
+    add_subdirectory(ui)
 endif()

@@ -84,6 +84,7 @@ ctest -j24                全量通过
   qimen_abi_docs_selftest ABI 生成器字段解析自测
   qimen_unit_tests        核心单测 + golden
   qimen_app_tests         APP 服务状态/持久化
+  qimen_ui_interaction_tests UI 交互回归（离屏 QtTest）
   6 × UI smoke            六盘
   mini/full smoke
 HKO 1901–2100             日期级 0 差异

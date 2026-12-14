@@ -1,7 +1,13 @@
 #include <QCoreApplication>
+#include <QJsonArray>
+#include <QJsonDocument>
 #include <QJsonObject>
+#include <QJsonValue>
+#include <QStringList>
 
+#include <array>
 #include <iostream>
+#include <random>
 #include <string>
 
 #include "services/history_store.h"
@@ -50,6 +56,126 @@ qimen::XinPanCell sampleCell() {
     cell.star = "芮";
     cell.gate = "死";
     return cell;
+}
+
+QJsonValue randomJsonValue(std::mt19937& rng, int depth) {
+    static const std::array<QString, 18> samples = {
+        QStringLiteral(""),           QStringLiteral("阴"),       QStringLiteral("阳"),
+        QStringLiteral("乾造"),       QStringLiteral("坤造"),     QStringLiteral("时家"),
+        QStringLiteral("刻家"),       QStringLiteral("自动"),     QStringLiteral("阳贵"),
+        QStringLiteral("阴贵"),       QStringLiteral("符"),       QStringLiteral("天"),
+        QStringLiteral("癸"),         QStringLiteral("9"),        QStringLiteral("2026"),
+        QStringLiteral("2026-12-14"), QStringLiteral("自动/阴"),  QStringLiteral("UI 回归"),
+    };
+    switch (rng() % 7) {
+        case 0:
+            return QJsonValue(QJsonValue::Null);
+        case 1:
+            return QJsonValue((rng() & 1U) != 0);
+        case 2:
+            return QJsonValue(static_cast<double>(static_cast<int>(rng() % 2001) - 1000) +
+                              ((rng() & 1U) ? 0.5 : 0.0));
+        case 3:
+            return QJsonValue(samples[rng() % samples.size()]);
+        case 4: {
+            QString text;
+            const int count = static_cast<int>(rng() % 12);
+            for (int i = 0; i < count; ++i) {
+                text.append(QChar(static_cast<char16_t>('a' + (rng() % 26))));
+            }
+            return QJsonValue(text);
+        }
+        case 5: {
+            QJsonArray array;
+            if (depth < 2) {
+                const int count = static_cast<int>(rng() % 4);
+                for (int i = 0; i < count; ++i) array.append(randomJsonValue(rng, depth + 1));
+            }
+            return array;
+        }
+        default: {
+            QJsonObject object;
+            if (depth < 2) {
+                const int count = static_cast<int>(rng() % 3);
+                for (int i = 0; i < count; ++i) {
+                    object.insert(QStringLiteral("k") + QString::number(i),
+                                  randomJsonValue(rng, depth + 1));
+                }
+            }
+            return object;
+        }
+    }
+}
+
+void testHistoryJsonFuzz() {
+    std::mt19937 rng(20261214U);
+    HistoryEntry base;
+    base.title = QStringLiteral("基准");
+    base.created_at = QStringLiteral("2026-12-14 00:00");
+    base.note = QStringLiteral("备注");
+    base.options = validOptions();
+    base.xinpan_fill = sampleFill();
+    base.xinpan_cells[1] = sampleCell();
+    const QJsonObject base_json = base.toJson();
+    const QStringList keys = base_json.keys();
+
+    int accepted = 0;
+    for (int i = 0; i < 3000; ++i) {
+        QJsonObject object = base_json;
+        const int edits = 1 + static_cast<int>(rng() % 6);
+        for (int edit = 0; edit < edits; ++edit) {
+            const QString& key = keys.at(static_cast<int>(rng() % static_cast<std::size_t>(keys.size())));
+            if (rng() % 5 == 0) {
+                object.remove(key);
+            } else {
+                object.insert(key, randomJsonValue(rng, 0));
+            }
+        }
+        if (rng() % 4 == 0) {
+            object.insert(QStringLiteral("extra") + QString::number(rng() % 16),
+                          randomJsonValue(rng, 0));
+        }
+        const auto parsed = HistoryEntry::fromJson(object);
+        if (!parsed) continue;
+        ++accepted;
+        const auto again = HistoryEntry::fromJson(parsed->toJson());
+        expect(again.has_value(), "history fuzz accepted value round trips");
+        if (again) {
+            expect(parsed->signature() == again->signature(), "history fuzz signature stable");
+        }
+    }
+    expect(accepted > 0, "history fuzz reaches accepted states");
+
+    const QByteArray base_text = QJsonDocument(base_json).toJson(QJsonDocument::Compact);
+    int parsed_objects = 0;
+    for (int i = 0; i < 800; ++i) {
+        QByteArray bytes = base_text;
+        const int edits = 1 + static_cast<int>(rng() % 4);
+        for (int edit = 0; edit < edits; ++edit) {
+            const int op = static_cast<int>(rng() % 3);
+            if (op == 0 && !bytes.isEmpty()) {
+                bytes.remove(static_cast<int>(rng() % static_cast<std::size_t>(bytes.size())), 1);
+            } else if (op == 1) {
+                bytes.insert(static_cast<int>(rng() % static_cast<std::size_t>(bytes.size() + 1)),
+                             static_cast<char>(rng() % 128));
+            } else if (!bytes.isEmpty()) {
+                bytes[static_cast<int>(rng() % static_cast<std::size_t>(bytes.size()))] =
+                    static_cast<char>(rng() % 128);
+            }
+        }
+        QJsonParseError error;
+        const auto doc = QJsonDocument::fromJson(bytes, &error);
+        if (!doc.isObject()) continue;
+        ++parsed_objects;
+        const auto parsed = HistoryEntry::fromJson(doc.object());
+        if (!parsed) continue;
+        const auto again = HistoryEntry::fromJson(parsed->toJson());
+        expect(again.has_value(), "history raw fuzz accepted value round trips");
+        if (again) {
+            expect(parsed->signature() == again->signature(), "history raw fuzz signature stable");
+        }
+    }
+    expect(parsed_objects > 0, "history JSON fuzz parses some mutated objects");
 }
 
 }  // namespace
@@ -174,6 +300,8 @@ int main(int argc, char** argv) {
                    *overlay_controller.chart()[2].gate == "死",
                "session applies xinpan manual cell");
     }
+
+    testHistoryJsonFuzz();
 
     return failures == 0 ? 0 : 1;
 }

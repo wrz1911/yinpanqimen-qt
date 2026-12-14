@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(tyme CXX)
 
-add_library(tyme STATIC util.cpp core.cpp loop_types.cpp tyme.cpp internal/cache.cpp bazi.cpp optional.cpp)
+add_library(tyme STATIC util.cpp core.cpp loop_types.cpp calendar_misc.cpp lunar.cpp solar.cpp internal/cache.cpp bazi.cpp optional.cpp)
 target_include_directories(tyme PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(tyme PRIVATE BUILDING_TYME_DLL)
 

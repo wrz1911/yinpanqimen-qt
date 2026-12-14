@@ -13,8 +13,11 @@ tyme/
   bazi.h / bazi.cpp             童限、大运、小运
   optional.h / optional.cpp     节日、RabByung、Hijri、Event
   tyme.h                        9 行兼容 umbrella
-  tyme.cpp                      历法实现（继续拆分）
+  calendar_misc.cpp             节气/月亮相位/民俗辅助历法
+  lunar.cpp                     农历年/月/日/时
+  solar.cpp                     太阳历/节气/儒略日/八字基础
   internal/cache.h/.cpp         显式线程本地历法缓存
+  internal/calendar_helpers.h   表索引与缓存键
   util.h / util.cpp             天文级数与 ΔT
   calendar_tables.h             生成的历法表
 ```

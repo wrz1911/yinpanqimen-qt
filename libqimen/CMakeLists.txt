@@ -45,7 +45,9 @@ target_compile_features(qimen PUBLIC cxx_std_26)
 add_library(tyme STATIC
     third_party/tyme4cpp/tyme/core.cpp
     third_party/tyme4cpp/tyme/loop_types.cpp
-    third_party/tyme4cpp/tyme/tyme.cpp
+    third_party/tyme4cpp/tyme/calendar_misc.cpp
+    third_party/tyme4cpp/tyme/lunar.cpp
+    third_party/tyme4cpp/tyme/solar.cpp
     third_party/tyme4cpp/tyme/util.cpp
     third_party/tyme4cpp/tyme/internal/cache.cpp
     third_party/tyme4cpp/tyme/bazi.cpp

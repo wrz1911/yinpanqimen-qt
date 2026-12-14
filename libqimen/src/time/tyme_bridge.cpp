@@ -3,13 +3,12 @@
 #include <cmath>
 #include <cstdlib>
 #include <format>
-#include <sstream>  // tyme.h 使用 istringstream 却未自行包含
 #include <string>
 
 #include "qimen/constants/names.h"
 #include "qimen/format.h"
 
-#include "tyme/tyme.h"  // 仅在 .cpp 中包含，避免 using namespace std 污染公开头
+#include "tyme/tyme.h"  // 仅在 .cpp 中包含，不进入 libqimen 公开头
 
 namespace qimen::time {
 

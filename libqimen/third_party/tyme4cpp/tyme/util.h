@@ -1,12 +1,7 @@
-#ifndef TYME_UTIL_H
-#define TYME_UTIL_H
-#ifndef M_PI
-#define M_PI 3.14159265358979323846
-#endif
+#pragma once
 #include <string>
 #include <vector>
 
-using namespace std;
 
 namespace tyme::util {
     class ShouXingUtil {
@@ -60,23 +55,22 @@ namespace tyme::util {
 
         static double qi_shuo(bool is_qi, bool is_high, double jd, int pc);
 
-        static double calc(bool is_qi, double jd, const double kb[], int pc, const string& fkb);
+        static double calc(bool is_qi, double jd, const double kb[], int pc, const std::string& fkb);
 
         static double qi_accurate(double w);
 
         static double qi_accurate2(double jd);
 
     private:
-        static string decode(const string &s);
+        static std::string decode(const std::string &s);
 
         static const double NUT_B[];
         static const double DT_AT[];
         static const double XL0[];
-        static const vector<vector<double>> XL1;
+        static const std::vector<std::vector<double>> XL1;
         static const double QI_KB[];
         static const double SHUO_KB[];
-        static const string QB;
-        static const string SB;
+        static const std::string QB;
+        static const std::string SB;
     };
 }
-#endif

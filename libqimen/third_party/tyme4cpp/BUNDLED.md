@@ -1,7 +1,7 @@
 # tyme4cpp（内置）
 
-本目录是 [tyme4cpp](https://github.com/6tail/tyme4cpp) 的源码快照，
-由 libqimen 静态编译使用。
+本目录是 [tyme4cpp](https://github.com/6tail/tyme4cpp) 的 **fork**，
+由 libqimen 静态编译使用；既保留上游署名与许可，也包含本地 C++26 演进。
 
 | 项 | 值 |
 |---|---|
@@ -13,6 +13,7 @@
 | 许可证 | MIT，全文见本目录 `LICENSE` |
 | 上游 README | 本目录 `README.md` |
 | 上游 CHANGELOG | 本目录 `CHANGELOG.md` |
+| fork 说明 | 本目录 `FORK.md` |
 
 ## 用途
 
@@ -47,6 +48,15 @@ target_include_directories(tyme PUBLIC libqimen/third_party/tyme4cpp)
    本地将 `get_compare_index()` 改为 `int64_t`，相关常量改用 `LL`，
    并补充 `<cstdint>`；不改变算法。
 4. 除上述类型适配外，未修改上游算法源码；只按静态库方式编译。
+
+## Fork 演进
+
+- C++26+ 编译目标，与主项目一致；
+- 移除全局 `using namespace std` / `using namespace tyme::util`；
+- 标准库类型显式 `std::`，头文件改用 `#pragma once`；
+- `M_PI` 宏改为 `std::numbers::pi`；
+- 旧 `snprintf` 拼串改为 `std::format`；
+- 保留 API 签名（仅类型拼写），算法与输出行为不变。
 
 ## 版权
 

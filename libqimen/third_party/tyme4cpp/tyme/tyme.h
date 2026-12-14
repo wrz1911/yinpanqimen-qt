@@ -1,5 +1,4 @@
-#ifndef TYME_H
-#define TYME_H
+#pragma once
 // 取消可能存在的IN和OUT宏定义
 #ifdef IN
 #undef IN
@@ -15,10 +14,11 @@
 #include <utility>
 #include <array>
 #include <cstdint>
+#include <cstddef>
+#include <sstream>
+#include <regex>
 #include "util.h"
 
-using namespace std;
-using namespace tyme::util;
 
 namespace tyme {
     /**
@@ -77,13 +77,13 @@ namespace tyme {
          * @brief 名称
          * @return 名称
          */
-        virtual string get_name() const = 0;
+        virtual std::string get_name() const = 0;
 
         /**
          * @brief 描述
          * @return 描述
          */
-        virtual string to_string() const = 0;
+        virtual std::string to_string() const = 0;
     };
 
     /**
@@ -100,7 +100,7 @@ namespace tyme {
          * @param max 最大值（含）
          * @param field 字段名称，用于异常提示
          */
-        static void validate_range(int value, int min, int max, const string& field);
+        static void validate_range(int value, int min, int max, const std::string& field);
 
         bool equals(const Culture *o) const;
 
@@ -108,13 +108,13 @@ namespace tyme {
          * @brief 名称
          * @return 名称
          */
-        string get_name() const override;
+        std::string get_name() const override;
 
         /**
          * @brief 描述
          * @return 描述
          */
-        string to_string() const override;
+        std::string to_string() const override;
 
         /**
          * @brief 转换为不超范围的索引
@@ -154,7 +154,7 @@ namespace tyme {
          * @brief 用于比较大小的索引
          * @return 索引
          */
-        virtual int64_t get_compare_index() const;
+        virtual std::int64_t get_compare_index() const;
     protected:
         /**
          * @brief 年
@@ -183,7 +183,7 @@ namespace tyme {
          * @brief 用于比较大小的索引
          * @return 索引
          */
-        int64_t get_compare_index() const override;
+        std::int64_t get_compare_index() const override;
     protected:
         /**
          * @brief 月
@@ -212,7 +212,7 @@ namespace tyme {
          * @brief 用于比较大小的索引
          * @return 索引
          */
-        int64_t get_compare_index() const override;
+        std::int64_t get_compare_index() const override;
     protected:
         /**
          * @brief 日
@@ -227,7 +227,7 @@ namespace tyme {
     public:
         ~WeekUnit() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit WeekUnit(const int year, const int month, const int index, const int start) : MonthUnit(year, month) {
             this->index = index;
@@ -302,7 +302,7 @@ namespace tyme {
          * @brief 用于比较大小的索引
          * @return 索引
          */
-        int64_t get_compare_index() const override;
+        std::int64_t get_compare_index() const override;
     protected:
         /**
          * @brief 时
@@ -332,7 +332,7 @@ namespace tyme {
          * @param names 名称列表
          * @param index 索引，支持负数，自动轮转
          */
-        LoopTyme(const vector<string> &names, const int index) : names(names), index(index_of(index)) {
+        LoopTyme(const std::vector<std::string> &names, const int index) : names(names), index(index_of(index)) {
         }
 
         /**
@@ -340,7 +340,7 @@ namespace tyme {
          * @param names 名称列表
          * @param name 名称
          */
-        LoopTyme(const vector<string> &names, const string &name) : names(names), index(index_of(name)) {
+        LoopTyme(const std::vector<std::string> &names, const std::string &name) : names(names), index(index_of(name)) {
         }
 
         LoopTyme(const LoopTyme &other) {
@@ -372,14 +372,14 @@ namespace tyme {
          * @brief 名称
          * @return 名称
          */
-        string get_name() const override;
+        std::string get_name() const override;
 
         /**
          * @brief 名称对应的索引
          * @param name 名称
          * @return 索引，从0开始
          */
-        int index_of(const string &name) const;
+        int index_of(const std::string &name) const;
 
         /**
          * @brief 转换为不超范围的索引
@@ -420,7 +420,7 @@ namespace tyme {
         /**
          * @brief 名称列表
          */
-        vector<string> names;
+        std::vector<std::string> names;
 
         /**
          * @brief 索引，从0开始
@@ -439,17 +439,17 @@ namespace tyme {
     public:
         ~Animal() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Animal(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Animal(const string &name) : LoopTyme(NAMES, name) {
+        explicit Animal(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Animal from_index(int index);
 
-        static Animal from_name(const string &name);
+        static Animal from_name(const std::string &name);
 
         Animal next(int n) const;
 
@@ -467,17 +467,17 @@ namespace tyme {
     public:
         ~Constellation() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Constellation(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Constellation(const string &name) : LoopTyme(NAMES, name) {
+        explicit Constellation(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Constellation from_index(int index);
 
-        static Constellation from_name(const string &name);
+        static Constellation from_name(const std::string &name);
 
         Constellation next(int n) const;
     };
@@ -494,23 +494,23 @@ namespace tyme {
     public:
         ~Element() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Element(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Element(const string &name) : LoopTyme(NAMES, name) {
+        explicit Element(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
-        explicit Element(const vector<string> &names, const int index) : LoopTyme(names, index) {
+        explicit Element(const std::vector<std::string> &names, const int index) : LoopTyme(names, index) {
         }
 
-        explicit Element(const vector<string> &names, const string &name) : LoopTyme(names, name) {
+        explicit Element(const std::vector<std::string> &names, const std::string &name) : LoopTyme(names, name) {
         }
 
         static Element from_index(int index);
 
-        static Element from_name(const string &name);
+        static Element from_name(const std::string &name);
 
         Element next(int n) const;
 
@@ -554,17 +554,17 @@ namespace tyme {
     public:
         ~Land() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Land(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Land(const string &name) : LoopTyme(NAMES, name) {
+        explicit Land(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Land from_index(int index);
 
-        static Land from_name(const string &name);
+        static Land from_name(const std::string &name);
 
         Land next(int n) const;
 
@@ -582,17 +582,17 @@ namespace tyme {
     public:
         ~Direction() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Direction(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Direction(const string &name) : LoopTyme(NAMES, name) {
+        explicit Direction(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Direction from_index(int index);
 
-        static Direction from_name(const string &name);
+        static Direction from_name(const std::string &name);
 
         Direction next(int n) const;
 
@@ -616,17 +616,17 @@ namespace tyme {
     public:
         ~Duty() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Duty(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Duty(const string &name) : LoopTyme(NAMES, name) {
+        explicit Duty(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Duty from_index(int index);
 
-        static Duty from_name(const string &name);
+        static Duty from_name(const std::string &name);
 
         Duty next(int n) const;
     };
@@ -638,17 +638,17 @@ namespace tyme {
     public:
         ~Luck() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Luck(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Luck(const string &name) : LoopTyme(NAMES, name) {
+        explicit Luck(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Luck from_index(int index);
 
-        static Luck from_name(const string &name);
+        static Luck from_name(const std::string &name);
 
         Luck next(int n) const;
     };
@@ -660,17 +660,17 @@ namespace tyme {
     public:
         ~Sixty() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Sixty(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Sixty(const string &name) : LoopTyme(NAMES, name) {
+        explicit Sixty(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Sixty from_index(int index);
 
-        static Sixty from_name(const string &name);
+        static Sixty from_name(const std::string &name);
 
         Sixty next(int n) const;
     };
@@ -682,17 +682,17 @@ namespace tyme {
     public:
         ~Sound() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Sound(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Sound(const string &name) : LoopTyme(NAMES, name) {
+        explicit Sound(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Sound from_index(int index);
 
-        static Sound from_name(const string &name);
+        static Sound from_name(const std::string &name);
 
         Sound next(int n) const;
     };
@@ -704,17 +704,17 @@ namespace tyme {
     public:
         ~Ten() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Ten(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Ten(const string &name) : LoopTyme(NAMES, name) {
+        explicit Ten(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Ten from_index(int index);
 
-        static Ten from_name(const string &name);
+        static Ten from_name(const std::string &name);
 
         Ten next(int n) const;
     };
@@ -726,17 +726,17 @@ namespace tyme {
     public:
         ~Terrain() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Terrain(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Terrain(const string &name) : LoopTyme(NAMES, name) {
+        explicit Terrain(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Terrain from_index(int index);
 
-        static Terrain from_name(const string &name);
+        static Terrain from_name(const std::string &name);
 
         Terrain next(int n) const;
     };
@@ -748,17 +748,17 @@ namespace tyme {
     public:
         ~Twenty() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Twenty(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Twenty(const string &name) : LoopTyme(NAMES, name) {
+        explicit Twenty(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Twenty from_index(int index);
 
-        static Twenty from_name(const string &name);
+        static Twenty from_name(const std::string &name);
 
         Twenty next(int n) const;
 
@@ -780,17 +780,17 @@ namespace tyme {
     public:
         ~Week() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Week(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Week(const string &name) : LoopTyme(NAMES, name) {
+        explicit Week(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Week from_index(int index);
 
-        static Week from_name(const string &name);
+        static Week from_name(const std::string &name);
 
         Week next(int n) const;
 
@@ -808,17 +808,17 @@ namespace tyme {
     public:
         ~SevenStar() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit SevenStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit SevenStar(const string &name) : LoopTyme(NAMES, name) {
+        explicit SevenStar(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static SevenStar from_index(int index);
 
-        static SevenStar from_name(const string &name);
+        static SevenStar from_name(const std::string &name);
 
         SevenStar next(int n) const;
 
@@ -841,17 +841,17 @@ namespace tyme {
     public:
         ~Zodiac() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Zodiac(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Zodiac(const string &name) : LoopTyme(NAMES, name) {
+        explicit Zodiac(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Zodiac from_index(int index);
 
-        static Zodiac from_name(const string &name);
+        static Zodiac from_name(const std::string &name);
 
         Zodiac next(int n) const;
 
@@ -876,17 +876,17 @@ namespace tyme {
     public:
         ~Zone() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Zone(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Zone(const string &name) : LoopTyme(NAMES, name) {
+        explicit Zone(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Zone from_index(int index);
 
-        static Zone from_name(const string &name);
+        static Zone from_name(const std::string &name);
 
         Zone next(int n) const;
 
@@ -910,17 +910,17 @@ namespace tyme {
     public:
         ~Beast() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Beast(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Beast(const string &name) : LoopTyme(NAMES, name) {
+        explicit Beast(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Beast from_index(int index);
 
-        static Beast from_name(const string &name);
+        static Beast from_name(const std::string &name);
 
         Beast next(int n) const;
 
@@ -938,17 +938,17 @@ namespace tyme {
     public:
         ~TwentyEightStar() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit TwentyEightStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit TwentyEightStar(const string &name) : LoopTyme(NAMES, name) {
+        explicit TwentyEightStar(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static TwentyEightStar from_index(int index);
 
-        static TwentyEightStar from_name(const string &name);
+        static TwentyEightStar from_name(const std::string &name);
 
         TwentyEightStar next(int n) const;
 
@@ -990,17 +990,17 @@ namespace tyme {
     public:
         ~Dipper() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Dipper(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Dipper(const string &name) : LoopTyme(NAMES, name) {
+        explicit Dipper(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Dipper from_index(int index);
 
-        static Dipper from_name(const string &name);
+        static Dipper from_name(const std::string &name);
 
         Dipper next(int n) const;
     };
@@ -1012,19 +1012,19 @@ namespace tyme {
     public:
         ~NineStar() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
-        static const vector<string> COLORS;
+        static const std::vector<std::string> COLORS;
 
         explicit NineStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit NineStar(const string &name) : LoopTyme(NAMES, name) {
+        explicit NineStar(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static NineStar from_index(int index);
 
-        static NineStar from_name(const string &name);
+        static NineStar from_name(const std::string &name);
 
         NineStar next(int n) const;
 
@@ -1032,7 +1032,7 @@ namespace tyme {
          * @brief 颜色
          * @return 颜色
          */
-        string get_color() const;
+        std::string get_color() const;
 
         /**
          * @brief 五行
@@ -1052,7 +1052,7 @@ namespace tyme {
          */
         Direction get_direction() const;
 
-        string to_string() const override;
+        std::string to_string() const override;
     };
 
     /**
@@ -1062,17 +1062,17 @@ namespace tyme {
     public:
         ~SixStar() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit SixStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit SixStar(const string &name) : LoopTyme(NAMES, name) {
+        explicit SixStar(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static SixStar from_index(int index);
 
-        static SixStar from_name(const string &name);
+        static SixStar from_name(const std::string &name);
 
         SixStar next(int n) const;
     };
@@ -1084,17 +1084,17 @@ namespace tyme {
     public:
         ~TenStar() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit TenStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit TenStar(const string &name) : LoopTyme(NAMES, name) {
+        explicit TenStar(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static TenStar from_index(int index);
 
-        static TenStar from_name(const string &name);
+        static TenStar from_name(const std::string &name);
 
         TenStar next(int n) const;
     };
@@ -1106,17 +1106,17 @@ namespace tyme {
     public:
         ~Ecliptic() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Ecliptic(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Ecliptic(const string &name) : LoopTyme(NAMES, name) {
+        explicit Ecliptic(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Ecliptic from_index(int index);
 
-        static Ecliptic from_name(const string &name);
+        static Ecliptic from_name(const std::string &name);
 
         Ecliptic next(int n) const;
 
@@ -1134,17 +1134,17 @@ namespace tyme {
     public:
         ~TwelveStar() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit TwelveStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit TwelveStar(const string &name) : LoopTyme(NAMES, name) {
+        explicit TwelveStar(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static TwelveStar from_index(int index);
 
-        static TwelveStar from_name(const string &name);
+        static TwelveStar from_name(const std::string &name);
 
         TwelveStar next(int n) const;
 
@@ -1162,17 +1162,17 @@ namespace tyme {
     public:
         ~Dog() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Dog(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Dog(const string &name) : LoopTyme(NAMES, name) {
+        explicit Dog(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Dog from_index(int index);
 
-        static Dog from_name(const string &name);
+        static Dog from_name(const std::string &name);
 
         Dog next(int n) const;
     };
@@ -1191,9 +1191,9 @@ namespace tyme {
 
         int get_day_index() const;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
-        string get_name() const override;
+        std::string get_name() const override;
     protected:
         /**
          * @brief 三伏
@@ -1213,7 +1213,7 @@ namespace tyme {
     public:
         ~FetusHeavenStem() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit FetusHeavenStem(const int index) : LoopTyme(NAMES, index) {
         }
@@ -1230,7 +1230,7 @@ namespace tyme {
     public:
         ~FetusEarthBranch() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit FetusEarthBranch(const int index) : LoopTyme(NAMES, index) {
         }
@@ -1247,17 +1247,17 @@ namespace tyme {
     public:
         ~Nine() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Nine(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Nine(const string &name) : LoopTyme(NAMES, name) {
+        explicit Nine(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Nine from_index(int index);
 
-        static Nine from_name(const string &name);
+        static Nine from_name(const std::string &name);
 
         Nine next(int n) const;
     };
@@ -1276,9 +1276,9 @@ namespace tyme {
 
         int get_day_index() const;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
-        string get_name() const override;
+        std::string get_name() const override;
     protected:
         /**
          * @brief 数九
@@ -1298,17 +1298,17 @@ namespace tyme {
     public:
         ~PengZuHeavenStem() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit PengZuHeavenStem(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit PengZuHeavenStem(const string &name) : LoopTyme(NAMES, name) {
+        explicit PengZuHeavenStem(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static PengZuHeavenStem from_index(int index);
 
-        static PengZuHeavenStem from_name(const string &name);
+        static PengZuHeavenStem from_name(const std::string &name);
 
         PengZuHeavenStem next(int n) const;
     };
@@ -1320,17 +1320,17 @@ namespace tyme {
     public:
         ~PengZuEarthBranch() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit PengZuEarthBranch(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit PengZuEarthBranch(const string &name) : LoopTyme(NAMES, name) {
+        explicit PengZuEarthBranch(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static PengZuEarthBranch from_index(int index);
 
-        static PengZuEarthBranch from_name(const string &name);
+        static PengZuEarthBranch from_name(const std::string &name);
 
         PengZuEarthBranch next(int n) const;
     };
@@ -1342,17 +1342,17 @@ namespace tyme {
     public:
         ~ThreePhenology() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit ThreePhenology(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit ThreePhenology(const string &name) : LoopTyme(NAMES, name) {
+        explicit ThreePhenology(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static ThreePhenology from_index(int index);
 
-        static ThreePhenology from_name(const string &name);
+        static ThreePhenology from_name(const std::string &name);
 
         ThreePhenology next(int n) const;
     };
@@ -1364,17 +1364,17 @@ namespace tyme {
     public:
         ~PlumRain() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit PlumRain(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit PlumRain(const string &name) : LoopTyme(NAMES, name) {
+        explicit PlumRain(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static PlumRain from_index(int index);
 
-        static PlumRain from_name(const string &name);
+        static PlumRain from_name(const std::string &name);
 
         PlumRain next(int n) const;
     };
@@ -1393,9 +1393,9 @@ namespace tyme {
 
         int get_day_index() const;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
-        string get_name() const override;
+        std::string get_name() const override;
     protected:
         /**
          * @brief 梅雨
@@ -1415,17 +1415,17 @@ namespace tyme {
     public:
         ~MinorRen() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit MinorRen(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit MinorRen(const string &name) : LoopTyme(NAMES, name) {
+        explicit MinorRen(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static MinorRen from_index(int index);
 
-        static MinorRen from_name(const string &name);
+        static MinorRen from_name(const std::string &name);
 
         MinorRen next(int n) const;
 
@@ -1449,17 +1449,17 @@ namespace tyme {
     public:
         ~HeavenStem() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit HeavenStem(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit HeavenStem(const string &name) : LoopTyme(NAMES, name) {
+        explicit HeavenStem(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static HeavenStem from_index(int index);
 
-        static HeavenStem from_name(const string &name);
+        static HeavenStem from_name(const std::string &name);
 
         HeavenStem next(int n) const;
 
@@ -1540,9 +1540,9 @@ namespace tyme {
         /**
          * @brief 合化（甲己合化土，乙庚合化金，丙辛合化水，丁壬合化木，戊癸合化火）
          * @param target 天干
-         * @return 五行，如果无法合化，返回nullopt
+         * @return 五行，如果无法合化，返回std::nullopt
          */
-        optional<Element> combine(const HeavenStem &target) const;
+        std::optional<Element> combine(const HeavenStem &target) const;
 
         bool equals(const HeavenStem &other) const;
     };
@@ -1554,12 +1554,12 @@ namespace tyme {
     public:
         ~HideHeavenStem() override = default;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         explicit HideHeavenStem(const HeavenStem &heaven_stem, const HideHeavenStemType type) : heaven_stem(heaven_stem), type(type) {
         }
 
-        explicit HideHeavenStem(const string &heaven_stem_name, const HideHeavenStemType type) : heaven_stem(HeavenStem::from_name(heaven_stem_name)), type(type) {
+        explicit HideHeavenStem(const std::string &heaven_stem_name, const HideHeavenStemType type) : heaven_stem(HeavenStem::from_name(heaven_stem_name)), type(type) {
         }
 
         explicit HideHeavenStem(const int heaven_stem_index, const HideHeavenStemType type) : heaven_stem(HeavenStem::from_index(heaven_stem_index)), type(type) {
@@ -1603,9 +1603,9 @@ namespace tyme {
 
         int get_day_index() const;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
-        string get_name() const override;
+        std::string get_name() const override;
     protected:
         /**
          * @brief 藏干
@@ -1625,17 +1625,17 @@ namespace tyme {
     public:
         ~EarthBranch() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit EarthBranch(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit EarthBranch(const string &name) : LoopTyme(NAMES, name) {
+        explicit EarthBranch(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static EarthBranch from_index(int index);
 
-        static EarthBranch from_name(const string &name);
+        static EarthBranch from_name(const std::string &name);
 
         EarthBranch next(int n) const;
 
@@ -1658,22 +1658,22 @@ namespace tyme {
         HeavenStem get_hide_heaven_stem_main() const;
 
         /**
-         * @brief 藏干之中气，无中气返回nullopt
+         * @brief 藏干之中气，无中气返回std::nullopt
          * @return 天干
          */
-        optional<HeavenStem> get_hide_heaven_stem_middle() const;
+        std::optional<HeavenStem> get_hide_heaven_stem_middle() const;
 
         /**
-         * @brief 藏干之余气，无余气返回nullopt
+         * @brief 藏干之余气，无余气返回std::nullopt
          * @return 天干
          */
-        optional<HeavenStem> get_hide_heaven_stem_residual() const;
+        std::optional<HeavenStem> get_hide_heaven_stem_residual() const;
 
         /**
          * @brief 藏干列表
          * @return 藏干列表
          */
-        vector<HideHeavenStem> get_hide_heaven_stems() const;
+        std::vector<HideHeavenStem> get_hide_heaven_stems() const;
 
         /**
          * @brief 生肖
@@ -1720,9 +1720,9 @@ namespace tyme {
         /**
          * @brief 合化（子丑合化土，寅亥合化木，卯戌合化火，辰酉合化金，巳申合化水，午未合化土）
          * @param target 地支
-         * @return 五行，如果无法合化，返回nullopt
+         * @return 五行，如果无法合化，返回std::nullopt
          */
-        optional<Element> combine(const EarthBranch &target) const;
+        std::optional<Element> combine(const EarthBranch &target) const;
     };
 
     /**
@@ -1737,17 +1737,17 @@ namespace tyme {
     public:
         ~SixtyCycle() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit SixtyCycle(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit SixtyCycle(const string &name) : LoopTyme(NAMES, name) {
+        explicit SixtyCycle(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static SixtyCycle from_index(int index);
 
-        static SixtyCycle from_name(const string &name);
+        static SixtyCycle from_name(const std::string &name);
 
         SixtyCycle next(int n) const;
 
@@ -1785,7 +1785,7 @@ namespace tyme {
          * @brief 旬空(空亡)，因地支比天干多2个，旬空则为每一轮干支一一配对后多出来的2个地支
          * @return 旬空(空亡)
          */
-        vector<EarthBranch> get_extra_earth_branches() const;
+        std::vector<EarthBranch> get_extra_earth_branches() const;
     };
 
     /**
@@ -1795,19 +1795,19 @@ namespace tyme {
     public:
         ~God() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit God(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit God(const string &name) : LoopTyme(NAMES, name) {
+        explicit God(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static God from_index(int index);
 
-        static God from_name(const string &name);
+        static God from_name(const std::string &name);
 
-        static vector<God> get_day_gods(const SixtyCycle &month, const SixtyCycle &day);
+        static std::vector<God> get_day_gods(const SixtyCycle &month, const SixtyCycle &day);
 
         God next(int n) const;
 
@@ -1818,7 +1818,7 @@ namespace tyme {
         Luck get_luck() const;
 
     protected:
-        static const vector<string> DAY_GODS;
+        static const std::vector<std::string> DAY_GODS;
     };
 
     /**
@@ -1828,17 +1828,17 @@ namespace tyme {
     public:
         ~Taboo() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Taboo(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Taboo(const string &name) : LoopTyme(NAMES, name) {
+        explicit Taboo(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         static Taboo from_index(int index);
 
-        static Taboo from_name(const string &name);
+        static Taboo from_name(const std::string &name);
 
         Taboo next(int n) const;
 
@@ -1848,7 +1848,7 @@ namespace tyme {
          * @param day 日干支
          * @return 宜忌列表
          */
-        static vector<Taboo> get_day_recommends(const SixtyCycle &month, const SixtyCycle &day);
+        static std::vector<Taboo> get_day_recommends(const SixtyCycle &month, const SixtyCycle &day);
 
         /**
          * @brief 日忌
@@ -1856,7 +1856,7 @@ namespace tyme {
          * @param day 日干支
          * @return 宜忌列表
          */
-        static vector<Taboo> get_day_avoids(const SixtyCycle &month, const SixtyCycle &day);
+        static std::vector<Taboo> get_day_avoids(const SixtyCycle &month, const SixtyCycle &day);
 
         /**
          * @brief 时辰宜
@@ -1864,7 +1864,7 @@ namespace tyme {
          * @param hour 时辰干支
          * @return 宜忌列表
          */
-        static vector<Taboo> get_hour_recommends(const SixtyCycle &day, const SixtyCycle &hour);
+        static std::vector<Taboo> get_hour_recommends(const SixtyCycle &day, const SixtyCycle &hour);
 
         /**
          * @brief 时辰忌
@@ -1872,14 +1872,14 @@ namespace tyme {
          * @param hour 时辰干支
          * @return 宜忌列表
          */
-        static vector<Taboo> get_hour_avoids(const SixtyCycle &day, const SixtyCycle &hour);
+        static std::vector<Taboo> get_hour_avoids(const SixtyCycle &day, const SixtyCycle &hour);
 
     protected:
-        static const vector<string> DAY_TABOO;
-        static const vector<string> HOUR_TABOO;
+        static const std::vector<std::string> DAY_TABOO;
+        static const std::vector<std::string> HOUR_TABOO;
 
     private:
-        static vector<Taboo> get_taboos(vector<string> data, int sup_index, int sub_index, int index);
+        static std::vector<Taboo> get_taboos(std::vector<std::string> data, int sup_index, int sub_index, int index);
     };
 
     /**
@@ -1923,7 +1923,7 @@ namespace tyme {
          */
         SixtyCycle get_sixty_cycle() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         SixtyCycleYear next(int n) const;
 
@@ -1955,7 +1955,7 @@ namespace tyme {
          * @brief 干支月列表
          * @return 干支月列表
          */
-        vector<SixtyCycleMonth> get_months() const;
+        std::vector<SixtyCycleMonth> get_months() const;
 
     protected:
         /**
@@ -1999,9 +1999,9 @@ namespace tyme {
          */
         SixtyCycle get_sixty_cycle() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         SixtyCycleMonth next(int n) const;
 
@@ -2033,7 +2033,7 @@ namespace tyme {
          * @brief 本月的干支日列表
          * @return 干支日列表
          */
-        vector<SixtyCycleDay> get_days() const;
+        std::vector<SixtyCycleDay> get_days() const;
 
     protected:
         /**
@@ -2083,7 +2083,7 @@ namespace tyme {
          */
         double get_day() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         JulianDay next(int n) const;
 
@@ -2146,13 +2146,13 @@ namespace tyme {
     public:
         ~LunarYear() override = default;
 
-        static vector<vector<int> > LEAP;
+        static std::vector<std::vector<int> > LEAP;
 
         explicit LunarYear(const int year) : YearUnit(year) {
-            static once_flag flag;
-            call_once(flag, [] {
-                string chars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_@";
-                string months[] = {
+            static std::once_flag flag;
+            std::call_once(flag, [] {
+                std::string chars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_@";
+                std::string months[] = {
                     "080b0r0j0j0j0C0j0j0C0j0j0j0C0j0C0j0C0F0j0V0V0V0u0j0j0C0j0j0j0j0V0C0j1v0u0C0V1v0C0b080u110u0C0j0C1v9K1v2z0j1vmZbl1veN3s1v0V0C2S1v0V0C2S2o0C0j1Z1c2S1v0j1c0j2z1v0j1c0j392H0b2_2S0C0V0j1c0j2z0C0C0j0j1c0j0N250j0C0j0b081n080b0C0C0C1c0j0N",
                     "0r1v1c1v0V0V0F0V0j0C0j0C0j0V0j0u1O0j0C0V0j0j0j0V0b080u0r0u080b0j0j0C0V0C0V0j0b080V0u080b0j0j0u0j1v0u080b1c0j080b0j0V0j0j0V0C0N1v0j1c0j0j1v2g1v420j1c0j2z1v0j1v5Q9z1v4l0j1vfn1v420j9z4l1v1v2S1c0j1v2S3s1v0V0C2S1v1v2S1c0j1v2S2_0b0j2_2z0j1c0j",
                     "0z0j0j0j0C0j0j0C0j0j0j0C0j0C0j0j0j0j0m0j0C0j0j0C0j0j0j0j0b0V0j0j0C0j0j0j0j0V0j0j0j0V0b0V0V0C0V0C0j0j0b080u110u0V0C0j0N0j0b080b080b0j0r0b0r0b0j0j0j0j0C0j0b0r0C0j0b0j0C0C0j0j0j0j0j0j0j0j0j0b110j0b0j0j0j0C0j0C0j0j0j0j0b080b080b0V080b080b0j0j0j0j0j0j0V0j0j0u1v0j0j0j0C0j0j0j0V0C0N1c0j0C0C0j0j0j1n080b0j0V0C0j0C0C2g0j1c0j0j1v2g1v0j0j1v7N0j1c0j3L0j0j1v5Q1Z5Q1v4lfn1v420j1v5Q1Z5Q1v4l1v2z1v",
@@ -2166,10 +2166,10 @@ namespace tyme {
                     "0n0Q0j1c14010q0V1c171k0u0r140V0j0j1c0C0N1O0j0V0j0j0j1c0j0u110u0C0j0C0V0C0j0j0b671v0j1v5Q1O2S2o2S1v4l1v0j1v2S2o0C1Z0j0C0C1O141v0j1c0j2z1O0j0V0j0j1v0b2H390j1c0j0V0C2z0j1c0j1v2g0C0V0j1O0b0j0j0V0C1c0j0u0j1c0j0j0j0j0j0j0j0j1c0N0j0j0V0j0j0C0j0j0b081v0u0j0j0j0C0j1c0N0j0j0C0j0j0j0C0j0j0j0u0C0r0u0j0j0j0C0j0b080j1c0j0b0j0C0C0j0C0C0j0b080b080u0C0j080b0j0C0j0j0j0u110u0j0j0j0j0j0j0j0j0C0C0j0b0j0j0j0C0j0C0C0j0b080b080b0j0C0j080b0j0C0j0j0j0b0j110b0j0j0j0j0j",
                     "0B0j0V0j0j0C0j0j0j0C0j0C0j0j0C0j0m0j0j0j0j0C0j0C0j0j0u0j1c0j0j0C0C0j0j0j0j0j0j0j0j0u110N0j0j0V0C0V0j0b081n080b0CrU1O5e2SbX2_1Z0V2o141v0j0C0C0j2z1v0j1c0j7N1O420j1c0j1v2S1c0j1v2S2_0b0j0V0j0j1v0N1v0j0j1c0j1v140j0V0j0j0C0C0b080u1v0C0V0u110u0j0j0j0C0j0j0j0C0C0N0C0V0j0j0C0j0j0b080u110u0C0j0C0u0r0C0u080b0j0j0C0j0j0j"
                 };
-                for (const string &m: months) {
+                for (const std::string &m: months) {
                     int n = 0;
                     const int size = static_cast<int>(m.length()) / 2;
-                    vector<int> l;
+                    std::vector<int> l;
                     for (int y = 0; y < size; y++) {
                         const int z = y * 2;
                         int t = 0;
@@ -2214,7 +2214,7 @@ namespace tyme {
          */
         int get_month_count() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         LunarYear next(int n) const;
 
@@ -2258,7 +2258,7 @@ namespace tyme {
          * @brief 农历月列表
          * @return 农历月列表
          */
-        vector<LunarMonth> get_months() const;
+        std::vector<LunarMonth> get_months() const;
     };
 
     /**
@@ -2268,19 +2268,19 @@ namespace tyme {
     public:
         ~LunarSeason() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit LunarSeason(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit LunarSeason(const string &name) : LoopTyme(NAMES, name) {
+        explicit LunarSeason(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
         LunarSeason(const LunarSeason &other) = default;
 
         static LunarSeason from_index(int index);
 
-        static LunarSeason from_name(const string &name);
+        static LunarSeason from_name(const std::string &name);
 
         LunarSeason next(int n) const;
     };
@@ -2297,20 +2297,20 @@ namespace tyme {
     public:
         ~SolarTerm() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit SolarTerm(const int year, const int index) : LoopTyme(NAMES, index) {
             const int size = get_size();
             init_by_year((year * size + index) / size, get_index());
         }
 
-        explicit SolarTerm(const int year, const string &name) : LoopTyme(NAMES, name) {
+        explicit SolarTerm(const int year, const std::string &name) : LoopTyme(NAMES, name) {
             init_by_year(year, index);
         }
 
         static SolarTerm from_index(int year, int index);
 
-        static SolarTerm from_name(int year, const string &name);
+        static SolarTerm from_name(int year, const std::string &name);
 
         SolarTerm next(int n) const;
 
@@ -2371,14 +2371,14 @@ namespace tyme {
     public:
         ~LunarMonth() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         LunarMonth(const LunarMonth &other): MonthUnit(other.year, other.month), leap(other.leap) {
         }
 
         LunarMonth &operator=(const LunarMonth &other);
 
-        explicit LunarMonth(const int year, const int month) : MonthUnit(year, abs(month)), leap(month < 0) {
+        explicit LunarMonth(const int year, const int month) : MonthUnit(year, std::abs(month)), leap(month < 0) {
             validate(year, month);
         }
 
@@ -2416,9 +2416,9 @@ namespace tyme {
          */
         int get_index_in_year() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         LunarMonth next(int n) const;
 
@@ -2463,7 +2463,7 @@ namespace tyme {
          * @brief 逐月胎神
          * @return 逐月胎神
          */
-        optional<FetusMonth> get_fetus() const;
+        std::optional<FetusMonth> get_fetus() const;
 
         /**
          * @brief 小六壬
@@ -2476,13 +2476,13 @@ namespace tyme {
          * @param start 星期几作为一周的开始，1234560分别代表星期一至星期天
          * @return 农历周列表
          */
-        vector<LunarWeek> get_weeks(int start) const;
+        std::vector<LunarWeek> get_weeks(int start) const;
 
         /**
          * @brief 本月的农历日列表
          * @return 农历日列表
          */
-        vector<LunarDay> get_days() const;
+        std::vector<LunarDay> get_days() const;
 
         /**
          * @brief 初一
@@ -2520,9 +2520,9 @@ namespace tyme {
          */
         LunarMonth get_lunar_month() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         LunarWeek next(int n) const;
 
@@ -2538,7 +2538,7 @@ namespace tyme {
          * @brief 本周农历日列表
          * @return 农历日列表
          */
-        vector<LunarDay> get_days() const;
+        std::vector<LunarDay> get_days() const;
     };
 
     /**
@@ -2567,7 +2567,7 @@ namespace tyme {
     public:
         ~LunarDay() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit LunarDay(const int year, const int month, const int day) : DayUnit(year, month, day) {
             validate(year, month, day);
@@ -2583,9 +2583,9 @@ namespace tyme {
          */
         LunarMonth get_lunar_month() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         LunarDay next(int n) const;
 
@@ -2687,19 +2687,19 @@ namespace tyme {
          * @brief 神煞列表(吉神宜趋，凶神宜忌)
          * @return 神煞列表
          */
-        vector<God> get_gods() const;
+        std::vector<God> get_gods() const;
 
         /**
          * @brief 宜
          * @return 宜忌列表
          */
-        vector<Taboo> get_recommends() const;
+        std::vector<Taboo> get_recommends() const;
 
         /**
          * @brief 忌
          * @return 宜忌列表
          */
-        vector<Taboo> get_avoids() const;
+        std::vector<Taboo> get_avoids() const;
 
         /**
          * @brief 小六壬
@@ -2711,7 +2711,7 @@ namespace tyme {
          * @brief 农历传统节日
          * @return 农历传统节日，如果没有则返回空
          */
-        optional<LunarFestival> get_festival() const;
+        std::optional<LunarFestival> get_festival() const;
 
         /**
          * @brief 三柱
@@ -2792,9 +2792,9 @@ namespace tyme {
          */
         LunarDay get_lunar_day() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         LunarHour next(int n) const;
 
@@ -2852,13 +2852,13 @@ namespace tyme {
          * @brief 宜
          * @return 宜忌列表
          */
-        vector<Taboo> get_recommends() const;
+        std::vector<Taboo> get_recommends() const;
 
         /**
          * @brief 忌
          * @return 宜忌列表
          */
-        vector<Taboo> get_avoids() const;
+        std::vector<Taboo> get_avoids() const;
 
         /**
          * @brief 小六壬
@@ -2887,9 +2887,9 @@ namespace tyme {
 
         int get_day_index() const;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
-        string get_name() const override;
+        std::string get_name() const override;
     protected:
         /**
          * @brief 节气
@@ -2949,7 +2949,7 @@ namespace tyme {
          */
         bool is_leap() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         SolarYear next(int n) const;
 
@@ -2957,19 +2957,19 @@ namespace tyme {
          * @brief 月份列表，1年有12个月。
          * @return 月份列表
          */
-        vector<SolarMonth> get_months() const;
+        std::vector<SolarMonth> get_months() const;
 
         /**
          * @brief 季度列表，1年有4个季度。
          * @return 季度列表
          */
-        vector<SolarSeason> get_seasons() const;
+        std::vector<SolarSeason> get_seasons() const;
 
         /**
          * @brief 半年列表，1年有2个半年。
          * @return 半年列表
          */
-        vector<SolarHalfYear> get_half_years() const;
+        std::vector<SolarHalfYear> get_half_years() const;
     };
 
     /**
@@ -2979,7 +2979,7 @@ namespace tyme {
     public:
         ~SolarHalfYear() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit SolarHalfYear(const int year, const int index) : YearUnit(year) {
             validate(year, index);
@@ -3002,9 +3002,9 @@ namespace tyme {
          */
         int get_index() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         SolarHalfYear next(int n) const;
 
@@ -3012,13 +3012,13 @@ namespace tyme {
          * @brief 季度列表，半年有2个季度。
          * @return 季度列表
          */
-        vector<SolarSeason> get_seasons() const;
+        std::vector<SolarSeason> get_seasons() const;
 
         /**
          * @brief 月份列表，半年有6个月。
          * @return 月份列表
          */
-        vector<SolarMonth> get_months() const;
+        std::vector<SolarMonth> get_months() const;
 
     protected:
         /**
@@ -3034,7 +3034,7 @@ namespace tyme {
     public:
         ~SolarSeason() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit SolarSeason(const int year, const int index) : YearUnit(year) {
             validate(year, index);
@@ -3057,9 +3057,9 @@ namespace tyme {
          */
         int get_index() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         SolarSeason next(int n) const;
 
@@ -3067,7 +3067,7 @@ namespace tyme {
          * @brief 月份列表，1季度有3个月。
          * @return 月份列表
          */
-        vector<SolarMonth> get_months() const;
+        std::vector<SolarMonth> get_months() const;
 
     protected:
         /**
@@ -3083,7 +3083,7 @@ namespace tyme {
     public:
         ~SolarMonth() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
         static const int DAYS[];
 
         explicit SolarMonth(const int year, const int month) : MonthUnit(year, month) {
@@ -3125,9 +3125,9 @@ namespace tyme {
          */
         int get_week_count(int start) const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         SolarMonth next(int n) const;
 
@@ -3136,13 +3136,13 @@ namespace tyme {
          * @param start 星期几作为一周的开始，1234560分别代表星期一至星期天
          * @return 公历周列表
          */
-        vector<SolarWeek> get_weeks(int start) const;
+        std::vector<SolarWeek> get_weeks(int start) const;
 
         /**
          * @brief 本月的公历日列表
          * @return 公历日列表
          */
-        vector<SolarDay> get_days() const;
+        std::vector<SolarDay> get_days() const;
 
         /**
          * @brief 本月第1天
@@ -3178,7 +3178,7 @@ namespace tyme {
     public:
         ~SolarDay() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit SolarDay(const int year, const int month, const int day) : DayUnit(year, month, day) {
             validate(year, month, day);
@@ -3206,9 +3206,9 @@ namespace tyme {
          */
         Constellation get_constellation() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         SolarDay next(int n) const;
 
@@ -3263,19 +3263,19 @@ namespace tyme {
          * @brief 三伏天
          * @return 三伏天
          */
-        optional<DogDay> get_dog_day() const;
+        std::optional<DogDay> get_dog_day() const;
 
         /**
          * @brief 数九天
          * @return 数九天
          */
-        optional<NineDay> get_nine_day() const;
+        std::optional<NineDay> get_nine_day() const;
 
         /**
          * @brief 梅雨天（芒种后的第1个丙日入梅，小暑后的第1个未日出梅）
          * @return 梅雨天
          */
-        optional<PlumRainDay> get_plum_rain_day() const;
+        std::optional<PlumRainDay> get_plum_rain_day() const;
 
         /**
          * @brief 人元司令分野
@@ -3324,7 +3324,7 @@ namespace tyme {
          * @brief 公历节日
          * @return 公历节日
          */
-        optional<SolarFestival> get_festival() const;
+        std::optional<SolarFestival> get_festival() const;
 
         /**
          * @brief 月相第几天
@@ -3378,9 +3378,9 @@ namespace tyme {
          */
         int get_index_in_year() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         SolarWeek next(int n) const;
 
@@ -3396,7 +3396,7 @@ namespace tyme {
          * @brief 本周公历日列表
          * @return 公历日列表
          */
-        vector<SolarDay> get_days() const;
+        std::vector<SolarDay> get_days() const;
     };
 
     /**
@@ -3425,9 +3425,9 @@ namespace tyme {
          */
         SolarDay get_solar_day() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         SolarTime next(int n) const;
 
@@ -3501,7 +3501,7 @@ namespace tyme {
         explicit ThreePillars(const SixtyCycle &year, const SixtyCycle &month, const SixtyCycle &day) : AbstractCulture(), year(year), month(month), day(day) {
         }
 
-        explicit ThreePillars(const string &year, const string &month, const string &day) : AbstractCulture(), year(SixtyCycle(year)), month(SixtyCycle(month)), day(SixtyCycle(day)) {
+        explicit ThreePillars(const std::string &year, const std::string &month, const std::string &day) : AbstractCulture(), year(SixtyCycle(year)), month(SixtyCycle(month)), day(SixtyCycle(day)) {
         }
 
         /**
@@ -3528,9 +3528,9 @@ namespace tyme {
          * @param end_year 结束年(含)，支持1-9999年
          * @return 公历日列表
          */
-        vector<SolarDay> get_solar_days(int start_year, int end_year) const;
+        std::vector<SolarDay> get_solar_days(int start_year, int end_year) const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
     protected:
         /**
@@ -3559,7 +3559,7 @@ namespace tyme {
         explicit EightChar(const SixtyCycle &year, const SixtyCycle &month, const SixtyCycle &day, const SixtyCycle &hour) : AbstractCulture(), three_pillars(ThreePillars(year, month, day)), hour(hour) {
         }
 
-        explicit EightChar(const string &year, const string &month, const string &day, const string &hour) : AbstractCulture(), three_pillars(ThreePillars(year, month, day)), hour(SixtyCycle(hour)) {
+        explicit EightChar(const std::string &year, const std::string &month, const std::string &day, const std::string &hour) : AbstractCulture(), three_pillars(ThreePillars(year, month, day)), hour(SixtyCycle(hour)) {
         }
 
         /**
@@ -3616,9 +3616,9 @@ namespace tyme {
          * @param end_year 结束年(含)，支持1-9999年
          * @return 公历时刻列表
          */
-        vector<SolarTime> get_solar_times(int start_year, int end_year) const;
+        std::vector<SolarTime> get_solar_times(int start_year, int end_year) const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
     protected:
         /**
@@ -3639,7 +3639,7 @@ namespace tyme {
     public:
         ~KitchenGodSteed() override = default;
 
-        static const vector<string> NUMBERS;
+        static const std::vector<std::string> NUMBERS;
 
         explicit KitchenGodSteed(const int lunar_year) : AbstractCulture(), first_day_sixty_cycle(LunarDay::from_ymd(lunar_year, 1, 1).get_sixty_cycle()) {
         }
@@ -3650,87 +3650,87 @@ namespace tyme {
          * @brief 几鼠偷粮
          * @return 几鼠偷粮
          */
-        string get_mouse() const;
+        std::string get_mouse() const;
 
         /**
          * @brief 草子几分
          * @return 草子几分
          */
-        string get_grass() const;
+        std::string get_grass() const;
 
         /**
          * @brief 几牛耕田（正月第一个丑日是初几，就是几牛耕田）
          * @return 几牛耕田
          */
-        string get_cattle() const;
+        std::string get_cattle() const;
 
         /**
          * @brief 花收几分
          * @return 花收几分
          */
-        string get_flower() const;
+        std::string get_flower() const;
 
         /**
          * @brief 几龙治水（正月第一个辰日是初几，就是几龙治水）
          * @return 几龙治水
          */
-        string get_dragon() const;
+        std::string get_dragon() const;
 
         /**
          * @brief 几马驮谷
          * @return 几马驮谷
          */
-        string get_horse() const;
+        std::string get_horse() const;
 
         /**
          * @brief 几鸡抢米
          * @return 几鸡抢米
          */
-        string get_chicken() const;
+        std::string get_chicken() const;
 
         /**
          * @brief 几姑看蚕
          * @return 几姑看蚕
          */
-        string get_silkworm() const;
+        std::string get_silkworm() const;
 
         /**
          * @brief 几屠共猪
          * @return 几屠共猪
          */
-        string get_pig() const;
+        std::string get_pig() const;
 
         /**
          * @brief 甲田几分
          * @return 甲田几分
          */
-        string get_field() const;
+        std::string get_field() const;
 
         /**
          * @brief 几人分饼（正月第一个丙日是初几，就是几人分饼）
          * @return 几人分饼
          */
-        string get_cake() const;
+        std::string get_cake() const;
 
         /**
          * @brief 几日得金（正月第一个辛日是初几，就是几日得金）
          * @return 几日得金
          */
-        string get_gold() const;
+        std::string get_gold() const;
 
         /**
          * @brief 几人几丙
          * @return 几人几丙
          */
-        string get_people_cakes() const;
+        std::string get_people_cakes() const;
 
         /**
          * @brief 几人几锄
          * @return 几人几锄
          */
-        string get_people_hoes() const;
+        std::string get_people_hoes() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
     protected:
         /**
@@ -3738,9 +3738,9 @@ namespace tyme {
          */
         SixtyCycle first_day_sixty_cycle;
 
-        string by_heaven_stem(int n) const;
+        std::string by_heaven_stem(int n) const;
 
-        string by_earth_branch(int n) const;
+        std::string by_earth_branch(int n) const;
     };
 
     /**
@@ -3750,12 +3750,12 @@ namespace tyme {
     public:
         ~FetusMonth() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit FetusMonth(const int index) : LoopTyme(NAMES, index) {
         }
 
-        static optional<FetusMonth> from_lunar_month(const LunarMonth &lunar_month);
+        static std::optional<FetusMonth> from_lunar_month(const LunarMonth &lunar_month);
 
         FetusMonth next(int n) const;
     };
@@ -3772,7 +3772,7 @@ namespace tyme {
 
         static PengZu from_sixty_cycle(const SixtyCycle &sixty_cycle);
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         /**
          * @brief 天干彭祖百忌
@@ -3832,7 +3832,7 @@ namespace tyme {
             if (index < 0 && term.get_solar_day().is_after(spring_solar_day)) {
                 index += 24;
             }
-            this->month = SixtyCycleMonth(SixtyCycleYear::from_year(lunar_year.get_year()), LunarMonth::from_ym(solar_year, 1).get_sixty_cycle().next(static_cast<int>(floor(index * 1.0 / 2))));
+            this->month = SixtyCycleMonth(SixtyCycleYear::from_year(lunar_year.get_year()), LunarMonth::from_ym(solar_year, 1).get_sixty_cycle().next(static_cast<int>(std::floor(index * 1.0 / 2))));
             this->day = lunar_day.get_sixty_cycle();
         }
 
@@ -3868,9 +3868,9 @@ namespace tyme {
          */
         SixtyCycle get_sixty_cycle() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         /**
          * @brief 推移
@@ -3919,25 +3919,25 @@ namespace tyme {
          * @brief 神煞列表(吉神宜趋，凶神宜忌)
          * @return 神煞列表
          */
-        vector<God> get_gods() const;
+        std::vector<God> get_gods() const;
 
         /**
          * @brief 宜
          * @return 宜忌列表
          */
-        vector<Taboo> get_recommends() const;
+        std::vector<Taboo> get_recommends() const;
 
         /**
          * @brief 忌
          * @return 宜忌列表
          */
-        vector<Taboo> get_avoids() const;
+        std::vector<Taboo> get_avoids() const;
 
         /**
          * @brief 干支时辰列表
          * @return 干支时辰列表
          */
-        vector<SixtyCycleHour> get_hours() const;
+        std::vector<SixtyCycleHour> get_hours() const;
 
         /**
          * @brief 三柱
@@ -3954,12 +3954,12 @@ namespace tyme {
         /**
          * @brief 干支月
          */
-        optional<SixtyCycleMonth> month;
+        std::optional<SixtyCycleMonth> month;
 
         /**
          * @brief 日柱
          */
-        optional<SixtyCycle> day;
+        std::optional<SixtyCycle> day;
     };
 
     /**
@@ -3994,7 +3994,7 @@ namespace tyme {
             if (solar_time.get_hour() >= 23) {
                 d = d.next(1);
             }
-            day = SixtyCycleDay(solar_time.get_solar_day(), SixtyCycleMonth(SixtyCycleYear::from_year(lunar_year.get_year()), LunarMonth::from_ym(solar_year, 1).get_sixty_cycle().next(static_cast<int>(floor(index * 0.5)))), d);
+            day = SixtyCycleDay(solar_time.get_solar_day(), SixtyCycleMonth(SixtyCycleYear::from_year(lunar_year.get_year()), LunarMonth::from_ym(solar_year, 1).get_sixty_cycle().next(static_cast<int>(std::floor(index * 0.5)))), d);
             hour = lunar_hour.get_sixty_cycle();
         }
 
@@ -4036,9 +4036,9 @@ namespace tyme {
          */
         SolarTime get_solar_time() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         SixtyCycleHour next(int n) const;
 
@@ -4064,13 +4064,13 @@ namespace tyme {
          * @brief 宜
          * @return 宜忌列表
          */
-        vector<Taboo> get_recommends() const;
+        std::vector<Taboo> get_recommends() const;
 
         /**
          * @brief 忌
          * @return 宜忌列表
          */
-        vector<Taboo> get_avoids() const;
+        std::vector<Taboo> get_avoids() const;
 
         /**
          * @brief 八字
@@ -4087,12 +4087,12 @@ namespace tyme {
         /**
          * @brief 干支日
          */
-        optional<SixtyCycleDay> day;
+        std::optional<SixtyCycleDay> day;
 
         /**
          * @brief 时柱
          */
-        optional<SixtyCycle> hour;
+        std::optional<SixtyCycle> hour;
     };
 
     /**
@@ -4119,7 +4119,7 @@ namespace tyme {
 
         static FetusDay from_lunar_day(const LunarDay &lunar_day);
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         /**
          * @brief 内外
@@ -4174,20 +4174,20 @@ namespace tyme {
     public:
         ~Phenology() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Phenology(const int year, const int index) : LoopTyme(NAMES, index) {
             this->year = year;
         }
 
-        explicit Phenology(const int year, const string &name) : LoopTyme(NAMES, name) {
+        explicit Phenology(const int year, const std::string &name) : LoopTyme(NAMES, name) {
             const int size = get_size();
             this->year = (year * size + index) / size;
         }
 
         static Phenology from_index(int year, int index);
 
-        static Phenology from_name(int year, const string &name);
+        static Phenology from_name(int year, const std::string &name);
 
         Phenology next(int n) const;
 
@@ -4230,9 +4230,9 @@ namespace tyme {
 
         int get_day_index() const;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
-        string get_name() const override;
+        std::string get_name() const override;
     protected:
         /**
          * @brief 候
@@ -4576,7 +4576,7 @@ namespace tyme {
          */
         SixtyCycle get_sixty_cycle() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         Fortune next(int n) const;
 
@@ -4634,7 +4634,7 @@ namespace tyme {
          */
         SixtyCycle get_sixty_cycle() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         DecadeFortune next(int n) const;
 
@@ -4663,13 +4663,13 @@ namespace tyme {
     public:
         ~LegalHoliday() override = default;
 
-        static const vector<string> NAMES;
-        static string DATA;
+        static const std::vector<std::string> NAMES;
+        static std::string DATA;
 
-        explicit LegalHoliday(const int year, const int month, const int day, const string &data): day(SolarDay::from_ymd(year, month, day)), name(NAMES[data[9] - '0']), work(data[8] == '0'), target(compute_target(data)) {
+        explicit LegalHoliday(const int year, const int month, const int day, const std::string &data): day(SolarDay::from_ymd(year, month, day)), name(NAMES[data[9] - '0']), work(data[8] == '0'), target(compute_target(data)) {
         }
 
-        static optional<LegalHoliday> from_ymd(int year, int month, int day);
+        static std::optional<LegalHoliday> from_ymd(int year, int month, int day);
 
         SolarDay get_day() const;
 
@@ -4677,11 +4677,11 @@ namespace tyme {
 
         bool is_work() const;
 
-        optional<LegalHoliday> next(int n) const;
+        std::optional<LegalHoliday> next(int n) const;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
     protected:
         /**
@@ -4692,7 +4692,7 @@ namespace tyme {
         /**
          * @brief 名称
          */
-        string name;
+        std::string name;
 
         /**
          * @brief 是否上班
@@ -4705,7 +4705,7 @@ namespace tyme {
         SolarDay target;
 
     private:
-        SolarDay compute_target(const string &data) const;
+        SolarDay compute_target(const std::string &data) const;
     };
 
     /**
@@ -4713,19 +4713,19 @@ namespace tyme {
      */
     class RabByungElement : public Element {
     public:
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         ~RabByungElement() override = default;
 
         explicit RabByungElement(const int index) : Element(NAMES, index) {
         }
 
-        explicit RabByungElement(const string &name) : Element(NAMES, name) {
+        explicit RabByungElement(const std::string &name) : Element(NAMES, name) {
         }
 
         static RabByungElement from_index(int index);
 
-        static RabByungElement from_name(const string &name);
+        static RabByungElement from_name(const std::string &name);
 
         RabByungElement next(int n) const;
 
@@ -4770,13 +4770,13 @@ namespace tyme {
 
         explicit RabByungYear(const int rab_byung_index, const int element_index, const int zodiac_index): AbstractCulture(), rab_byung_index(rab_byung_index), element_index(element_index), zodiac_index(zodiac_index) {
             if (rab_byung_index < 0 || rab_byung_index > 150) {
-                throw invalid_argument("illegal rab-byung index: " + std::to_string(rab_byung_index));
+                throw std::invalid_argument("illegal rab-byung index: " + std::to_string(rab_byung_index));
             }
-            if (element_index < 0 || static_cast<size_t>(element_index) >= RabByungElement::NAMES.size()) {
-                throw invalid_argument("illegal element index: " + std::to_string(element_index));
+            if (element_index < 0 || static_cast<std::size_t>(element_index) >= RabByungElement::NAMES.size()) {
+                throw std::invalid_argument("illegal element index: " + std::to_string(element_index));
             }
-            if (zodiac_index < 0 || static_cast<size_t>(zodiac_index) >= Zodiac::NAMES.size()) {
-                throw invalid_argument("illegal zodiac index: " + std::to_string(zodiac_index));
+            if (zodiac_index < 0 || static_cast<std::size_t>(zodiac_index) >= Zodiac::NAMES.size()) {
+                throw std::invalid_argument("illegal zodiac index: " + std::to_string(zodiac_index));
             }
         }
 
@@ -4812,7 +4812,7 @@ namespace tyme {
          */
         RabByungElement get_element() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         RabByungYear next(int n) const;
 
@@ -4850,7 +4850,7 @@ namespace tyme {
          * @brief 藏历月列表
          * @return 藏历月列表
          */
-        vector<RabByungMonth> get_months() const;
+        std::vector<RabByungMonth> get_months() const;
     protected:
         /**
          * @brief 饶迥(胜生周)序号，从0开始
@@ -4875,20 +4875,20 @@ namespace tyme {
     public:
         ~RabByungMonth() override = default;
 
-        static const vector<string> ALIAS;
-        static std::map<int, vector<int>> DAYS;
+        static const std::vector<std::string> ALIAS;
+        static std::map<int, std::vector<int>> DAYS;
 
-        explicit RabByungMonth(const int year, const int month): MonthUnit(year, abs(month)), leap(month < 0) {
-            static once_flag flag;
-            call_once(flag, [] {
+        explicit RabByungMonth(const int year, const int month): MonthUnit(year, std::abs(month)), leap(month < 0) {
+            static std::once_flag flag;
+            std::call_once(flag, [] {
                 int y = 1950;
                 int m = 11;
-                istringstream years(R"(2c>,182[>1:2TA4ZI=n1E2Bk1J2Ff3Mk503Oc62g=,172^>1:2XA1>2UE2Bo1I2Fj3Lo62Fb3Mf5,03N^72b=1:2]A1>2ZF1B2VI2Em1K2Fe,2Lh1R3Na603P\:172Y>1;2UB2=m2Dq1J2Eh,2Kl1Q3Me603Pa:172^>1;2YA2=p1C2UI,2Dk2Jp3QEc3Mi603Pf:3L[72b?1:2]A1<2UB2XH,2Cn1I2Ei1L2Ie1Q3Na703Q\:2`@1;2XA,4\H;m1B2TI2Em1L2Ij1Q3Nf603Q`903QW:,2[@1;2TB2XI1E4TMAh2Io3RFe3Mj603Pc803Q[;,2^?1;2WA2>q1E2Bm1I2Fi1M2Hc3Of70,3P^82a>1:2[A1>2WE1B2TI2Fm1L2Hf3Ni6,03Oa703PZ:3`A62V>4]F;q1B4YJ>l2Eq1L2Gi3Ml5,03Nd603Q_9172[>1;2XB2>p1E2VK2Fl,1K2Fc3Mh603Pc9172`>1;2\B1>2UD2=j2En,1J2Fg3Mm62Ib3Pj;3M_703R[:2`B1=2YB2=n,1C2TI2Fk1L2Ig1P3Nd703Q_:152X<2[A,2<q1B2WI2Ep1L2Il1Q3Ni703Qc9152[:2^@,1;2WB2>o1E2Bk1I2Fh1M2Ib3Pf803R^9,2a?1;2ZA1>2UE2Bp1I2Fl1M2If3Oi80,3Pa803QY:2^A1>2ZE1B4WJ>j2Fp1M2Hi1N2H`,3Od703Q]:162Y>1;2VB2?o1E4VM@h2Gl1M,2Hd3Ng603Qa9172^>1;2ZB1?2UE2@l2Fo1L,2Gg3Mk62H`3Pf:172c?3QY;2_B1>2YD2?o1E,2TK2Fj1M2Ie1P3Mb703R^;172X=2\C1>,2TD2WJ2Fn1L2Ij1P3Ng703Rb:162[<2_B1=,2VC2>m1E4TMAh2Io3QFe3Nl82Ja3Qf:152_;0,3RU<2ZB1>2TE2Bn1I2Fj1M2Je3Pk:2K^3Ra:,03RY;2]A1>2XE1B2TI2Fo1M2Ii1P2Ka3Qd8,03R]:3bB62W>4]F:q1B2?n1F4VNAh2Il1O2Jd,3Pg803Q`:162\=1;2XB1?2TF2Bl2Ho1N,2Ig3Nk703Qd9162`>1;2]B1?2XE2Ao1G2TM,2Hj1M2Id1P3M_603R\;172W>2\E1@2TE,2?i2Gm1M2Ih1P3Md603Ra;172[=28q1?2WD,2?m2Fq1M2Il1P3Mi72I^3Re:162_<172W=,2ZC2?q1E2Bk1I2Fh1M2Jd1Q3M^52b;16,2Y<2]B1>2VE2Bp1I2Fm1M2Jh1Q2Lb3Re:15,2\;3aC62U>2[E1B4WJ>k1F4TNBg2Jl1P2Le3Qh9,03R`:172Z=1:2VB2?q1F2Bk2Ip1P2Jg,1P2J_3Qc:162^=1;2[B1?2WF2Bo1H2Bg2Ij,1O2Jc3Qg:3L\62c>3QY;3aC72V?2[F1A2TG2Bj,2Hm1N2Jg1P3Mb603R_;182Z>1:2T@2WF2Am,2Gp1M2Ik1P3Mg603Rc;172^>192W?2ZE,2@p1F2Bj2Io3QEe1M2Jb1Q3M]72b=182Z>,2]D1?2VE2Bn1I2Fk1M2Jg1Q3Ma62e<172]=,172U>2YE1B2UI2Fp1N2Jk1Q3Me503M\6,2`<172Y>3_F:2TB2?n1F2Cj2Jo3QDc2Lh1R,3L_52c;172]=1:2XB1?2UF2Cn1I2Eg2Kk1P,2Lb3Rf;162a=1:2]B1?2ZF1B2TH2Dj2Jm,1O2Kf1Q3M`603Q\;182Y?2;q1A2WH2Cm,2Hq1O2Ji1P3Me603Qa;182]>1:2WA2[G2Ap,1G2Bi2Im1P3Mi72I_3Qf;3N\72Eh1:2Z?29o,1@2UF2Bm1I2Fh1M2Je1Q3N`72f?3PY92]>19,2U?2YF2Bq1I2Fm1M2Jj1Q3Nd603O]72`=,182X?4]F:o1B4WI=k1F4UNCi2Jn3REc3Mh503N`6,2c<182\>1:2VA2?q1F2Cm1J2Fg2Lk1R3Mc5,2f<172`=1:2[A1?2XF2Cq1I2Ek2Kn1R,2Lf1R3N_62d>3PZ:3aC72W?2;p1B2WI2Dn1J,2De2Ki1Q3Mc603Q_:182\?1;2VB2<m2Cq1I,2Dh2Jl1P3Mg603Qd;182`?1;2ZA2<p1B,2UH2Cl1I2Ef3Mm82Jc1Q3N_703QY:2]@1;2UA,2XG2Bp1I2Fk1M2Jh1Q3Nc703Q]92`?1:,2X@4\G:n1B2VI2Fp1M2Jl1R3Ng603P`82d>,192[?1;2UA2>o1F2Ck1J2Gg3Mk603Oc70,3OZ82_>1:2YA1?2VF2Cp1J2Fj1M2Gc3Nf5,03O^72b>1:2^B1?4[G;n1C2VJ2Fn1L2Gf,3Mi503Nb603Q]:172Y?1<2UB2>m2Eq1K2Fi,2Kl1R3Mf603Qa:182^?1;2YB2>q1D2VJ,2Dl1J2Fe3Mj603Qg;3N]72c@3QX;2]A1=2VB,2YI2Co1J2Fi1M2Je1Q3Nb703R]:2aA1<2XA,2<n1C2UI2Fn1M2Jj1Q3Nf703Q`903RX:,2[@1<2TB4YJ>l1E4UNBi1J2Ge3Mk703Pc803Q[9,2^?1;2XB2>q1E2Cn1J2Gj1M2Ic3Of70,3P^82b?1;2\A1>2XF1C2UJ2Fm1M2Hf3Ni6,03Oa703Q[:3aB72W>1<2TC2?m2Fq1L2Gi3Ml5,03Ne703Q_:172\>1<2XB2?q1E2WL2Fl,1L2Gd3Ni603Qd:172a?1;2\B1>2VD2>k,2Eo1K2Gh1M2Ic1Q3N`703R\;3aC62U=2YC2>o,1D2TJ2Fl1M2Jh1Q3Ne703R`:162Y<2\B,1=2TC4XJ=j2Fp1M2Jm3QFc3Ni803Qc:152\;2_A,1<2WB2>o1E2Bl1J2Gh1N2Jc3Qg903R^:,2b@1;2[B1>2VE2Cq1J2Gl1N2Jf3Pj80,3Qa803RZ;2_B1>4[F:o1C4XK?k2Fp1M2Ii1O2Ia,3Pd703R^:172Y>1<2VC2?p1F2Ai2Hl1M,2Hd3Oh703Qb:172^>1<2[C1?2UE2Al2Go,1L2Hg3Nl82Ia3Qg;3M]72e@3RZ;3`C72T>2YD2@o1E,2TK2Gk1M2Jf1Q3Nb703R^;172Y=2\D1>,2TD4XK>i2Fo1M2Jj1Q3Ng703Rb;172\<2`C1=,2WC2?n1F4VNBi1J2Gf1N2Kb3Rf:162_;15,2V<2ZB1?2TE2Bn1J2Gk1N2Kf1Q2L^3Rb:,152Z;2^B1>2YE1B2UJ2Go1N2Ji1P2Kb3Qd9,03R];172X>1;2TC2@n1G2Bi2Im1O2Jd,3Ph803Ra:172\>1;2YC1@2UF2Bl2Hp1N,2Ig3Ol82J`3Qe:172a>1;4^C7q1?2XF2Ao1G2UN,2Hj1N2Jd1Q3N`703R];182X>2]F1@2TF,2@j2Gn1M2Jq1Q3Ne703Ra;172\>192T?,2WE2@m1F4TMAf2Im3QEc3Nj82J`3Rf;172_=182W>,2ZD2?q1F2Bl1I2Gj1N2Ke1R3M_62b<17,2Z=2]C1?2WE2Bq1I2Gn1N2Ki1Q3Mb52e;16,2]<172V>4[F:o1B4XK?l1G4UOCh2Jl1Q2Le3Rh:,152`;172Z>1;2WB2@q1G2Cl2Ip1P2K_)");
-                string ys;
-                while (getline(years, ys, ',')) {
+                std::istringstream years(R"(2c>,182[>1:2TA4ZI=n1E2Bk1J2Ff3Mk503Oc62g=,172^>1:2XA1>2UE2Bo1I2Fj3Lo62Fb3Mf5,03N^72b=1:2]A1>2ZF1B2VI2Em1K2Fe,2Lh1R3Na603P\:172Y>1;2UB2=m2Dq1J2Eh,2Kl1Q3Me603Pa:172^>1;2YA2=p1C2UI,2Dk2Jp3QEc3Mi603Pf:3L[72b?1:2]A1<2UB2XH,2Cn1I2Ei1L2Ie1Q3Na703Q\:2`@1;2XA,4\H;m1B2TI2Em1L2Ij1Q3Nf603Q`903QW:,2[@1;2TB2XI1E4TMAh2Io3RFe3Mj603Pc803Q[;,2^?1;2WA2>q1E2Bm1I2Fi1M2Hc3Of70,3P^82a>1:2[A1>2WE1B2TI2Fm1L2Hf3Ni6,03Oa703PZ:3`A62V>4]F;q1B4YJ>l2Eq1L2Gi3Ml5,03Nd603Q_9172[>1;2XB2>p1E2VK2Fl,1K2Fc3Mh603Pc9172`>1;2\B1>2UD2=j2En,1J2Fg3Mm62Ib3Pj;3M_703R[:2`B1=2YB2=n,1C2TI2Fk1L2Ig1P3Nd703Q_:152X<2[A,2<q1B2WI2Ep1L2Il1Q3Ni703Qc9152[:2^@,1;2WB2>o1E2Bk1I2Fh1M2Ib3Pf803R^9,2a?1;2ZA1>2UE2Bp1I2Fl1M2If3Oi80,3Pa803QY:2^A1>2ZE1B4WJ>j2Fp1M2Hi1N2H`,3Od703Q]:162Y>1;2VB2?o1E4VM@h2Gl1M,2Hd3Ng603Qa9172^>1;2ZB1?2UE2@l2Fo1L,2Gg3Mk62H`3Pf:172c?3QY;2_B1>2YD2?o1E,2TK2Fj1M2Ie1P3Mb703R^;172X=2\C1>,2TD2WJ2Fn1L2Ij1P3Ng703Rb:162[<2_B1=,2VC2>m1E4TMAh2Io3QFe3Nl82Ja3Qf:152_;0,3RU<2ZB1>2TE2Bn1I2Fj1M2Je3Pk:2K^3Ra:,03RY;2]A1>2XE1B2TI2Fo1M2Ii1P2Ka3Qd8,03R]:3bB62W>4]F:q1B2?n1F4VNAh2Il1O2Jd,3Pg803Q`:162\=1;2XB1?2TF2Bl2Ho1N,2Ig3Nk703Qd9162`>1;2]B1?2XE2Ao1G2TM,2Hj1M2Id1P3M_603R\;172W>2\E1@2TE,2?i2Gm1M2Ih1P3Md603Ra;172[=28q1?2WD,2?m2Fq1M2Il1P3Mi72I^3Re:162_<172W=,2ZC2?q1E2Bk1I2Fh1M2Jd1Q3M^52b;16,2Y<2]B1>2VE2Bp1I2Fm1M2Jh1Q2Lb3Re:15,2\;3aC62U>2[E1B4WJ>k1F4TNBg2Jl1P2Le3Qh9,03R`:172Z=1:2VB2?q1F2Bk2Ip1P2Jg,1P2J_3Qc:162^=1;2[B1?2WF2Bo1H2Bg2Ij,1O2Jc3Qg:3L\62c>3QY;3aC72V?2[F1A2TG2Bj,2Hm1N2Jg1P3Mb603R_;182Z>1:2T@2WF2Am,2Gp1M2Ik1P3Mg603Rc;172^>192W?2ZE,2@p1F2Bj2Io3QEe1M2Jb1Q3M]72b=182Z>,2]D1?2VE2Bn1I2Fk1M2Jg1Q3Ma62e<172]=,172U>2YE1B2UI2Fp1N2Jk1Q3Me503M\6,2`<172Y>3_F:2TB2?n1F2Cj2Jo3QDc2Lh1R,3L_52c;172]=1:2XB1?2UF2Cn1I2Eg2Kk1P,2Lb3Rf;162a=1:2]B1?2ZF1B2TH2Dj2Jm,1O2Kf1Q3M`603Q\;182Y?2;q1A2WH2Cm,2Hq1O2Ji1P3Me603Qa;182]>1:2WA2[G2Ap,1G2Bi2Im1P3Mi72I_3Qf;3N\72Eh1:2Z?29o,1@2UF2Bm1I2Fh1M2Je1Q3N`72f?3PY92]>19,2U?2YF2Bq1I2Fm1M2Jj1Q3Nd603O]72`=,182X?4]F:o1B4WI=k1F4UNCi2Jn3REc3Mh503N`6,2c<182\>1:2VA2?q1F2Cm1J2Fg2Lk1R3Mc5,2f<172`=1:2[A1?2XF2Cq1I2Ek2Kn1R,2Lf1R3N_62d>3PZ:3aC72W?2;p1B2WI2Dn1J,2De2Ki1Q3Mc603Q_:182\?1;2VB2<m2Cq1I,2Dh2Jl1P3Mg603Qd;182`?1;2ZA2<p1B,2UH2Cl1I2Ef3Mm82Jc1Q3N_703QY:2]@1;2UA,2XG2Bp1I2Fk1M2Jh1Q3Nc703Q]92`?1:,2X@4\G:n1B2VI2Fp1M2Jl1R3Ng603P`82d>,192[?1;2UA2>o1F2Ck1J2Gg3Mk603Oc70,3OZ82_>1:2YA1?2VF2Cp1J2Fj1M2Gc3Nf5,03O^72b>1:2^B1?4[G;n1C2VJ2Fn1L2Gf,3Mi503Nb603Q]:172Y?1<2UB2>m2Eq1K2Fi,2Kl1R3Mf603Qa:182^?1;2YB2>q1D2VJ,2Dl1J2Fe3Mj603Qg;3N]72c@3QX;2]A1=2VB,2YI2Co1J2Fi1M2Je1Q3Nb703R]:2aA1<2XA,2<n1C2UI2Fn1M2Jj1Q3Nf703Q`903RX:,2[@1<2TB4YJ>l1E4UNBi1J2Ge3Mk703Pc803Q[9,2^?1;2XB2>q1E2Cn1J2Gj1M2Ic3Of70,3P^82b?1;2\A1>2XF1C2UJ2Fm1M2Hf3Ni6,03Oa703Q[:3aB72W>1<2TC2?m2Fq1L2Gi3Ml5,03Ne703Q_:172\>1<2XB2?q1E2WL2Fl,1L2Gd3Ni603Qd:172a?1;2\B1>2VD2>k,2Eo1K2Gh1M2Ic1Q3N`703R\;3aC62U=2YC2>o,1D2TJ2Fl1M2Jh1Q3Ne703R`:162Y<2\B,1=2TC4XJ=j2Fp1M2Jm3QFc3Ni803Qc:152\;2_A,1<2WB2>o1E2Bl1J2Gh1N2Jc3Qg903R^:,2b@1;2[B1>2VE2Cq1J2Gl1N2Jf3Pj80,3Qa803RZ;2_B1>4[F:o1C4XK?k2Fp1M2Ii1O2Ia,3Pd703R^:172Y>1<2VC2?p1F2Ai2Hl1M,2Hd3Oh703Qb:172^>1<2[C1?2UE2Al2Go,1L2Hg3Nl82Ia3Qg;3M]72e@3RZ;3`C72T>2YD2@o1E,2TK2Gk1M2Jf1Q3Nb703R^;172Y=2\D1>,2TD4XK>i2Fo1M2Jj1Q3Ng703Rb;172\<2`C1=,2WC2?n1F4VNBi1J2Gf1N2Kb3Rf:162_;15,2V<2ZB1?2TE2Bn1J2Gk1N2Kf1Q2L^3Rb:,152Z;2^B1>2YE1B2UJ2Go1N2Ji1P2Kb3Qd9,03R];172X>1;2TC2@n1G2Bi2Im1O2Jd,3Ph803Ra:172\>1;2YC1@2UF2Bl2Hp1N,2Ig3Ol82J`3Qe:172a>1;4^C7q1?2XF2Ao1G2UN,2Hj1N2Jd1Q3N`703R];182X>2]F1@2TF,2@j2Gn1M2Jq1Q3Ne703Ra;172\>192T?,2WE2@m1F4TMAf2Im3QEc3Nj82J`3Rf;172_=182W>,2ZD2?q1F2Bl1I2Gj1N2Ke1R3M_62b<17,2Z=2]C1?2WE2Bq1I2Gn1N2Ki1Q3Mb52e;16,2]<172V>4[F:o1B4XK?l1G4UOCh2Jl1Q2Le3Rh:,152`;172Z>1;2WB2@q1G2Cl2Ip1P2K_)");
+                std::string ys;
+                while (std::getline(years, ys, ',')) {
                     while (!ys.empty()) {
                         const int len = ys[0] - '0';
-                        auto data = vector<int>();
+                        auto data = std::vector<int>();
                         for (int i = 0; i < len; i++) {
                             data.push_back(ys[i + 1] - '5' - 30);
                         }
@@ -4931,15 +4931,15 @@ namespace tyme {
          */
         bool is_leap() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         /**
          * @brief 别名
          * @return 别名
          */
-        string get_alias() const;
+        std::string get_alias() const;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         RabByungMonth next(int n) const;
 
@@ -4955,19 +4955,19 @@ namespace tyme {
          * @brief 特殊日子列表
          * @return 特殊日子列表，闰日为正，缺日为负
          */
-        vector<int> get_special_days() const;
+        std::vector<int> get_special_days() const;
 
         /**
          * @brief 闰日列表
          * @return 闰日列表
          */
-        vector<int> get_leap_days() const;
+        std::vector<int> get_leap_days() const;
 
         /**
          * @brief 缺日列表
          * @return 缺日列表
          */
-        vector<int> get_miss_days() const;
+        std::vector<int> get_miss_days() const;
 
         /**
          * @brief 首日
@@ -4979,7 +4979,7 @@ namespace tyme {
          * @brief 本月的藏历日列表
          * @return 藏历日列表
          */
-        vector<RabByungDay> get_days() const;
+        std::vector<RabByungDay> get_days() const;
     protected:
         /**
          * @brief 是否闰月
@@ -4994,9 +4994,9 @@ namespace tyme {
     public:
         ~RabByungDay() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
-        explicit RabByungDay(const int year, const int month, const int day): DayUnit(year, month, abs(day)), leap(day < 0) {
+        explicit RabByungDay(const int year, const int month, const int day): DayUnit(year, month, std::abs(day)), leap(day < 0) {
             validate(year, month, day);
         }
 
@@ -5024,9 +5024,9 @@ namespace tyme {
          */
         int get_day_with_leap() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         /**
          * @brief 藏历日相减
@@ -5056,7 +5056,7 @@ namespace tyme {
     public:
         ~Phase() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit Phase(const int lunar_year, const int lunar_month, const int index) : LoopTyme(NAMES, index) {
             const LunarMonth m = LunarMonth::from_ym(lunar_year, lunar_month).next(index / static_cast<int>(NAMES.size()));
@@ -5064,12 +5064,12 @@ namespace tyme {
             this->lunar_month = m.get_month_with_leap();
         }
 
-        explicit Phase(const int lunar_year, const int lunar_month, const string &name) : LoopTyme(NAMES, name), lunar_year(lunar_year), lunar_month(lunar_month) {
+        explicit Phase(const int lunar_year, const int lunar_month, const std::string &name) : LoopTyme(NAMES, name), lunar_year(lunar_year), lunar_month(lunar_month) {
         }
 
         static Phase from_index(int lunar_year, int lunar_month, int index);
 
-        static Phase from_name(int lunar_year, int lunar_month, const string &name);
+        static Phase from_name(int lunar_year, int lunar_month, const std::string &name);
 
         Phase next(int n) const;
 
@@ -5112,9 +5112,9 @@ namespace tyme {
 
         int get_day_index() const;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
-        string get_name() const override;
+        std::string get_name() const override;
     protected:
         /**
          * @brief 月相
@@ -5136,32 +5136,32 @@ namespace tyme {
     public:
         ~Event() override = default;
 
-        explicit Event(string name, const string& data): name(std::move(name)), data(data) {
+        explicit Event(std::string name, const std::string& data): name(std::move(name)), data(data) {
             validate(data);
         }
 
-        static void validate(const string &data);
+        static void validate(const std::string &data);
 
         static EventBuilder builder();
 
-        static optional<Event> from_name(const string &name);
+        static std::optional<Event> from_name(const std::string &name);
 
         /**
          * @brief 指定公历日的事件列表
          * @param d 公历日
          * @return 事件列表
          */
-        static vector<Event> from_solar_day(const SolarDay &d);
+        static std::vector<Event> from_solar_day(const SolarDay &d);
 
         /**
          * @brief 所有事件
          * @return 事件列表
          */
-        static vector<Event> all();
+        static std::vector<Event> all();
 
         int get_value(int index) const;
 
-        array<int, 2> get_month(int year) const;
+        std::array<int, 2> get_month(int year) const;
 
         /**
          * @brief 事件类型
@@ -5173,13 +5173,13 @@ namespace tyme {
          * @brief 名称
          * @return 名称
          */
-        string get_name() const override;
+        std::string get_name() const override;
 
         /**
          * @brief 数据
          * @return 数据
          */
-        string get_data() const;
+        std::string get_data() const;
 
         /**
          * @brief 起始年
@@ -5190,36 +5190,36 @@ namespace tyme {
         /**
          * @brief 公历日
          * @param year 年
-         * @return 公历日，如果当年没有该事件，返回nullopt
+         * @return 公历日，如果当年没有该事件，返回std::nullopt
          */
-        optional<SolarDay> get_solar_day(int year) const;
+        std::optional<SolarDay> get_solar_day(int year) const;
 
     protected:
         friend class EventBuilder;
 
         int get_char_index(int index) const;
 
-        optional<SolarDay> get_solar_day_by_solar_day(int year) const;
+        std::optional<SolarDay> get_solar_day_by_solar_day(int year) const;
 
-        optional<SolarDay> get_solar_day_by_lunar_day(int year) const;
+        std::optional<SolarDay> get_solar_day_by_lunar_day(int year) const;
 
-        optional<SolarDay> get_solar_day_by_week(int year) const;
+        std::optional<SolarDay> get_solar_day_by_week(int year) const;
 
-        optional<SolarDay> get_solar_day_by_term(int year) const;
+        std::optional<SolarDay> get_solar_day_by_term(int year) const;
 
-        optional<SolarDay> get_solar_day_by_term_heaven_stem(int year) const;
+        std::optional<SolarDay> get_solar_day_by_term_heaven_stem(int year) const;
 
-        optional<SolarDay> get_solar_day_by_term_earth_branch(int year) const;
+        std::optional<SolarDay> get_solar_day_by_term_earth_branch(int year) const;
 
         /**
          * @brief 名称
          */
-        string name;
+        std::string name;
 
         /**
          * @brief 数据
          */
-        string data;
+        std::string data;
     };
 
     /**
@@ -5229,7 +5229,7 @@ namespace tyme {
     public:
         EventBuilder() = default;
 
-        EventBuilder name(const string &name);
+        EventBuilder name(const std::string &name);
 
         /**
          * @brief 公历日
@@ -5321,12 +5321,12 @@ namespace tyme {
         /**
          * @brief 事件名称
          */
-        string _name;
+        std::string _name;
 
         /**
          * @brief 事件数据
          */
-        array<char, 9> data = {'@', '_', '_', '_', '_', '_', '0', '0', '0'};
+        std::array<char, 9> data = {'@', '_', '_', '_', '_', '_', '0', '0', '0'};
     };
 
     /**
@@ -5337,40 +5337,40 @@ namespace tyme {
         /**
          * @brief 有效字符
          */
-        static const string CHARS;
+        static const std::string CHARS;
 
         /**
          * @brief 数据匹配的正则表达式
          */
-        static const string REGEX;
+        static const std::string REGEX;
 
         /**
          * @brief 全量事件数据
          */
-        static string DATA;
+        static std::string DATA;
 
         /**
          * @brief 删除事件
          * @param name 名称
          */
-        static void remove(const string &name);
+        static void remove(const std::string &name);
 
         /**
          * @brief 新增或更新事件
          * @param name 名称
          * @param event 事件
          */
-        static void update(const string &name, const Event &event);
+        static void update(const std::string &name, const Event &event);
 
         /**
          * @brief 新增或更新事件
          * @param name 名称
          * @param data 事件数据
          */
-        static void update_data(const string &name, const string &data);
+        static void update_data(const std::string &name, const std::string &data);
 
     protected:
-        static void save_or_update(const string &name, const string &data);
+        static void save_or_update(const std::string &name, const std::string &data);
     };
 
     /**
@@ -5395,7 +5395,7 @@ namespace tyme {
          */
         DayUnit get_day() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
     protected:
         /**
          * @brief 索引
@@ -5420,23 +5420,23 @@ namespace tyme {
     public:
         ~SolarFestival() override = default;
 
-        static const vector<string> NAMES;
-        static string DATA;
+        static const std::vector<std::string> NAMES;
+        static std::string DATA;
 
         explicit SolarFestival(const int index, const Event& event, const SolarDay& day) : AbstractFestival(index, event, day) {
         }
 
-        static optional<SolarFestival> from_index(int year, int index);
+        static std::optional<SolarFestival> from_index(int year, int index);
 
-        static optional<SolarFestival> from_ymd(int year, int month, int day);
+        static std::optional<SolarFestival> from_ymd(int year, int month, int day);
 
         SolarDay get_day() const;
 
         int get_start_year() const;
 
-        optional<SolarFestival> next(int n) const;
+        std::optional<SolarFestival> next(int n) const;
 
-        string to_string() const override;
+        std::string to_string() const override;
     };
 
     /**
@@ -5446,23 +5446,23 @@ namespace tyme {
     public:
         ~LunarFestival() override = default;
 
-        static const vector<string> NAMES;
-        static string DATA;
+        static const std::vector<std::string> NAMES;
+        static std::string DATA;
 
         explicit LunarFestival(const int index, const Event& event, const LunarDay& day) : AbstractFestival(index, event, day) {
         }
 
-        static optional<LunarFestival> from_index(int year, int index);
+        static std::optional<LunarFestival> from_index(int year, int index);
 
-        static optional<LunarFestival> from_ymd(int year, int month, int day);
+        static std::optional<LunarFestival> from_ymd(int year, int month, int day);
 
         LunarDay get_day() const;
 
-        optional<SolarTerm> get_solar_term() const;
+        std::optional<SolarTerm> get_solar_term() const;
 
-        optional<LunarFestival> next(int n) const;
+        std::optional<LunarFestival> next(int n) const;
 
-        string to_string() const override;
+        std::string to_string() const override;
     };
 
     /**
@@ -5497,7 +5497,7 @@ namespace tyme {
          */
         bool is_leap() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
         HijriYear next(int n) const;
 
@@ -5505,7 +5505,7 @@ namespace tyme {
          * @brief 月份列表，1年有12个月。
          * @return 月份列表
          */
-        vector<HijriMonth> get_months() const;
+        std::vector<HijriMonth> get_months() const;
 
         /**
          * @brief 首月
@@ -5521,7 +5521,7 @@ namespace tyme {
     public:
         ~HijriMonth() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit HijriMonth(const int year, const int month) : MonthUnit(year, month) {
             validate(year, month);
@@ -5549,9 +5549,9 @@ namespace tyme {
          */
         int get_index_in_year() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         HijriMonth next(int n) const;
 
@@ -5559,7 +5559,7 @@ namespace tyme {
          * @brief 本月的回历日列表
          * @return 回历日列表
          */
-        vector<HijriDay> get_days() const;
+        std::vector<HijriDay> get_days() const;
 
         /**
          * @brief 本月第1天
@@ -5575,7 +5575,7 @@ namespace tyme {
     public:
         ~HijriDay() override = default;
 
-        static const vector<string> NAMES;
+        static const std::vector<std::string> NAMES;
 
         explicit HijriDay(const int year, const int month, const int day) : DayUnit(year, month, day) {
             validate(year, month, day);
@@ -5591,9 +5591,9 @@ namespace tyme {
          */
         HijriMonth get_hijri_month() const;
 
-        string get_name() const override;
+        std::string get_name() const override;
 
-        string to_string() const override;
+        std::string to_string() const override;
 
         HijriDay next(int n) const;
 
@@ -5639,4 +5639,3 @@ namespace tyme {
         SolarDay get_solar_day() const;
     };
 }
-#endif

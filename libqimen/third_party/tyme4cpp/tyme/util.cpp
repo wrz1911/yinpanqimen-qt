@@ -1,17 +1,18 @@
 #include "util.h"
 #include <regex>
+#include <string_view>
 #include <cmath>
+#include <numbers>
 
-using namespace std;
 
 namespace tyme::util {
-    const double ShouXingUtil::PI_2 = 2 * M_PI;
+    const double ShouXingUtil::PI_2 = 2 * std::numbers::pi;
 
     const double ShouXingUtil::ONE_THIRD = 1.0 / 3;
 
     const int ShouXingUtil::SECOND_PER_DAY = 86400;
 
-    const double ShouXingUtil::SECOND_PER_RAD = 180 * 3600 / M_PI;
+    const double ShouXingUtil::SECOND_PER_RAD = 180 * 3600 / std::numbers::pi;
 
     const double ShouXingUtil::NUT_B[] = {
         2.1824, -33.75705, 36e-6, -1720, 920,
@@ -252,7 +253,7 @@ namespace tyme::util {
         9, 1.22, 6283.08, 1, 0.66, 12566.15
     };
 
-    const vector<vector<double>> ShouXingUtil::XL1 = {
+    const std::vector<std::vector<double>> ShouXingUtil::XL1 = {
         {
             22639.586, 0.78475822, 8328.691424623, 1.5229241, 25.0719, -0.123598, 4586.438, 0.1873974, 7214.06286536, -2.184756, -18.860, 0.08280, 2369.914, 2.5429520, 15542.75428998, -0.661832, 6.212, -0.04080, 769.026, 3.140313, 16657.38284925, 3.04585, 50.144, -0.2472, 666.418, 1.527671, 628.30195521, -0.02664, 0.062, -0.0054, 411.596, 4.826607, 16866.9323150, -1.28012, -1.07, -0.0059, 211.656, 4.115028, -1114.6285593, -3.70768, -43.93, 0.2064, 205.436, 0.230523, 6585.7609101, -2.15812, -18.92, 0.0882, 191.956, 4.898507, 23871.4457146, 0.86109, 31.28, -0.164, 164.729, 2.586078, 14914.4523348, -0.6352, 6.15, -0.035, 147.321, 5.45530, -7700.3894694, -1.5496, -25.01, 0.118, 124.988, 0.48608, 7771.3771450, -0.3309, 3.11, -0.020, 109.380, 3.88323, 8956.9933798, 1.4963, 25.13, -0.129, 55.177, 5.57033, -1324.1780250, 0.6183, 7.3, -0.035, 45.100, 0.89898, 25195.623740, 0.2428, 24.0, -0.129, 39.533, 3.81213, -8538.240890, 2.8030, 26.1, -0.118, 38.430, 4.30115, 22756.817155, -2.8466,
             -12.6, 0.042, 36.124, 5.49587, 24986.074274, 4.5688, 75.2, -0.371, 30.773, 1.94559, 14428.125731, -4.3695, -37.7, 0.166, 28.397, 3.28586, 7842.364821, -2.2114, -18.8, 0.077, 24.358, 5.64142, 16171.056245, -0.6885, 6.3, -0.046, 18.585, 4.41371, -557.314280, -1.8538, -22.0, 0.10, 17.954, 3.58454, 8399.679100, -0.3576, 3.2, -0.03, 14.530, 4.9416, 23243.143759, 0.888, 31.2, -0.16, 14.380, 0.9709, 32200.137139, 2.384, 56.4, -0.29, 14.251, 5.7641, -2.301200, 1.523, 25.1, -0.12, 13.899, 0.3735, 31085.508580, -1.324, 12.4, -0.08, 13.194, 1.7595, -9443.319984, -5.231, -69.0, 0.33, 9.679, 3.0997, -16029.080894, -3.072, -50.1, 0.24, 9.366, 0.3016, 24080.995180, -3.465, -19.9, 0.08, 8.606, 4.1582, -1742.930514, -3.681, -44.0, 0.21, 8.453, 2.8416, 16100.068570, 1.192, 28.2, -0.14, 8.050, 2.6292, 14286.150380, -0.609, 6.1, -0.03, 7.630, 6.2388, 17285.684804, 3.019, 50.2, -0.25, 7.447, 1.4845, 1256.603910, -0.053, 0.1, -0.01, 7.371, 0.2736, 5957.458955, -2.131, -19.0, 0.09, 7.063,
@@ -329,44 +330,44 @@ namespace tyme::util {
 
     const double ShouXingUtil::SHUO_KB[] = {1457698.231017, 29.53067166, 1546082.512234, 29.53085106, 1640640.735300, 29.53060000, 1642472.151543, 29.53085439, 1683430.509300, 29.53086148, 1752148.041079, 29.53085097, 1807665.420323, 29.53059851, 1883618.114100, 29.53060000, 1907360.704700, 29.53060000, 1936596.224900, 29.53060000, 1939135.675300, 29.53060000, 1947168.00};
 
-    const string ShouXingUtil::QB = decode("FrcFs22AFsckF2tsDtFqEtF1posFdFgiFseFtmelpsEfhkF2anmelpFlF1ikrotcnEqEq2FfqmcDsrFor22FgFrcgDscFs22FgEeFtE2sfFs22sCoEsaF2tsD1FpeE2eFsssEciFsFnmelpFcFhkF2tcnEqEpFgkrotcnEqrEtFermcDsrE222FgBmcmr22DaEfnaF222sD1FpeForeF2tssEfiFpEoeFssD1iFstEqFppDgFstcnEqEpFg11FscnEqrAoAF2ClAEsDmDtCtBaDlAFbAEpAAAAAD2FgBiBqoBbnBaBoAAAAAAAEgDqAdBqAFrBaBoACdAAf1AACgAAAeBbCamDgEifAE2AABa1C1BgFdiAAACoCeE1ADiEifDaAEqAAFe1AcFbcAAAAAF1iFaAAACpACmFmAAAAAAAACrDaAAADG0");
+    const std::string ShouXingUtil::QB = decode("FrcFs22AFsckF2tsDtFqEtF1posFdFgiFseFtmelpsEfhkF2anmelpFlF1ikrotcnEqEq2FfqmcDsrFor22FgFrcgDscFs22FgEeFtE2sfFs22sCoEsaF2tsD1FpeE2eFsssEciFsFnmelpFcFhkF2tcnEqEpFgkrotcnEqrEtFermcDsrE222FgBmcmr22DaEfnaF222sD1FpeForeF2tssEfiFpEoeFssD1iFstEqFppDgFstcnEqEpFg11FscnEqrAoAF2ClAEsDmDtCtBaDlAFbAEpAAAAAD2FgBiBqoBbnBaBoAAAAAAAEgDqAdBqAFrBaBoACdAAf1AACgAAAeBbCamDgEifAE2AABa1C1BgFdiAAACoCeE1ADiEifDaAEqAAFe1AcFbcAAAAAF1iFaAAACpACmFmAAAAAAAACrDaAAADG0");
 
-    const string ShouXingUtil::SB = decode(
+    const std::string ShouXingUtil::SB = decode(
         "EqoFscDcrFpmEsF2DfFideFelFpFfFfFiaipqti1ksttikptikqckstekqttgkqttgkqteksttikptikq2fjstgjqttjkqttgkqtekstfkptikq2tijstgjiFkirFsAeACoFsiDaDiADc1AFbBfgdfikijFifegF1FhaikgFag1E2btaieeibggiffdeigFfqDfaiBkF1kEaikhkigeidhhdiegcFfakF1ggkidbiaedksaFffckekidhhdhdikcikiakicjF1deedFhFccgicdekgiFbiaikcfi1kbFibefgEgFdcFkFeFkdcfkF1kfkcickEiFkDacFiEfbiaejcFfffkhkdgkaiei1ehigikhdFikfckF1dhhdikcfgjikhfjicjicgiehdikcikggcifgiejF1jkieFhegikggcikFegiegkfjebhigikggcikdgkaFkijcfkcikfkcifikiggkaeeigefkcdfcfkhkdgkegieidhijcFfakhfgeidieidiegikhfkfckfcjbdehdikggikgkfkicjicjF1dbidikFiggcifgiejkiegkigcdiegfggcikdbgfgefjF1kfegikggcikdgFkeeijcfkcikfkekcikdgkabhkFikaffcfkhkdgkegbiaekfkiakicjhfgqdq2fkiakgkfkhfkfcjiekgFebicggbedF1jikejbbbiakgbgkacgiejkijjgigfiakggfggcibFifjefjF1kfekdgjcibFeFkijcfkfhkfkeaieigekgbhkfikidfcjeaibgekgdkiffiffkiakF1jhbakgdki1dj1ikfkicjicjieeFkgdkicggkighdF1jfgkgfgbdkicggfggkidFkiekgijkeigfiskiggfaidheigF1jekijcikickiggkidhhdbgcfkFikikhkigeidieFikggikhkffaffijhidhhakgdkhkijF1kiakF1kfheakgdkifiggkigicjiejkieedikgdfcggkigieeiejfgkgkigbgikicggkiaideeijkefjeijikhkiggkiaidheigcikaikffikijgkiahi1hhdikgjfifaakekighie1hiaikggikhkffakicjhiahaikggikhkijF1kfejfeFhidikggiffiggkigicjiekgieeigikggiffiggkidheigkgfjkeigiegikifiggkidhedeijcfkFikikhkiggkidhh1ehigcikaffkhkiggkidhh1hhigikekfiFkFikcidhh1hitcikggikhkfkicjicghiediaikggikhkijbjfejfeFhaikggifikiggkigiejkikgkgieeigikggiffiggkigieeigekijcijikggifikiggkideedeijkefkfckikhkiggkidhh1ehijcikaffkhkiggkidhh1hhigikhkikFikfckcidhh1hiaikgjikhfjicjicgiehdikcikggifikigiejfejkieFhegikggifikiggfghigkfjeijkhigikggifikiggkigieeijcijcikfksikifikiggkidehdeijcfdckikhkiggkhghh1ehijikifffffkhsFngErD1pAfBoDd1BlEtFqA2AqoEpDqElAEsEeB2BmADlDkqBtC1FnEpDqnEmFsFsAFnllBbFmDsDiCtDmAB2BmtCgpEplCpAEiBiEoFqFtEqsDcCnFtADnFlEgdkEgmEtEsCtDmADqFtAFrAtEcCqAE1BoFqC1F1DrFtBmFtAC2ACnFaoCgADcADcCcFfoFtDlAFgmFqBq2bpEoAEmkqnEeCtAE1bAEqgDfFfCrgEcBrACfAAABqAAB1AAClEnFeCtCgAADqDoBmtAAACbFiAAADsEtBqAB2FsDqpFqEmFsCeDtFlCeDtoEpClEqAAFrAFoCgFmFsFqEnAEcCqFeCtFtEnAEeFtAAEkFnErAABbFkADnAAeCtFeAfBoAEpFtAABtFqAApDcCGJ");
 
-    string ShouXingUtil::decode(const string &s) {
-        string o = "0000000000";
-        string o2 = o + o;
-        string rs = regex_replace(s, regex("J"), "00");
-        rs = regex_replace(rs, regex("I"), "000");
-        rs = regex_replace(rs, regex("H"), "0000");
-        rs = regex_replace(rs, regex("G"), "00000");
-        rs = regex_replace(rs, regex("t"), "02");
-        rs = regex_replace(rs, regex("s"), "002");
-        rs = regex_replace(rs, regex("r"), "0002");
-        rs = regex_replace(rs, regex("q"), "00002");
-        rs = regex_replace(rs, regex("p"), "000002");
-        rs = regex_replace(rs, regex("o"), "0000002");
-        rs = regex_replace(rs, regex("n"), "00000002");
-        rs = regex_replace(rs, regex("m"), "000000002");
-        rs = regex_replace(rs, regex("l"), "0000000002");
-        rs = regex_replace(rs, regex("k"), "01");
-        rs = regex_replace(rs, regex("j"), "0101");
-        rs = regex_replace(rs, regex("i"), "001");
-        rs = regex_replace(rs, regex("h"), "001001");
-        rs = regex_replace(rs, regex("g"), "0001");
-        rs = regex_replace(rs, regex("f"), "00001");
-        rs = regex_replace(rs, regex("e"), "000001");
-        rs = regex_replace(rs, regex("d"), "0000001");
-        rs = regex_replace(rs, regex("c"), "00000001");
-        rs = regex_replace(rs, regex("b"), "000000001");
-        rs = regex_replace(rs, regex("a"), "0000000001");
-        rs = regex_replace(rs, regex("A"), o2 + o2 + o2);
-        rs = regex_replace(rs, regex("B"), o2 + o2 + o);
-        rs = regex_replace(rs, regex("C"), o2 + o2);
-        rs = regex_replace(rs, regex("D"), o2 + o);
-        rs = regex_replace(rs, regex("E"), o2);
-        rs = regex_replace(rs, regex("F"), o);
+    std::string ShouXingUtil::decode(const std::string &s) {
+        std::string o = "0000000000";
+        std::string o2 = o + o;
+        std::string rs = std::regex_replace(s, std::regex("J"), "00");
+        rs = std::regex_replace(rs, std::regex("I"), "000");
+        rs = std::regex_replace(rs, std::regex("H"), "0000");
+        rs = std::regex_replace(rs, std::regex("G"), "00000");
+        rs = std::regex_replace(rs, std::regex("t"), "02");
+        rs = std::regex_replace(rs, std::regex("s"), "002");
+        rs = std::regex_replace(rs, std::regex("r"), "0002");
+        rs = std::regex_replace(rs, std::regex("q"), "00002");
+        rs = std::regex_replace(rs, std::regex("p"), "000002");
+        rs = std::regex_replace(rs, std::regex("o"), "0000002");
+        rs = std::regex_replace(rs, std::regex("n"), "00000002");
+        rs = std::regex_replace(rs, std::regex("m"), "000000002");
+        rs = std::regex_replace(rs, std::regex("l"), "0000000002");
+        rs = std::regex_replace(rs, std::regex("k"), "01");
+        rs = std::regex_replace(rs, std::regex("j"), "0101");
+        rs = std::regex_replace(rs, std::regex("i"), "001");
+        rs = std::regex_replace(rs, std::regex("h"), "001001");
+        rs = std::regex_replace(rs, std::regex("g"), "0001");
+        rs = std::regex_replace(rs, std::regex("f"), "00001");
+        rs = std::regex_replace(rs, std::regex("e"), "000001");
+        rs = std::regex_replace(rs, std::regex("d"), "0000001");
+        rs = std::regex_replace(rs, std::regex("c"), "00000001");
+        rs = std::regex_replace(rs, std::regex("b"), "000000001");
+        rs = std::regex_replace(rs, std::regex("a"), "0000000001");
+        rs = std::regex_replace(rs, std::regex("A"), o2 + o2 + o2);
+        rs = std::regex_replace(rs, std::regex("B"), o2 + o2 + o);
+        rs = std::regex_replace(rs, std::regex("C"), o2 + o2);
+        rs = std::regex_replace(rs, std::regex("D"), o2 + o);
+        rs = std::regex_replace(rs, std::regex("E"), o2);
+        rs = std::regex_replace(rs, std::regex("F"), o);
         return rs;
     }
 
@@ -377,7 +378,7 @@ namespace tyme::util {
         double dl = 0;
         const double t2 = t * t;
         for (int i = 0; i < j; i += 5) {
-            dl += (NUT_B[i + 3] + a) * sin(NUT_B[i] + NUT_B[i + 1] * t + NUT_B[i + 2] * t2);
+            dl += (NUT_B[i + 3] + a) * std::sin(NUT_B[i] + NUT_B[i + 1] * t + NUT_B[i + 2] * t2);
             a = 0;
         }
         return dl / 100 / SECOND_PER_RAD;
@@ -400,7 +401,7 @@ namespace tyme::util {
             if (n < 0) {
                 m = n2;
             } else {
-                m = static_cast<int>(floor(3 * n * n0 / m0 + 0.5)) + n1;
+                m = static_cast<int>(std::floor(3 * n * n0 / m0 + 0.5)) + n1;
                 if (i != 0) {
                     m += 3;
                 }
@@ -410,7 +411,7 @@ namespace tyme::util {
             }
             double c = 0;
             for (int j = n1; j < m; j += 3) {
-                c += XL0[j] * cos(XL0[j + 1] + t * XL0[j + 2]);
+                c += XL0[j] * std::cos(XL0[j + 1] + t * XL0[j + 2]);
             }
             v += c * tn;
         }
@@ -446,9 +447,9 @@ namespace tyme::util {
         }
         constexpr int x = 4;
         for (int i = 0; i < x; i++, tn *= t) {
-            const vector<double>& f = XL1[i];
+            const std::vector<double>& f = XL1[i];
             const int l = obl[i];
-            int m = static_cast<int>(floor(n * l * 1.0 / obl0 + 0.5));
+            int m = static_cast<int>(std::floor(n * l * 1.0 / obl0 + 0.5));
             if (i > 0) {
                 m += 6;
             }
@@ -456,7 +457,7 @@ namespace tyme::util {
                 m = l;
             }
             for (j = 0, c = 0; j < m; j += 6) {
-                c += f[j] * cos(f[j + 1] + t * f[j + 2] + t2 * f[j + 3] + t3 * f[j + 4] + t4 * f[j + 5]);
+                c += f[j] * std::cos(f[j + 1] + t * f[j + 2] + t2 * f[j + 3] + t3 * f[j + 4] + t4 * f[j + 5]);
             }
             v += c * tn;
         }
@@ -465,16 +466,16 @@ namespace tyme::util {
 
     double ShouXingUtil::gxc_sun_lon(const double t) {
         const double t2 = t * t;
-        return -20.49552 * (1 + (0.016708634 - 0.000042037 * t - 0.0000001267 * t2) * cos(-0.043126 + 628.301955 * t - 0.000002732 * t2)) / SECOND_PER_RAD;
+        return -20.49552 * (1 + (0.016708634 - 0.000042037 * t - 0.0000001267 * t2) * std::cos(-0.043126 + 628.301955 * t - 0.000002732 * t2)) / SECOND_PER_RAD;
     }
 
     double ShouXingUtil::ev(const double t) {
         const double f = 628.307585 * t;
-        return 628.332 + 21 * sin(1.527 + f) + 0.44 * sin(1.48 + f * 2) + 0.129 * sin(5.82 + f) * t + 0.00055 * sin(4.21 + f) * t * t;
+        return 628.332 + 21 * std::sin(1.527 + f) + 0.44 * std::sin(1.48 + f * 2) + 0.129 * std::sin(5.82 + f) * t + 0.00055 * std::sin(4.21 + f) * t * t;
     }
 
     double ShouXingUtil::sa_lon(const double t, const int n) {
-        return e_lon(t, n) + nutation_lon2(t) + gxc_sun_lon(t) + M_PI;
+        return e_lon(t, n) + nutation_lon2(t) + gxc_sun_lon(t) + std::numbers::pi;
     }
 
     double ShouXingUtil::dt_ext(const double y, const double jsd) {
@@ -511,13 +512,13 @@ namespace tyme::util {
     }
 
     double ShouXingUtil::mv(const double t) {
-        const double v = 8399.71 - 914 * sin(0.7848 + 8328.691425 * t + 0.0001523 * t * t);
-        return v - (179 * sin(2.543 + 15542.7543 * t) + 160 * sin(0.1874 + 7214.0629 * t) + 62 * sin(3.14 + 16657.3828 * t) + 34 * sin(4.827 + 16866.9323 * t) + 22 * sin(4.9 + 23871.4457 * t) + 12 * sin(2.59 + 14914.4523 * t) + 7 * sin(0.23 + 6585.7609 * t) + 5 * sin(0.9 + 25195.624 * t) + 5 * sin(2.32 - 7700.3895 * t) + 5 * sin(3.88 + 8956.9934 * t) + 5 * sin(0.49 + 7771.3771 * t));
+        const double v = 8399.71 - 914 * std::sin(0.7848 + 8328.691425 * t + 0.0001523 * t * t);
+        return v - (179 * std::sin(2.543 + 15542.7543 * t) + 160 * std::sin(0.1874 + 7214.0629 * t) + 62 * std::sin(3.14 + 16657.3828 * t) + 34 * std::sin(4.827 + 16866.9323 * t) + 22 * std::sin(4.9 + 23871.4457 * t) + 12 * std::sin(2.59 + 14914.4523 * t) + 7 * std::sin(0.23 + 6585.7609 * t) + 5 * std::sin(0.9 + 25195.624 * t) + 5 * std::sin(2.32 - 7700.3895 * t) + 5 * std::sin(3.88 + 8956.9934 * t) + 5 * std::sin(0.49 + 7771.3771 * t));
     }
 
     double ShouXingUtil::sa_lon_t(const double w) {
         double v = 628.3319653318;
-        double t = (w - 1.75347 - M_PI) / v;
+        double t = (w - 1.75347 - std::numbers::pi) / v;
         v = ev(t);
         t += (w - sa_lon(t, 10)) / v;
         v = ev(t);
@@ -525,7 +526,7 @@ namespace tyme::util {
     }
 
     double ShouXingUtil::msa_lon(const double t, const int mn, const int sn) {
-        return m_lon(t, mn) + -3.4E-6 - (e_lon(t, sn) + gxc_sun_lon(t) + M_PI);
+        return m_lon(t, mn) + -3.4E-6 - (e_lon(t, sn) + gxc_sun_lon(t) + std::numbers::pi);
     }
 
     double ShouXingUtil::msa_lon_t(const double w) {
@@ -539,19 +540,19 @@ namespace tyme::util {
 
     double ShouXingUtil::sa_lon_t2(const double w) {
         const double v = 628.3319653318;
-        double t = (w - 1.75347 - M_PI) / v;
-        t -= (0.000005297 * t * t + 0.0334166 * cos(4.669257 + 628.307585 * t) + 0.0002061 * cos(2.67823 + 628.307585 * t) * t) / v;
-        return t + (w - e_lon(t, 8) - M_PI + (20.5 + 17.2 * sin(2.1824 - 33.75705 * t)) / SECOND_PER_RAD) / v;
+        double t = (w - 1.75347 - std::numbers::pi) / v;
+        t -= (0.000005297 * t * t + 0.0334166 * std::cos(4.669257 + 628.307585 * t) + 0.0002061 * std::cos(2.67823 + 628.307585 * t) * t) / v;
+        return t + (w - e_lon(t, 8) - std::numbers::pi + (20.5 + 17.2 * std::sin(2.1824 - 33.75705 * t)) / SECOND_PER_RAD) / v;
     }
 
     double ShouXingUtil::msa_lon_t2(const double w) {
         const double v = 7771.37714500204;
         double t = (w + 1.08472) / v;
         double t2 = t * t;
-        t -= (-0.00003309 * t2 + 0.10976 * cos(0.784758 + 8328.6914246 * t + 0.000152292 * t2) + 0.02224 * cos(0.18740 + 7214.0628654 * t - 0.00021848 * t2) - 0.03342 * cos(4.669257 + 628.307585 * t)) / v;
+        t -= (-0.00003309 * t2 + 0.10976 * std::cos(0.784758 + 8328.6914246 * t + 0.000152292 * t2) + 0.02224 * std::cos(0.18740 + 7214.0628654 * t - 0.00021848 * t2) - 0.03342 * std::cos(4.669257 + 628.307585 * t)) / v;
         t2 = t * t;
-        const double l = m_lon(t, 20) - (4.8950632 + 628.3319653318 * t + 0.000005297 * t2 + 0.0334166 * cos(4.669257 + 628.307585 * t) + 0.0002061 * cos(2.67823 + 628.307585 * t) * t + 0.000349 * cos(4.6261 + 1256.61517 * t) - 20.5 / SECOND_PER_RAD);
-        return t + (w - l) / (7771.38 - 914 * sin(0.7848 + 8328.691425 * t + 0.0001523 * t2) - 179 * sin(2.543 + 15542.7543 * t) - 160 * sin(0.1874 + 7214.0629 * t));
+        const double l = m_lon(t, 20) - (4.8950632 + 628.3319653318 * t + 0.000005297 * t2 + 0.0334166 * std::cos(4.669257 + 628.307585 * t) + 0.0002061 * std::cos(2.67823 + 628.307585 * t) * t + 0.000349 * std::cos(4.6261 + 1256.61517 * t) - 20.5 / SECOND_PER_RAD);
+        return t + (w - l) / (7771.38 - 914 * std::sin(0.7848 + 8328.691425 * t + 0.0001523 * t2) - 179 * std::sin(2.543 + 15542.7543 * t) - 160 * std::sin(0.1874 + 7214.0629 * t));
     }
 
     double ShouXingUtil::qi_high(const double w) {
@@ -576,8 +577,8 @@ namespace tyme::util {
     double ShouXingUtil::qi_low(const double w) {
         constexpr double v = 628.3319653318;
         double t = (w - 4.895062166) / v;
-        t -= (53 * t * t + 334116 * cos(4.67 + 628.307585 * t) + 2061 * cos(2.678 + 628.3076 * t) * t) / v / 10000000;
-        const double n = 48950621.66 + 6283319653.318 * t + 53 * t * t + 334166 * cos(4.669257 + 628.307585 * t) + 3489 * cos(4.6261 + 1256.61517 * t) + 2060.6 * cos(2.67823 + 628.307585 * t) * t - 994 - 834 * sin(2.1824 - 33.75705 * t);
+        t -= (53 * t * t + 334116 * std::cos(4.67 + 628.307585 * t) + 2061 * std::cos(2.678 + 628.3076 * t) * t) / v / 10000000;
+        const double n = 48950621.66 + 6283319653.318 * t + 53 * t * t + 334166 * std::cos(4.669257 + 628.307585 * t) + 3489 * std::cos(4.6261 + 1256.61517 * t) + 2060.6 * std::cos(2.67823 + 628.307585 * t) * t - 994 - 834 * std::sin(2.1824 - 33.75705 * t);
         t -= (n / 10000000 - w) / 628.332 + (32 * (t + 1.8) * (t + 1.8) - 20) / SECOND_PER_DAY / 36525;
         return t * 36525 + ONE_THIRD;
     }
@@ -585,17 +586,17 @@ namespace tyme::util {
     double ShouXingUtil::shuo_low(const double w) {
         constexpr double v = 7771.37714500204;
         double t = (w + 1.08472) / v;
-        t -= (-0.0000331 * t * t + 0.10976 * cos(0.785 + 8328.6914 * t) + 0.02224 * cos(0.187 + 7214.0629 * t) - 0.03342 * cos(4.669 + 628.3076 * t)) / v + (32 * (t + 1.8) * (t + 1.8) - 20) / SECOND_PER_DAY / 36525;
+        t -= (-0.0000331 * t * t + 0.10976 * std::cos(0.785 + 8328.6914 * t) + 0.02224 * std::cos(0.187 + 7214.0629 * t) - 0.03342 * std::cos(4.669 + 628.3076 * t)) / v + (32 * (t + 1.8) * (t + 1.8) - 20) / SECOND_PER_DAY / 36525;
         return t * 36525 + ONE_THIRD;
     }
 
     double ShouXingUtil::qi_shuo(const bool is_qi, const bool is_high, const double jd, const int pc) {
-        const double w = is_qi ? floor((jd + pc - 2451259) / 365.2422 * 24) * M_PI / 12 : floor((jd + pc - 2451551) / 29.5306) * PI_2;
+        const double w = is_qi ? std::floor((jd + pc - 2451259) / 365.2422 * 24) * std::numbers::pi / 12 : std::floor((jd + pc - 2451551) / 29.5306) * PI_2;
         const double d = is_qi ? (is_high ? qi_high(w) : qi_low(w)) : is_high ? shuo_high(w) : shuo_low(w);
-        return floor(d + 0.5);
+        return std::floor(d + 0.5);
     }
 
-    double ShouXingUtil::calc(const bool is_qi, const double jd, const double kb[], const int pc, const string& fkb) {
+    double ShouXingUtil::calc(const bool is_qi, const double jd, const double kb[], const int pc, const std::string& fkb) {
         // length of QI_KB/SHUO_KB
         const int size = is_qi ? 71 : 23;
         double d = 0;
@@ -614,7 +615,7 @@ namespace tyme::util {
                     break;
                 }
             }
-            d = floor(kb[i] + kb[i + 1] * floor((j + pc - kb[i]) / kb[i + 1]) + 0.5);
+            d = std::floor(kb[i] + kb[i + 1] * std::floor((j + pc - kb[i]) / kb[i + 1]) + 0.5);
             // 平朔特殊处理，如果使用太初历计算-103年1月24日的朔日，结果得到的是23日，这里修正为24日(实历)。修正后仍不影响-103的无中置闰。如果使用秦汉历，得到的是24日。
             if (!is_qi && d == 1683460) {
                 d += 1;
@@ -624,8 +625,8 @@ namespace tyme::util {
             // 定气/定朔
             d = qi_shuo(is_qi, false, j, pc);
             const int from = static_cast<int>(is_qi ? (j - f2) / 365.2422 * 24 : (j - f2) / 29.5306);
-            const string_view view = fkb;
-            if (const string_view n = view.substr(from, 1); "1" == n) {
+            const std::string_view view = fkb;
+            if (const std::string_view n = view.substr(from, 1); "1" == n) {
                 d += 1;
             } else if ("2" == n) {
                 d -= 1;
@@ -648,8 +649,8 @@ namespace tyme::util {
     }
 
     double ShouXingUtil::qi_accurate2(const double jd) {
-        const double d = M_PI / 12;
-        const double w = floor((jd + 293) / 365.2422 * 24) * d;
+        const double d = std::numbers::pi / 12;
+        const double w = std::floor((jd + 293) / 365.2422 * 24) * d;
         const double a = qi_accurate(w);
         if (a - jd > 5) {
             return qi_accurate(w - d);

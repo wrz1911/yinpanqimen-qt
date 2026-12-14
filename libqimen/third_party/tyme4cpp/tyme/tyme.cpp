@@ -2,19 +2,20 @@
 #include <map>
 #include <optional>
 #include <cmath>
+#include <numbers>
 #include <array>
 #include <regex>
 #include <iostream>
 #include <sstream>
+#include <format>
 #include "tyme.h"
 
-using namespace std;
 
 namespace tyme {
 
-    void AbstractCulture::validate_range(const int value, const int min, const int max, const string& field) {
+    void AbstractCulture::validate_range(const int value, const int min, const int max, const std::string& field) {
         if (value < min || value > max) {
-            throw invalid_argument("illegal " + field + ": " + std::to_string(value));
+            throw std::invalid_argument("illegal " + field + ": " + std::to_string(value));
         }
     }
 
@@ -30,11 +31,11 @@ namespace tyme {
         return o && o->to_string() == to_string();
     }
 
-    string AbstractCulture::get_name() const {
+    std::string AbstractCulture::get_name() const {
         return "";
     }
 
-    string AbstractCulture::to_string() const {
+    std::string AbstractCulture::to_string() const {
         return get_name();
     }
 
@@ -47,7 +48,7 @@ namespace tyme {
         return year;
     }
 
-    int64_t YearUnit::get_compare_index() const {
+    std::int64_t YearUnit::get_compare_index() const {
         return year * 10000L;
     }
 
@@ -55,7 +56,7 @@ namespace tyme {
         return month;
     }
 
-    int64_t MonthUnit::get_compare_index() const {
+    std::int64_t MonthUnit::get_compare_index() const {
         return YearUnit::get_compare_index() + (month > 0 ? month * 2LL : -month * 2LL + 1) * 100;
     }
 
@@ -63,11 +64,11 @@ namespace tyme {
         return day;
     }
 
-    int64_t DayUnit::get_compare_index() const {
+    std::int64_t DayUnit::get_compare_index() const {
         return MonthUnit::get_compare_index() + day;
     }
 
-    const vector<string> WeekUnit::NAMES = {
+    const std::vector<std::string> WeekUnit::NAMES = {
         "第一周", "第二周", "第三周", "第四周", "第五周", "第六周"
     };
 
@@ -100,7 +101,7 @@ namespace tyme {
         return hour * 3600 + minute * 60 + second;
     }
 
-    int64_t SecondUnit::get_compare_index() const {
+    std::int64_t SecondUnit::get_compare_index() const {
         return DayUnit::get_compare_index() * 86400LL + get_seconds_in_day();
     }
 
@@ -118,17 +119,17 @@ namespace tyme {
         return static_cast<int>(names.size());
     }
 
-    string LoopTyme::get_name() const {
+    std::string LoopTyme::get_name() const {
         return names[index];
     }
 
-    int LoopTyme::index_of(const string &name) const {
+    int LoopTyme::index_of(const std::string &name) const {
         for (int i = 0, j = get_size(); i < j; i++) {
             if (name == names[i]) {
                 return i;
             }
         }
-        throw invalid_argument("illegal name: " + name);
+        throw std::invalid_argument("illegal name: " + name);
     }
 
     int LoopTyme::index_of(const int i) const {
@@ -151,10 +152,10 @@ namespace tyme {
     int LoopTyme::steps_close_to(const int target_index) const {
         const int d1 = steps_to(target_index);
         const int d2 = steps_back_to(target_index);
-        return d1 <= abs(d2) ? d1 : d2;
+        return d1 <= std::abs(d2) ? d1 : d2;
     }
 
-    const vector<string> Animal::NAMES = {
+    const std::vector<std::string> Animal::NAMES = {
         "蛟", "龙", "貉", "兔", "狐", "虎", "豹", "獬", "牛", "蝠", "鼠", "燕", "猪", "獝", "狼", "狗", "彘", "鸡", "乌", "猴", "猿", "犴", "羊", "獐", "马", "鹿", "蛇", "蚓"
     };
 
@@ -162,7 +163,7 @@ namespace tyme {
         return Animal(index);
     }
 
-    Animal Animal::from_name(const string &name) {
+    Animal Animal::from_name(const std::string &name) {
         return Animal(name);
     }
 
@@ -174,7 +175,7 @@ namespace tyme {
         return TwentyEightStar::from_index(index);
     }
 
-    const vector<string> Beast::NAMES = {
+    const std::vector<std::string> Beast::NAMES = {
         "青龙", "玄武", "白虎", "朱雀"
     };
 
@@ -182,7 +183,7 @@ namespace tyme {
         return Beast(index);
     }
 
-    Beast Beast::from_name(const string &name) {
+    Beast Beast::from_name(const std::string &name) {
         return Beast(name);
     }
 
@@ -194,7 +195,7 @@ namespace tyme {
         return Zone::from_index(index);
     }
 
-    const vector<string> Constellation::NAMES = {
+    const std::vector<std::string> Constellation::NAMES = {
         "白羊", "金牛", "双子", "巨蟹", "狮子", "处女", "天秤", "天蝎", "射手", "摩羯", "水瓶", "双鱼"
     };
 
@@ -202,7 +203,7 @@ namespace tyme {
         return Constellation(index);
     }
 
-    Constellation Constellation::from_name(const string &name) {
+    Constellation Constellation::from_name(const std::string &name) {
         return Constellation(name);
     }
 
@@ -213,7 +214,7 @@ namespace tyme {
     /**
      * @brief 依据后天八卦排序（0坎北, 1坤西南, 2震东, 3巽东南, 4中, 5乾西北, 6兑西, 7艮东北, 8离南）
      */
-    const vector<string> Direction::NAMES = {
+    const std::vector<std::string> Direction::NAMES = {
         "北", "西南", "东", "东南", "中", "西北", "西", "东北", "南"
     };
 
@@ -221,7 +222,7 @@ namespace tyme {
         return Direction(index);
     }
 
-    Direction Direction::from_name(const string &name) {
+    Direction Direction::from_name(const std::string &name) {
         return Direction(name);
     }
 
@@ -238,7 +239,7 @@ namespace tyme {
         return Element::from_index(indices[index]);
     }
 
-    const vector<string> Duty::NAMES = {
+    const std::vector<std::string> Duty::NAMES = {
         "建", "除", "满", "平", "定", "执", "破", "危", "成", "收", "开", "闭"
     };
 
@@ -246,7 +247,7 @@ namespace tyme {
         return Duty(index);
     }
 
-    Duty Duty::from_name(const string &name) {
+    Duty Duty::from_name(const std::string &name) {
         return Duty(name);
     }
 
@@ -254,7 +255,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> Element::NAMES = {
+    const std::vector<std::string> Element::NAMES = {
         "木", "火", "土", "金", "水"
     };
 
@@ -262,7 +263,7 @@ namespace tyme {
         return Element(index);
     }
 
-    Element Element::from_name(const string &name) {
+    Element Element::from_name(const std::string &name) {
         return Element(name);
     }
 
@@ -296,11 +297,11 @@ namespace tyme {
         return Direction::from_index(indices[index]);
     }
 
-    const vector<string> God::NAMES = {
+    const std::vector<std::string> God::NAMES = {
         "天恩", "鸣吠", "母仓", "不将", "四相", "鸣吠对", "五合", "三合", "除神", "月德", "月空", "月德合", "月恩", "时阴", "五富", "生气", "金匮", "相日", "阴德", "六合", "益后", "青龙", "续世", "明堂", "王日", "要安", "官日", "吉期", "福德", "六仪", "金堂", "宝光", "民日", "临日", "天马", "敬安", "普护", "驿马", "天后", "阳德", "天喜", "天医", "司命", "圣心", "玉宇", "守日", "时德", "解神", "时阳", "天仓", "天巫", "玉堂", "福生", "天德", "天德合", "天愿", "天赦", "天符", "阴神", "解除", "五虚", "五离", "重日", "复日", "血支", "天贼", "土符", "游祸", "白虎", "小耗", "致死", "河魁", "劫煞", "月煞", "月建", "往亡", "大时", "大败", "咸池", "厌对", "招摇", "九坎", "九焦", "天罡", "死神", "月害", "死气", "月破", "大耗", "天牢", "元武", "月厌", "月虚", "归忌", "小时", "天刑", "朱雀", "九空", "天吏", "地火", "四击", "大煞", "勾陈", "八专", "灾煞", "天火", "血忌", "土府", "月刑", "触水龙", "地囊", "八风", "四废", "四忌", "四穷", "五墓", "阴错", "四耗", "阳错", "孤辰", "小会", "大会", "八龙", "七鸟", "九虎", "六蛇", "天狗", "行狠", "了戾", "岁薄", "逐阵", "三丧", "三阴", "阴道冲阳", "阴位", "阴阳交破", "阴阳俱错", "阴阳击冲", "鬼哭", "单阴", "绝阴", "纯阳", "阳错阴冲", "七符", "成日", "孤阳", "绝阳", "纯阴", "大退", "四离", "阳破阴冲"
     };
 
-    const vector<string> God::DAY_GODS = {
+    const std::vector<std::string> God::DAY_GODS = {
         ";000002300F14156869717A3F;01001617495C40413C425D6A;0209000C041831031906054A5E6B4B5F;033500041A1B032C06054C4D4E60;04002D321C1D1E104F50615152;05111F53546C55433C3E;062E200721220D01566E44;070B2333242F45;08360A2526242F080157583D59;091234080162463C3D5A;0A270728292A5B6364653F79;0B0237130E2B4748727A3E66;0C09020C04300F0314150568696D;0D3504031617495C40413C6F425D6A;0E38183119064A5E6B4B5F;0F001A1B032C064C4D4E60;10002D321C1D1E104F50615152;110B00111F53546C55433C3E;12360A002E200721220D015644;13002333456D;142526242F080157583F3D59;15001234080162463C3D5A;16090004270728292A5B636465;17350204130E032B47483E66;1802300F14156869;19031617495C40413C425D6A;1A1831031906054A5E6B4B5F;1B0B1A1B032C06054C4D4E;1C360A2D321C1D1E104F50615152;1D111F53546C55433C3E;1E2E200721220D01563F44;1F23334573;20090C042526242F080157583D;2135041234080162463C3D5A;22270728292A5B636465;2302130E032B47483E66;2402300F0314150568696E;250B031617495C40413C425D6A;26360A18311906054A5E6B4B5F;271A1B2C06054C4D4E60;282D321C1D1E104F506151523F;29111F53546C55433C3E;2A090C042E200721220D015644;2B350423334567;2C2526242F0857583D59;2D001234080162463C3D5A;2E00270728292A5B63646574;2F0B0002130E032B47483E66;30360A0002300F141505686975;31001617495C40413C425D6A676D;3218311906054A5E6B4B3F675F76;331A1B2C06054C4D4E60;34090C042D321C1D1E104F50615152;353504111F53546C55433C6F3E;362E200721220D5644;3723334567;382526242F08015758703D6759;390B123408016246703C3D5A84;3A360A270728292A5B636465;3B02130E2B47483E66;",
         ";00090002272A536C4C4D4E41717A;0100300F3103233C6151523F66;020004180E032406150543405D;03000C041A1D340617054A5E6B4F50;04002D1B555F;050B112526321C2B3C42654B3E60;060A2E2014100547546246;0712070D161F566A;0822192F0148453D44;092C083301575868695B633C3D;0A0937131E495C6459;0B020721282903727A3F3E5A;0C020427032A05536C4C4D4E416D;0D0C04300F03233C6F61515266;0E38180E24061543405D;0F0B001A1D3406174A5E6B4F5078;100A002D1B555F;1100112526321C2B3C42654B3E60;12002E2014100147546246;130012070D161F566A6D;140922192F080148453D44;152C083301575868695B633C3F3D44;160413031E495C6459;17020C0407212829033E5A;1802272A536C4C4D4E41;190B300F3103233C61515266;1A0A180E032406150543405D;1B1A1D340617014A5E6B4F50;1C2D1B555F;1D112526321C2B3C42654B3E60;1E092E2014100147546246;1F12070D161F56736E6A3F;200422192F080148453D44;210C042C083301575868695B633C3D;22131E495C6459;230B0207212829033E5A;240A0227032A05536C4C4D4E41;25300F31233C61515266;26180E2406150543405D;271A1D340617054A5E6B4F50;28092D1B555F;29112526321C2B3C42654B3F3E60;2A042E2014100147546246;2B0C0412070D161F566A67;2C22192F0848453D44;2D0B002C083301575868695B633C3D85;2E0A0013031E495C6459;2F0002072128293E5A;300002272A05536C4C4D4E4175;3100300F31233C6151526E676D66;3209180E2406150543405D;331A1D340617054A5E6B4F503F76;34042D1B555F;350C04112526321C2B3C6F42654B3E60;362E20141047546246;370B12070D161F566A67;380A22192F08014845703D6744;392C083301575868695B63703C3D74;3A131E495C6459;3B02072128293E5A;",
         ";00000207282931032B717A6E5D59;01000314473C5A;020A000427182526300F1D16062A054F506A;03360B00041A1906055562464066;04002D2C154A5E6B6C733F788B;0512111B0E1E17483C3E;060C2E20321C016869655F;0753544960;08350907210D230810015B63564B3D77;091324081F014C4D4E453C423D;0A2203342F57586461515244;0B02032C4341727A3E;0C0A020407282931032B055D6D59;0D360B040314473C6F5A;0E3827182526300F1D16062A4F506A3F;0F001A19065562464066;10000C2D2C154A5E6B6C86;110012111B0E1E17483C3E;123509002E20321C0168696E655F;13005354495C6D60;1407210D230810015B63564B3D7F;1537130324081F014C4D4E453C423D;160A042203342F57586461515244;17360B0204033343413E;1802072829312B5D3F59;190314473C5A;1A0C27182526300F1D16062A054F506A;1B1A1906055562464066;1C35092D2C154A5E6B6C;1D12111B0E1E17483C3E;1E2E20321C016869655F;1F5354495C60;200A0407210D230810015B63564B3D80;21360B04130324081F014C4D4E453C423D;2222342F5758646151523F44;2302033343413E;24020C072829312B055D59;2514473C5A;26120927182526300F1D16062A054F506A;271A1906055562464066;282D2C154A5E6B6C76;2912111B0E1E17483C3E;2A0A042E20321C016869655F;2B360B045354495C6760;2C07210D2308105B63564B3F3D77;2D00130324081F014C4D4E453C423D;2E000C22342F57586461515244;2F00023343413E;3035090002072829312B05755D59;310014473C676D5A;3227182526300F1D16062A054F506A67;331A1906055562464066;340A042D2C154A5E6B6C;35360B0412111B0E1E17483C6F3E;362E20321C6869653F5F;375354495C6760;380C07210D230810015B6356704B3D677774;391324081F014C4D4E45703C423D;3A350922342F57586461515244;3B023343413E;",
@@ -319,7 +320,7 @@ namespace tyme {
         return God(index);
     }
 
-    God God::from_name(const string &name) {
+    God God::from_name(const std::string &name) {
         return God(name);
     }
 
@@ -331,22 +332,21 @@ namespace tyme {
         return Luck::from_index(index < 60 ? 0 : 1);
     }
 
-    vector<God> God::get_day_gods(const SixtyCycle &month, const SixtyCycle &day) {
-        auto l = vector<God>();
-        const string s = DAY_GODS[month.get_earth_branch().next(-2).get_index()];
-        char buffer[3];
-        snprintf(buffer, sizeof(buffer), "%02X", day.get_index());
-        const regex re(";" + string(buffer) + "(.[^;]*)");
-        if (smatch match; regex_search(s, match, re)) {
-            const string data= match[1];
+    std::vector<God> God::get_day_gods(const SixtyCycle &month, const SixtyCycle &day) {
+        auto l = std::vector<God>();
+        const std::string s = DAY_GODS[month.get_earth_branch().next(-2).get_index()];
+        const std::string buffer = std::format("{:02X}", day.get_index());
+        const std::regex re(";" + buffer + "(.[^;]*)");
+        if (std::smatch match; std::regex_search(s, match, re)) {
+            const std::string data= match[1];
             for (unsigned long i = 0, j = data.size(); i < j; i += 2) {
-                l.push_back(from_index(stoi(data.substr(i, 2), nullptr, 16)));
+                l.push_back(from_index(std::stoi(data.substr(i, 2), nullptr, 16)));
             }
         }
         return l;
     }
 
-    const vector<string> Land::NAMES = {
+    const std::vector<std::string> Land::NAMES = {
         "玄天", "朱天", "苍天", "阳天", "钧天", "幽天", "颢天", "变天", "炎天"
     };
 
@@ -354,7 +354,7 @@ namespace tyme {
         return Land(index);
     }
 
-    Land Land::from_name(const string &name) {
+    Land Land::from_name(const std::string &name) {
         return Land(name);
     }
 
@@ -366,7 +366,7 @@ namespace tyme {
         return Direction::from_index(index);
     }
 
-    const vector<string> Luck::NAMES = {
+    const std::vector<std::string> Luck::NAMES = {
         "吉", "凶"
     };
 
@@ -374,7 +374,7 @@ namespace tyme {
         return Luck(index);
     }
 
-    Luck Luck::from_name(const string &name) {
+    Luck Luck::from_name(const std::string &name) {
         return Luck(name);
     }
 
@@ -382,7 +382,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> Phase::NAMES = {
+    const std::vector<std::string> Phase::NAMES = {
         "新月", "蛾眉月", "上弦月", "盈凸月", "满月", "亏凸月", "下弦月", "残月"
     };
 
@@ -390,7 +390,7 @@ namespace tyme {
         return Phase(lunar_year, lunar_month, index);
     }
 
-    Phase Phase::from_name(const int lunar_year, const int lunar_month, const string &name) {
+    Phase Phase::from_name(const int lunar_year, const int lunar_month, const std::string &name) {
         return Phase(lunar_year, lunar_month, name);
     }
 
@@ -409,20 +409,20 @@ namespace tyme {
     }
 
     SolarTime Phase::get_start_solar_time() const {
-        const int n = static_cast<int>(floor((lunar_year - 2000) * 365.2422 / 29.53058886));
+        const int n = static_cast<int>(std::floor((lunar_year - 2000) * 365.2422 / 29.53058886));
         int i = 0;
         const SolarDay d = LunarDay::from_ymd(lunar_year, lunar_month, 1).get_solar_day();
-        const double jd = JulianDay::J2000 + ShouXingUtil::ONE_THIRD;
+        const double jd = JulianDay::J2000 + util::ShouXingUtil::ONE_THIRD;
         while (true) {
-            if (const double t = ShouXingUtil::msa_lon_t((n + i) * ShouXingUtil::PI_2) * 36525; !JulianDay::from_julian_day(jd + t - ShouXingUtil::dt_t(t)).get_solar_day().is_before(d)) {
+            if (const double t = util::ShouXingUtil::msa_lon_t((n + i) * util::ShouXingUtil::PI_2) * 36525; !JulianDay::from_julian_day(jd + t - util::ShouXingUtil::dt_t(t)).get_solar_day().is_before(d)) {
                 break;
             }
             i++;
         }
         constexpr int r[] = {0, 90, 180, 270};
         const int deg = r[index / 2];
-        const double t = ShouXingUtil::msa_lon_t((n + i + deg / 360.0) * ShouXingUtil::PI_2) * 36525;
-        return JulianDay::from_julian_day(jd + t - ShouXingUtil::dt_t(t)).get_solar_time();
+        const double t = util::ShouXingUtil::msa_lon_t((n + i + deg / 360.0) * util::ShouXingUtil::PI_2) * 36525;
+        return JulianDay::from_julian_day(jd + t - util::ShouXingUtil::dt_t(t)).get_solar_time();
     }
 
     SolarTime Phase::get_solar_time() const {
@@ -439,7 +439,7 @@ namespace tyme {
         return day_index;
     }
 
-    string PhaseDay::get_name() const {
+    std::string PhaseDay::get_name() const {
         return phase.get_name();
     }
 
@@ -447,11 +447,11 @@ namespace tyme {
         return phase;
     }
 
-    string PhaseDay::to_string() const {
+    std::string PhaseDay::to_string() const {
         return phase.to_string() + "第" + std::to_string(day_index + 1) + "天";
     }
 
-    const vector<string> Sixty::NAMES = {
+    const std::vector<std::string> Sixty::NAMES = {
         "上元", "中元", "下元"
     };
 
@@ -459,7 +459,7 @@ namespace tyme {
         return Sixty(index);
     }
 
-    Sixty Sixty::from_name(const string &name) {
+    Sixty Sixty::from_name(const std::string &name) {
         return Sixty(name);
     }
 
@@ -467,7 +467,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> Sound::NAMES = {
+    const std::vector<std::string> Sound::NAMES = {
         "海中金", "炉中火", "大林木", "路旁土", "剑锋金", "山头火", "涧下水", "城头土", "白蜡金", "杨柳木", "泉中水", "屋上土", "霹雳火", "松柏木", "长流水", "沙中金", "山下火", "平地木", "壁上土", "金箔金", "覆灯火", "天河水", "大驿土", "钗钏金", "桑柘木", "大溪水", "沙中土", "天上火", "石榴木", "大海水"
     };
 
@@ -475,7 +475,7 @@ namespace tyme {
         return Sound(index);
     }
 
-    Sound Sound::from_name(const string &name) {
+    Sound Sound::from_name(const std::string &name) {
         return Sound(name);
     }
 
@@ -483,11 +483,11 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> Taboo::NAMES = {
+    const std::vector<std::string> Taboo::NAMES = {
         "祭祀", "祈福", "求嗣", "开光", "塑绘", "齐醮", "斋醮", "沐浴", "酬神", "造庙", "祀灶", "焚香", "谢土", "出火", "雕刻", "嫁娶", "订婚", "纳采", "问名", "纳婿", "归宁", "安床", "合帐", "冠笄", "订盟", "进人口", "裁衣", "挽面", "开容", "修坟", "启钻", "破土", "安葬", "立碑", "成服", "除服", "开生坟", "合寿木", "入殓", "移柩", "普渡", "入宅", "安香", "安门", "修造", "起基", "动土", "上梁", "竖柱", "开井开池", "作陂放水", "拆卸", "破屋", "坏垣", "补垣", "伐木做梁", "作灶", "解除", "开柱眼", "穿屏扇架", "盖屋合脊", "开厕", "造仓", "塞穴", "平治道涂", "造桥", "作厕", "筑堤", "开池", "伐木", "开渠", "掘井", "扫舍", "放水", "造屋", "合脊", "造畜稠", "修门", "定磉", "作梁", "修饰垣墙", "架马", "开市", "挂匾", "纳财", "求财", "开仓", "买车", "置产", "雇佣", "出货财", "安机械", "造车器", "经络", "酝酿", "作染", "鼓铸", "造船", "割蜜", "栽种", "取渔", "结网", "牧养", "安碓磑", "习艺", "入学", "理发", "探病", "见贵", "乘船", "渡水", "针灸", "出行", "移徙", "分居", "剃头", "整手足甲", "纳畜", "捕捉", "畋猎", "教牛马", "会亲友", "赴任", "求医", "治病", "词讼", "起基动土", "破屋坏垣", "盖屋", "造仓库", "交易", "立券", "安机", "会友", "求医疗病", "诸事不宜", "馀事勿取", "行丧", "断蚁", "归岫"
     };
 
-    const vector<string> Taboo::DAY_TABOO = {
+    const std::vector<std::string> Taboo::DAY_TABOO = {
         "8219000776262322200C1E1D,06292C2E1F;0F11185C0001092A0D7014692982837B7C2C2E302F802D2B,06454F2089;111852828370795B302F404533802D152B39201E23221D212726,0F2E1F010D29;004023222088,0F29111847;11180001032A0D70795B2C2E302F802D4E152B33714161201F26,52095847;0F17000102061979454F3A15477677,241F8920;34357C88,7129;1551000403706A454F3A3D771F262322271E1D21,382B415220;0F000102037039297175261F1D21,454F2E156341;00076A54196348767765,792029711552890D382B;11180001020439332C2E302F2B5844477515634C1F2721,0F520D19267A29717020;297170192C2E2D2F2B3E363F4C,0F52156320010347;4C78,297172380D2A2E0F474841;18115C0001702A2C2E2F5282837129795B6375802D154C,1F208924;1811795B032C2E302F802D4163754C27261E1D2120,010D0F29521F;00401D232288,71290F4720;0F170001020E032A70692C2E302F802D2B0D7129474C201F2322,5211183809615D;0F1811000102062A0D2C2D804B2B672E2F7129,70471F8920;0007343588,0F71296B7080;175447440D15828377656A49,2B2E1F892022;11187129705B79000106032A0D397B6F7C802D2C2B61756627261E0C1D21,0F2E154147;0007385476771548,52061F20;0106111839513A2C2E2D2F8B804B4723221F63,71522920;1118000717161A2C2E3371292B56433D6375363F,0F0103472089;161A7888,292E1F0F3861;11180F00012A0D70795D7B7C39332D2C2E4E4863664C,064F478920;5452828379195D00012A0D7B7C2C2E3348156366242526201E,0F7129;00262788,292C2E1F2B2F;040318111A17332C15290D200C7A,47450638;0004031A170F11332C2E302F1571292A657677451949,70201D52;007B343588,87;00010670175B71292A152322271E,03637C2B38;04067033392C7161262322271E1D210C,;000715547776,521F;181100012C2E2F1F,0F38;70076A363F,2920;7888,292E1F;0F707B7C00012F75,5220;528303395B2F1E20,0F01;4088,87;02060418110D332C2E415B637566262322271F20,520F;0F181100012C2E7129,5220;7C343588,87;0001020603691817452C2E2D498244,412B6A096338;393588,87;076A48,45752F29384C0F204F612B;000301394F2E154763751F27,0F707A802629710D1920;4F2C2E2B383F443D433663,0F0147892015;201E27262322,88;0F000102700D335282835329711563,3804897D4520;6A0339332C20528283531563,29713801000F0C47806B;005088,87;291503000D332E53261F2075,0F5238584F45;003988,87;3435000788,87;150001021745512E443D65262322,2B63387C;394888,87;00036A7415384878,45751F20240F522E824F;00010203332C2E2F1558631F,0F1920707A29712646;0717363F1A2C4F3A67433D8A,71290F010347;",
         "0007010618111A332D302F15262322271E530270164C,560F7129;003988,87;073918111A17332C2E71292322271F1E20481D45548283,38002F70;700F181126151E20001A7919,;5040262788,0F712903;7911192C2E302F00030401060F1571292A75,707C2052;0079701811072C2E01060F33152627200C7A1A302F4576631F2B,80523829;39343588,87;040370181123220F1326271E2021,2915;262322271E202188,1F45;0001060403232226380F767754,56802015;0070071A010618110F5B52836775,632620;00010607155B5C26271E2021165D82,38470F29;3948007888,;528283530339454F0D297115332E2F637520,0F007058;5282835444360F11756415,2C2F29016B472E2B2038;0039504088,;0F0001022E792D3E75663D19,472063703852292B;0F000102032971152C2E19,4720637038522B;343588,87;0F52828303700D332C29712E1F27201E2322,15450175;00261F23221E201D2188,;003988,87;52828354754C2971150301022E,0F63206A0938268941;151A82832627202322,580F7003632E1F297C;00394C786F88,0F2E4420;0704031118528283542D2E4E49201F1E1D2127,292B000C;0F706A151E201D528283544466,47010C2E292F2C38;394088,71294709636F7C44;0F0003450D3329712C2E2F1575,528963705A20587D7C;0F111829711500010370390D332E750C201F,4552822F382B80;0034353988,522E1F;0F1118032A0D545282831A802D2C2E2B71296366774744201F26232221,010900150C;0006261F1E201D212322,0F29381118;0006547677,0F5229151F20;111800010206071979697C67474475664C,0F16298920;000102071282542627201D210C4C78,29580F2E6352031F;00784C793988,0F29702E1F2089;0F03390D332C1929711563261D2E2322,382000521118750C706B;702D155482830F63262720,53292F017D4F38442B2E1F47;4088,030F565A61206B;0F181179005B712980152D4E2A0D533358,52702089;0776776A742623221F200C211D1E,11180F2F5206802B;00343588,060F52;07565A5282835463756677261F20,010F152961;0007363F8A3988,09292C20890F;0F11181200171A7919547638,5215201D;181179000607040D03302F5282834F3A45512B1533664C47,090F702E2089;828354151A4C200C1E23221D212726,030F522E1F;0039787988,1F2E20;111871545282832979397B7C69152B2A0D33485324251F1D1E26,6B00702F800C20;0F18110001027939706954528283685D15565A75201E1D26,29032E;00170F79191A6540,712909387C20;00676588,0F20;0F00071A706A717677492923221E202726,80522E1F;343588,0F5220;111800020D041A796933483E5347446563751F1D212026,010F09150C;262322271E201D21,52450F4F;0038262388,5215;040307177938494C,0F262070;",
         "0F00030102705282832E544779,2920454F754C38;00010275261E0C2322,6303706F0F292E1F;033945302F828375262720,297071000F2E1F38;000102030F7039453319152E2D2F63751F0C1E20,71290D3847;7917155B0001025D,0F522E3820;38394088,0001202B;0F00175058,5D6B80382E;110F0001702C2E7129201F,5206;0007396A48343588,0F20;111800012A0D2C705271292E201F,15386179;3F656477,0F2B712920;11000170792C2E7129,0F52201F;110F00017052792E1F1E,71290D2B20;0001020626232227201E,0F2E03801F;1179302F832627201E,0071292E1F;0001067052832E71291F20,030F384775;79026A17657603,522E201F;004088,0F014720;010206110F452C2E7129095B5226232227201F0C,58804B036B2B38;69687011180F791966762627201E,0352292E80;00077B7C4834353988,295220;00170F332C2E2D2F802952443F26232227201F,15637C38;006526232227201F,88;0403010218111A17332C2E2D2B15713E6575,4538206429;0007030401021811171A0F2E2322271F1E706749528382,202F2938;000102081A158382262322270C1E,700F292E;1A162623227954,0001710F29;00061A161718110F292A0C26271F21797001022F49,47;1516291211020056,063820;3840,0001202B88;0403080618111A16332E2F152A09537919702C5445490D75072B,80632038;0001081811171A160F1571292A26271E20396476452B0D,632E5238;7B34,87;010206040318110F2E292A27200C70072C302F541F392B49,3815;64262322271F2021,0F2F2938;0002070818111A16175B153E445D5452838265647576,2038454F;000701020618111A1752838254230C7027,26203829;000102261E2027,03476F700F2971382E;15391A302F82835475662627201E,0F702E46290047;0F150370002E0D3979528283532971331F1E20,477D;0F0302791566046F,29710D722A38528283202E45;383940,6370018975202B454F66;3907,87;0F000170390D332E2971152F63751F1E20,52836A38;00397C343548,88;000102030D70332C2E29712F534426201F1E,0F3815;6526232227201F,87;7100030170391959152E2D2F2B,0F201F4F75668938;0F030102392E15634447001F1E,293845200D7075;00161A5D454F153826201E27,7D0D29;1A454F548283,87;0F00010203700D332E2F1929711552828353261F201E2322,;0F171170792F5B1566770001032C2B802D,29387C2071;50400088,87;5C11180001027170520D2983822B15200C,03802E3863;2E260F27201F,523815292F1A;7B7C343588,520F;00060724232227261F2025,520F157929382F;003F651F0C2027232288,0F29;00076A386563,0F7D892066454F52754C;",
@@ -502,7 +502,7 @@ namespace tyme {
         "00790F072C2E0103047018111A262322271E7A302F5448637545,29381556;6A79363F65,0F292B71;000118111A332C2E2D1571292A23222627200C7A791970302F5D5282835456,387C454F;000118111A332C2E2D1571292A2627200C7A1979,387C;00040318110F1519262322271E2021,52821F38;0039343588,87;00390103040618111A17332C2E262322271E157A7071302F45631F2075,807C;000118111A16175B154C26271E200C232279302F5D528283547543,0F297C7A;074888,87;87,;010670181126271F202165,2938;000770171988,0F2E2038;000106040318111A170F33292A26276A201D0C7A71077C1F1E74694F,52;87,;5282835354037029711575262720,631F58000F2E3801;0F0001020370390D3319297115632E2C752620212322,;0339332C2E1575201E26,0F520D631F29712A724738;343588,87;0F00030D70332C2E3952828353542971156375,6B20;00010203396A79637566201D211E,29387D71707A;00076527262322,1552825A201D0F38;3988,;1500443626271F1E,29710F47380D195203;000788,;0F0370390D332C192E2971637547202322,5815;031A2B7915656A,0F177001204529710D632E2F;0F03700D332C2E2971152F52828363,01004547380C;0F000102030D7033528283534529711520,634758;006A6F391974,0F2E614447702C292F71201F3852;34357B7C88,0F20;11180F00010E715229702E79692C2D2B15093954444C66,2F565A8061;000102033945332C6375201D21,0F1929710D70;07487677393F88,0F2952151F1D;0F17000102060370392E52828353331F,452F2C266A79292B2038;161A0F1526271F4C,5861034738;3950177088,522E1F0F20;11180F0001020370391952835329712B632E7B7C792D2C8020,385D15;00046A7966444C7765,010C202F38520F70292E;70545282832E71291A7933192A5D5A5040,090C384F4520891D6B;0F11180006032A0D70332E011954828371152C202322,58477D63;0F111800037039450D2971332C632026,1F2E2B385282;003934357B7C88,0F20;00481F2023221E27262188,0F292C2E;18117900012C2E5B1F20,0F710D5229;000776776548,0F1118152E1F20;5254700001020612692D4E584647336375662E1F1E,71290D2620;006A583F232227261F20,0F29154703;00077088,522E1F8920;0F5C707971292C2E0E032A0D6A804B2D8B2B3348634C,521109154620;04795B3F651A5D,0F52010620;117154528283292C2E302D4E092A0D50407970443D,56804100;18115452830001712970802D2C2E302F2B2A0D78791F,0F20475861;0F1811000104037115454F7677657B7C392023222726210C,52092E1F;34350088,0F20;0F111800171A454F514E3A3871157765443D23221E262720,80612E1F;111800010206037939695482835D2D2E4E446375661F262120,0F52290D71;767779392623222788,152B1F1D20;000102060717706A33392D2E4E674447482322271E210C,71292B4F20;0F171511793F76584C,0347200C1D;000788,87;"
     };
 
-    const vector<string> Taboo::HOUR_TABOO = {
+    const std::vector<std::string> Taboo::HOUR_TABOO = {
         "0F520120,6D61;0F7082520115000255,80262F;707A000855,0102;0100380806,707A2E2C;0F8252150255,70717A7D01002C0306;0F707A0120002C0855,87;,87;0F71822952202C,7A7D0102;0F70825201150255,2E2C;0F295220380255,707A01000306;0F82295201200255,70717A7D2C;0F707A0120002C0855,80262F;707A000855,0102;0F708252150255,2E01002C0806;0F522055,707A01000306;0F700120002C380855,;0F825201150255,70717A7D802C262F;0F70718229527A202C55,0102;,87;0F702952200255,7A7D01000306;0F7082527A01150255,;0F70012000380255,80262F;000855,70717A7D012C02;0F7071527A2055,2E2C;0F522055,707A01000306;0F7001200255,;0F7071297A0115202C55,80262F;0F71822952002C380806,707A0102;0F70825201150255,7A2E2C;0F200255,707A01000306;,87;0F700120002C0855,7A7D80262F;0F7082527A1555,0102;0100380806,2E2C;0F20190255,70717A7D01002C0306;0F707A0120002C0855,87;0F520120,707A6D80262F61;0F7082521555,0102;0F7071297A0115200255,2E2C;0F2952200255,707A01000306;0F825201150255,70717A7D2C;0F7001200255,80262F;,87;,7A2E7D2C;0F712915202C55,707A01000306;0F7029018020002C38,;0F825201150255,70717A7D802C262F;0F70718229527A202C55,0102;0F71822952012002,2E6D2C61;0F7029527A200255,01000806;0F71290115202C,707A55;01002C380806,707A80262F;0F8252150055,70717A7D012C02;0F715220,707A2E2C55;,87;0F7001200255,7A7D;0F825201150255,707A80262F;0F7182295220002C380806,707A010255;0F718229522002,707A2E2C55;0F2952200255,707A01000306",
         "0F700120000255,;0F70290120000855,6D61;0F707129527A15802C381955,01000806;0F7101200019020655,707A2C;0F200855,707A2E01002C0306;0F7182520115802C0255,707A;0F700120000255,;,87;0F70297A01202C380955,;0F8252150255,707A01002C0306;0F0120000855,707A2E2C;0F7071297A01158020002C0855,;0F7082520115000255,;0F70717A01201955,6D61;0F7071295215802C3855,01000806;0F0120000206,707A2C;0F290120000855,707A2E2C;0F7082527A0115202C0255,;0100380806,2E2C;,87;0F707129527A011580202C380255,;0F7082520115000255,;0F71202C1955,707A;0F707129527A1556802C1955,;0F202C4B,707A01000306;0F71201955,707A6D61;0F70202C55,01000806;0F0120000206,707A2C;0F7101201955,707A2E2C;0F7129521556802C0255,707A01000306;01002C380806,;,87;0F7129527A0115802C380255,;0F82520115000255,707A2C;0F202C0855,707A01000306;0F7129521556802C1955,707A;0F700120002C0855,;202C,6D61;0F71295215802C3802,01000806;0F2002,707A01002C0306;0F29012002,707A2E2C;0F708229527A0115202C0255,;01002C380806,;,87;0F71295215802C380855,707A01000306;0F82520115000255,707A;0F0120000855,707A2E2C;0F707129527A1556802C1955,;0F7082520115000255,;,707A01000306;0F707129527A15802C3855,01000806;0F290120000855,707A2C;0F71201955,707A2E2C;0F7182520115802C02,707A55;0F202C0855,707A01000306;,87;0F0120002C086C,707A55;0F82520115000255,707A2C;0F2901202C3809,707A55;0F7129521556802C196C,707A0100030655",
         "0F70297A0120000855,80262F;0F822952202C,0102;0F71822952012002,7A2E7D2C;0F712915202C55,707A01000306;0F718229520120002C380802066C,707A;707A01000855,80262F;0F7082527A1555,0102;0F7001200255,2E2C;,87;0F7071297A15202C55,01000806;0F7082527A0115000255,80262F;0F82521555,70717A7D012C02;0F70718229527A200255,2E01002C0806;0F52,0120002C080306;0F7182295201202C02,7A7D;0F708252150255,01800026082F06;0F7071297A20002C38080655,0102;0F0120000855,707A2E2C;0F708252150255,0120002C080306;0F822952202C02,01000806;,87;0F7071297A15202C55,0102;0F708252011500380255,2E2C;0F202C4B,01000806;0F71822952202C0255,707A;0F7082527A01150255,80262F;0F71822952202C,7A7D016D02;0F712915202C,01800026082F06;0F71292055,707A01000306;,707A01000806;0F7082527A0115000255,80262F;0F71822952202C,0102;,87;0F712915202C,707A01000306;0F825201150255,707A;0F70825201150255,80262F;0F70717A201955,0102;0F7001200255,2E2C;,707A01000306;0F7071297A15202C55,01000806;0F70297A012000380855,80262F;0F2920,70717A7D016D2C02;0F708252150255,2E01002C0806;,707A01000306;,87;0F7082527A01150255,2E2C;0F8252150038,707A010255;0F82520115000255,70717A7D2C;,707A01000306;0F5220,01000806;0F70297A0120000855,80262F;0F712915202C,016D000806;0F70718229527A01200038080206,2E2C;0F822952202C02,707A01000306;0F825201150255,707A;0F7082527A01150255,80262F;,87;0F7071297A011520002C55,;0F708252150255,01000806;0F8252150255,70717A7D01002C0806",
@@ -521,7 +521,7 @@ namespace tyme {
         return Taboo(index);
     }
 
-    Taboo Taboo::from_name(const string &name) {
+    Taboo Taboo::from_name(const std::string &name) {
         return Taboo(name);
     }
 
@@ -529,20 +529,20 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    vector<Taboo> Taboo::get_taboos(vector<string> data, int sup_index, int sub_index, int index) {
-        auto l = vector<Taboo>();
-        istringstream sp(data[sup_index]);
-        string sub;
+    std::vector<Taboo> Taboo::get_taboos(std::vector<std::string> data, int sup_index, int sub_index, int index) {
+        auto l = std::vector<Taboo>();
+        std::istringstream sp(data[sup_index]);
+        std::string sub;
         int x = 0;
-        while (getline(sp, sub, ';')) {
+        while (std::getline(sp, sub, ';')) {
             if (sub_index == x) {
-                istringstream sb(sub);
-                string d;
+                std::istringstream sb(sub);
+                std::string d;
                 int y = 0;
-                while (getline(sb, d, ',')) {
+                while (std::getline(sb, d, ',')) {
                     if (index == y) {
                         for (unsigned long i = 0, j = d.size(); i < j; i += 2) {
-                            l.push_back(from_index(stoi(d.substr(i, 2), nullptr, 16)));
+                            l.push_back(from_index(std::stoi(d.substr(i, 2), nullptr, 16)));
                         }
                         break;
                     }
@@ -555,23 +555,23 @@ namespace tyme {
         return l;
     }
 
-    vector<Taboo> Taboo::get_day_recommends(const SixtyCycle &month, const SixtyCycle &day) {
+    std::vector<Taboo> Taboo::get_day_recommends(const SixtyCycle &month, const SixtyCycle &day) {
         return get_taboos(DAY_TABOO, month.get_earth_branch().get_index(), day.get_index(), 0);
     }
 
-    vector<Taboo> Taboo::get_day_avoids(const SixtyCycle &month, const SixtyCycle &day) {
+    std::vector<Taboo> Taboo::get_day_avoids(const SixtyCycle &month, const SixtyCycle &day) {
         return get_taboos(DAY_TABOO, month.get_earth_branch().get_index(), day.get_index(), 1);
     }
 
-    vector<Taboo> Taboo::get_hour_recommends(const SixtyCycle &day, const SixtyCycle &hour) {
+    std::vector<Taboo> Taboo::get_hour_recommends(const SixtyCycle &day, const SixtyCycle &hour) {
         return get_taboos(HOUR_TABOO, hour.get_earth_branch().get_index(), day.get_index(), 0);
     }
 
-    vector<Taboo> Taboo::get_hour_avoids(const SixtyCycle &day, const SixtyCycle &hour) {
+    std::vector<Taboo> Taboo::get_hour_avoids(const SixtyCycle &day, const SixtyCycle &hour) {
         return get_taboos(HOUR_TABOO, hour.get_earth_branch().get_index(), day.get_index(), 1);
     }
 
-    const vector<string> Ten::NAMES = {
+    const std::vector<std::string> Ten::NAMES = {
         "甲子", "甲戌", "甲申", "甲午", "甲辰", "甲寅"
     };
 
@@ -579,7 +579,7 @@ namespace tyme {
         return Ten(index);
     }
 
-    Ten Ten::from_name(const string &name) {
+    Ten Ten::from_name(const std::string &name) {
         return Ten(name);
     }
 
@@ -587,7 +587,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> Terrain::NAMES = {
+    const std::vector<std::string> Terrain::NAMES = {
         "长生", "沐浴", "冠带", "临官", "帝旺", "衰", "病", "死", "墓", "绝", "胎", "养"
     };
 
@@ -595,7 +595,7 @@ namespace tyme {
         return Terrain(index);
     }
 
-    Terrain Terrain::from_name(const string &name) {
+    Terrain Terrain::from_name(const std::string &name) {
         return Terrain(name);
     }
 
@@ -603,7 +603,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> Twenty::NAMES = {
+    const std::vector<std::string> Twenty::NAMES = {
         "一运", "二运", "三运", "四运", "五运", "六运", "七运", "八运", "九运"
     };
 
@@ -611,7 +611,7 @@ namespace tyme {
         return Twenty(index);
     }
 
-    Twenty Twenty::from_name(const string &name) {
+    Twenty Twenty::from_name(const std::string &name) {
         return Twenty(name);
     }
 
@@ -623,7 +623,7 @@ namespace tyme {
         return Sixty::from_index(index / 3);
     }
 
-    const vector<string> Week::NAMES = {
+    const std::vector<std::string> Week::NAMES = {
         "日", "一", "二", "三", "四", "五", "六"
     };
 
@@ -631,7 +631,7 @@ namespace tyme {
         return Week(index);
     }
 
-    Week Week::from_name(const string &name) {
+    Week Week::from_name(const std::string &name) {
         return Week(name);
     }
 
@@ -643,7 +643,7 @@ namespace tyme {
         return SevenStar::from_index(index);
     }
 
-    const vector<string> Zodiac::NAMES = {
+    const std::vector<std::string> Zodiac::NAMES = {
         "鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"
     };
 
@@ -651,7 +651,7 @@ namespace tyme {
         return Zodiac(index);
     }
 
-    Zodiac Zodiac::from_name(const string &name) {
+    Zodiac Zodiac::from_name(const std::string &name) {
         return Zodiac(name);
     }
 
@@ -667,7 +667,7 @@ namespace tyme {
         return EarthBranch::from_index(index);
     }
 
-    const vector<string> Zone::NAMES = {
+    const std::vector<std::string> Zone::NAMES = {
         "东", "北", "西", "南"
     };
 
@@ -675,7 +675,7 @@ namespace tyme {
         return Zone(index);
     }
 
-    Zone Zone::from_name(const string &name) {
+    Zone Zone::from_name(const std::string &name) {
         return Zone(name);
     }
 
@@ -691,7 +691,7 @@ namespace tyme {
         return Beast::from_index(index);
     }
 
-    const vector<string> KitchenGodSteed::NUMBERS = {
+    const std::vector<std::string> KitchenGodSteed::NUMBERS = {
         "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二"
     };
 
@@ -699,75 +699,75 @@ namespace tyme {
         return KitchenGodSteed(lunar_year);
     }
 
-    string KitchenGodSteed::by_heaven_stem(const int n) const {
+    std::string KitchenGodSteed::by_heaven_stem(const int n) const {
         return NUMBERS[first_day_sixty_cycle.get_heaven_stem().steps_to(n)];
     }
 
-    string KitchenGodSteed::by_earth_branch(int n) const {
+    std::string KitchenGodSteed::by_earth_branch(int n) const {
         return NUMBERS[first_day_sixty_cycle.get_earth_branch().steps_to(n)];
     }
 
-    string KitchenGodSteed::get_mouse() const {
+    std::string KitchenGodSteed::get_mouse() const {
         return by_earth_branch(0) + "鼠偷粮";
     }
 
-    string KitchenGodSteed::get_grass() const {
+    std::string KitchenGodSteed::get_grass() const {
         return "草子" + by_earth_branch(0) + "分";
     }
 
-    string KitchenGodSteed::get_cattle() const {
+    std::string KitchenGodSteed::get_cattle() const {
         return by_earth_branch(1) + "牛耕田";
     }
 
-    string KitchenGodSteed::get_flower() const {
+    std::string KitchenGodSteed::get_flower() const {
         return "花收" + by_earth_branch(3) + "分";
     }
 
-    string KitchenGodSteed::get_dragon() const {
+    std::string KitchenGodSteed::get_dragon() const {
         return by_earth_branch(4) + "龙治水";
     }
 
-    string KitchenGodSteed::get_horse() const {
+    std::string KitchenGodSteed::get_horse() const {
         return by_earth_branch(6) + "马驮谷";
     }
 
-    string KitchenGodSteed::get_chicken() const {
+    std::string KitchenGodSteed::get_chicken() const {
         return by_earth_branch(9) + "鸡抢米";
     }
 
-    string KitchenGodSteed::get_silkworm() const {
+    std::string KitchenGodSteed::get_silkworm() const {
         return by_earth_branch(9) + "姑看蚕";
     }
 
-    string KitchenGodSteed::get_pig() const {
+    std::string KitchenGodSteed::get_pig() const {
         return by_earth_branch(11) + "屠共猪";
     }
 
-    string KitchenGodSteed::get_field() const {
+    std::string KitchenGodSteed::get_field() const {
         return "甲田" + by_heaven_stem(0) + "分";
     }
 
-    string KitchenGodSteed::get_cake() const {
+    std::string KitchenGodSteed::get_cake() const {
         return by_heaven_stem(2) + "人分饼";
     }
 
-    string KitchenGodSteed::get_gold() const {
+    std::string KitchenGodSteed::get_gold() const {
         return by_heaven_stem(7) + "日得金";
     }
 
-    string KitchenGodSteed::get_people_cakes() const {
+    std::string KitchenGodSteed::get_people_cakes() const {
         return by_earth_branch(2) + "人" + by_heaven_stem(2) + "丙";
     }
 
-    string KitchenGodSteed::get_people_hoes() const {
+    std::string KitchenGodSteed::get_people_hoes() const {
         return by_earth_branch(2) + "人" + by_heaven_stem(3) + "锄";
     }
 
-    string KitchenGodSteed::get_name() const {
+    std::string KitchenGodSteed::get_name() const {
         return "灶马头";
     }
 
-    const vector<string> Dog::NAMES = {
+    const std::vector<std::string> Dog::NAMES = {
         "初伏", "中伏", "末伏"
     };
 
@@ -775,7 +775,7 @@ namespace tyme {
         return Dog(index);
     }
 
-    Dog Dog::from_name(const string &name) {
+    Dog Dog::from_name(const std::string &name) {
         return Dog(name);
     }
 
@@ -791,15 +791,15 @@ namespace tyme {
         return day_index;
     }
 
-    string DogDay::get_name() const {
+    std::string DogDay::get_name() const {
         return dog.get_name();
     }
 
-    string DogDay::to_string() const {
+    std::string DogDay::to_string() const {
         return dog.to_string() + "第" + std::to_string(day_index + 1) + "天";
     }
 
-    const vector<string> FetusHeavenStem::NAMES = {
+    const std::vector<std::string> FetusHeavenStem::NAMES = {
         "门", "碓磨", "厨灶", "仓库", "房床"
     };
 
@@ -811,7 +811,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> FetusEarthBranch::NAMES = {
+    const std::vector<std::string> FetusEarthBranch::NAMES = {
         "碓", "厕", "炉", "门", "栖", "床"
     };
 
@@ -823,15 +823,15 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> FetusMonth::NAMES = {
+    const std::vector<std::string> FetusMonth::NAMES = {
         "占房床", "占户窗", "占门堂", "占厨灶", "占房床", "占床仓", "占碓磨", "占厕户", "占门房", "占房床", "占灶炉", "占房床"
     };
 
-    optional<FetusMonth> FetusMonth::from_lunar_month(const LunarMonth& lunar_month) {
+    std::optional<FetusMonth> FetusMonth::from_lunar_month(const LunarMonth& lunar_month) {
         if (!lunar_month.is_leap()) {
             return FetusMonth(lunar_month.get_month() - 1);
         }
-        return nullopt;
+        return std::nullopt;
     }
 
     FetusMonth FetusMonth::next(const int n) const {
@@ -846,9 +846,9 @@ namespace tyme {
         return FetusDay(lunar_day);
     }
 
-    string FetusDay::get_name() const {
-        string s = fetus_heaven_stem.get_name() + fetus_earth_branch.get_name();
-        string door = "门";
+    std::string FetusDay::get_name() const {
+        std::string s = fetus_heaven_stem.get_name() + fetus_earth_branch.get_name();
+        std::string door = "门";
         if ("门门" == s) {
             s = "占大门";
         } else if ("碓磨碓" == s) {
@@ -863,9 +863,9 @@ namespace tyme {
 
         s += Side::IN == side ? "房内" : "外";
 
-        string ds = "北南西东";
-        string direction_name = direction.get_name();
-        if (Side::OUT == side && ds.find(direction_name) != string::npos) {
+        std::string ds = "北南西东";
+        std::string direction_name = direction.get_name();
+        if (Side::OUT == side && ds.find(direction_name) != std::string::npos) {
             s += "正";
         }
         s += direction_name;
@@ -888,7 +888,7 @@ namespace tyme {
         return fetus_earth_branch;
     }
 
-    const vector<string> Nine::NAMES = {
+    const std::vector<std::string> Nine::NAMES = {
         "一九", "二九", "三九", "四九", "五九", "六九", "七九", "八九", "九九"
     };
 
@@ -896,7 +896,7 @@ namespace tyme {
         return Nine(index);
     }
 
-    Nine Nine::from_name(const string &name) {
+    Nine Nine::from_name(const std::string &name) {
         return Nine(name);
     }
 
@@ -912,15 +912,15 @@ namespace tyme {
         return day_index;
     }
 
-    string NineDay::get_name() const {
+    std::string NineDay::get_name() const {
         return nine.get_name();
     }
 
-    string NineDay::to_string() const {
+    std::string NineDay::to_string() const {
         return nine.to_string() + "第" + std::to_string(day_index + 1) + "天";
     }
 
-    const vector<string> PengZuHeavenStem::NAMES = {
+    const std::vector<std::string> PengZuHeavenStem::NAMES = {
         "甲不开仓财物耗散", "乙不栽植千株不长", "丙不修灶必见灾殃", "丁不剃头头必生疮", "戊不受田田主不祥", "己不破券二比并亡", "庚不经络织机虚张", "辛不合酱主人不尝", "壬不泱水更难提防", "癸不词讼理弱敌强"
     };
 
@@ -928,7 +928,7 @@ namespace tyme {
         return PengZuHeavenStem(index);
     }
 
-    PengZuHeavenStem PengZuHeavenStem::from_name(const string &name) {
+    PengZuHeavenStem PengZuHeavenStem::from_name(const std::string &name) {
         return PengZuHeavenStem(name);
     }
 
@@ -936,7 +936,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> PengZuEarthBranch::NAMES = {
+    const std::vector<std::string> PengZuEarthBranch::NAMES = {
         "子不问卜自惹祸殃", "丑不冠带主不还乡", "寅不祭祀神鬼不尝", "卯不穿井水泉不香", "辰不哭泣必主重丧", "巳不远行财物伏藏", "午不苫盖屋主更张", "未不服药毒气入肠", "申不安床鬼祟入房", "酉不会客醉坐颠狂", "戌不吃犬作怪上床", "亥不嫁娶不利新郎"
     };
 
@@ -944,7 +944,7 @@ namespace tyme {
         return PengZuEarthBranch(index);
     }
 
-    PengZuEarthBranch PengZuEarthBranch::from_name(const string &name) {
+    PengZuEarthBranch PengZuEarthBranch::from_name(const std::string &name) {
         return PengZuEarthBranch(name);
     }
 
@@ -956,7 +956,7 @@ namespace tyme {
         return PengZu(sixty_cycle);
     }
 
-    string PengZu::get_name() const {
+    std::string PengZu::get_name() const {
         return peng_zu_heaven_stem.to_string() + " " + peng_zu_earth_branch.to_string();
     }
 
@@ -968,7 +968,7 @@ namespace tyme {
         return peng_zu_earth_branch;
     }
 
-    const vector<string> Phenology::NAMES = {
+    const std::vector<std::string> Phenology::NAMES = {
         "蚯蚓结", "麋角解", "水泉动", "雁北乡", "鹊始巢", "雉始雊", "鸡始乳", "征鸟厉疾", "水泽腹坚", "东风解冻", "蛰虫始振", "鱼陟负冰", "獭祭鱼", "候雁北", "草木萌动", "桃始华", "仓庚鸣", "鹰化为鸠", "玄鸟至", "雷乃发声", "始电", "桐始华", "田鼠化为鴽", "虹始见", "萍始生", "鸣鸠拂其羽", "戴胜降于桑", "蝼蝈鸣", "蚯蚓出", "王瓜生", "苦菜秀", "靡草死", "麦秋至", "螳螂生", "鵙始鸣", "反舌无声", "鹿角解", "蜩始鸣", "半夏生", "温风至", "蟋蟀居壁", "鹰始挚", "腐草为萤", "土润溽暑", "大雨行时", "凉风至", "白露降", "寒蝉鸣", "鹰乃祭鸟", "天地始肃", "禾乃登", "鸿雁来", "玄鸟归", "群鸟养羞", "雷始收声", "蛰虫坯户", "水始涸", "鸿雁来宾", "雀入大水为蛤", "菊有黄花", "豺乃祭兽", "草木黄落", "蛰虫咸俯", "水始冰", "地始冻", "雉入大水为蜃", "虹藏不见", "天气上升地气下降", "闭塞而成冬", "鹖鴠不鸣", "虎始交", "荔挺出"
     };
 
@@ -976,7 +976,7 @@ namespace tyme {
         return Phenology(year, index);
     }
 
-    Phenology Phenology::from_name(const int year, const string &name) {
+    Phenology Phenology::from_name(const int year, const std::string &name) {
         return Phenology(year, name);
     }
 
@@ -991,8 +991,8 @@ namespace tyme {
     }
 
     JulianDay Phenology::get_julian_day() const {
-        const double t = ShouXingUtil::sa_lon_t((year - 2000 + (index - 18) * 5.0 / 360 + 1) * 2 * M_PI);
-        return JulianDay::from_julian_day(t * 36525 + JulianDay::J2000 + 8.0 / 24 - ShouXingUtil::dt_t(t * 36525));
+        const double t = util::ShouXingUtil::sa_lon_t((year - 2000 + (index - 18) * 5.0 / 360 + 1) * 2 * std::numbers::pi);
+        return JulianDay::from_julian_day(t * 36525 + JulianDay::J2000 + 8.0 / 24 - util::ShouXingUtil::dt_t(t * 36525));
     }
 
     ThreePhenology Phenology::get_three_phenology() const {
@@ -1007,15 +1007,15 @@ namespace tyme {
         return day_index;
     }
 
-    string PhenologyDay::get_name() const {
+    std::string PhenologyDay::get_name() const {
         return phenology.get_name();
     }
 
-    string PhenologyDay::to_string() const {
+    std::string PhenologyDay::to_string() const {
         return phenology.to_string() + "第" + std::to_string(day_index + 1) + "天";
     }
 
-    const vector<string> ThreePhenology::NAMES = {
+    const std::vector<std::string> ThreePhenology::NAMES = {
         "初候", "二候", "三候"
     };
 
@@ -1023,7 +1023,7 @@ namespace tyme {
         return ThreePhenology(index);
     }
 
-    ThreePhenology ThreePhenology::from_name(const string &name) {
+    ThreePhenology ThreePhenology::from_name(const std::string &name) {
         return ThreePhenology(name);
     }
 
@@ -1031,7 +1031,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> PlumRain::NAMES = {
+    const std::vector<std::string> PlumRain::NAMES = {
         "入梅", "出梅"
     };
 
@@ -1039,7 +1039,7 @@ namespace tyme {
         return PlumRain(index);
     }
 
-    PlumRain PlumRain::from_name(const string &name) {
+    PlumRain PlumRain::from_name(const std::string &name) {
         return PlumRain(name);
     }
 
@@ -1055,15 +1055,15 @@ namespace tyme {
         return day_index;
     }
 
-    string PlumRainDay::get_name() const {
+    std::string PlumRainDay::get_name() const {
         return plum_rain.get_name();
     }
 
-    string PlumRainDay::to_string() const {
+    std::string PlumRainDay::to_string() const {
         return get_plum_rain().get_index() == 0 ? plum_rain.to_string() + "第" + std::to_string(day_index + 1) + "天" : get_name();
     }
 
-    const vector<string> MinorRen::NAMES = {
+    const std::vector<std::string> MinorRen::NAMES = {
         "大安", "留连", "速喜", "赤口", "小吉", "空亡"
     };
 
@@ -1071,7 +1071,7 @@ namespace tyme {
         return MinorRen(index);
     }
 
-    MinorRen MinorRen::from_name(const string &name) {
+    MinorRen MinorRen::from_name(const std::string &name) {
         return MinorRen(name);
     }
 
@@ -1088,7 +1088,7 @@ namespace tyme {
         return Element::from_index(indices[index]);
     }
 
-    const vector<string> Dipper::NAMES = {
+    const std::vector<std::string> Dipper::NAMES = {
         "天枢", "天璇", "天玑", "天权", "玉衡", "开阳", "摇光", "洞明", "隐元"
     };
 
@@ -1096,7 +1096,7 @@ namespace tyme {
         return Dipper(index);
     }
 
-    Dipper Dipper::from_name(const string &name) {
+    Dipper Dipper::from_name(const std::string &name) {
         return Dipper(name);
     }
 
@@ -1104,11 +1104,11 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> NineStar::NAMES = {
+    const std::vector<std::string> NineStar::NAMES = {
         "一", "二", "三", "四", "五", "六", "七", "八", "九"
     };
 
-    const vector<string> NineStar::COLORS = {
+    const std::vector<std::string> NineStar::COLORS = {
         "白", "黑", "碧", "绿", "黄", "白", "赤", "白", "紫"
     };
 
@@ -1116,7 +1116,7 @@ namespace tyme {
         return NineStar(index);
     }
 
-    NineStar NineStar::from_name(const string &name) {
+    NineStar NineStar::from_name(const std::string &name) {
         return NineStar(name);
     }
 
@@ -1124,7 +1124,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    string NineStar::get_color() const {
+    std::string NineStar::get_color() const {
         return COLORS[index];
     }
 
@@ -1140,11 +1140,11 @@ namespace tyme {
         return Direction::from_index(index);
     }
 
-    string NineStar::to_string() const {
+    std::string NineStar::to_string() const {
         return get_name() + get_color() + get_element().to_string();
     }
 
-    const vector<string> SevenStar::NAMES = {
+    const std::vector<std::string> SevenStar::NAMES = {
         "日", "月", "火", "水", "木", "金", "土"
     };
 
@@ -1152,7 +1152,7 @@ namespace tyme {
         return SevenStar(index);
     }
 
-    SevenStar SevenStar::from_name(const string &name) {
+    SevenStar SevenStar::from_name(const std::string &name) {
         return SevenStar(name);
     }
 
@@ -1164,7 +1164,7 @@ namespace tyme {
         return Week::from_index(index);
     }
 
-    const vector<string> SixStar::NAMES = {
+    const std::vector<std::string> SixStar::NAMES = {
         "先胜", "友引", "先负", "佛灭", "大安", "赤口"
     };
 
@@ -1172,7 +1172,7 @@ namespace tyme {
         return SixStar(index);
     }
 
-    SixStar SixStar::from_name(const string &name) {
+    SixStar SixStar::from_name(const std::string &name) {
         return SixStar(name);
     }
 
@@ -1180,7 +1180,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> TenStar::NAMES = {
+    const std::vector<std::string> TenStar::NAMES = {
         "比肩", "劫财", "食神", "伤官", "偏财", "正财", "七杀", "正官", "偏印", "正印"
     };
 
@@ -1188,7 +1188,7 @@ namespace tyme {
         return TenStar(index);
     }
 
-    TenStar TenStar::from_name(const string &name) {
+    TenStar TenStar::from_name(const std::string &name) {
         return TenStar(name);
     }
 
@@ -1196,7 +1196,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> Ecliptic::NAMES = {
+    const std::vector<std::string> Ecliptic::NAMES = {
         "黄道", "黑道"
     };
 
@@ -1204,7 +1204,7 @@ namespace tyme {
         return Ecliptic(index);
     }
 
-    Ecliptic Ecliptic::from_name(const string &name) {
+    Ecliptic Ecliptic::from_name(const std::string &name) {
         return Ecliptic(name);
     }
 
@@ -1216,7 +1216,7 @@ namespace tyme {
         return Luck::from_index(index);
     }
 
-    const vector<string> TwelveStar::NAMES = {
+    const std::vector<std::string> TwelveStar::NAMES = {
         "青龙", "明堂", "天刑", "朱雀", "金匮", "天德", "白虎", "玉堂", "天牢", "玄武", "司命", "勾陈"
     };
 
@@ -1224,7 +1224,7 @@ namespace tyme {
         return TwelveStar(index);
     }
 
-    TwelveStar TwelveStar::from_name(const string &name) {
+    TwelveStar TwelveStar::from_name(const std::string &name) {
         return TwelveStar(name);
     }
 
@@ -1237,7 +1237,7 @@ namespace tyme {
         return Ecliptic::from_index(indices[index]);
     }
 
-    const vector<string> TwentyEightStar::NAMES = {
+    const std::vector<std::string> TwentyEightStar::NAMES = {
         "角", "亢", "氐", "房", "心", "尾", "箕", "斗", "牛", "女", "虚", "危", "室", "壁", "奎", "娄", "胃", "昴", "毕", "觜", "参", "井", "鬼", "柳", "星", "张", "翼", "轸"
     };
 
@@ -1245,7 +1245,7 @@ namespace tyme {
         return TwentyEightStar(index);
     }
 
-    TwentyEightStar TwentyEightStar::from_name(const string &name) {
+    TwentyEightStar TwentyEightStar::from_name(const std::string &name) {
         return TwentyEightStar(name);
     }
 
@@ -1302,7 +1302,7 @@ namespace tyme {
         return day;
     }
 
-    string JulianDay::get_name() const {
+    std::string JulianDay::get_name() const {
         return std::to_string(day);
     }
 
@@ -1311,7 +1311,7 @@ namespace tyme {
     }
 
     Week JulianDay::get_week() const {
-        return Week::from_index(static_cast<int>(floor(day + 0.5)) + 7000001);
+        return Week::from_index(static_cast<int>(std::floor(day + 0.5)) + 7000001);
     }
 
     double JulianDay::subtract(const JulianDay &target) const {
@@ -1319,7 +1319,7 @@ namespace tyme {
     }
 
     SolarTime JulianDay::get_solar_time() const {
-        int d = static_cast<int>(floor(day + 0.5));
+        int d = static_cast<int>(std::floor(day + 0.5));
         double f = day + 0.5 - d;
 
         if (d >= 2299161) {
@@ -1347,7 +1347,7 @@ namespace tyme {
 
         f -= minute;
         f *= 60;
-        const int second = static_cast<int>(round(f));
+        const int second = static_cast<int>(std::round(f));
         if (second < 60) {
             return SolarTime::from_ymd_hms(y, m, d, hour, minute, second);
         }
@@ -1358,7 +1358,7 @@ namespace tyme {
         return get_solar_time().get_solar_day();
     }
 
-    const vector<string> HeavenStem::NAMES = {
+    const std::vector<std::string> HeavenStem::NAMES = {
         "甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"
     };
 
@@ -1366,7 +1366,7 @@ namespace tyme {
         return HeavenStem(index);
     }
 
-    HeavenStem HeavenStem::from_name(const string &name) {
+    HeavenStem HeavenStem::from_name(const std::string &name) {
         return HeavenStem(name);
     }
 
@@ -1434,11 +1434,11 @@ namespace tyme {
         return next(5);
     }
 
-    optional<Element> HeavenStem::combine(const HeavenStem &target) const {
+    std::optional<Element> HeavenStem::combine(const HeavenStem &target) const {
         if (get_combine().equals(target)) {
             return Element::from_index(index + 2);
         }
-        return nullopt;
+        return std::nullopt;
     }
 
     HeavenStem HideHeavenStem::get_heaven_stem() const {
@@ -1449,7 +1449,7 @@ namespace tyme {
         return type;
     }
 
-    string HideHeavenStem::get_name() const {
+    std::string HideHeavenStem::get_name() const {
         return heaven_stem.get_name();
     }
 
@@ -1461,12 +1461,12 @@ namespace tyme {
         return day_index;
     }
 
-    string HideHeavenStemDay::get_name() const {
+    std::string HideHeavenStemDay::get_name() const {
         const HeavenStem heaven_stem = get_hide_heaven_stem().get_heaven_stem();
         return heaven_stem.get_name() + heaven_stem.get_element().get_name();
     }
 
-    string HideHeavenStemDay::to_string() const {
+    std::string HideHeavenStemDay::to_string() const {
         return get_name() + "第" + std::to_string(day_index + 1) + "天";
     }
 
@@ -1474,7 +1474,7 @@ namespace tyme {
         return to_string() == other.to_string();
     }
 
-    const vector<string> EarthBranch::NAMES = {
+    const std::vector<std::string> EarthBranch::NAMES = {
         "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"
     };
 
@@ -1482,7 +1482,7 @@ namespace tyme {
         return EarthBranch(index);
     }
 
-    EarthBranch EarthBranch::from_name(const string &name) {
+    EarthBranch EarthBranch::from_name(const std::string &name) {
         return EarthBranch(name);
     }
 
@@ -1504,28 +1504,28 @@ namespace tyme {
         return HeavenStem::from_index(indices[index]);
     }
 
-    optional<HeavenStem> EarthBranch::get_hide_heaven_stem_middle() const {
+    std::optional<HeavenStem> EarthBranch::get_hide_heaven_stem_middle() const {
         constexpr int indices[12] = {-1, 9, 2, -1, 1, 6, 5, 3, 8, -1, 7, 0};
         const int n = indices[index];
         if (n == -1) {
-            return nullopt;
+            return std::nullopt;
         }
         return HeavenStem::from_index(n);
     }
 
-    optional<HeavenStem> EarthBranch::get_hide_heaven_stem_residual() const {
+    std::optional<HeavenStem> EarthBranch::get_hide_heaven_stem_residual() const {
         constexpr int indices[12] = {-1, 7, 4, -1, 9, 4, -1, 1, 4, -1, 3, -1};
         const int n = indices[index];
         if (n == -1) {
-            return nullopt;
+            return std::nullopt;
         }
         return HeavenStem::from_index(n);
     }
 
-    vector<HideHeavenStem> EarthBranch::get_hide_heaven_stems() const {
-        auto l = vector<HideHeavenStem>();
+    std::vector<HideHeavenStem> EarthBranch::get_hide_heaven_stems() const {
+        auto l = std::vector<HideHeavenStem>();
         l.emplace_back(get_hide_heaven_stem_main(), HideHeavenStemType::MAIN);
-        optional<HeavenStem> o = get_hide_heaven_stem_middle();
+        std::optional<HeavenStem> o = get_hide_heaven_stem_middle();
         if (o.has_value()) {
             l.emplace_back(o.value(), HideHeavenStemType::MIDDLE);
         }
@@ -1566,15 +1566,15 @@ namespace tyme {
         return from_index(19 - index);
     }
 
-    optional<Element> EarthBranch::combine(const EarthBranch &target) const {
+    std::optional<Element> EarthBranch::combine(const EarthBranch &target) const {
         if (get_combine().equals(&target)) {
             const int indices[12] = {2, 2, 0, 1, 3, 4, 2, 2, 4, 3, 1, 0};
             return Element::from_index(indices[index]);
         }
-        return nullopt;
+        return std::nullopt;
     }
 
-    const vector<string> SixtyCycle::NAMES = {
+    const std::vector<std::string> SixtyCycle::NAMES = {
         "甲子", "乙丑", "丙寅", "丁卯", "戊辰", "己巳", "庚午", "辛未", "壬申", "癸酉", "甲戌", "乙亥", "丙子", "丁丑", "戊寅", "己卯", "庚辰", "辛巳", "壬午", "癸未", "甲申", "乙酉", "丙戌", "丁亥", "戊子", "己丑", "庚寅", "辛卯", "壬辰", "癸巳", "甲午", "乙未", "丙申", "丁酉", "戊戌", "己亥", "庚子", "辛丑", "壬寅", "癸卯", "甲辰", "乙巳", "丙午", "丁未", "戊申", "己酉", "庚戌", "辛亥", "壬子", "癸丑", "甲寅", "乙卯", "丙辰", "丁巳", "戊午", "己未", "庚申", "辛酉", "壬戌", "癸亥"
     };
 
@@ -1582,7 +1582,7 @@ namespace tyme {
         return SixtyCycle(index);
     }
 
-    SixtyCycle SixtyCycle::from_name(const string &name) {
+    SixtyCycle SixtyCycle::from_name(const std::string &name) {
         return SixtyCycle(name);
     }
 
@@ -1610,8 +1610,8 @@ namespace tyme {
         return Ten::from_index((get_heaven_stem().get_index() - get_earth_branch().get_index()) / 2);
     }
 
-    vector<EarthBranch> SixtyCycle::get_extra_earth_branches() const {
-        auto l = vector<EarthBranch>();
+    std::vector<EarthBranch> SixtyCycle::get_extra_earth_branches() const {
+        auto l = std::vector<EarthBranch>();
         const EarthBranch e = EarthBranch::from_index(10 + get_earth_branch().get_index() - get_heaven_stem().get_index());
         l.push_back(e);
         l.push_back(e.next(1));
@@ -1630,12 +1630,12 @@ namespace tyme {
         return SixtyCycle::from_index(year - 4);
     }
 
-    string SixtyCycleYear::get_name() const {
+    std::string SixtyCycleYear::get_name() const {
         return get_sixty_cycle().to_string() + "年";
     }
 
     Twenty SixtyCycleYear::get_twenty() const {
-        return Twenty::from_index(static_cast<int>(floor((year - 1864) / 20.0)));
+        return Twenty::from_index(static_cast<int>(std::floor((year - 1864) / 20.0)));
     }
 
     NineStar SixtyCycleYear::get_nine_star() const {
@@ -1655,8 +1655,8 @@ namespace tyme {
         return SixtyCycleMonth(*this, SixtyCycle::from_index(year * 12 - 46));
     }
 
-    vector<SixtyCycleMonth> SixtyCycleYear::get_months() const {
-        auto l = vector<SixtyCycleMonth>();
+    std::vector<SixtyCycleMonth> SixtyCycleYear::get_months() const {
+        auto l = std::vector<SixtyCycleMonth>();
         const SixtyCycleMonth m = get_first_month();
         l.push_back(m);
         for (int i = 1; i < 12; i++) {
@@ -1681,11 +1681,11 @@ namespace tyme {
         return month;
     }
 
-    string SixtyCycleMonth::get_name() const {
+    std::string SixtyCycleMonth::get_name() const {
         return month.to_string() + "月";
     }
 
-    string SixtyCycleMonth::to_string() const {
+    std::string SixtyCycleMonth::to_string() const {
         return year.to_string() + get_name();
     }
 
@@ -1718,8 +1718,8 @@ namespace tyme {
         return SixtyCycleDay::from_solar_day(SolarTerm::from_index(year.get_year(), 3 + get_index_in_year() * 2).get_solar_day());
     }
 
-    vector<SixtyCycleDay> SixtyCycleMonth::get_days() const {
-        auto l = vector<SixtyCycleDay>();
+    std::vector<SixtyCycleDay> SixtyCycleMonth::get_days() const {
+        auto l = std::vector<SixtyCycleDay>();
         SixtyCycleDay d = get_first_day();
         while (d.get_sixty_cycle_month().equals(this)) {
             l.push_back(d);
@@ -1759,11 +1759,11 @@ namespace tyme {
         return day.value();
     }
 
-    string SixtyCycleDay::get_name() const {
+    std::string SixtyCycleDay::get_name() const {
         return get_sixty_cycle().to_string() + "日";
     }
 
-    string SixtyCycleDay::to_string() const {
+    std::string SixtyCycleDay::to_string() const {
         return month.value().to_string() + get_name();
     }
 
@@ -1795,15 +1795,15 @@ namespace tyme {
         return TwentyEightStar::from_index(indices[solar_day.get_week().get_index()]).next(-7 * get_sixty_cycle().get_earth_branch().get_index());
     }
 
-    vector<God> SixtyCycleDay::get_gods() const {
+    std::vector<God> SixtyCycleDay::get_gods() const {
         return God::get_day_gods(get_month(), get_sixty_cycle());
     }
 
-    vector<Taboo> SixtyCycleDay::get_recommends() const {
+    std::vector<Taboo> SixtyCycleDay::get_recommends() const {
         return Taboo::get_day_recommends(get_month(), get_sixty_cycle());
     }
 
-    vector<Taboo> SixtyCycleDay::get_avoids() const {
+    std::vector<Taboo> SixtyCycleDay::get_avoids() const {
         return Taboo::get_day_avoids(get_month(), get_sixty_cycle());
     }
 
@@ -1811,8 +1811,8 @@ namespace tyme {
         return from_solar_day(solar_day.next(n));
     }
 
-    vector<SixtyCycleHour> SixtyCycleDay::get_hours() const {
-        auto l = vector<SixtyCycleHour>();
+    std::vector<SixtyCycleHour> SixtyCycleDay::get_hours() const {
+        auto l = std::vector<SixtyCycleHour>();
         const SolarDay d = solar_day.next(-1);
         SixtyCycleHour h = SixtyCycleHour::from_solar_time(SolarTime::from_ymd_hms(d.get_year(), d.get_month(), d.get_day(), 23, 0, 0));
         l.push_back(h);
@@ -1855,11 +1855,11 @@ namespace tyme {
         return solar_time;
     }
 
-    string SixtyCycleHour::get_name() const {
+    std::string SixtyCycleHour::get_name() const {
         return get_sixty_cycle().to_string() + "时";
     }
 
-    string SixtyCycleHour::to_string() const {
+    std::string SixtyCycleHour::to_string() const {
         return get_sixty_cycle_day().to_string() + get_name();
     }
 
@@ -1890,11 +1890,11 @@ namespace tyme {
         return TwelveStar::from_index(get_sixty_cycle().get_earth_branch().get_index() + (8 - get_day().get_earth_branch().get_index() % 6) * 2);
     }
 
-    vector<Taboo> SixtyCycleHour::get_recommends() const {
+    std::vector<Taboo> SixtyCycleHour::get_recommends() const {
         return Taboo::get_hour_recommends(get_day(), get_sixty_cycle());
     }
 
-    vector<Taboo> SixtyCycleHour::get_avoids() const {
+    std::vector<Taboo> SixtyCycleHour::get_avoids() const {
         return Taboo::get_hour_avoids(get_day(), get_sixty_cycle());
     }
 
@@ -1906,7 +1906,7 @@ namespace tyme {
         return EightChar(get_year(), get_month(), get_day(), get_sixty_cycle());
     }
 
-    vector<vector<int>> LunarYear::LEAP = vector<vector<int>>();
+    std::vector<std::vector<int>> LunarYear::LEAP = std::vector<std::vector<int>>();
 
     void LunarYear::validate(const int year) {
         validate_range(year, -1, 9999, "lunar year");
@@ -1940,12 +1940,12 @@ namespace tyme {
         return 13;
     }
 
-    string LunarYear::get_name() const {
+    std::string LunarYear::get_name() const {
         return "农历" + get_sixty_cycle().to_string() + "年";
     }
 
     Twenty LunarYear::get_twenty() const {
-        return Twenty::from_index(static_cast<int>(floor((year - 1864) / 20.0)));
+        return Twenty::from_index(static_cast<int>(std::floor((year - 1864) / 20.0)));
     }
 
     NineStar LunarYear::get_nine_star() const {
@@ -1966,7 +1966,7 @@ namespace tyme {
             return 11;
         }
         for (int i = 0; i < 12; i++) {
-            if (vector<int> l = LEAP[i]; find(l.begin(), l.end(), year) != l.end()) {
+            if (std::vector<int> l = LEAP[i]; std::find(l.begin(), l.end(), year) != l.end()) {
                 return i + 1;
             }
         }
@@ -1981,8 +1981,8 @@ namespace tyme {
         return LunarMonth::from_ym(year, 1);
     }
 
-    vector<LunarMonth> LunarYear::get_months() const {
-        auto l = vector<LunarMonth>();
+    std::vector<LunarMonth> LunarYear::get_months() const {
+        auto l = std::vector<LunarMonth>();
         const int leap_month = get_leap_month();
         LunarMonth m = get_first_month();
         for (int i = 0; i < 13; i++) {
@@ -1994,13 +1994,13 @@ namespace tyme {
         return l;
     }
 
-    const vector<string> LunarSeason::NAMES = {"孟春", "仲春", "季春", "孟夏", "仲夏", "季夏", "孟秋", "仲秋", "季秋", "孟冬", "仲冬", "季冬"};
+    const std::vector<std::string> LunarSeason::NAMES = {"孟春", "仲春", "季春", "孟夏", "仲夏", "季夏", "孟秋", "仲秋", "季秋", "孟冬", "仲冬", "季冬"};
 
     LunarSeason LunarSeason::from_index(const int index) {
         return LunarSeason(index);
     }
 
-    LunarSeason LunarSeason::from_name(const string &name) {
+    LunarSeason LunarSeason::from_name(const std::string &name) {
         return LunarSeason(name);
     }
 
@@ -2008,14 +2008,14 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const vector<string> LunarMonth::NAMES = {"正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"};
+    const std::vector<std::string> LunarMonth::NAMES = {"正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"};
 
     void LunarMonth::validate(const int year, const int month) {
         if (month == 0 || month > 12 || month < -12) {
-            throw invalid_argument(&"illegal lunar month: "[month]);
+            throw std::invalid_argument(&"illegal lunar month: "[month]);
         }
         if (month < 0 && -month != LunarYear::from_year(year).get_leap_month()) {
-            throw invalid_argument("illegal leap month " + std::to_string(-month) + " in lunar year" + std::to_string(year));
+            throw std::invalid_argument("illegal leap month " + std::to_string(-month) + " in lunar year" + std::to_string(year));
         }
     }
 
@@ -2036,7 +2036,7 @@ namespace tyme {
         const double dong_zhi_jd = SolarTerm::from_index(year, 0).get_cursory_julian_day();
 
         // 冬至前的初一，今年首朔的日月黄经差
-        double w = ShouXingUtil::calc_shuo(dong_zhi_jd);
+        double w = util::ShouXingUtil::calc_shuo(dong_zhi_jd);
         if (w > dong_zhi_jd) {
             w -= 29.53;
         }
@@ -2068,7 +2068,7 @@ namespace tyme {
     int LunarMonth::get_day_count() const {
         const double w = get_new_moon();
         // 本月天数 = 下月初一 - 本月初一
-        return static_cast<int>(ShouXingUtil::calc_shuo(w + 29.5306) - ShouXingUtil::calc_shuo(w));
+        return static_cast<int>(util::ShouXingUtil::calc_shuo(w + 29.5306) - util::ShouXingUtil::calc_shuo(w));
     }
 
     int LunarMonth::get_index_in_year() const {
@@ -2088,7 +2088,7 @@ namespace tyme {
     }
 
     JulianDay LunarMonth::get_first_julian_day() const {
-        return JulianDay::from_julian_day(JulianDay::J2000 + ShouXingUtil::calc_shuo(get_new_moon()));
+        return JulianDay::from_julian_day(JulianDay::J2000 + util::ShouXingUtil::calc_shuo(get_new_moon()));
     }
 
     bool LunarMonth::is_leap() const {
@@ -2096,18 +2096,18 @@ namespace tyme {
     }
 
     int LunarMonth::get_week_count(const int start) const {
-        return static_cast<int>(ceil((index_of(get_first_julian_day().get_week().get_index() - start, 7) + get_day_count()) / 7.0));
+        return static_cast<int>(std::ceil((index_of(get_first_julian_day().get_week().get_index() - start, 7) + get_day_count()) / 7.0));
     }
 
-    string LunarMonth::get_name() const {
-        string s = NAMES[month - 1];
+    std::string LunarMonth::get_name() const {
+        std::string s = NAMES[month - 1];
         if (leap) {
             return "闰" + s;
         }
         return s;
     }
 
-    string LunarMonth::to_string() const {
+    std::string LunarMonth::to_string() const {
         return get_lunar_year().to_string() + get_name();
     }
 
@@ -2166,7 +2166,7 @@ namespace tyme {
         return sixty_cycle.get_heaven_stem().get_direction();
     }
 
-    optional<FetusMonth> LunarMonth::get_fetus() const {
+    std::optional<FetusMonth> LunarMonth::get_fetus() const {
         return FetusMonth::from_lunar_month(*this);
     }
 
@@ -2174,20 +2174,20 @@ namespace tyme {
         return MinorRen::from_index((month - 1) % 6);
     }
 
-    vector<LunarWeek> LunarMonth::get_weeks(const int start) const {
+    std::vector<LunarWeek> LunarMonth::get_weeks(const int start) const {
         const int size = get_week_count(start);
         const int m = get_month_with_leap();
-        auto l = vector<LunarWeek>();
+        auto l = std::vector<LunarWeek>();
         for (int i = 0; i < size; i++) {
             l.push_back(LunarWeek::from_ym(year, m, i, start));
         }
         return l;
     }
 
-    vector<LunarDay> LunarMonth::get_days() const {
+    std::vector<LunarDay> LunarMonth::get_days() const {
         const int size = get_day_count();
         const int m = get_month_with_leap();
-        auto l = vector<LunarDay>();
+        auto l = std::vector<LunarDay>();
         for (int i = 1; i <= size; i++) {
             l.push_back(LunarDay::from_ymd(year, m, i));
         }
@@ -2201,7 +2201,7 @@ namespace tyme {
     void LunarWeek::validate(const int year, const int month, const int index, const int start) {
         WeekUnit::validate(index, start);
         if (const LunarMonth m = LunarMonth::from_ym(year, month); index >= m.get_week_count(start)) {
-            throw invalid_argument("illegal lunar week index: " + std::to_string(index) + " in month: " + m.to_string());
+            throw std::invalid_argument("illegal lunar week index: " + std::to_string(index) + " in month: " + m.to_string());
         }
     }
 
@@ -2213,11 +2213,11 @@ namespace tyme {
         return LunarMonth::from_ym(year, month);
     }
 
-    string LunarWeek::get_name() const {
+    std::string LunarWeek::get_name() const {
         return NAMES[index];
     }
 
-    string LunarWeek::to_string() const {
+    std::string LunarWeek::to_string() const {
         return get_lunar_month().to_string() + get_name();
     }
 
@@ -2251,8 +2251,8 @@ namespace tyme {
         return first_day.next(index * 7 - index_of(first_day.get_week().get_index() - start, 7));
     }
 
-    vector<LunarDay> LunarWeek::get_days() const {
-        auto l = vector<LunarDay>();
+    std::vector<LunarDay> LunarWeek::get_days() const {
+        auto l = std::vector<LunarDay>();
         const LunarDay d = get_first_day();
         l.push_back(d);
         for (int i = 1; i < 7; i++) {
@@ -2265,16 +2265,16 @@ namespace tyme {
         return get_first_day().equals(other.get_first_day());
     }
 
-    const vector<string> LunarDay::NAMES = {
+    const std::vector<std::string> LunarDay::NAMES = {
         "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十", "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"
     };
 
     void LunarDay::validate(const int year, const int month, const int day) {
         if (day < 1) {
-            throw invalid_argument("illegal lunar day: " + std::to_string(day));
+            throw std::invalid_argument("illegal lunar day: " + std::to_string(day));
         }
         if (const LunarMonth m = LunarMonth::from_ym(year, month); day > m.get_day_count()) {
-            throw invalid_argument("illegal day " + std::to_string(day) + " in " + m.to_string());
+            throw std::invalid_argument("illegal day " + std::to_string(day) + " in " + m.to_string());
         }
     }
 
@@ -2286,11 +2286,11 @@ namespace tyme {
         return LunarMonth::from_ym(year, month);
     }
 
-    string LunarDay::get_name() const {
+    std::string LunarDay::get_name() const {
         return NAMES[day - 1];
     }
 
-    string LunarDay::to_string() const {
+    std::string LunarDay::to_string() const {
         return get_lunar_month().to_string() + get_name();
     }
 
@@ -2358,7 +2358,7 @@ namespace tyme {
     }
 
     SixStar LunarDay::get_six_star() const {
-        return SixStar::from_index((abs(month) + day - 2) % 6);
+        return SixStar::from_index((std::abs(month) + day - 2) % 6);
     }
 
     SolarDay LunarDay::get_solar_day() const {
@@ -2374,15 +2374,15 @@ namespace tyme {
         return TwentyEightStar::from_index(indices[get_solar_day().get_week().get_index()]).next(-7 * get_sixty_cycle().get_earth_branch().get_index());
     }
 
-    vector<God> LunarDay::get_gods() const {
+    std::vector<God> LunarDay::get_gods() const {
         return get_sixty_cycle_day().get_gods();
     }
 
-    vector<Taboo> LunarDay::get_recommends() const {
+    std::vector<Taboo> LunarDay::get_recommends() const {
         return get_sixty_cycle_day().get_recommends();
     }
 
-    vector<Taboo> LunarDay::get_avoids() const {
+    std::vector<Taboo> LunarDay::get_avoids() const {
         return get_sixty_cycle_day().get_avoids();
     }
 
@@ -2390,7 +2390,7 @@ namespace tyme {
         return get_lunar_month().get_minor_ren().next(day - 1);
     }
 
-    optional<LunarFestival> LunarDay::get_festival() const {
+    std::optional<LunarFestival> LunarDay::get_festival() const {
         return LunarFestival::from_ymd(year, month, day);
     }
 
@@ -2411,11 +2411,11 @@ namespace tyme {
         return LunarDay::from_ymd(year, month, day);
     }
 
-    string LunarHour::get_name() const {
+    std::string LunarHour::get_name() const {
         return EarthBranch::from_index(get_index_in_day()).get_name() + "时";
     }
 
-    string LunarHour::to_string() const {
+    std::string LunarHour::to_string() const {
         return get_lunar_day().to_string() + get_sixty_cycle().get_name() + "时";
     }
 
@@ -2478,11 +2478,11 @@ namespace tyme {
         return get_solar_time().get_sixty_cycle_hour();
     }
 
-    vector<Taboo> LunarHour::get_recommends() const {
+    std::vector<Taboo> LunarHour::get_recommends() const {
         return Taboo::get_hour_recommends(get_sixty_cycle_hour().get_day(), get_sixty_cycle());
     }
 
-    vector<Taboo> LunarHour::get_avoids() const {
+    std::vector<Taboo> LunarHour::get_avoids() const {
         return Taboo::get_hour_avoids(get_sixty_cycle_hour().get_day(), get_sixty_cycle());
     }
 
@@ -2496,26 +2496,26 @@ namespace tyme {
 
     EightCharProvider* LunarHour::provider = new DefaultEightCharProvider();
 
-    const vector<string> SolarTerm::NAMES = {
+    const std::vector<std::string> SolarTerm::NAMES = {
         "冬至", "小寒", "大寒", "立春", "雨水", "惊蛰", "春分", "清明", "谷雨", "立夏", "小满", "芒种", "夏至", "小暑", "大暑", "立秋", "处暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪"
     };
 
     void SolarTerm::init_by_year(const int y, const int offset) {
-        const double jd = floor((y - 2000) * 365.2422 + 180);
+        const double jd = std::floor((y - 2000) * 365.2422 + 180);
         // 355是2000.12冬至，得到较靠近jd的冬至估计值
-        double w = floor((jd - 355 + 183) / 365.2422) * 365.2422 + 355;
-        if (ShouXingUtil::calc_qi(w) > jd) {
+        double w = std::floor((jd - 355 + 183) / 365.2422) * 365.2422 + 355;
+        if (util::ShouXingUtil::calc_qi(w) > jd) {
             w -= 365.2422;
         }
         this->year = y;
-        cursory_julian_day = ShouXingUtil::calc_qi(w + 15.2184 * offset);
+        cursory_julian_day = util::ShouXingUtil::calc_qi(w + 15.2184 * offset);
     }
 
     SolarTerm SolarTerm::from_index(const int year, const int index) {
         return SolarTerm(year, index);
     }
 
-    SolarTerm SolarTerm::from_name(const int year, const string &name) {
+    SolarTerm SolarTerm::from_name(const int year, const std::string &name) {
         return SolarTerm(year, name);
     }
 
@@ -2534,7 +2534,7 @@ namespace tyme {
     }
 
     JulianDay SolarTerm::get_julian_day() const {
-        return JulianDay::from_julian_day(ShouXingUtil::qi_accurate2(cursory_julian_day) + JulianDay::J2000);
+        return JulianDay::from_julian_day(util::ShouXingUtil::qi_accurate2(cursory_julian_day) + JulianDay::J2000);
     }
 
     SolarDay SolarTerm::get_solar_day() const {
@@ -2557,11 +2557,11 @@ namespace tyme {
         return day_index;
     }
 
-    string SolarTermDay::get_name() const {
+    std::string SolarTermDay::get_name() const {
         return solar_term.get_name();
     }
 
-    string SolarTermDay::to_string() const {
+    std::string SolarTermDay::to_string() const {
         return solar_term.to_string() + "第" + std::to_string(day_index + 1) + "天";
     }
 
@@ -2590,7 +2590,7 @@ namespace tyme {
         return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
     }
 
-    string SolarYear::get_name() const {
+    std::string SolarYear::get_name() const {
         return std::to_string(year) + "年";
     }
 
@@ -2598,31 +2598,31 @@ namespace tyme {
         return from_year(year + n);
     }
 
-    vector<SolarMonth> SolarYear::get_months() const {
-        auto l = vector<SolarMonth>();
+    std::vector<SolarMonth> SolarYear::get_months() const {
+        auto l = std::vector<SolarMonth>();
         for (int i = 1; i < 13; i++) {
             l.push_back(SolarMonth::from_ym(year, i));
         }
         return l;
     }
 
-    vector<SolarSeason> SolarYear::get_seasons() const {
-        auto l = vector<SolarSeason>();
+    std::vector<SolarSeason> SolarYear::get_seasons() const {
+        auto l = std::vector<SolarSeason>();
         for (int i = 0; i < 4; i++) {
             l.push_back(SolarSeason::from_index(year, i));
         }
         return l;
     }
 
-    vector<SolarHalfYear> SolarYear::get_half_years() const {
-        auto l = vector<SolarHalfYear>();
+    std::vector<SolarHalfYear> SolarYear::get_half_years() const {
+        auto l = std::vector<SolarHalfYear>();
         for (int i = 0; i < 2; i++) {
             l.push_back(SolarHalfYear::from_index(year, i));
         }
         return l;
     }
 
-    const vector<string> SolarHalfYear::NAMES = {
+    const std::vector<std::string> SolarHalfYear::NAMES = {
         "上半年", "下半年"
     };
 
@@ -2643,11 +2643,11 @@ namespace tyme {
         return index;
     }
 
-    string SolarHalfYear::get_name() const {
+    std::string SolarHalfYear::get_name() const {
         return NAMES[index];
     }
 
-    string SolarHalfYear::to_string() const {
+    std::string SolarHalfYear::to_string() const {
         return get_solar_year().to_string() + get_name();
     }
 
@@ -2656,23 +2656,23 @@ namespace tyme {
         return from_index((year * 2 + i) / 2, index_of(i, 2));
     }
 
-    vector<SolarSeason> SolarHalfYear::get_seasons() const {
-        auto l = vector<SolarSeason>();
+    std::vector<SolarSeason> SolarHalfYear::get_seasons() const {
+        auto l = std::vector<SolarSeason>();
         for (int i = 0; i < 2; i++) {
             l.push_back(SolarSeason::from_index(year, index * 2 + i));
         }
         return l;
     }
 
-    vector<SolarMonth> SolarHalfYear::get_months() const {
-        auto l = vector<SolarMonth>();
+    std::vector<SolarMonth> SolarHalfYear::get_months() const {
+        auto l = std::vector<SolarMonth>();
         for (int i = 1; i < 7; i++) {
             l.push_back(SolarMonth::from_ym(year, index * 6 + i));
         }
         return l;
     }
 
-    const vector<string> SolarSeason::NAMES = {
+    const std::vector<std::string> SolarSeason::NAMES = {
         "一季度", "二季度", "三季度", "四季度"
     };
 
@@ -2693,11 +2693,11 @@ namespace tyme {
         return index;
     }
 
-    string SolarSeason::get_name() const {
+    std::string SolarSeason::get_name() const {
         return NAMES[index];
     }
 
-    string SolarSeason::to_string() const {
+    std::string SolarSeason::to_string() const {
         return get_solar_year().to_string() + get_name();
     }
 
@@ -2706,15 +2706,15 @@ namespace tyme {
         return from_index((year * 4 + i) / 4, index_of(i, 4));
     }
 
-    vector<SolarMonth> SolarSeason::get_months() const {
-        auto l = vector<SolarMonth>();
+    std::vector<SolarMonth> SolarSeason::get_months() const {
+        auto l = std::vector<SolarMonth>();
         for (int i = 1; i < 4; i++) {
             l.push_back(SolarMonth::from_ym(year, index * 3 + i));
         }
         return l;
     }
 
-    const vector<string> SolarMonth::NAMES = {
+    const std::vector<std::string> SolarMonth::NAMES = {
         "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"
     };
 
@@ -2754,14 +2754,14 @@ namespace tyme {
     }
 
     int SolarMonth::get_week_count(const int start) const {
-        return static_cast<int>(ceil((index_of(SolarDay::from_ymd(year, month, 1).get_week().get_index() - start, 7) + get_day_count()) / 7.0));
+        return static_cast<int>(std::ceil((index_of(SolarDay::from_ymd(year, month, 1).get_week().get_index() - start, 7) + get_day_count()) / 7.0));
     }
 
-    string SolarMonth::get_name() const {
+    std::string SolarMonth::get_name() const {
         return NAMES[get_index_in_year()];
     }
 
-    string SolarMonth::to_string() const {
+    std::string SolarMonth::to_string() const {
         return get_solar_year().to_string() + get_name();
     }
 
@@ -2770,18 +2770,18 @@ namespace tyme {
         return from_ym((year * 12 + i) / 12, index_of(i, 12) + 1);
     }
 
-    vector<SolarWeek> SolarMonth::get_weeks(const int start) const {
+    std::vector<SolarWeek> SolarMonth::get_weeks(const int start) const {
         const int size = get_week_count(start);
-        auto l = vector<SolarWeek>();
+        auto l = std::vector<SolarWeek>();
         for (int i = 0; i < size; i++) {
             l.push_back(SolarWeek::from_ym(year, month, i, start));
         }
         return l;
     }
 
-    vector<SolarDay> SolarMonth::get_days() const {
+    std::vector<SolarDay> SolarMonth::get_days() const {
         const int size = get_day_count();
-        auto l = vector<SolarDay>();
+        auto l = std::vector<SolarDay>();
         for (int i = 1; i <= size; i++) {
             l.push_back(SolarDay::from_ymd(year, month, i));
         }
@@ -2795,7 +2795,7 @@ namespace tyme {
     void SolarWeek::validate(const int year, const int month, const int index, const int start) {
         WeekUnit::validate(index, start);
         if (const SolarMonth m = SolarMonth::from_ym(year, month); index >= m.get_week_count(start)) {
-            throw invalid_argument("illegal solar week index: " + std::to_string(index) + " in month: " + m.to_string());
+            throw std::invalid_argument("illegal solar week index: " + std::to_string(index) + " in month: " + m.to_string());
         }
     }
 
@@ -2819,11 +2819,11 @@ namespace tyme {
         return i;
     }
 
-    string SolarWeek::get_name() const {
+    std::string SolarWeek::get_name() const {
         return NAMES[index];
     }
 
-    string SolarWeek::to_string() const {
+    std::string SolarWeek::to_string() const {
         return get_solar_month().to_string() + get_name();
     }
 
@@ -2857,8 +2857,8 @@ namespace tyme {
         return first_day.next(index * 7 - index_of(first_day.get_week().get_index() - start, 7));
     }
 
-    vector<SolarDay> SolarWeek::get_days() const {
-        auto l = vector<SolarDay>();
+    std::vector<SolarDay> SolarWeek::get_days() const {
+        auto l = std::vector<SolarDay>();
         const SolarDay d = get_first_day();
         l.push_back(d);
         for (int i = 1; i < 7; i++) {
@@ -2871,7 +2871,7 @@ namespace tyme {
         return get_first_day().equals(other.get_first_day());
     }
 
-    const vector<string> SolarDay::NAMES = {
+    const std::vector<std::string> SolarDay::NAMES = {
         "1日", "2日", "3日", "4日", "5日", "6日", "7日", "8日", "9日", "10日", "11日", "12日", "13日", "14日", "15日", "16日", "17日", "18日", "19日", "20日", "21日", "22日", "23日", "24日", "25日", "26日", "27日", "28日", "29日", "30日", "31日"
     };
 
@@ -2885,7 +2885,7 @@ namespace tyme {
             }
         }
         if (illegal) {
-            throw invalid_argument("illegal solar day: " + std::to_string(year) + "-" + std::to_string(month) + "-" + std::to_string(day));
+            throw std::invalid_argument("illegal solar day: " + std::to_string(year) + "-" + std::to_string(month) + "-" + std::to_string(day));
         }
     }
 
@@ -2908,11 +2908,11 @@ namespace tyme {
         return Constellation::from_index(9 + m + offset);
     }
 
-    string SolarDay::get_name() const {
+    std::string SolarDay::get_name() const {
         return NAMES[day - 1];
     }
 
-    string SolarDay::to_string() const {
+    std::string SolarDay::to_string() const {
         return get_solar_month().to_string() + get_name();
     }
 
@@ -2953,7 +2953,7 @@ namespace tyme {
     }
 
     SolarWeek SolarDay::get_solar_week(const int start) const {
-        return SolarWeek::from_ym(year, month, static_cast<int>(ceil((day + from_ymd(year, month, 1).get_week().next(-start).get_index()) / 7.0)) - 1, start);
+        return SolarWeek::from_ym(year, month, static_cast<int>(std::ceil((day + from_ymd(year, month, 1).get_week().next(-start).get_index()) / 7.0)) - 1, start);
     }
 
     Phenology SolarDay::get_phenology() const {
@@ -2971,7 +2971,7 @@ namespace tyme {
         return PhenologyDay(Phenology::from_index(term.get_year(), term.get_index() * 3 + index), day_index - index * 5);
     }
 
-    optional<DogDay> SolarDay::get_dog_day() const {
+    std::optional<DogDay> SolarDay::get_dog_day() const {
         // 初伏，夏至后第3个庚日
         const SolarDay d0 = Event::builder().term_heaven_stem(12, 6, 20).build().get_solar_day(year).value();
         // 中伏，夏至后第4个庚日
@@ -2979,7 +2979,7 @@ namespace tyme {
         // 末伏，立秋后第1个庚日
         const SolarDay d2 = Event::builder().term_heaven_stem(15, 6, 0).build().get_solar_day(year).value();
         if (is_before(d0) || is_after(d2.next(9))) {
-            return nullopt;
+            return std::nullopt;
         }
         if (!is_before(d2)) {
             return DogDay(Dog::from_index(2), subtract(d2));
@@ -2987,25 +2987,25 @@ namespace tyme {
         return is_before(d1) ? DogDay(Dog::from_index(0), subtract(d0)) : DogDay(Dog::from_index(1), subtract(d1));
     }
 
-    optional<NineDay> SolarDay::get_nine_day() const {
+    std::optional<NineDay> SolarDay::get_nine_day() const {
         SolarDay start = SolarTerm::from_index(year + 1, 0).get_solar_day();
         if (is_before(start)) {
             start = SolarTerm::from_index(year, 0).get_solar_day();
         }
         if (const SolarDay end = start.next(81); is_before(start) || !is_before(end)) {
-            return nullopt;
+            return std::nullopt;
         }
         const int days = subtract(start);
         return NineDay(Nine::from_index(days / 9), days % 9);
     }
 
-    optional<PlumRainDay> SolarDay::get_plum_rain_day() const {
+    std::optional<PlumRainDay> SolarDay::get_plum_rain_day() const {
         // 入梅，芒种后第1个丙日
         const SolarDay start = Event::builder().term_heaven_stem(11, 2, 0).build().get_solar_day(year).value();
         // 出梅，小暑后第1个未日
         const SolarDay end = Event::builder().term_earth_branch(13, 7, 0).build().get_solar_day(year).value();
         if (is_before(start) || is_after(end)) {
-            return nullopt;
+            return std::nullopt;
         }
         return equals(end) ? PlumRainDay(PlumRain::from_index(1), 0) : PlumRainDay(PlumRain::from_index(0), subtract(start));
     }
@@ -3017,19 +3017,19 @@ namespace tyme {
         }
         int day_index = subtract(term.get_solar_day());
         const int start_index = (term.get_index() - 1) * 3;
-        string data = "93705542220504xx1513904541632524533533105544806564xx7573304542018584xx95";
+        std::string data = "93705542220504xx1513904541632524533533105544806564xx7573304542018584xx95";
         data = data.substr(start_index, 6);
         int days = 0;
         int heaven_stem_index = 0;
         int type_index = 0;
         while (type_index < 3) {
             const int i = type_index * 2;
-            string d = data.substr(i, 1);
+            std::string d = data.substr(i, 1);
             int count = 0;
             if (d != "x") {
                 const int day_counts[] = {3, 5, 7, 9, 10, 30};
-                heaven_stem_index = stoi(d);
-                count = day_counts[stoi(data.substr(i + 1, 1))];
+                heaven_stem_index = std::stoi(d);
+                count = day_counts[std::stoi(data.substr(i + 1, 1))];
                 days += count;
             }
             if (day_index <= days) {
@@ -3082,7 +3082,7 @@ namespace tyme {
         return RabByungDay::from_solar_day(*this);
     }
 
-    optional<SolarFestival> SolarDay::get_festival() const {
+    std::optional<SolarFestival> SolarDay::get_festival() const {
         return SolarFestival::from_ymd(year, month, day);
     }
 
@@ -3128,10 +3128,10 @@ namespace tyme {
         int d = subtract(SolarDay::from_ymd(622, 7, 16));
         const int z = floor_div(d, 10631);
         d -= z * 10631;
-        const int y = static_cast<int>(floor((d + 0.5) / 354.366));
-        d -= static_cast<int>(floor(y * 354.366 + 0.5));
-        const int m = static_cast<int>(floor((d + 0.11) / 29.51));
-        d -= static_cast<int>(floor(m * 29.5 + 0.5));
+        const int y = static_cast<int>(std::floor((d + 0.5) / 354.366));
+        d -= static_cast<int>(std::floor(y * 354.366 + 0.5));
+        const int m = static_cast<int>(std::floor((d + 0.11) / 29.51));
+        d -= static_cast<int>(std::floor(m * 29.5 + 0.5));
         return HijriDay::from_ymd(z * 30 + y + 1, m + 1, d + 1);
     }
 
@@ -3158,13 +3158,11 @@ namespace tyme {
         return SolarDay::from_ymd(year, month, day);
     }
 
-    string SolarTime::get_name() const {
-        char buffer[9];
-        snprintf(buffer, sizeof(buffer), "%02d:%02d:%02d", hour, minute, second);
-        return {buffer};
+    std::string SolarTime::get_name() const {
+        return std::format("{:02}:{:02}:{:02}", hour, minute, second);
     }
 
-    string SolarTime::to_string() const {
+    std::string SolarTime::to_string() const {
         return get_solar_day().to_string() + " " + get_name();
     }
 
@@ -3244,8 +3242,8 @@ namespace tyme {
         return day;
     }
 
-    vector<SolarDay> ThreePillars::get_solar_days(const int start_year, const int end_year) const {
-        auto l = vector<SolarDay>();
+    std::vector<SolarDay> ThreePillars::get_solar_days(const int start_year, const int end_year) const {
+        auto l = std::vector<SolarDay>();
         // 月地支距寅月的偏移值
         int m = month.get_earth_branch().next(-2).get_index();
         // 月天干要一致
@@ -3257,7 +3255,7 @@ namespace tyme {
         // 节令偏移值
         m *= 2;
         if (const int base_year = start_year - 1; base_year > y) {
-            y += 60 * static_cast<int>(ceil((base_year - y) / 60.0));
+            y += 60 * static_cast<int>(std::ceil((base_year - y) / 60.0));
         }
         while (y <= end_year) {
             // 立春为寅月的开始
@@ -3283,7 +3281,7 @@ namespace tyme {
         return l;
     }
 
-    string ThreePillars::get_name() const {
+    std::string ThreePillars::get_name() const {
         return year.to_string() + " " + month.to_string() + " " + day.to_string();
     }
 
@@ -3321,11 +3319,11 @@ namespace tyme {
         return SixtyCycle::from_index(get_year().get_heaven_stem().get_index() * 12 + (11 + get_month().get_earth_branch().get_index() + hour.get_earth_branch().get_index()) % 12 + 2);
     }
 
-    vector<SolarTime> EightChar::get_solar_times(const int start_year, const int end_year) const {
+    std::vector<SolarTime> EightChar::get_solar_times(const int start_year, const int end_year) const {
         const SixtyCycle year = get_year();
         const SixtyCycle month = get_month();
         const SixtyCycle day = get_day();
-        auto l = vector<SolarTime>();
+        auto l = std::vector<SolarTime>();
         // 月地支距寅月的偏移值
         int m = month.get_earth_branch().next(-2).get_index();
         // 月天干要一致
@@ -3339,13 +3337,13 @@ namespace tyme {
         // 时辰地支转时刻
         const int h = hour.get_earth_branch().get_index() * 2;
         // 兼容子时多流派
-        auto hours = vector<int>();
+        auto hours = std::vector<int>();
         hours.push_back(h);
         if (h == 0) {
             hours.push_back(23);
         }
         if (const int base_year = start_year - 1; base_year > y) {
-            y += 60 * static_cast<int>(ceil((base_year - y) / 60.0));
+            y += 60 * static_cast<int>(std::ceil((base_year - y) / 60.0));
         }
         while (y <= end_year) {
             // 立春为寅月的开始
@@ -3385,7 +3383,7 @@ namespace tyme {
         return l;
     }
 
-    string EightChar::get_name() const {
+    std::string EightChar::get_name() const {
         return three_pillars.to_string() + " " + hour.to_string();
     }
 
@@ -3463,7 +3461,7 @@ namespace tyme {
         return child_limit.get_eight_char().get_hour().next(child_limit.is_forward() ? n: -n);
     }
 
-    string Fortune::get_name() const {
+    std::string Fortune::get_name() const {
         return get_sixty_cycle().get_name();
     }
 
@@ -3495,7 +3493,7 @@ namespace tyme {
         return get_start_sixty_cycle_year().next(9);
     }
 
-    string DecadeFortune::get_name() const {
+    std::string DecadeFortune::get_name() const {
         return get_sixty_cycle().get_name();
     }
 
@@ -3608,7 +3606,7 @@ namespace tyme {
 
     ChildLimitInfo DefaultChildLimitProvider::get_info(const SolarTime birth_time, const SolarTerm term) const {
         // 出生时刻和节令时刻相差的秒数
-        int seconds = abs(term.get_julian_day().get_solar_time().subtract(birth_time));
+        int seconds = std::abs(term.get_julian_day().get_solar_time().subtract(birth_time));
         // 3天 = 1年，3天=60*60*24*3秒=259200秒 = 1年
         const int year = seconds / 259200;
         seconds %= 259200;
@@ -3629,7 +3627,7 @@ namespace tyme {
 
     ChildLimitInfo China95ChildLimitProvider::get_info(const SolarTime birth_time, const SolarTerm term) const {
         // 出生时刻和节令时刻相差的分钟数
-        int minutes = abs(term.get_julian_day().get_solar_time().subtract(birth_time)) / 60;
+        int minutes = std::abs(term.get_julian_day().get_solar_time().subtract(birth_time)) / 60;
         const int year = minutes / 4320;
         minutes %= 4320;
         const int month = minutes / 360;
@@ -3668,7 +3666,7 @@ namespace tyme {
 
     ChildLimitInfo LunarSect2ChildLimitProvider::get_info(const SolarTime birth_time, const SolarTerm term) const {
         // 出生时刻和节令时刻相差的分钟数
-        int minutes = abs(term.get_julian_day().get_solar_time().subtract(birth_time)) / 60;
+        int minutes = std::abs(term.get_julian_day().get_solar_time().subtract(birth_time)) / 60;
         const int year = minutes / 4320;
         minutes %= 4320;
         const int month = minutes / 360;
@@ -3680,26 +3678,25 @@ namespace tyme {
         return next(birth_time, year, month, day, hour, 0, 0);
     }
 
-    const vector<string> LegalHoliday::NAMES = {
+    const std::vector<std::string> LegalHoliday::NAMES = {
         "元旦", "春节", "清明节", "劳动节", "端午节", "中秋节", "国庆节", "国庆中秋", "抗战胜利日"
     };
 
-    string LegalHoliday::DATA = "2001122900+032001123000+022002010110+002002010210-012002010310-022002020901+032002021001+022002021211+002002021311-012002021411-022002021511-032002021611-042002021711-052002021811-062002042703+042002042803+032002050113+002002050213-012002050313-022002050413-032002050513-042002050613-052002050713-062002092806+032002092906+022002100116+002002100216-012002100316-022002100416-032002100516-042002100616-052002100716-062003010110+002003020111+002003020211-012003020311-022003020411-032003020511-042003020611-052003020711-062003020801-072003020901-082003042603+052003042703+042003050113+002003050213-012003050313-022003050413-032003050513-042003050613-052003050713-062003092706+042003092806+032003100116+002003100216-012003100316-022003100416-032003100516-042003100616-052003100716-062004010110+002004011701+052004011801+042004012211+002004012311-012004012411-022004012511-032004012611-042004012711-052004012811-062004050113+002004050213-012004050313-022004050413-032004050513-042004050613-052004050713-062004050803-072004050903-082004100116+002004100216-012004100316-022004100416-032004100516-042004100616-052004100716-062004100906-082004101006-092005010110+002005010210-012005010310-022005020501+042005020601+032005020911+002005021011-012005021111-022005021211-032005021311-042005021411-052005021511-062005043003+012005050113+002005050213-012005050313-022005050413-032005050513-042005050613-052005050713-062005050803-072005100116+002005100216-012005100316-022005100416-032005100516-042005100616-052005100716-062005100806-072005100906-082005123100+012006010110+002006010210-012006010310-022006012801+012006012911+002006013011-012006013111-022006020111-032006020211-042006020311-052006020411-062006020501-072006042903+022006043003+012006050113+002006050213-012006050313-022006050413-032006050513-042006050613-052006050713-062006093006+012006100116+002006100216-012006100316-022006100416-032006100516-042006100616-052006100716-062006100806-072006123000+022006123100+012007010110+002007010210-012007010310-022007021701+012007021811+002007021911-012007022011-022007022111-032007022211-042007022311-052007022411-062007022501-072007042803+032007042903+022007050113+002007050213-012007050313-022007050413-032007050513-042007050613-052007050713-062007092906+022007093006+012007100116+002007100216-012007100316-022007100416-032007100516-042007100616-052007100716-062007122900+032007123010+022007123110+012008010110+002008020201+042008020301+032008020611+002008020711-012008020811-022008020911-032008021011-042008021111-052008021211-062008040412+002008040512-012008040612-022008050113+002008050213-012008050313-022008050403-032008060714+012008060814+002008060914-012008091315+012008091415+002008091515-012008092706+042008092806+032008092916+022008093016+012008100116+002008100216-012008100316-022008100416-032008100516-042009010110+002009010210-012009010310-022009010400-032009012401+012009012511+002009012611-012009012711-022009012811-032009012911-042009013011-052009013111-062009020101-072009040412+002009040512-012009040612-022009050113+002009050213-012009050313-022009052814+002009052914-012009053014-022009053104-032009092706+042009100116+002009100216-012009100316-022009100416-032009100515-022009100615-032009100715-042009100815-052009101005-072010010110+002010010210-012010010310-022010021311+002010021411-012010021511-022010021611-032010021711-042010021811-052010021911-062010022001-072010022101-082010040312+022010040412+012010040512+002010050113+002010050213-012010050313-022010061204+042010061304+032010061414+022010061514+012010061614+002010091905+032010092215+002010092315-012010092415-022010092505-032010092606+052010100116+002010100216-012010100316-022010100416-032010100516-042010100616-052010100716-062010100906-082011010110+002011010210-012011010310-022011013001+042011020211+012011020311+002011020411-012011020511-022011020611-032011020711-042011020811-052011021201-092011040202+032011040312+022011040412+012011040512+002011043013+012011050113+002011050213-012011060414+022011060514+012011060614+002011091015+022011091115+012011091215+002011100116+002011100216-012011100316-022011100416-032011100516-042011100616-052011100716-062011100806-072011100906-082011123100+012012010110+002012010210-012012010310-022012012101+022012012211+012012012311+002012012411-012012012511-022012012611-032012012711-042012012811-052012012901-062012033102+042012040102+032012040212+022012040312+012012040412+002012042803+032012042913+022012043013+012012050113+002012050203-012012062214+012012062314+002012062414-012012092905+012012093015+002012100116+002012100216-012012100316-022012100416-032012100516-042012100616-052012100716-062012100806-072013010110+002013010210-012013010310-022013010500-042013010600-052013020911+012013021011+002013021111-012013021211-022013021311-032013021411-042013021511-052013021601-062013021701-072013040412+002013040512-012013040612-022013042703+042013042803+032013042913+022013043013+012013050113+002013060804+042013060904+032013061014+022013061114+012013061214+002013091915+002013092015-012013092115-022013092205-032013092906+022013100116+002013100216-012013100316-022013100416-032013100516-042013100616-052013100716-062014010110+002014012601+052014013111+002014020111-012014020211-022014020311-032014020411-042014020511-052014020611-062014020801-082014040512+002014040612-012014040712-022014050113+002014050213-012014050313-022014050403-032014053114+022014060114+012014060214+002014090615+022014090715+012014090815+002014092806+032014100116+002014100216-012014100316-022014100416+002014100516-042014100616-052014100716-062014101106-102015010110+002015010210-012015010310-022015010400-032015021501+042015021811+012015021911+002015022011-012015022111-022015022211-032015022311-042015022411-052015022801-092015040412+012015040512+002015040612-012015050113+002015050213-012015050313-022015062014+002015062114-012015062214-022015090318+002015090418-012015090518-022015090608-032015092615+012015092715+002015100116+002015100216-012015100316-022015100416+002015100516-042015100616-052015100716-062015101006-092016010110+002016010210-012016010310-022016020601+022016020711+012016020811+002016020911-012016021011-022016021111-032016021211-042016021311-052016021401-062016040212+022016040312+012016040412+002016043013+012016050113+002016050213-012016060914+002016061014-012016061114-022016061204-032016091515+002016091615-012016091715-022016091805-032016100116+002016100216-012016100316-022016100416-032016100516-042016100616-052016100716-062016100806-072016100906-082016123110+012017010110+002017010210-012017012201+062017012711+012017012811+002017012911-012017013011-022017013111-032017020111-042017020211-052017020401-072017040102+032017040212+022017040312+012017040412+002017042913+022017043013+012017050113+002017052704+032017052814+022017052914+012017053014+002017093006+012017100116+002017100216-012017100316-022017100415+002017100516-042017100616-052017100716-062017100816-072017123010+022017123110+012018010110+002018021101+052018021511+012018021611+002018021711-012018021811-022018021911-032018022011-042018022111-052018022401-082018040512+002018040612-012018040712-022018040802-032018042803+032018042913+022018043013+012018050113+002018061614+022018061714+012018061814+002018092215+022018092315+012018092415+002018092906+022018093006+012018100116+002018100216-012018100316-022018100416-032018100516-042018100616-052018100716-062018122900+032018123010+022018123110+012019010110+002019020201+032019020301+022019020411+012019020511+002019020611-012019020711-022019020811-032019020911-042019021011-052019040512+002019040612-012019040712-022019042803+032019050113+002019050213-012019050313-022019050413-032019050503-042019060714+002019060814-012019060914-022019091315+002019091415-012019091515-022019092906+022019100116+002019100216-012019100316-022019100416-032019100516-042019100616-052019100716-062019101206-112020010110+002020011901+062020012411+012020012511+002020012611-012020012711-022020012811-032020012911-042020013011-052020013111-062020020111-072020020211-082020040412+002020040512-012020040612-022020042603+052020050113+002020050213-012020050313-022020050413-032020050513-042020050903-082020062514+002020062614-012020062714-022020062804-032020092707+042020100117+002020100216-012020100316-022020100416-032020100516-042020100616-052020100716-062020100816-072020101006-092021010110+002021010210-012021010310-022021020701+052021021111+012021021211+002021021311-012021021411-022021021511-032021021611-042021021711-052021022001-082021040312+012021040412+002021040512-012021042503+062021050113+002021050213-012021050313-022021050413-032021050513-042021050803-072021061214+022021061314+012021061414+002021091805+032021091915+022021092015+012021092115+002021092606+052021100116+002021100216-012021100316-022021100416-032021100516-042021100616-052021100716-062021100906-082022010110+002022010210-012022010310-022022012901+032022013001+022022013111+012022020111+002022020211-012022020311-022022020411-032022020511-042022020611-052022040202+032022040312+022022040412+012022040512+002022042403+072022043013+012022050113+002022050213-012022050313-022022050413-032022050703-062022060314+002022060414-012022060514-022022091015+002022091115-012022091215-022022100116+002022100216-012022100316-022022100416-032022100516-042022100616-052022100716-062022100806-072022100906-082022123110+012023010110+002023010210-012023012111+012023012211+002023012311-012023012411-022023012511-032023012611-042023012711-052023012801-062023012901-072023040512+002023042303+082023042913+022023043013+012023050113+002023050213-012023050313-022023050603-052023062214+002023062314-012023062414-022023062504-032023092915+002023093016+012023100116+002023100216-012023100316-022023100416-032023100516-042023100616-052023100706-062023100806-072023123010+022023123110+012024010110+002024020401+062024021011+002024021111-012024021211-022024021311-032024021411-042024021511-052024021611-062024021711-072024021801-082024040412+002024040512-012024040612-022024040702-032024042803+032024050113+002024050213-012024050313-022024050413-032024050513-042024051103-102024060814+022024060914+012024061014+002024091405+032024091515+022024091615+012024091715+002024092906+022024100116+002024100216-012024100316-022024100416-032024100516-042024100616-052024100716-062024101206-112025010110+002025012601+032025012811+012025012911+002025013011-012025013111-022025020111-032025020211-032025020311-042025020411-052025020801-092025040412+002025040512-012025040612-022025042703+042025050113+002025050213-012025050313-022025050413-032025050513-042025053114+002025060114-012025060214-022025092807+032025100117+002025100217-012025100317-022025100417-032025100517-042025100617-052025100717-062025100817-072025101107-102026010110+002026010210-012026010310-022026010400-032026021401+032026021511+022026021611+012026021711+002026021811-012026021911-022026022011-032026022111-042026022211-052026022311-062026022801-112026040412+012026040512+002026040612-012026050113+002026050213-012026050313-022026050413-032026050513-042026050903-082026061914+002026062014-012026062114-022026092006+112026092515+002026092615-012026092715-022026100116+002026100216-012026100316-022026100416-032026100516-042026100616-052026100716-062026101006-092027010110+002027010210-012027010310-022027013101+062027020511+012027020611+002027020711-012027020811-022027020911-032027021011-042027021111-052027021211-062027021311-072027021401-082027040312+022027040412+012027040512+002027050113+002027050213-012027050313-022027050413-032027050513-042027050803-072027060914+002027091515+002027092606+052027100116+002027100216-012027100316-022027100416-032027100516-042027100616-052027100716-062027100906-08";
+    std::string LegalHoliday::DATA = "2001122900+032001123000+022002010110+002002010210-012002010310-022002020901+032002021001+022002021211+002002021311-012002021411-022002021511-032002021611-042002021711-052002021811-062002042703+042002042803+032002050113+002002050213-012002050313-022002050413-032002050513-042002050613-052002050713-062002092806+032002092906+022002100116+002002100216-012002100316-022002100416-032002100516-042002100616-052002100716-062003010110+002003020111+002003020211-012003020311-022003020411-032003020511-042003020611-052003020711-062003020801-072003020901-082003042603+052003042703+042003050113+002003050213-012003050313-022003050413-032003050513-042003050613-052003050713-062003092706+042003092806+032003100116+002003100216-012003100316-022003100416-032003100516-042003100616-052003100716-062004010110+002004011701+052004011801+042004012211+002004012311-012004012411-022004012511-032004012611-042004012711-052004012811-062004050113+002004050213-012004050313-022004050413-032004050513-042004050613-052004050713-062004050803-072004050903-082004100116+002004100216-012004100316-022004100416-032004100516-042004100616-052004100716-062004100906-082004101006-092005010110+002005010210-012005010310-022005020501+042005020601+032005020911+002005021011-012005021111-022005021211-032005021311-042005021411-052005021511-062005043003+012005050113+002005050213-012005050313-022005050413-032005050513-042005050613-052005050713-062005050803-072005100116+002005100216-012005100316-022005100416-032005100516-042005100616-052005100716-062005100806-072005100906-082005123100+012006010110+002006010210-012006010310-022006012801+012006012911+002006013011-012006013111-022006020111-032006020211-042006020311-052006020411-062006020501-072006042903+022006043003+012006050113+002006050213-012006050313-022006050413-032006050513-042006050613-052006050713-062006093006+012006100116+002006100216-012006100316-022006100416-032006100516-042006100616-052006100716-062006100806-072006123000+022006123100+012007010110+002007010210-012007010310-022007021701+012007021811+002007021911-012007022011-022007022111-032007022211-042007022311-052007022411-062007022501-072007042803+032007042903+022007050113+002007050213-012007050313-022007050413-032007050513-042007050613-052007050713-062007092906+022007093006+012007100116+002007100216-012007100316-022007100416-032007100516-042007100616-052007100716-062007122900+032007123010+022007123110+012008010110+002008020201+042008020301+032008020611+002008020711-012008020811-022008020911-032008021011-042008021111-052008021211-062008040412+002008040512-012008040612-022008050113+002008050213-012008050313-022008050403-032008060714+012008060814+002008060914-012008091315+012008091415+002008091515-012008092706+042008092806+032008092916+022008093016+012008100116+002008100216-012008100316-022008100416-032008100516-042009010110+002009010210-012009010310-022009010400-032009012401+012009012511+002009012611-012009012711-022009012811-032009012911-042009013011-052009013111-062009020101-072009040412+002009040512-012009040612-022009050113+002009050213-012009050313-022009052814+002009052914-012009053014-022009053104-032009092706+042009100116+002009100216-012009100316-022009100416-032009100515-022009100615-032009100715-042009100815-052009101005-072010010110+002010010210-012010010310-022010021311+002010021411-012010021511-022010021611-032010021711-042010021811-052010021911-062010022001-072010022101-082010040312+022010040412+012010040512+002010050113+002010050213-012010050313-022010061204+042010061304+032010061414+022010061514+012010061614+002010091905+032010092215+002010092315-012010092415-022010092505-032010092606+052010100116+002010100216-012010100316-022010100416-032010100516-042010100616-052010100716-062010100906-082011010110+002011010210-012011010310-022011013001+042011020211+012011020311+002011020411-012011020511-022011020611-032011020711-042011020811-052011021201-092011040202+032011040312+022011040412+012011040512+002011043013+012011050113+002011050213-012011060414+022011060514+012011060614+002011091015+022011091115+012011091215+002011100116+002011100216-012011100316-022011100416-032011100516-042011100616-052011100716-062011100806-072011100906-082011123100+012012010110+002012010210-012012010310-022012012101+022012012211+012012012311+002012012411-012012012511-022012012611-032012012711-042012012811-052012012901-062012033102+042012040102+032012040212+022012040312+012012040412+002012042803+032012042913+022012043013+012012050113+002012050203-012012062214+012012062314+002012062414-012012092905+012012093015+002012100116+002012100216-012012100316-022012100416-032012100516-042012100616-052012100716-062012100806-072013010110+002013010210-012013010310-022013010500-042013010600-052013020911+012013021011+002013021111-012013021211-022013021311-032013021411-042013021511-052013021601-062013021701-072013040412+002013040512-012013040612-022013042703+042013042803+032013042913+022013043013+012013050113+002013060804+042013060904+032013061014+022013061114+012013061214+002013091915+002013092015-012013092115-022013092205-032013092906+022013100116+002013100216-012013100316-022013100416-032013100516-042013100616-052013100716-062014010110+002014012601+052014013111+002014020111-012014020211-022014020311-032014020411-042014020511-052014020611-062014020801-082014040512+002014040612-012014040712-022014050113+002014050213-012014050313-022014050403-032014053114+022014060114+012014060214+002014090615+022014090715+012014090815+002014092806+032014100116+002014100216-012014100316-022014100416+002014100516-042014100616-052014100716-062014101106-102015010110+002015010210-012015010310-022015010400-032015021501+042015021811+012015021911+002015022011-012015022111-022015022211-032015022311-042015022411-052015022801-092015040412+012015040512+002015040612-012015050113+002015050213-012015050313-022015062014+002015062114-012015062214-022015090318+002015090418-012015090518-022015090608-032015092615+012015092715+002015100116+002015100216-012015100316-022015100416+002015100516-042015100616-052015100716-062015101006-092016010110+002016010210-012016010310-022016020601+022016020711+012016020811+002016020911-012016021011-022016021111-032016021211-042016021311-052016021401-062016040212+022016040312+012016040412+002016043013+012016050113+002016050213-012016060914+002016061014-012016061114-022016061204-032016091515+002016091615-012016091715-022016091805-032016100116+002016100216-012016100316-022016100416-032016100516-042016100616-052016100716-062016100806-072016100906-082016123110+012017010110+002017010210-012017012201+062017012711+012017012811+002017012911-012017013011-022017013111-032017020111-042017020211-052017020401-072017040102+032017040212+022017040312+012017040412+002017042913+022017043013+012017050113+002017052704+032017052814+022017052914+012017053014+002017093006+012017100116+002017100216-012017100316-022017100415+002017100516-042017100616-052017100716-062017100816-072017123010+022017123110+012018010110+002018021101+052018021511+012018021611+002018021711-012018021811-022018021911-032018022011-042018022111-052018022401-082018040512+002018040612-012018040712-022018040802-032018042803+032018042913+022018043013+012018050113+002018061614+022018061714+012018061814+002018092215+022018092315+012018092415+002018092906+022018093006+012018100116+002018100216-012018100316-022018100416-032018100516-042018100616-052018100716-062018122900+032018123010+022018123110+012019010110+002019020201+032019020301+022019020411+012019020511+002019020611-012019020711-022019020811-032019020911-042019021011-052019040512+002019040612-012019040712-022019042803+032019050113+002019050213-012019050313-022019050413-032019050503-042019060714+002019060814-012019060914-022019091315+002019091415-012019091515-022019092906+022019100116+002019100216-012019100316-022019100416-032019100516-042019100616-052019100716-062019101206-112020010110+002020011901+062020012411+012020012511+002020012611-012020012711-022020012811-032020012911-042020013011-052020013111-062020020111-072020020211-082020040412+002020040512-012020040612-022020042603+052020050113+002020050213-012020050313-022020050413-032020050513-042020050903-082020062514+002020062614-012020062714-022020062804-032020092707+042020100117+002020100216-012020100316-022020100416-032020100516-042020100616-052020100716-062020100816-072020101006-092021010110+002021010210-012021010310-022021020701+052021021111+012021021211+002021021311-012021021411-022021021511-032021021611-042021021711-052021022001-082021040312+012021040412+002021040512-012021042503+062021050113+002021050213-012021050313-022021050413-032021050513-042021050803-072021061214+022021061314+012021061414+002021091805+032021091915+022021092015+012021092115+002021092606+052021100116+002021100216-012021100316-022021100416-032021100516-042021100616-052021100716-062021100906-082022010110+002022010210-012022010310-022022012901+032022013001+022022013111+012022020111+002022020211-012022020311-022022020411-032022020511-042022020611-052022040202+032022040312+022022040412+012022040512+002022042403+072022043013+012022050113+002022050213-012022050313-022022050413-032022050703-062022060314+002022060414-012022060514-022022091015+002022091115-012022091215-022022100116+002022100216-012022100316-022022100416-032022100516-042022100616-052022100716-062022100806-072022100906-082022123110+012023010110+002023010210-012023012111+012023012211+002023012311-012023012411-022023012511-032023012611-042023012711-052023012801-062023012901-072023040512+002023042303+082023042913+022023043013+012023050113+002023050213-012023050313-022023050603-052023062214+002023062314-012023062414-022023062504-032023092915+002023093016+012023100116+002023100216-012023100316-022023100416-032023100516-042023100616-052023100706-062023100806-072023123010+022023123110+012024010110+002024020401+062024021011+002024021111-012024021211-022024021311-032024021411-042024021511-052024021611-062024021711-072024021801-082024040412+002024040512-012024040612-022024040702-032024042803+032024050113+002024050213-012024050313-022024050413-032024050513-042024051103-102024060814+022024060914+012024061014+002024091405+032024091515+022024091615+012024091715+002024092906+022024100116+002024100216-012024100316-022024100416-032024100516-042024100616-052024100716-062024101206-112025010110+002025012601+032025012811+012025012911+002025013011-012025013111-022025020111-032025020211-032025020311-042025020411-052025020801-092025040412+002025040512-012025040612-022025042703+042025050113+002025050213-012025050313-022025050413-032025050513-042025053114+002025060114-012025060214-022025092807+032025100117+002025100217-012025100317-022025100417-032025100517-042025100617-052025100717-062025100817-072025101107-102026010110+002026010210-012026010310-022026010400-032026021401+032026021511+022026021611+012026021711+002026021811-012026021911-022026022011-032026022111-042026022211-052026022311-062026022801-112026040412+012026040512+002026040612-012026050113+002026050213-012026050313-022026050413-032026050513-042026050903-082026061914+002026062014-012026062114-022026092006+112026092515+002026092615-012026092715-022026100116+002026100216-012026100316-022026100416-032026100516-042026100616-052026100716-062026101006-092027010110+002027010210-012027010310-022027013101+062027020511+012027020611+002027020711-012027020811-022027020911-032027021011-042027021111-052027021211-062027021311-072027021401-082027040312+022027040412+012027040512+002027050113+002027050213-012027050313-022027050413-032027050513-042027050803-072027060914+002027091515+002027092606+052027100116+002027100216-012027100316-022027100416-032027100516-042027100616-052027100716-062027100906-08";
 
-    SolarDay LegalHoliday::compute_target(const string &data) const {
-        const int offset = stoi(data.substr(data.length()-2));
+    SolarDay LegalHoliday::compute_target(const std::string &data) const {
+        const int offset = std::stoi(data.substr(data.length()-2));
         return day.next('-' == data[10] ? -offset : offset);
     }
 
-    optional<LegalHoliday> LegalHoliday::from_ymd(const int year, const int month, const int day) {
-        char buffer[9];
-        snprintf(buffer, sizeof(buffer), "%04d%02d%02d", year, month, day);
-        const regex re(string(buffer) + "[0-1][0-8][\\+|-]\\d{2}");
-        if (smatch match; regex_search(DATA, match, re)) {
-            const string data= match[0];
+    std::optional<LegalHoliday> LegalHoliday::from_ymd(const int year, const int month, const int day) {
+        const std::string buffer = std::format("{:04}{:02}{:02}", year, month, day);
+        const std::regex re(buffer + "[0-1][0-8][\\+|-]\\d{2}");
+        if (std::smatch match; std::regex_search(DATA, match, re)) {
+            const std::string data= match[0];
             return LegalHoliday(year, month, day, data);
         }
-        return nullopt;
+        return std::nullopt;
     }
 
     SolarDay LegalHoliday::get_day() const {
@@ -3714,30 +3711,27 @@ namespace tyme {
         return work;
     }
 
-    string LegalHoliday::get_name() const {
+    std::string LegalHoliday::get_name() const {
         return name;
     }
 
-    string LegalHoliday::to_string() const {
+    std::string LegalHoliday::to_string() const {
         return day.to_string() + " " + name + "(" + (work ? "班" : "休") + ")";
     }
 
-    optional<LegalHoliday> LegalHoliday::next(int n) const {
+    std::optional<LegalHoliday> LegalHoliday::next(int n) const {
         int year = day.get_year();
         int month = day.get_month();
         if (n == 0) {
             return from_ymd(year, month, day.get_day()).value();
         }
-        auto data = vector<string>();
-        char buffer[9];
-        snprintf(buffer, sizeof(buffer), "%04d%02d%02d", year, month, day.get_day());
-        auto today = string(buffer);
-        char buffer_y[5];
-        snprintf(buffer_y, sizeof(buffer_y), "%04d", year);
-        regex re(string(buffer_y) + R"(\d{4}[0-1][0-8][\+|-]\d{2})");
-        smatch match;
+        auto data = std::vector<std::string>();
+        auto today = std::format("{:04}{:02}{:02}", year, month, day.get_day());
+        std::string buffer_y = std::format("{:04}", year);
+        std::regex re(buffer_y + R"(\d{4}[0-1][0-8][\+|-]\d{2})");
+        std::smatch match;
         auto search_start(DATA.cbegin());
-        while (regex_search(search_start, DATA.cend(), match, re)) {
+        while (std::regex_search(search_start, DATA.cend(), match, re)) {
             data.push_back(match[0]);
             search_start = match[0].second;
         }
@@ -3750,7 +3744,7 @@ namespace tyme {
             }
         }
         if (index == -1) {
-            return nullopt;
+            return std::nullopt;
         }
         index += n;
         int y = year;
@@ -3759,38 +3753,38 @@ namespace tyme {
                 index -= size;
                 y += 1;
                 data.clear();
-                snprintf(buffer_y, sizeof(buffer_y), "%04d", y);
-                regex r(string(buffer_y) + R"(\d{4}[0-1][0-8][\+|-]\d{2})");
+                buffer_y = std::format("{:04}", y);
+                std::regex r(buffer_y + R"(\d{4}[0-1][0-8][\+|-]\d{2})");
                 auto start(DATA.cbegin());
-                while (regex_search(start, DATA.cend(), match, r)) {
+                while (std::regex_search(start, DATA.cend(), match, r)) {
                     data.push_back(match[0]);
                     start = match[0].second;
                 }
                 size = static_cast<int>(data.size());
                 if (size < 1) {
-                    return nullopt;
+                    return std::nullopt;
                 }
             }
         } else {
             while (index < 0) {
                 y -= 1;
                 data.clear();
-                snprintf(buffer_y, sizeof(buffer_y), "%04d", y);
-                regex r(string(buffer_y) + R"(\d{4}[0-1][0-8][\+|-]\d{2})");
+                buffer_y = std::format("{:04}", y);
+                std::regex r(buffer_y + R"(\d{4}[0-1][0-8][\+|-]\d{2})");
                 auto start(DATA.cbegin());
-                while (regex_search(start, DATA.cend(), match, r)) {
+                while (std::regex_search(start, DATA.cend(), match, r)) {
                     data.push_back(match[0]);
                     start = match[0].second;
                 }
                 size = static_cast<int>(data.size());
                 if (size < 1) {
-                    return nullopt;
+                    return std::nullopt;
                 }
                 index += size;
             }
         }
-        string d = data[index];
-        return LegalHoliday(stoi(d.substr(0, 4)), stoi(d.substr(4, 2)), stoi(d.substr(6, 2)), d);
+        std::string d = data[index];
+        return LegalHoliday(std::stoi(d.substr(0, 4)), std::stoi(d.substr(4, 2)), std::stoi(d.substr(6, 2)), d);
     }
 
     int AbstractFestival::get_index() const {
@@ -3801,29 +3795,29 @@ namespace tyme {
         return day;
     }
 
-    string AbstractFestival::get_name() const {
+    std::string AbstractFestival::get_name() const {
         return event.get_name();
     }
 
-    const vector<string> SolarFestival::NAMES = {
+    const std::vector<std::string> SolarFestival::NAMES = {
         "元旦", "妇女节", "植树节", "劳动节", "青年节", "儿童节", "建党节", "建军节", "教师节", "国庆节"
     };
 
-    string SolarFestival::DATA = "0VV__0Ux0Xc__0Ux0Xg__0_Q0ZV__0Ux0ZY__0Ux0aV__0Ux0bV__0Uo0cV__0Ug0de__0_V0eV__0Ux";
+    std::string SolarFestival::DATA = "0VV__0Ux0Xc__0Ux0Xg__0_Q0ZV__0Ux0ZY__0Ux0aV__0Ux0bV__0Uo0cV__0Ug0de__0_V0eV__0Ux";
 
-    optional<SolarFestival> SolarFestival::from_index(const int year, const int index) {
-        if (index < 0 || static_cast<size_t>(index) >= NAMES.size()) {
-            return nullopt;
+    std::optional<SolarFestival> SolarFestival::from_index(const int year, const int index) {
+        if (index < 0 || static_cast<std::size_t>(index) >= NAMES.size()) {
+            return std::nullopt;
         }
         const int start = index * 8;
         const auto e = Event(NAMES[index], "@" + DATA.substr(start, 8));
         if (year < e.get_start_year()) {
-            return nullopt;
+            return std::nullopt;
         }
         return SolarFestival(index, e, SolarDay::from_ymd(year, e.get_value(2), e.get_value(3)));
     }
 
-    optional<SolarFestival> SolarFestival::from_ymd(const int year, const int month, const int day) {
+    std::optional<SolarFestival> SolarFestival::from_ymd(const int year, const int month, const int day) {
         const SolarDay d = SolarDay::from_ymd(year, month, day);
         const int size = static_cast<int>(NAMES.size());
         for (int i = 0; i < size; i++) {
@@ -3832,10 +3826,10 @@ namespace tyme {
                 return SolarFestival(i, e, d);
             }
         }
-        return nullopt;
+        return std::nullopt;
     }
 
-    optional<SolarFestival> SolarFestival::next(const int n) const {
+    std::optional<SolarFestival> SolarFestival::next(const int n) const {
         const int size = static_cast<int>(NAMES.size());
         const int i = index + n;
         return from_index((day.get_year() * size + i) / size, index_of(i, size));
@@ -3849,25 +3843,25 @@ namespace tyme {
         return event.get_start_year();
     }
 
-    string SolarFestival::to_string() const {
+    std::string SolarFestival::to_string() const {
         return get_day().to_string() + " " + get_name();
     }
 
-    const vector<string> LunarFestival::NAMES = {
+    const std::vector<std::string> LunarFestival::NAMES = {
         "春节", "元宵节", "龙头节", "上巳节", "清明节", "端午节", "七夕节", "中元节", "中秋节", "重阳节", "冬至节", "腊八节", "除夕"
     };
 
-    string LunarFestival::DATA = "2VV__0002Vj__0002WW__0002XX__0003b___0002ZZ__0002bb__0002bj__0002cj__0002dd__0003s___0002gc__0002hV_U000";
+    std::string LunarFestival::DATA = "2VV__0002Vj__0002WW__0002XX__0003b___0002ZZ__0002bb__0002bj__0002cj__0002dd__0003s___0002gc__0002hV_U000";
 
-    optional<LunarFestival> LunarFestival::from_index(const int year, const int index) {
-        if (index < 0 || static_cast<size_t>(index) >= NAMES.size()) {
-            return nullopt;
+    std::optional<LunarFestival> LunarFestival::from_index(const int year, const int index) {
+        if (index < 0 || static_cast<std::size_t>(index) >= NAMES.size()) {
+            return std::nullopt;
         }
         const int start = index * 8;
         const auto e = Event(NAMES[index], "@" + DATA.substr(start, 8));
         const EventType t = e.get_type();
         if (t == EventType::LUNAR_DAY) {
-            const array<int, 2> m = e.get_month(year);
+            const std::array<int, 2> m = e.get_month(year);
             const LunarDay d = LunarDay::from_ymd(m[0], m[1], e.get_value(3));
             const int offset = e.get_value(5);
             return LunarFestival(index, e, 0 == offset ? d : d.next(offset));
@@ -3875,10 +3869,10 @@ namespace tyme {
         if (t == EventType::TERM_DAY) {
             return LunarFestival(index, e, SolarTerm::from_index(year, e.get_value(2)).get_solar_day().get_lunar_day());
         }
-        return nullopt;
+        return std::nullopt;
     }
 
-    optional<LunarFestival> LunarFestival::from_ymd(int year, int month, int day) {
+    std::optional<LunarFestival> LunarFestival::from_ymd(int year, int month, int day) {
         const LunarDay d = LunarDay::from_ymd(year, month, day);
         const int size = static_cast<int>(NAMES.size());
         for (int i = 0; i < size; i++) {
@@ -3891,7 +3885,7 @@ namespace tyme {
                         return LunarFestival(i, e, d);
                     }
                 } else {
-                    array<int, 2> m = e.get_month(d.get_year());
+                    std::array<int, 2> m = e.get_month(d.get_year());
                     if (LunarDay next = d.next(-offset); next.get_year() == m[0] && next.get_month() == m[1] && next.get_day() == e.get_value(3)) {
                         return LunarFestival(i, e, d);
                     }
@@ -3903,10 +3897,10 @@ namespace tyme {
                 }
             }
         }
-        return nullopt;
+        return std::nullopt;
     }
 
-    optional<LunarFestival> LunarFestival::next(const int n) const {
+    std::optional<LunarFestival> LunarFestival::next(const int n) const {
         const int size = static_cast<int>(NAMES.size());
         const int i = index + n;
         return from_index((day.get_year() * size + i) / size, index_of(i, size));
@@ -3916,18 +3910,18 @@ namespace tyme {
         return LunarDay::from_ymd(day.get_year(), day.get_month(), day.get_day());
     }
 
-    optional<SolarTerm> LunarFestival::get_solar_term() const {
+    std::optional<SolarTerm> LunarFestival::get_solar_term() const {
         if (const SolarTermDay t = get_day().get_solar_day().get_term_day(); t.get_day_index() == 0) {
             return t.get_solar_term();
         }
-        return nullopt;
+        return std::nullopt;
     }
 
-    string LunarFestival::to_string() const {
+    std::string LunarFestival::to_string() const {
         return get_day().to_string() + " " + get_name();
     }
 
-    const vector<string> RabByungElement::NAMES = {
+    const std::vector<std::string> RabByungElement::NAMES = {
         "木", "火", "土", "铁", "水"
     };
 
@@ -3935,7 +3929,7 @@ namespace tyme {
         return RabByungElement(index);
     }
 
-    RabByungElement RabByungElement::from_name(const string &name) {
+    RabByungElement RabByungElement::from_name(const std::string &name) {
         return RabByungElement(name);
     }
 
@@ -3996,14 +3990,14 @@ namespace tyme {
         return RabByungElement::from_index(element_index);
     }
 
-    string RabByungYear::get_name() const {
+    std::string RabByungYear::get_name() const {
         int n = rab_byung_index + 1;
-        string s;
+        std::string s;
         int pos = 0;
         while (n > 0) {
-            const string digits[] = {"零", "一", "二", "三", "四", "五", "六", "七", "八", "九"};
+            const std::string digits[] = {"零", "一", "二", "三", "四", "五", "六", "七", "八", "九"};
             if (const int digit = n % 10; digit > 0) {
-                const string units[] = {"", "十", "百"};
+                const std::string units[] = {"", "十", "百"};
                 s.insert(0, digits[digit] + units[pos]);
             } else if (!s.empty()) {
                 s.insert(0, digits[digit]);
@@ -4012,7 +4006,7 @@ namespace tyme {
             pos++;
         }
         if (s.rfind("一十", 0) == 0) {
-            const string target = "一";
+            const std::string target = "一";
             s.erase(0, target.length());
         }
         return "第" + s + "饶迥" + get_element().to_string() + get_zodiac().to_string() + "年";
@@ -4056,8 +4050,8 @@ namespace tyme {
         return RabByungMonth(get_year(), 1);
     }
 
-    vector<RabByungMonth> RabByungYear::get_months() const {
-        auto l = vector<RabByungMonth>();
+    std::vector<RabByungMonth> RabByungYear::get_months() const {
+        auto l = std::vector<RabByungMonth>();
         const int leap_month = get_leap_month();
         const int y = get_year();
         for (int i = 1; i < 13; i++) {
@@ -4069,26 +4063,26 @@ namespace tyme {
         return l;
     }
 
-    std::map<int, vector<int>> RabByungMonth::DAYS = std::map<int, vector<int>>();
+    std::map<int, std::vector<int>> RabByungMonth::DAYS = std::map<int, std::vector<int>>();
 
-    const vector<string> RabByungMonth::ALIAS = {
+    const std::vector<std::string> RabByungMonth::ALIAS = {
         "神变月", "苦行月", "具香月", "萨嘎月", "作净月", "明净月", "具醉月", "具贤月", "天降月", "持众月", "庄严月", "满意月"
     };
 
     void RabByungMonth::validate(const int year, const int month) {
         if (month == 0 || month > 12 || month < -12) {
-            throw invalid_argument("illegal rab-byung month: " + std::to_string(month));
+            throw std::invalid_argument("illegal rab-byung month: " + std::to_string(month));
         }
         if (year < 1950 || year > 2050) {
-            throw invalid_argument("rab-byung year " + std::to_string(year) + " must between 1950 and 2050");
+            throw std::invalid_argument("rab-byung year " + std::to_string(year) + " must between 1950 and 2050");
         }
         const bool leap = month < 0;
-        const int m = abs(month);
+        const int m = std::abs(month);
         if (year == 1950 && m < 12) {
-            throw invalid_argument("month " + std::to_string(month) + " must be 12 in rab-byung year " + std::to_string(year));
+            throw std::invalid_argument("month " + std::to_string(month) + " must be 12 in rab-byung year " + std::to_string(year));
         }
         if (leap && m != RabByungYear::from_year(year).get_leap_month()) {
-            throw invalid_argument("illegal leap month " + std::to_string(m) + " in rab-byung year " + std::to_string(year));
+            throw std::invalid_argument("illegal leap month " + std::to_string(m) + " in rab-byung year " + std::to_string(year));
         }
     }
 
@@ -4120,15 +4114,15 @@ namespace tyme {
         return leap;
     }
 
-    string RabByungMonth::get_name() const {
+    std::string RabByungMonth::get_name() const {
         return (leap ? "闰" : "") + LunarMonth::NAMES[month - 1];
     }
 
-    string RabByungMonth::get_alias() const {
+    std::string RabByungMonth::get_alias() const {
         return (leap ? "闰" : "") + ALIAS[month - 1];
     }
 
-    string RabByungMonth::to_string() const {
+    std::string RabByungMonth::to_string() const {
         return get_rab_byung_year().to_string() + get_name();
     }
 
@@ -4167,15 +4161,15 @@ namespace tyme {
         return 30 + static_cast<int>(get_leap_days().size()) - static_cast<int>(get_miss_days().size());
     }
 
-    vector<int> RabByungMonth::get_special_days() const {
+    std::vector<int> RabByungMonth::get_special_days() const {
         if (const auto it = DAYS.find(get_year() * 13 + get_index_in_year()); it != DAYS.end()) {
             return it->second;
         }
         return {};
     }
 
-    vector<int> RabByungMonth::get_leap_days() const {
-        auto l = vector<int>();
+    std::vector<int> RabByungMonth::get_leap_days() const {
+        auto l = std::vector<int>();
         const auto days = get_special_days();
         for (const int d : days) {
             if (d > 0) {
@@ -4185,8 +4179,8 @@ namespace tyme {
         return l;
     }
 
-    vector<int> RabByungMonth::get_miss_days() const {
-        auto l = vector<int>();
+    std::vector<int> RabByungMonth::get_miss_days() const {
+        auto l = std::vector<int>();
         const auto days = get_special_days();
         for (const int d : days) {
             if (d < 0) {
@@ -4204,43 +4198,43 @@ namespace tyme {
         return RabByungDay(get_year(), get_month_with_leap(), 1);
     }
 
-    vector<RabByungDay> RabByungMonth::get_days() const {
-        auto l = vector<RabByungDay>();
+    std::vector<RabByungDay> RabByungMonth::get_days() const {
+        auto l = std::vector<RabByungDay>();
         auto miss_days = get_miss_days();
         auto leap_days = get_leap_days();
         const int y = get_year();
         const int m = get_month_with_leap();
         for (int i = 1; i < 31; i++) {
-            if (find(miss_days.begin(), miss_days.end(), i) != miss_days.end()) {
+            if (std::find(miss_days.begin(), miss_days.end(), i) != miss_days.end()) {
                 continue;
             }
             l.emplace_back(y, m, i);
-            if (find(leap_days.begin(), leap_days.end(), i) != leap_days.end()) {
+            if (std::find(leap_days.begin(), leap_days.end(), i) != leap_days.end()) {
                 l.emplace_back(y, m, -i);
             }
         }
         return l;
     }
 
-    const vector<string> RabByungDay::NAMES = {
+    const std::vector<std::string> RabByungDay::NAMES = {
         "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十", "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"
     };
 
     void RabByungDay::validate(const int year, const int month, const int day) {
         if (day == 0 || day < -30 || day > 30) {
-            throw invalid_argument("illegal day " + std::to_string(day) + " in " + std::to_string(month));
+            throw std::invalid_argument("illegal day " + std::to_string(day) + " in " + std::to_string(month));
         }
         const RabByungMonth m = RabByungMonth::from_ym(year, month);
         const bool leap = day < 0;
-        const int d = abs(day);
+        const int d = std::abs(day);
         if (leap) {
-            if (vector<int> l = m.get_leap_days(); find(l.begin(), l.end(), d) == l.end()) {
-                throw invalid_argument("illegal leap day " + std::to_string(d) + " in " + m.to_string());
+            if (std::vector<int> l = m.get_leap_days(); std::find(l.begin(), l.end(), d) == l.end()) {
+                throw std::invalid_argument("illegal leap day " + std::to_string(d) + " in " + m.to_string());
             }
         }
         if (!leap) {
-            if (vector<int> l = m.get_miss_days(); find(l.begin(), l.end(), d) != l.end()) {
-                throw invalid_argument("illegal day " + std::to_string(d) + " in " + m.to_string());
+            if (std::vector<int> l = m.get_miss_days(); std::find(l.begin(), l.end(), d) != l.end()) {
+                throw std::invalid_argument("illegal day " + std::to_string(d) + " in " + m.to_string());
             }
         }
     }
@@ -4289,11 +4283,11 @@ namespace tyme {
         return leap ? -day : day;
     }
 
-    string RabByungDay::get_name() const {
+    std::string RabByungDay::get_name() const {
         return (leap ? "闰" : "") + NAMES[day - 1];
     }
 
-    string RabByungDay::to_string() const {
+    std::string RabByungDay::to_string() const {
         return get_rab_byung_month().to_string() + get_name();
     }
 
@@ -4339,7 +4333,7 @@ namespace tyme {
         return get_char_index(index) - 31;
     }
 
-    array<int, 2> Event::get_month(const int year) const {
+    std::array<int, 2> Event::get_month(const int year) const {
         int y = year;
         int m = get_value(2);
         if (m > 12) {
@@ -4349,12 +4343,12 @@ namespace tyme {
         return {y, m};
     }
 
-    void Event::validate(const string &data) {
+    void Event::validate(const std::string &data) {
         if (data.empty()) {
-            throw invalid_argument("illegal event data: empty");
+            throw std::invalid_argument("illegal event data: empty");
         }
         if (data.length() != 9) {
-            throw invalid_argument("illegal event data: " + data);
+            throw std::invalid_argument("illegal event data: " + data);
         }
     }
 
@@ -4362,16 +4356,16 @@ namespace tyme {
         return {};
     }
 
-    optional<Event> Event::from_name(const string &name) {
-        const regex re(EventManager::REGEX + name);
-        if (smatch match; regex_search(EventManager::DATA, match, re) && match.size() > 1) {
+    std::optional<Event> Event::from_name(const std::string &name) {
+        const std::regex re(EventManager::REGEX + name);
+        if (std::smatch match; std::regex_search(EventManager::DATA, match, re) && match.size() > 1) {
             return Event(name, match.str(1));
         }
-        return nullopt;
+        return std::nullopt;
     }
 
-    vector<Event> Event::from_solar_day(const SolarDay &d) {
-        vector<Event> l;
+    std::vector<Event> Event::from_solar_day(const SolarDay &d) {
+        std::vector<Event> l;
         for (const auto &e: all()) {
             if (auto t = e.get_solar_day(d.get_year()); t && d.equals(t.value())) {
                 l.push_back(e);
@@ -4380,12 +4374,12 @@ namespace tyme {
         return l;
     }
 
-    vector<Event> Event::all() {
-        vector<Event> l;
-        const regex re(EventManager::REGEX + ".[^@]+");
-        smatch match;
+    std::vector<Event> Event::all() {
+        std::vector<Event> l;
+        const std::regex re(EventManager::REGEX + ".[^@]+");
+        std::smatch match;
         auto start = EventManager::DATA.cbegin();
-        while (regex_search(start, EventManager::DATA.cend(), match, re)) {
+        while (std::regex_search(start, EventManager::DATA.cend(), match, re)) {
             if (match.size() > 2) {
                 l.emplace_back(match.str(2), match.str(1));
             }
@@ -4411,11 +4405,11 @@ namespace tyme {
         return EventType::SOLAR_DAY;
     }
 
-    string Event::get_name() const {
+    std::string Event::get_name() const {
         return name;
     }
 
-    string Event::get_data() const {
+    std::string Event::get_data() const {
         return data;
     }
 
@@ -4428,11 +4422,11 @@ namespace tyme {
         return n;
     }
 
-    optional<SolarDay> Event::get_solar_day(int year) const {
+    std::optional<SolarDay> Event::get_solar_day(int year) const {
         if (year < get_start_year()) {
-            return nullopt;
+            return std::nullopt;
         }
-        optional<SolarDay> d;
+        std::optional<SolarDay> d;
         switch (get_type()) {
             case EventType::SOLAR_DAY:
                 d = get_solar_day_by_solar_day(year);
@@ -4454,21 +4448,21 @@ namespace tyme {
                 break;
         }
         if (!d) {
-            return nullopt;
+            return std::nullopt;
         }
         const int offset = get_value(5);
         return offset == 0 ? d : d->next(offset);
     }
 
-    optional<SolarDay> Event::get_solar_day_by_solar_day(const int year) const {
-        const array<int, 2> month = get_month(year);
+    std::optional<SolarDay> Event::get_solar_day_by_solar_day(const int year) const {
+        const std::array<int, 2> month = get_month(year);
         const int y = month[0];
         const int m = month[1];
         const int d = get_value(3);
         const int delay = get_value(4);
         if (const int last_day = SolarMonth::from_ym(y, m).get_day_count(); d > last_day) {
             if (delay == 0) {
-                return nullopt;
+                return std::nullopt;
             }
             if (delay < 0) {
                 return SolarDay::from_ymd(y, m, d + delay);
@@ -4478,15 +4472,15 @@ namespace tyme {
         return SolarDay::from_ymd(y, m, d);
     }
 
-    optional<SolarDay> Event::get_solar_day_by_lunar_day(const int year) const {
-        const array<int, 2> month = get_month(year);
+    std::optional<SolarDay> Event::get_solar_day_by_lunar_day(const int year) const {
+        const std::array<int, 2> month = get_month(year);
         const int y = month[0];
         const int m = month[1];
         const int d = get_value(3);
         const int delay = get_value(4);
         if (const int last_day = LunarMonth::from_ym(y, m).get_day_count(); d > last_day) {
             if (delay == 0) {
-                return nullopt;
+                return std::nullopt;
             }
             if (delay < 0) {
                 return LunarDay::from_ymd(y, m, d + delay).get_solar_day();
@@ -4496,11 +4490,11 @@ namespace tyme {
         return LunarDay::from_ymd(y, m, d).get_solar_day();
     }
 
-    optional<SolarDay> Event::get_solar_day_by_week(const int year) const {
+    std::optional<SolarDay> Event::get_solar_day_by_week(const int year) const {
         // 第几个星期
         const int n = get_value(3);
         if (n == 0) {
-            return nullopt;
+            return std::nullopt;
         }
         const SolarMonth m = SolarMonth::from_ym(year, get_value(2));
         // 星期几
@@ -4513,25 +4507,25 @@ namespace tyme {
         return d.next(d.get_week().steps_back_to(w) + 7 * n + 7);
     }
 
-    optional<SolarDay> Event::get_solar_day_by_term(const int year) const {
+    std::optional<SolarDay> Event::get_solar_day_by_term(const int year) const {
         const SolarDay d = SolarTerm::from_index(year, get_value(2)).get_solar_day();
         const int offset = get_value(4);
         return offset == 0 ? d : d.next(offset);
     }
 
-    optional<SolarDay> Event::get_solar_day_by_term_heaven_stem(const int year) const {
+    std::optional<SolarDay> Event::get_solar_day_by_term_heaven_stem(const int year) const {
         const auto d = get_solar_day_by_term(year);
-        if (!d) return nullopt;
+        if (!d) return std::nullopt;
         return d->next(d->get_lunar_day().get_sixty_cycle().get_heaven_stem().steps_to(get_value(3)));
     }
 
-    optional<SolarDay> Event::get_solar_day_by_term_earth_branch(const int year) const {
+    std::optional<SolarDay> Event::get_solar_day_by_term_earth_branch(const int year) const {
         const auto d = get_solar_day_by_term(year);
-        if (!d) return nullopt;
+        if (!d) return std::nullopt;
         return d->next(d->get_lunar_day().get_sixty_cycle().get_earth_branch().steps_to(get_value(3)));
     }
 
-    EventBuilder EventBuilder::name(const string &name) {
+    EventBuilder EventBuilder::name(const std::string &name) {
         this->_name = name;
         return *this;
     }
@@ -4614,32 +4608,32 @@ namespace tyme {
     }
 
     Event EventBuilder::build() const {
-        return Event(_name, string(data.data(), data.size()));
+        return Event(_name, std::string(data.data(), data.size()));
     }
 
-    const string EventManager::CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTU_VWXYZabcdefghijklmnopqrstuvwxyz";
-    const string EventManager::REGEX = "(@[0-9A-Za-z_]{8})";
-    string EventManager::DATA;
+    const std::string EventManager::CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTU_VWXYZabcdefghijklmnopqrstuvwxyz";
+    const std::string EventManager::REGEX = "(@[0-9A-Za-z_]{8})";
+    std::string EventManager::DATA;
 
-    void EventManager::remove(const string &name) {
-        const regex re(REGEX + name);
-        DATA = regex_replace(DATA, re, "");
+    void EventManager::remove(const std::string &name) {
+        const std::regex re(REGEX + name);
+        DATA = std::regex_replace(DATA, re, "");
     }
 
-    void EventManager::save_or_update(const string &name, const string &data) {
-        if (const regex re(REGEX + name); regex_search(DATA, re)) {
-            DATA = regex_replace(DATA, re, data);
+    void EventManager::save_or_update(const std::string &name, const std::string &data) {
+        if (const std::regex re(REGEX + name); std::regex_search(DATA, re)) {
+            DATA = std::regex_replace(DATA, re, data);
         } else {
             DATA += data;
         }
     }
 
-    void EventManager::update(const string &name, const Event &event) {
-        const string data = event.get_data() + (event.get_name().empty() ? name : event.get_name());
+    void EventManager::update(const std::string &name, const Event &event) {
+        const std::string data = event.get_data() + (event.get_name().empty() ? name : event.get_name());
         save_or_update(name, data);
     }
 
-    void EventManager::update_data(const string &name, const string &data) {
+    void EventManager::update_data(const std::string &name, const std::string &data) {
         Event::validate(data);
         save_or_update(name, data);
     }
@@ -4661,7 +4655,7 @@ namespace tyme {
         return i == 1 || i == 4 || i == 6 || i == 9 || i == 12 || i == 15 || i == 17 || i == 20 || i == 23 || i == 25 || i == 28;
     }
 
-    string HijriYear::get_name() const {
+    std::string HijriYear::get_name() const {
         return std::to_string(year) + "年";
     }
 
@@ -4669,8 +4663,8 @@ namespace tyme {
         return from_year(year + n);
     }
 
-    vector<HijriMonth> HijriYear::get_months() const {
-        auto l = vector<HijriMonth>();
+    std::vector<HijriMonth> HijriYear::get_months() const {
+        auto l = std::vector<HijriMonth>();
         for (int i = 1; i < 13; i++) {
             l.push_back(HijriMonth::from_ym(year, i));
         }
@@ -4681,7 +4675,7 @@ namespace tyme {
         return HijriMonth::from_ym(year, 1);
     }
 
-    const vector<string> HijriMonth::NAMES = {
+    const std::vector<std::string> HijriMonth::NAMES = {
         "穆哈兰姆月", "色法尔月", "赖比尔·敖外鲁月", "赖比尔·阿色尼月", "主马达·敖外鲁月", "主马达·阿色尼月", "赖哲卜月", "舍尔邦月", "赖买丹月", "闪瓦鲁月", "都尔喀尔德月", "都尔黑哲月"
     };
 
@@ -4710,11 +4704,11 @@ namespace tyme {
         return month - 1;
     }
 
-    string HijriMonth::get_name() const {
+    std::string HijriMonth::get_name() const {
         return NAMES[get_index_in_year()];
     }
 
-    string HijriMonth::to_string() const {
+    std::string HijriMonth::to_string() const {
         return get_hijri_year().to_string() + get_name();
     }
 
@@ -4723,9 +4717,9 @@ namespace tyme {
         return from_ym((year * 12 + i) / 12, index_of(i, 12) + 1);
     }
 
-    vector<HijriDay> HijriMonth::get_days() const {
+    std::vector<HijriDay> HijriMonth::get_days() const {
         const int size = get_day_count();
-        auto l = vector<HijriDay>();
+        auto l = std::vector<HijriDay>();
         for (int i = 1; i <= size; i++) {
             l.push_back(HijriDay::from_ymd(year, month, i));
         }
@@ -4736,13 +4730,13 @@ namespace tyme {
         return HijriDay::from_ymd(year, month, 1);
     }
 
-    const vector<string> HijriDay::NAMES = {
+    const std::vector<std::string> HijriDay::NAMES = {
         "1日", "2日", "3日", "4日", "5日", "6日", "7日", "8日", "9日", "10日", "11日", "12日", "13日", "14日", "15日", "16日", "17日", "18日", "19日", "20日", "21日", "22日", "23日", "24日", "25日", "26日", "27日", "28日", "29日", "30日"
     };
 
     void HijriDay::validate(const int year, const int month, const int day) {
         if (day < 1 || day > HijriMonth::from_ym(year, month).get_day_count()) {
-            throw invalid_argument("illegal hijri day: " + std::to_string(year) + "-" + std::to_string(month) + "-" + std::to_string(day));
+            throw std::invalid_argument("illegal hijri day: " + std::to_string(year) + "-" + std::to_string(month) + "-" + std::to_string(day));
         }
     }
 
@@ -4754,11 +4748,11 @@ namespace tyme {
         return HijriMonth::from_ym(year, month);
     }
 
-    string HijriDay::get_name() const {
+    std::string HijriDay::get_name() const {
         return NAMES[day - 1];
     }
 
-    string HijriDay::to_string() const {
+    std::string HijriDay::to_string() const {
         return get_hijri_month().to_string() + get_name();
     }
 

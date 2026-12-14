@@ -50,7 +50,9 @@ ctest --test-dir build --output-on-failure
 ## 内置历法库
 
 本库内置的历法源码位于 `libqimen/third_party/tyme4cpp/`，用于农历、节气、干支四柱、
-农历时辰、八字、童限/大运等计算。
+农历时辰、八字、童限/大运等计算。该目录是基于上游 v1.2.1 的 **fork**，
+已按主项目 C++26 标准演进；上游署名、MIT 许可与变更说明见
+[`third_party/tyme4cpp/FORK.md`](third_party/tyme4cpp/FORK.md)。
 
 - 版本与提交记录见 `third_party/tyme4cpp/BUNDLED.md`；
 - 上游 `README.md`、`LICENSE`、`CHANGELOG.md` 原样保留；

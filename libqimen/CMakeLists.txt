@@ -46,12 +46,12 @@ add_library(tyme STATIC
     third_party/tyme4cpp/tyme/tyme.cpp
     third_party/tyme4cpp/tyme/util.cpp)
 target_include_directories(tyme PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/third_party/tyme4cpp)
-target_compile_features(tyme PUBLIC cxx_std_17)
+target_compile_features(tyme PUBLIC cxx_std_26)
 target_link_libraries(qimen PUBLIC tyme)
 
-# 上游 tyme4cpp 保持 C++17 编译，避免 C++26 对第三方代码的额外影响。
+# 内置 tyme4cpp fork 与主项目一致，按 C++26 编译。
 set_target_properties(tyme PROPERTIES
-    CXX_STANDARD 17
+    CXX_STANDARD 26
     CXX_STANDARD_REQUIRED ON
     CXX_EXTENSIONS OFF)
 

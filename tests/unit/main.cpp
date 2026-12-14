@@ -29,6 +29,7 @@
 #include "qimen/content/data.h"
 #include "qimen/content/detail_formatter.h"
 #include "qimen/engine/chart_data_factory.h"
+#include "qimen/time/tyme_bridge.h"
 #include "qimen/reflect.h"
 #include "qimen/utf8.h"
 
@@ -52,6 +53,74 @@ constexpr auto first_pack_value() {
 }
 static_assert(first_pack_value<1, 2, 3>() == 1, "pack indexing");
 #endif
+
+void test_tyme_regression() {
+    const auto resolve = [](int y, int m, int d, int h, int min) {
+        qimen::ChartRequest request;
+        request.year = y;
+        request.month = m;
+        request.day = d;
+        request.hour = h;
+        request.minute = min;
+        return qimen::time::resolve_time(request);
+    };
+
+    const auto y2000 = resolve(2000, 2, 29, 23, 59);
+    expect(y2000.has_value(), "tyme 2000 resolves");
+    if (y2000) {
+        expect(y2000->effective.year == 2000 && y2000->effective.month == 3 &&
+                   y2000->effective.day == 1 && y2000->effective.hour == 0 &&
+                   y2000->effective.minute == 59,
+               "tyme late-zi rollover");
+        expect(y2000->year_gz == "庚辰" && y2000->month_gz == "戊寅" &&
+                   y2000->day_gz == "戊午" && y2000->hour_gz == "壬子",
+               "tyme 2000 pillars");
+        expect(y2000->lunar_year == 2000 && y2000->lunar_month == 1 &&
+                   y2000->lunar_day == 26 && !y2000->is_leap,
+               "tyme 2000 lunar");
+        expect(y2000->term_index == 4, "tyme 2000 term");
+        expect(y2000->gongli == "2000年3月1日0时59分", "tyme 2000 gongli");
+        expect(y2000->nongli == "2000年正月廿六日", "tyme 2000 nongli");
+    }
+
+    const auto y2023 = resolve(2023, 3, 22, 12, 30);
+    expect(y2023.has_value(), "tyme 2023 resolves");
+    if (y2023) {
+        expect(y2023->is_leap && y2023->lunar_month == 2 && y2023->lunar_day == 1,
+               "tyme 2023 leap month");
+        expect(y2023->term_index == 6, "tyme 2023 term");
+        expect(y2023->nongli == "2023年闰二月初一日", "tyme 2023 nongli");
+        expect(qimen::time::lunar_short(y2023->effective).find("闰二月") != std::string::npos,
+               "tyme lunar short");
+        expect(qimen::time::lunar_full(y2023->effective).find("农历癸卯年") != std::string::npos,
+               "tyme lunar full");
+    }
+
+    const auto y2030 = resolve(2030, 12, 31, 23, 59);
+    expect(y2030.has_value(), "tyme 2030 resolves");
+    if (y2030) {
+        expect(y2030->effective.year == 2031 && y2030->effective.month == 1 &&
+                   y2030->effective.day == 1 && y2030->effective.hour == 0,
+               "tyme 2030 late-zi rollover");
+        expect(y2030->lunar_year == 2030 && y2030->lunar_month == 12 &&
+                   y2030->lunar_day == 8,
+               "tyme 2030 lunar");
+        expect(y2030->term_index == 0, "tyme 2030 term");
+        expect(y2030->hour_gz == "戊子", "tyme 2030 hour");
+    }
+
+    qimen::ChartRequest cr;
+    cr.year = 2000; cr.month = 2; cr.day = 29; cr.hour = 23; cr.minute = 59;
+    const auto chuanren = qimen::time::resolve_chuanren_time(cr);
+    expect(chuanren.has_value(), "chuanren time resolves");
+    if (chuanren) {
+        expect(chuanren->day_stem == "戊" && chuanren->day_branch == "午",
+               "chuanren day pillar");
+        expect(chuanren->lunar_day == 25 && chuanren->term_index == 4,
+               "chuanren no late-zi rollover");
+        expect(chuanren->jieqi_short == "雨水~惊蛰", "chuanren jieqi");
+    }
+}
 
 int main() {
     using namespace qimen;
@@ -186,6 +255,8 @@ int main() {
     jk.time = {2026, 10, 18, 14, 58, 0};
     const auto jk_chart = qimen::create_jinkou_panel(jk);
     expect(jk_chart.jin_kou.has_value(), "jinkou panel");
+
+    test_tyme_regression();
 
     if (failures == 0) {
         std::cout << "qimen_unit_tests: all passed\n";

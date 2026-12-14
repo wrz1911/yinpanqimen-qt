@@ -1,0 +1,15 @@
+[Unit]
+Description=YinPanQiMen
+Requires=qimen-app.socket
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/qimen_app
+Environment=QT_QPA_PLATFORM=wayland
+PassEnvironment=WAYLAND_DISPLAY DISPLAY XDG_RUNTIME_DIR XDG_SESSION_TYPE XDG_CURRENT_DESKTOP QT_IM_MODULE
+Restart=on-failure
+RestartSec=1
+
+[Install]
+WantedBy=graphical-session.target

@@ -8,7 +8,7 @@
 #include <cstdio>
 #include <optional>
 
-#if defined(QIMEN_HAS_DBUS)
+#if defined(QIMEN_HAS_VARLINK)
 #include "instance_server.h"
 #endif
 #include "app_paths.h"
@@ -49,8 +49,11 @@ int main(int argc, char** argv) {
     if (screenshot_mode && !qEnvironmentVariableIsSet("QIMEN_VULKAN")) {
         qputenv("QIMEN_VULKAN", "0");
     }
-#if defined(QIMEN_HAS_DBUS)
-    if (!screenshot_mode && !theme_dump && InstanceServer::activateExisting()) return 0;
+#if defined(QIMEN_HAS_VARLINK)
+    if (!screenshot_mode && !theme_dump && !InstanceServer::isSocketActivated() &&
+        InstanceServer::activateExisting()) {
+        return 0;
+    }
 #endif
 
     MainWindow window;
@@ -84,7 +87,7 @@ int main(int argc, char** argv) {
         return 0;
     }
 
-#if defined(QIMEN_HAS_DBUS)
+#if defined(QIMEN_HAS_VARLINK)
     InstanceServer instance_server(&window);
     if (!screenshot_mode) instance_server.listen();
 #endif

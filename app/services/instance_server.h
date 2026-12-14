@@ -1,26 +1,28 @@
 #pragma once
 
-#if defined(QIMEN_HAS_DBUS)
+#if defined(QIMEN_HAS_VARLINK)
 
 #include <QObject>
 
+#include <memory>
+
 class MainWindow;
 
-// Linux 单实例：通过会话 D-Bus 注册服务，第二个实例调用 activate() 后退出。
+// Linux 单实例：sd-varlink + sd-event，Unix socket 路径由 XDG_RUNTIME_DIR 决定。
 class InstanceServer : public QObject {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "com.wrz1911.yinpanqimen.Instance")
 public:
     explicit InstanceServer(MainWindow* window);
+    ~InstanceServer() override;
 
     bool listen();
+    static bool isSocketActivated();
     static bool activateExisting();
-
-public slots:
     void activate();
 
 private:
-    MainWindow* window_ = nullptr;
+    struct Impl;
+    std::unique_ptr<Impl> impl_;
 };
 
 #endif

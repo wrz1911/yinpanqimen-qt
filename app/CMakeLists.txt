@@ -128,13 +128,13 @@ if(WIN32 AND NOT QIMEN_CONSOLE_EXECUTABLE)
     set_target_properties(qimen_app PROPERTIES QT_NO_ENTRYPOINT TRUE)
 endif()
 
-# Linux 专属：用 Qt RHI（Vulkan 后端）给盘面画柔和渐变背景。
-# 只影响 Linux；其它平台保持原来的 QWidget 平涂背景。
+# Linux 专属：Wayland 原生 Vulkan 子表面背景；xcb 保留 Qt RHI fallback。
+# 单实例使用 sd-varlink + sd-event/systemd user socket。
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    # 强制系统集成基线：单实例将从 D-Bus 迁移到 sd-varlink，
+    # 强制系统集成基线：单实例使用 sd-varlink + sd-event，
     # 构建阶段即要求 systemd 262 / libsystemd 262。
     find_package(PkgConfig REQUIRED)
-    pkg_check_modules(SYSTEMD REQUIRED libsystemd>=262)
+    pkg_check_modules(SYSTEMD REQUIRED IMPORTED_TARGET libsystemd>=262)
 
     # 强制实验路径：Linux 构建必须包含 Vulkan/RHI 背景与依赖，
     # 不允许用 -DQIMEN_VULKAN_BACKDROP=OFF 排除。运行时仍可用
@@ -205,11 +205,22 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
             FILES assets/shaders/backdrop.vert assets/shaders/backdrop.frag)
     endif()
 
-    # Linux 单实例：会话 D-Bus，第二个实例激活已有窗口。
-    find_package(Qt6 REQUIRED COMPONENTS DBus)
+    # Linux 单实例：sd-varlink + sd-event，第二个实例激活已有窗口。
     target_sources(qimen_app PRIVATE services/instance_server.cpp services/instance_server.h)
-    target_link_libraries(qimen_app PRIVATE Qt6::DBus)
-    target_compile_definitions(qimen_app PRIVATE QIMEN_HAS_DBUS=1)
+    target_link_libraries(qimen_app PRIVATE PkgConfig::SYSTEMD)
+    target_compile_definitions(qimen_app PRIVATE QIMEN_HAS_VARLINK=1)
+
+    configure_file(
+        "${CMAKE_SOURCE_DIR}/data/linux/systemd/user/qimen-app.service.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/qimen-app.service"
+        @ONLY)
+    install(FILES
+        "${CMAKE_SOURCE_DIR}/data/linux/systemd/user/qimen-app.socket"
+        "${CMAKE_CURRENT_BINARY_DIR}/qimen-app.service"
+        DESTINATION ${CMAKE_INSTALL_LIBDIR}/systemd/user)
+    install(FILES
+        "${CMAKE_SOURCE_DIR}/data/varlink/com.wrz1911.yinpanqimen.Instance.varlink"
+        DESTINATION share/yinpanqimen/varlink)
 endif()
 
 # Linux 安装：可执行文件（desktop/metainfo/MIME/图标在顶层 CMakeLists 安装）。

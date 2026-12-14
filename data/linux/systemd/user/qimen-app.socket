@@ -1,0 +1,14 @@
+[Unit]
+Description=YinPanQiMen Varlink instance socket
+PartOf=graphical-session.target
+
+[Socket]
+ListenStream=%t/yinpanqimen/instance.varlink
+FileDescriptorName=varlink
+SocketMode=0600
+DirectoryMode=0700
+RemoveOnStop=yes
+Symlinks=%t/varlink/registry/com.wrz1911.yinpanqimen.Instance
+
+[Install]
+WantedBy=graphical-session.target

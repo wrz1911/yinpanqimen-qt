@@ -1,0 +1,3 @@
+interface com.wrz1911.yinpanqimen.Instance
+
+method Activate() -> ()

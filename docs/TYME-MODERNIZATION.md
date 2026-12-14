@@ -162,3 +162,9 @@ optional/
   - ASan/UBSan 全日期；
 - 不改变六盘/API 输出语义；
 - 不把历法规则当地理/数学真值。
+
+## 公共头依赖清理
+
+- `RabByungMonth` 的内联大构造与 `std::istringstream` 移到 `optional.cpp`；
+- 公共头不再包含 `<sstream>`；
+- `optional.h` 显式包含 `<stdexcept>`，不依赖传递 include。

@@ -5,6 +5,7 @@
 #include <QGuiApplication>
 #include <QImage>
 #include <QLibrary>
+#include <QPlatformSurfaceEvent>
 #include <QTimer>
 #include <QWidget>
 #include <QWindow>
@@ -12,6 +13,9 @@
 #include <qguiapplication_platform.h>
 
 #include <wayland-client.h>
+
+#include "fractional-scale-v1-client-protocol.h"
+#include "viewporter-client-protocol.h"
 
 #include <vulkan/vulkan.h>
 #include <vulkan/vulkan_wayland.h>
@@ -28,6 +32,8 @@ namespace {
 struct RegistryState {
     wl_compositor* compositor = nullptr;
     wl_subcompositor* subcompositor = nullptr;
+    wp_viewporter* viewporter = nullptr;
+    wp_fractional_scale_manager_v1* fractional_scale = nullptr;
 };
 
 void registry_global(void* data, wl_registry* registry, uint32_t name, const char* interface,
@@ -40,6 +46,12 @@ void registry_global(void* data, wl_registry* registry, uint32_t name, const cha
     } else if (std::strcmp(interface, wl_subcompositor_interface.name) == 0) {
         state->subcompositor = static_cast<wl_subcompositor*>(
             wl_registry_bind(registry, name, &wl_subcompositor_interface, 1));
+    } else if (std::strcmp(interface, wp_viewporter_interface.name) == 0) {
+        state->viewporter = static_cast<wp_viewporter*>(
+            wl_registry_bind(registry, name, &wp_viewporter_interface, 1));
+    } else if (std::strcmp(interface, wp_fractional_scale_manager_v1_interface.name) == 0) {
+        state->fractional_scale = static_cast<wp_fractional_scale_manager_v1*>(
+            wl_registry_bind(registry, name, &wp_fractional_scale_manager_v1_interface, 1));
     }
 }
 
@@ -71,11 +83,18 @@ struct WaylandVulkanBackdrop::Impl {
     wl_surface* parent = nullptr;
     wl_surface* child = nullptr;
     wl_subsurface* subsurface = nullptr;
+    wp_viewporter* viewporter = nullptr;
+    wp_fractional_scale_manager_v1* fractional_manager = nullptr;
+    wp_viewport* viewport = nullptr;
+    wp_fractional_scale_v1* fractional = nullptr;
+    wl_callback* frame_callback = nullptr;
 
     QWindow* window = nullptr;
     QSize logical_size;
+    QSize buffer_size;
     QPoint position;
     int scale = 1;
+    uint32_t scale120 = 0;
     bool attached = false;
     bool dirty = true;
     bool sync_pending = false;
@@ -113,6 +132,8 @@ struct WaylandVulkanBackdrop::Impl {
         wl_registry_add_listener(registry, &listener, &state);
         wl_display_roundtrip(display);
         subcompositor = state.subcompositor;
+        viewporter = state.viewporter;
+        fractional_manager = state.fractional_scale;
         return subcompositor != nullptr;
     }
 
@@ -134,6 +155,26 @@ struct WaylandVulkanBackdrop::Impl {
         if (!child) return false;
         subsurface = wl_subcompositor_get_subsurface(subcompositor, child, parent);
         if (!subsurface) return false;
+        if (viewporter) {
+            viewport = wp_viewporter_get_viewport(viewporter, child);
+        }
+        if (fractional_manager) {
+            fractional = wp_fractional_scale_manager_v1_get_fractional_scale(
+                fractional_manager, child);
+            static const wp_fractional_scale_v1_listener listener{
+                [](void* data, wp_fractional_scale_v1*, uint32_t value) {
+                    static_cast<Impl*>(data)->on_preferred_scale(value);
+                }};
+            wp_fractional_scale_v1_add_listener(fractional, &listener, this);
+        }
+        if (scale120 == 0 && window) {
+            scale120 = static_cast<uint32_t>(
+                qMax(1, qRound(window->devicePixelRatio() * 120.0)));
+        }
+        // 背景子表面不接受输入；父 surface 负责 Qt 控件的输入路由。
+        wl_region* input = wl_compositor_create_region(compositor);
+        wl_surface_set_input_region(child, input);
+        wl_region_destroy(input);
         wl_subsurface_set_position(subsurface, position.x(), position.y());
         wl_subsurface_place_below(subsurface, parent);
         wl_subsurface_set_desync(subsurface);
@@ -156,6 +197,18 @@ struct WaylandVulkanBackdrop::Impl {
     void destroy_native_surface() {
         // swapchain 引用 VkSurface，必须先销毁，才能销毁 surface。
         if (device != VK_NULL_HANDLE) destroy_swapchain();
+        if (frame_callback) {
+            wl_callback_destroy(frame_callback);
+            frame_callback = nullptr;
+        }
+        if (fractional) {
+            wp_fractional_scale_v1_destroy(fractional);
+            fractional = nullptr;
+        }
+        if (viewport) {
+            wp_viewport_destroy(viewport);
+            viewport = nullptr;
+        }
         if (subsurface) {
             wl_subsurface_destroy(subsurface);
             subsurface = nullptr;
@@ -277,18 +330,20 @@ struct WaylandVulkanBackdrop::Impl {
     }
 
     bool create_swapchain() {
-        if (logical_size.isEmpty() || device == VK_NULL_HANDLE) return false;
-        destroy_swapchain();
+        if (buffer_size.isEmpty() || device == VK_NULL_HANDLE) return false;
+        vkDeviceWaitIdle(device);
         VkSurfaceCapabilitiesKHR caps{};
         if (vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physical, surface, &caps) != VK_SUCCESS) {
             return false;
         }
-        extent = {static_cast<uint32_t>(logical_size.width() * scale),
-                  static_cast<uint32_t>(logical_size.height() * scale)};
+        extent = {static_cast<uint32_t>(buffer_size.width()),
+                  static_cast<uint32_t>(buffer_size.height())};
         extent.width = qBound(caps.minImageExtent.width, extent.width,
                               caps.maxImageExtent.width);
         extent.height = qBound(caps.minImageExtent.height, extent.height,
                                caps.maxImageExtent.height);
+        buffer_size = QSize(static_cast<int>(extent.width),
+                            static_cast<int>(extent.height));
 
         uint32_t format_count = 0;
         vkGetPhysicalDeviceSurfaceFormatsKHR(physical, surface, &format_count, nullptr);
@@ -306,7 +361,7 @@ struct WaylandVulkanBackdrop::Impl {
         format = chosen.format;
         rgba_order = format == VK_FORMAT_R8G8B8A8_UNORM;
 
-        uint32_t image_count = caps.minImageCount + 1;
+        uint32_t image_count = qMax(caps.minImageCount + 1, 3u);
         if (caps.maxImageCount > 0 && image_count > caps.maxImageCount) {
             image_count = caps.maxImageCount;
         }
@@ -324,14 +379,29 @@ struct WaylandVulkanBackdrop::Impl {
         info.compositeAlpha = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
         info.presentMode = VK_PRESENT_MODE_FIFO_KHR;
         info.clipped = VK_TRUE;
-        if (vkCreateSwapchainKHR(device, &info, nullptr, &swapchain) != VK_SUCCESS) {
+        const VkSwapchainKHR old_swapchain = swapchain;
+        info.oldSwapchain = old_swapchain;
+        VkSwapchainKHR new_swapchain = VK_NULL_HANDLE;
+        if (vkCreateSwapchainKHR(device, &info, nullptr, &new_swapchain) != VK_SUCCESS) {
             return false;
         }
+        if (old_swapchain != VK_NULL_HANDLE) {
+            vkDestroySwapchainKHR(device, old_swapchain, nullptr);
+        }
+        swapchain = new_swapchain;
         uint32_t count = 0;
         vkGetSwapchainImagesKHR(device, swapchain, &count, nullptr);
         images.resize(count);
         vkGetSwapchainImagesKHR(device, swapchain, &count, images.data());
 
+        if (staging != VK_NULL_HANDLE) {
+            vkDestroyBuffer(device, staging, nullptr);
+            staging = VK_NULL_HANDLE;
+        }
+        if (staging_memory != VK_NULL_HANDLE) {
+            vkFreeMemory(device, staging_memory, nullptr);
+            staging_memory = VK_NULL_HANDLE;
+        }
         staging_size = static_cast<VkDeviceSize>(extent.width) * extent.height * 4;
         VkBufferCreateInfo buffer_info{};
         buffer_info.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
@@ -361,7 +431,9 @@ struct WaylandVulkanBackdrop::Impl {
         if (swapchain == VK_NULL_HANDLE || images.empty() || logical_size.isEmpty()) {
             return false;
         }
-        QImage image = render_backdrop_image(logical_size, scale);
+        QImage image = render_backdrop_image(
+            logical_size, QSize(static_cast<int>(extent.width),
+                                static_cast<int>(extent.height)));
         if (rgba_order) {
             image = image.convertToFormat(QImage::Format_RGBA8888);
         } else {
@@ -451,14 +523,42 @@ struct WaylandVulkanBackdrop::Impl {
         QWidget* top = host->window();
         const QPoint new_position = host->mapTo(top, QPoint(0, 0));
         const QSize new_size = host->size();
-        const int new_scale = qMax(1, qRound(window->devicePixelRatio()));
+        if (new_size.isEmpty()) return;
+        const int fallback_scale = qMax(1, qRound(window->devicePixelRatio()));
+        if (scale120 == 0) {
+            scale120 = static_cast<uint32_t>(fallback_scale * 120);
+        }
+        const bool use_fractional = viewport != nullptr && fractional != nullptr;
+        const uint32_t effective120 =
+            use_fractional ? scale120 : static_cast<uint32_t>(fallback_scale * 120);
+        const QSize new_buffer(
+            qMax(1, qRound(new_size.width() * effective120 / 120.0)),
+            qMax(1, qRound(new_size.height() * effective120 / 120.0)));
         const bool geometry_changed = parent_changed || new_position != position ||
-                                      new_size != logical_size || new_scale != scale;
+                                      new_size != logical_size ||
+                                      new_buffer != buffer_size || fallback_scale != scale;
         position = new_position;
         logical_size = new_size;
-        scale = new_scale;
+        scale = fallback_scale;
+        buffer_size = new_buffer;
         if (child) {
-            wl_surface_set_buffer_scale(child, scale);
+            if (use_fractional) {
+                // fractional-scale-v1：buffer scale 必须保持 1，
+                // 逻辑尺寸由 wp_viewport destination 指定。
+                wl_surface_set_buffer_scale(child, 1);
+                if (viewport) {
+                    wp_viewport_set_destination(viewport, new_size.width(),
+                                                new_size.height());
+                }
+            } else {
+                wl_surface_set_buffer_scale(child, fallback_scale);
+                if (viewport) wp_viewport_set_destination(viewport, -1, -1);
+            }
+            // 子表面不裁剪到父区域；背景本身是完整不透明矩形。
+            wl_region* opaque = wl_compositor_create_region(compositor);
+            wl_region_add(opaque, 0, 0, new_size.width(), new_size.height());
+            wl_surface_set_opaque_region(child, opaque);
+            wl_region_destroy(opaque);
             if (subsurface) wl_subsurface_set_position(subsurface, position.x(),
                                                        position.y());
         }
@@ -467,8 +567,37 @@ struct WaylandVulkanBackdrop::Impl {
             dirty = true;
         }
         if (dirty) {
-            if (present()) dirty = false;
+            if (present()) {
+                dirty = false;
+                request_frame();
+            } else if (create_swapchain()) {
+                // acquire/present 报告 OUT_OF_DATE 时，重建后立即重试一次。
+                if (present()) {
+                    dirty = false;
+                    request_frame();
+                }
+            }
         }
+    }
+
+    void on_preferred_scale(uint32_t value) {
+        if (value == 0 || value == scale120) return;
+        scale120 = value;
+        dirty = true;
+        request_sync();
+    }
+
+    void request_frame() {
+        if (!child || frame_callback) return;
+        frame_callback = wl_surface_frame(child);
+        static const wl_callback_listener listener{
+            [](void* data, wl_callback* callback, uint32_t) {
+                auto* self = static_cast<Impl*>(data);
+                if (self->frame_callback == callback) self->frame_callback = nullptr;
+                wl_callback_destroy(callback);
+                if (self->dirty) self->request_sync();
+            }};
+        wl_callback_add_listener(frame_callback, &listener, this);
     }
 
     void request_sync() {
@@ -478,6 +607,22 @@ struct WaylandVulkanBackdrop::Impl {
     }
 
     void mark_dirty() {
+        dirty = true;
+        request_sync();
+    }
+
+    void surface_about_to_destroy() {
+        // Qt Wayland 可能因输出迁移重建 wl_surface；必须先释放引用它的
+        // VkSurface/swapchain，不能只比较 winId 指针（地址可能复用）。
+        if (device != VK_NULL_HANDLE) vkDeviceWaitIdle(device);
+        destroy_swapchain();
+        destroy_native_surface();
+        parent = nullptr;
+        buffer_size = QSize();
+        dirty = true;
+    }
+
+    void surface_created() {
         dirty = true;
         request_sync();
     }
@@ -558,13 +703,25 @@ void WaylandVulkanBackdrop::detach() {
 
 bool WaylandVulkanBackdrop::eventFilter(QObject* watched, QEvent* event) {
     if (!impl_->attached) return QObject::eventFilter(watched, event);
+    if (watched == impl_->window && event->type() == QEvent::PlatformSurface) {
+        const auto* surface_event = static_cast<QPlatformSurfaceEvent*>(event);
+        if (surface_event->surfaceEventType() ==
+            QPlatformSurfaceEvent::SurfaceAboutToBeDestroyed) {
+            impl_->surface_about_to_destroy();
+        } else {
+            impl_->surface_created();
+        }
+        return QObject::eventFilter(watched, event);
+    }
     switch (event->type()) {
         case QEvent::Resize:
         case QEvent::Move:
-        case QEvent::Show:
-        case QEvent::Expose:
         case QEvent::DevicePixelRatioChange:
             impl_->request_sync();
+            break;
+        case QEvent::Show:
+        case QEvent::Expose:
+            impl_->mark_dirty();
             break;
         default:
             break;

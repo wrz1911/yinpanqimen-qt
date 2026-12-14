@@ -5,14 +5,14 @@
 
 #include "theme.h"
 
-QImage render_backdrop_image(const QSize& logical_size, int scale) {
-    const int s = qMax(1, scale);
-    QImage image(qMax(1, logical_size.width() * s),
-                 qMax(1, logical_size.height() * s),
-                 QImage::Format_RGB32);
+QImage render_backdrop_image(const QSize& logical_size, const QSize& pixel_size) {
+    const QSize logical(qMax(1, logical_size.width()), qMax(1, logical_size.height()));
+    const QSize pixels(qMax(1, pixel_size.width()), qMax(1, pixel_size.height()));
+    QImage image(pixels, QImage::Format_RGB32);
     QPainter painter(&image);
-    painter.scale(s, s);
-    const QRectF rect(0, 0, logical_size.width(), logical_size.height());
+    painter.scale(pixels.width() / static_cast<qreal>(logical.width()),
+                  pixels.height() / static_cast<qreal>(logical.height()));
+    const QRectF rect(0, 0, logical.width(), logical.height());
     const auto& theme = Theme::instance();
     painter.fillRect(rect, theme.surface());
 
@@ -25,4 +25,11 @@ QImage render_backdrop_image(const QSize& logical_size, int scale) {
     gradient.setColorAt(1.0, QColor(0, 0, 0, 0));
     painter.fillRect(rect, gradient);
     return image;
+}
+
+QImage render_backdrop_image(const QSize& logical_size, int scale) {
+    const int s = qMax(1, scale);
+    return render_backdrop_image(logical_size,
+                                 QSize(qMax(1, logical_size.width() * s),
+                                       qMax(1, logical_size.height() * s)));
 }

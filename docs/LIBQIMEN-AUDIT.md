@@ -127,3 +127,9 @@ python3 tools/cross_validate_astronomy.py
   写入 `data + name`，保证 `Event::from_name` 可查；
 - `chuanren.cpp` 删除未使用 `kw_diff`；
 - `EventManager::REGEX` 已无使用，删除死接口。
+
+## 8. 暗干第 9 宫修复
+
+人工排盘核对发现 `ChartResult.hidden_stems` 只复制了 1–8 宫，导致 `ChartData` 与
+APP 外圈第 9 宫暗干为空；已修正为 1–9 全量复制，并更新 public API golden。
+

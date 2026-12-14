@@ -316,7 +316,7 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
     result.zs.short_name = zs_name;
     result.zs.palace = mg;
 
-    for (int g = 1; g < 9; ++g) {
+    for (int g = 1; g <= 9; ++g) {
         result.hidden_stems[g] = hidden[g];
     }
     result.dgg = dgg;

@@ -225,7 +225,10 @@ void test_public_api_golden() {
             }
         }
     }
-    expect(golden_hash == 10149500842232060465ULL, "public API golden hash");
+    if (golden_hash != 878193566259911819ULL) {
+        std::cerr << "golden hash: " << golden_hash << "\n";
+    }
+    expect(golden_hash == 878193566259911819ULL, "public API golden hash");
 }
 void expect(bool condition, const char* message) {
     if (!condition) {

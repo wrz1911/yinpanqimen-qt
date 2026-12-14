@@ -43,11 +43,11 @@
 | 路径 | 历史基线 | 当前目标 | 当前实测 |
 |---|---:|---:|---:|
 | `resolve_time` + 农历文本 | 1,077 µs | ≤ 20 µs | **约 14–15 µs** |
-| `compute_chart` | 31.5 µs | 不回退 | **约 13.6 µs** |
-| `compute_shanxiang` | 67.1 µs | 不回退 | **约 33 µs** |
+| `compute_chart` | 31.5 µs | 不回退 | **约 13.3 µs** |
+| `compute_shanxiang` | 67.1 µs | 不回退 | **约 26.5 µs** |
 | `compute_shensha` | 50.2 µs | 不回退 | **约 20–30 µs** |
 | `compute_bazi` | 211 µs | ≤ 250 µs | **约 33.4 µs** |
-| `compute_mingli` | 465 µs | 不回退 | **约 57.6 µs** |
+| `compute_mingli` | 465 µs | 不回退 | **约 50.8 µs** |
 
 门槛：
 

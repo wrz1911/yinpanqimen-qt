@@ -59,13 +59,13 @@ std::expected<MingLiResult, std::string> compute_mingli(const MingLiRequest& req
     out.gender = request.gender.empty() ? "男" : request.gender;
     out.name = request.name.empty() ? "未知" : request.name;
 
-    out.si_zhu["nian"] = qr->si_zhu.year.gan_zhi;
-    out.si_zhu["yue"] = qr->si_zhu.month.gan_zhi;
-    out.si_zhu["ri"] = qr->si_zhu.day.gan_zhi;
-    out.si_zhu["shi"] = qr->si_zhu.hour.gan_zhi;
-    for (const auto& [k, v] : out.si_zhu) out.kong[k] = xun_kong_of(v);
+    out.si_zhu = {qr->si_zhu.year.gan_zhi, qr->si_zhu.month.gan_zhi,
+                  qr->si_zhu.day.gan_zhi, qr->si_zhu.hour.gan_zhi};
+    for (std::size_t i = 0; i < out.si_zhu.size(); ++i) {
+        out.kong[i] = xun_kong_of(out.si_zhu[i]);
+    }
 
-    const std::string year_gz = out.si_zhu["nian"];
+    const std::string& year_gz = out.si_zhu[pillar_slot_index(PillarSlot::Year)];
     if (utf8::count(year_gz) > 1) {
         const int zi = names::zhi_index(utf8::at_str(year_gz, 1));
         if (zi >= 0) out.sheng_xiao = std::string(kZodiac[static_cast<std::size_t>(zi)]);

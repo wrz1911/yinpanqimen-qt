@@ -4,7 +4,6 @@
 
 #include <array>
 #include <expected>
-#include <map>
 #include <optional>
 #include <string>
 
@@ -63,14 +62,10 @@ struct ChuanRenResult {
     std::array<std::optional<std::string>, 13> tian_pan;   // 下标 1–12
     std::array<std::optional<std::string>, 13> tian_gans;  // 下标 1–12
 
-    /// 以下 map 以地支为键，供 UI/外部按名称查找；新代码优先用上面的数组。
-    std::map<std::string, std::string> tian_gans_map;
     NobleInfo gui_ren;
     std::array<std::optional<std::string>, 13> tian_jiangs;
-    std::map<std::string, std::string> tian_jiangs_map;
-    std::map<std::string, std::string> tian_jiangs_char;
-    std::map<std::string, bool> kong_wang_map;
-    std::map<std::string, std::string> duty_map;
+    /// 建除十二神，按地支索引 0–11；与 tian_pan 的地支对应。
+    std::array<std::string, 12> duty_by_branch{};
 
     int shi_zhi = 0;
     std::string shi_zhi_name;

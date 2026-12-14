@@ -38,6 +38,45 @@ std::array<std::optional<PalaceResult>, 10> palaces; // 下标 1–9
 const qimen::PalaceResult* p = result.palace(3); // 越界返回 nullptr
 ```
 
+## MingLiResult
+
+旧布局：
+
+```cpp
+std::map<std::string, std::string> si_zhu; // "nian"/"yue"/"ri"/"shi"
+std::map<std::string, std::string> kong;
+```
+
+新布局：
+
+```cpp
+enum class PillarSlot : std::uint8_t { Year, Month, Day, Hour };
+std::array<std::string, 4> si_zhu; // 年/月/日/时
+std::array<std::string, 4> kong;   // 与 si_zhu 对应
+```
+
+调用方应使用 `pillar_slot_index(PillarSlot::Year)` 或固定下标，不再拼中文字符串键。
+
+## ChuanRenResult
+
+删除四个重复派生 map：
+
+```cpp
+tian_gans_map
+tian_jiangs_map
+tian_jiangs_char
+kong_wang_map
+```
+
+这些值已分别存在于 `tian_gans` / `tian_jiangs` / `kong_wang` 等数组中。
+建除十二神改为按地支索引的固定数组：
+
+```cpp
+std::array<std::string, 12> duty_by_branch;
+```
+
+工厂使用 `names::zhi_index(zhi)` 读取，不再构造 `std::map<string,string>`。
+
 ## ShanXiangItem
 
 山向盘也去掉运行时字符串键 map：

@@ -2,8 +2,9 @@
 // 命理奇门（九宫 + 八字 + 大运组合层）
 #pragma once
 
+#include <array>
+#include <cstdint>
 #include <expected>
-#include <map>
 #include <optional>
 #include <string>
 
@@ -23,17 +24,29 @@ struct MingLiRequest {
     int now_year = 2026;
 };
 
+/// 四柱槽位；数组顺序固定为年、月、日、时。
+enum class PillarSlot : std::uint8_t {
+    Year = 0,
+    Month = 1,
+    Day = 2,
+    Hour = 3,
+};
+
+inline constexpr std::size_t pillar_slot_index(PillarSlot slot) noexcept {
+    return static_cast<std::size_t>(slot);
+}
+
 struct MingLiResult {
     std::optional<ChartResult> qr;
     std::optional<BaZiDaYunResult> bz;
     std::optional<BaziChart> bz_full;
-    /// 四柱，键固定为 "nian" / "yue" / "ri" / "shi"。
-    std::map<std::string, std::string> si_zhu;
+    /// 四柱，顺序固定：[0]=年、[1]=月、[2]=日、[3]=时。
+    std::array<std::string, 4> si_zhu{};
     std::string gender;
     std::string sheng_xiao;
     std::string name;
-    /// 四柱旬空，键与 si_zhu 相同。
-    std::map<std::string, std::string> kong;
+    /// 四柱旬空，顺序与 si_zhu 一致。
+    std::array<std::string, 4> kong{};
     std::string yue_jiang;
     std::string ju_label;
     std::string ring_kind = "none";

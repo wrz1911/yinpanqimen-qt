@@ -111,18 +111,12 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
     // 4. 十二天将
     const bool sun = (gr_tp_pos >= 1 && gr_tp_pos <= 5) || gr_tp_pos == 12;
     std::array<std::optional<std::string>, 13> tjs;
-    std::map<std::string, std::string> tjs2;
-    std::map<std::string, std::string> tjs_char;
     for (int i = 1; i <= 12; ++i) {
         int di = i - gr_tp_pos;
         if (!sun) di = -di;
         if (di < 0) di += 12;
         const std::string value{names::kHeavenGeneralAbbr[static_cast<std::size_t>(di)]};
         tjs[static_cast<std::size_t>(i)] = value;
-        if (tp[static_cast<std::size_t>(i)]) {
-            tjs2[*tp[static_cast<std::size_t>(i)]] = value;
-            tjs_char[*tp[static_cast<std::size_t>(i)]] = value;
-        }
     }
 
     // 5. 天干分布
@@ -131,7 +125,6 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
     const int gz_cha = names::gan_index(ys_gan_char) - names::zhi_index(ys_zhi_char);
     constexpr std::string_view gan_wheel = "甲乙丙丁戊己庚辛壬癸甲乙";
     std::array<std::optional<std::string>, 13> tgs;
-    std::map<std::string, std::string> tgs2;
     for (int i = 1; i <= 12; ++i) {
         const int branch_idx = tp[static_cast<std::size_t>(i)]
                                    ? names::zhi_index(*tp[static_cast<std::size_t>(i)])
@@ -141,29 +134,16 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
         else if (gi < 1) gi += 12;
         const std::string value = utf8::at_str(gan_wheel, static_cast<std::size_t>(gi - 1));
         tgs[static_cast<std::size_t>(i)] = value;
-        if (tp[static_cast<std::size_t>(i)]) tgs2[*tp[static_cast<std::size_t>(i)]] = value;
     }
 
     // 6. 空亡
     const int kw_diff =
         ((names::zhi_index(ys_zhi_char) - names::gan_index(ys_gan_char)) % 12 + 12) % 12;
-    std::pair<std::string, std::string> kw_pair{"子", "丑"};
-    switch (kw_diff) {
-        case 0: kw_pair = {"戌", "亥"}; break;
-        case 2: kw_pair = {"子", "丑"}; break;
-        case 4: kw_pair = {"寅", "卯"}; break;
-        case 6: kw_pair = {"辰", "巳"}; break;
-        case 8: kw_pair = {"午", "未"}; break;
-        case 10: kw_pair = {"申", "酉"}; break;
-        default: break;
-    }
-    std::map<std::string, bool> kw{{kw_pair.first, true}, {kw_pair.second, true}};
-
-    // 7. 建除
-    std::map<std::string, std::string> duty_map;
+    // 7. 建除：按地支索引存十二神。
+    std::array<std::string, 12> duty_by_branch{};
     for (int i = 0; i < 12; ++i) {
         const int dp = (shi_z + i) % 12;
-        duty_map[std::string(names::kEarthBranches[static_cast<std::size_t>(dp)])] =
+        duty_by_branch[static_cast<std::size_t>(dp)] =
             std::string(names::kTwelveDuty[static_cast<std::size_t>(i)]);
     }
 
@@ -282,13 +262,9 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
     result.yue_jiang = MoonGeneralInfo{yj_idx, yj_name, yj_zhi};
     result.tian_pan = tp;
     result.tian_gans = tgs;
-    result.tian_gans_map = tgs2;
     result.gui_ren = NobleInfo{gr_zhi, gr_tp_pos, sun};
     result.tian_jiangs = tjs;
-    result.tian_jiangs_map = tjs2;
-    result.tian_jiangs_char = tjs_char;
-    result.kong_wang_map = kw;
-    result.duty_map = duty_map;
+    result.duty_by_branch = duty_by_branch;
     result.shi_zhi = shi_z;
     result.shi_zhi_name = std::string(names::kEarthBranches[static_cast<std::size_t>(shi_z)]);
     result.shi_ke = request.shi_ke;

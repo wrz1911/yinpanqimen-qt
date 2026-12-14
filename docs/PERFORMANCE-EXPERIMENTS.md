@@ -71,13 +71,13 @@ mingli：顺序约 244 µs，双线程约 1695 µs
 ## 3. 当前基线
 
 ```text
-compute_chart      约 13.6 µs
-create_chart_data  约 9.0 µs
-compute_shanxiang  约 33.0 µs
-compute_chuanren   约 15.8 µs
+compute_chart      约 13.3 µs
+create_chart_data  约 8.0 µs
+compute_shanxiang  约 26.5 µs
+compute_chuanren   约 8.5 µs
 compute_shensha    约 20–30 µs（随日期）
 compute_bazi       约 33.4 µs
-compute_mingli     约 57.6 µs
+compute_mingli     约 50.8 µs
 compute_jinkou     约 42 µs
 ```
 

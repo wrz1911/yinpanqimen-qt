@@ -242,9 +242,9 @@ ChartData create_chuanren(const ChartDataOptions& options) {
         data.ring_generals[static_cast<std::size_t>(i - 1)] =
             cr->tian_jiangs[static_cast<std::size_t>(i)].value_or("");
         const std::string zhi = cr->tian_pan[static_cast<std::size_t>(i)].value_or("");
-        const auto it = cr->duty_map.find(zhi);
+        const int zi = names::zhi_index(zhi);
         data.ring_duty[static_cast<std::size_t>(i - 1)] =
-            it == cr->duty_map.end() ? std::string() : it->second;
+            zi >= 0 ? cr->duty_by_branch[static_cast<std::size_t>(zi)] : std::string();
     }
     for (int i = 1; i <= 4; ++i) {
         data.san_chuan_stems[static_cast<std::size_t>(i)] =

@@ -40,7 +40,7 @@
 
 ### 4.1 融合层
 
-- `libqimen::time` 是 tyme 的唯一边界；
+- `libqimen::time` 是 tyme 的公共时间边界；内部实现可直接包含 tyme，但公共头不暴露 tyme；
 - `lunar_texts` 一次返回简式/全式；
 - `resolve_time` 预热同刻农历文本缓存；
 - 表外仍保留天文算法。
@@ -61,7 +61,7 @@
 - 覆盖 `resolve_time`、`lunar_texts`、`jie_qi_text`、`resolve_chuanren_time`；
 - 每 30 天额外跑一轮 `compute_bazi`；
 - 优化前实现与表路径的 FNV 哈希一致；
-- `ctest` 8/8。
+- `ctest` 全量通过。
 
 ### 4.4 编译器/CPU
 

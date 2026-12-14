@@ -29,23 +29,25 @@ libqimen 的 `src/time/tyme_bridge.cpp` 使用它计算：
 
 ## 构建方式
 
-本仓库**不**把本目录作为 CMake 子项目，而是：
+本仓库**不**把本目录作为 CMake 子项目，而是使用本目录的源清单
+`tyme/sources.cmake`：
 
 ```cmake
-add_library(tyme STATIC
-    libqimen/third_party/tyme4cpp/tyme/core/core.cpp
-    libqimen/third_party/tyme4cpp/tyme/core/util.cpp)
-target_include_directories(tyme PUBLIC libqimen/third_party/tyme4cpp)
+include(${CMAKE_CURRENT_SOURCE_DIR}/third_party/tyme4cpp/tyme/sources.cmake)
+add_library(tyme STATIC ${TYME_SOURCES})
+target_include_directories(tyme PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/tyme4cpp)
 ```
 
 原因：上游 CMake 构建 SHARED，并会连带编译 `tests/`（依赖 Catch2）。
 
 ## 已知适配
 
-1. `tyme/tyme.h` 使用 `istringstream` 但没有 `#include <sstream>`；
-   包含前先 `#include <sstream>`。
-2. 头文件在全局作用域有 `using namespace std;` 与 `using namespace tyme::util;`；
-   只在 libqimen 的 `tyme_bridge.cpp` 中包含，不进入公开头文件。
+1. 公共头不暴露 tyme；内部直接包含 tyme 头的适配点为
+   `libqimen/src/time/tyme_bridge.cpp`、`libqimen/src/time/bazi_bridge.cpp` 与
+   `libqimen/src/engine/shensha.cpp`。
+2. tyme 当前头文件已无全局 `using namespace std` 与 `using namespace tyme::util`；
+   实现文件自行包含 `<sstream>` 等所需标准库头。
 3. 上游 `long` 型比较索引/时间常量在 32 位/Windows 上宽度不一致；
    本地将 `get_compare_index()` 改为 `int64_t`，相关常量改用 `LL`，
    并补充 `<cstdint>`；不改变算法。

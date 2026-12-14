@@ -63,7 +63,9 @@ libqimen/include/qimen/time/bazi_bridge.h -> libqimen/src/time/bazi_bridge.h
 - `libqimen` 只做奇门/命理产品规则、输入转换和 `expected` 错误包装；
 - `app` 只做 Qt/UI，不直接 include tyme；
 - `libqimen` 公共头不 include tyme；
-- `src/time/bazi_bridge.h` 是唯一允许直接面对 tyme 的内部适配头。
+- 内部实现中直接包含 tyme 头的适配点为 `src/time/tyme_bridge.cpp`、
+  `src/time/bazi_bridge.cpp` 与 `src/engine/shensha.cpp`；`src/time/bazi_bridge.h`
+  是其中的内部适配头。
 
 保留在 libqimen 的明确边界：
 
@@ -77,9 +79,11 @@ libqimen/include/qimen/time/bazi_bridge.h -> libqimen/src/time/bazi_bridge.h
 ## 4. 测试与门禁
 
 ```text
-ctest -j24                9/9
+ctest -j24                全量通过
   qimen_abi_docs          公共 ABI 文档/注释/签名门禁
+  qimen_abi_docs_selftest ABI 生成器字段解析自测
   qimen_unit_tests        核心单测 + golden
+  qimen_app_tests         APP 服务状态/持久化
   6 × UI smoke            六盘
   mini/full smoke
 HKO 1901–2100             日期级 0 差异
@@ -132,4 +136,3 @@ python3 tools/cross_validate_astronomy.py
 
 人工排盘核对发现 `ChartResult.hidden_stems` 只复制了 1–8 宫，导致 `ChartData` 与
 APP 外圈第 9 宫暗干为空；已修正为 1–9 全量复制，并更新 public API golden。
-

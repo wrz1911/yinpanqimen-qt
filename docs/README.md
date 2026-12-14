@@ -60,3 +60,9 @@
 - **架构与模块**：只在 `ARCHITECTURE.md` 维护。
 - **历史材料**：不放进项目目录；需要时放 data 分区，不提交。
 - **截图**：放在 `docs/screenshots/`；开发期临时截图放 `.tmp/`，不提交。
+- **验证数字**：测试项以 `tests/CMakeLists.txt` 和实际 `ctest` 为准，文档不复制
+  易变的测试总数；节气/农历精度、范围与误差方向以
+  [`REGRESSION-TEST-REPORT.md`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)
+  为准（秒级残差统一按 project−oracle）；性能数据以
+  [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md) 为准。摘要只引用这些
+  来源，旧数字明确标注为历史或优化前。

@@ -73,7 +73,7 @@ tyme/
 ## 验收
 
 ```text
-ctest -j24 8/8
+ctest -j24 全量通过
 HKO 日期级 0 差异
 Zenodo 干支 0 差异
 ASan/UBSan 全日期/全功能矩阵 0 失败

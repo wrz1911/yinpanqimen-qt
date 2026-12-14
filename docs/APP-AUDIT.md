@@ -81,9 +81,10 @@ APP 对外时间范围统一为 1900–2200（`app::limits`），覆盖时间选
 ## 4. 验证
 
 ```text
-ctest -j24               10/10
+ctest -j24               全量通过
   qimen_app_tests        APP 服务状态/持久化
   qimen_abi_docs         ABI 门禁
+  qimen_abi_docs_selftest ABI 生成器解析自测
   qimen_unit_tests       核心 + golden
   6 × UI smoke           六盘
   mini/full smoke

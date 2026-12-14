@@ -77,7 +77,7 @@ WAYLAND_DISPLAY=wayland-1 ./build/app/qimen_app    # 原生 Vulkan
   `wp_viewport.set_destination`、`buffer_scale=1`；
 - present 后出现 `wl_surface.frame` / `wl_callback.done`；
 - `QPlatformSurfaceEvent` 销毁/重建后背景保持；
-- `ctest` 8/8（含 mini→full 回归）；
+- `ctest` 全量通过（含 mini→full 回归）；
 - 原生验收用桌面截图，不用 `--screenshot` 代替。
 
 ## 7. 风险

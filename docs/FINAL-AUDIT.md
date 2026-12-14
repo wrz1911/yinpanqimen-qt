@@ -110,7 +110,8 @@ liu_yue / liu_ri / liu_shi
 
 ### 神煞规则
 
-留在 libqimen：是术数规则集，不是通用历法。
+金口诀课体神煞留在 libqimen；通用八字神煞已迁入 `tyme::bazi::shensha`
+（见 [`SHENSHA-BOUNDARIES.md`](SHENSHA-BOUNDARIES.md)）。
 
 ## 3. 非阻塞后续项
 
@@ -132,7 +133,7 @@ python3 tools/cross_validate_astronomy.py
 结果：
 
 ```text
-ctest -j24 8/8
+ctest -j24 全量通过
 HKO 0 差异
 Zenodo 0 差异
 ASan/UBSan 全日期/全功能矩阵 0 失败

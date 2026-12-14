@@ -70,19 +70,14 @@ ASan/UBSan：0 错误
 61805a9 fix(tyme): 修复农历年月份列表与异常构造
 ```
 
-## 4. 剩余提升点
+## 4. 后续提升点
 
-### P0 行为契约
+### 已修复的历史 P0
 
-1. **`create_chart_data` 非法日期返回空盘而不是错误**
-   - 例如 2026-13-01、1900-02-29；
-   - 当前 `pillars` 为空、无错误字段；
-   - UI 可能显示空白而不提示。
-   - 建议：新增 `ChartData::error` 或工厂返回 `expected`，但属于 API 变更。
-
-2. **`compute_liu_ri` 月份干支不匹配时静默返回空**
-   - 返回 `expected` 成功，但列表为空；
-   - 建议：非空 `month_gz` 且无匹配时返回明确错误，或在文档中说明“过滤为空是合法结果”。
+1. `create_chart_data` 对非法日期/时间已返回 `std::expected` 错误，不再返回空盘；
+   当前契约见 [`API-REFERENCE.md`](API-REFERENCE.md)。
+2. `compute_liu_ri` 在非空 `month_gz` 不匹配时返回明确错误，不再静默返回空列表；
+   当前签名与注释见 [`ABI-SURFACE.md`](ABI-SURFACE.md)。
 
 ### P1 覆盖空白
 
@@ -99,9 +94,10 @@ ASan/UBSan：0 错误
 
 ### P2 性能/工程
 
-6. **`compute_bazi` 约 207 µs、`compute_mingli` 约 238 µs**
-   - 日期核心已表驱动，剩余主要是对象/字符串构造；
-   - 可继续做输出惰性化，但会改变 API 形态，需单独评估。
+6. **`compute_bazi` 约 33.4 µs、`compute_mingli` 约 50.8 µs**
+   - 这是最近一次记录（见 [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md)）；
+     更早的 207/238 µs 是优化前基线；
+   - 日期核心已表驱动，继续优化（如输出惰性化）会改变 API 形态，需重新测量收益。
 
 7. **线程安全**
    - tyme 热路径使用 `thread_local` 缓存；
@@ -114,7 +110,6 @@ ASan/UBSan：0 错误
 
 有效输入域内没有发现新的崩溃或断言失败；当前主要提升点不是“再改算法”，而是：
 
-- 错误契约；
 - 有效路径覆盖；
 - UI 交互回归；
 - 规则语义 oracle；

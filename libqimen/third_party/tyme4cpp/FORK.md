@@ -66,12 +66,12 @@
 - 2030 年末晚子时；
 - 穿壬时间上下文、节气文本、农历简式/全式。
 
-表驱快路径与原实现逐行一致；当前 `ctest` 9/9 通过。旧快照与本机数据不提交到项目仓库；
+表驱快路径与原实现逐行一致；当前 `ctest` 全量通过。旧快照与本机数据不提交到项目仓库；
 日期级由 HKO 交叉验收，秒级及上游对比见 `docs/REGRESSION-TEST-REPORT.md`。
 
 ## 与 libqimen 的融合
 
-- `libqimen::time` 是唯一使用 tyme 的边界；tyme 不进入公开头。
+- `libqimen::time` 是公共时间边界；tyme 不进入公共头，内部适配文件可以包含 tyme。
 - `resolve_time` 一次取得干支、农历、节气，避免重复构造同一时刻对象。
 - `lunar_texts` 一次返回简式/全式，`chart_data_factory` 不再分别调用两次。
 - `resolve_time` 成功时顺带填充同刻农历文本缓存；排盘引擎随后取文本直接命中。

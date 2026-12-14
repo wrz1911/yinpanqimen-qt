@@ -1,9 +1,11 @@
 # tyme 回归测试报告
 
 > 报告日期：2026-12-14
-> 被测试对象：本目录 tyme fork（当前工作树，`cab70d4` 基础上）
+> 被测试对象：本目录 tyme fork（本次验证时基线 `cab70d4`）
 > 对照对象：上游 tyme4cpp v1.2.1，commit `a95c11d21c7f82ae1aa5aef2698bad3080757002`
 > 原则：新增模块不参与 ABI 对比；只比较共同 API 的返回结果与性能。
+> 快照说明：本文是 2026-12-14 在上述基线上的一次验证记录；其后仓库代码与测试项
+> 可能有演进，精度/性能数字仍代表该时点；复现方法见第 9 节。
 
 ## 1. 结论摘要
 
@@ -18,7 +20,7 @@
 | 节气时刻 vs 上游 | 4,824 条中 1,746 条有秒级差异；日期相同；最大 38 s；1900–2027 完全一致 |
 | 童限 vs 上游 | 73,049 条中 26,599 条起运时刻不同；1,031 条年/月/日计数不同；来自节气秒级修正 |
 | 性能 | 四个共同工作负载约为上游的 75× / 165× / 271× / 219× |
-| 本 fork 测试 | ctest 9/9；ASan/UBSan 全日期与全功能矩阵通过 |
+| 本 fork 测试 | ctest 全量通过；ASan/UBSan 全日期与全功能矩阵通过 |
 | 上游测试 | 上游自带 CMake 测试 1/1 通过 |
 
 **重要口径**：1900–2052 与 Swiss/DE441 的秒级残差为最大 6 s（整秒统计；旧文档的连续值为
@@ -100,7 +102,7 @@ SolarDay -> LunarDay
 | 上游共同 API 节气 | 4,824 条 | 同上 | 1,746 条秒级差异；日期 0 差异 |
 | 上游共同 API 童限 | 73,049 条 | 12:30 出生、男命 | 26,599 条起运时刻差异 |
 | 性能 | 4 组工作负载 | 同一 probe，median/min/cold | 见第 7 节 |
-| fork 全量测试 | 9 项 | ctest + ABI 文档门禁 + UI smoke | 9/9 通过 |
+| fork 全量测试 | 全量 | ctest + ABI 文档门禁 + APP/UI smoke | 全量通过 |
 | fork Sanitizer | 全日期 + 全功能矩阵 | ASan/UBSan | 1,761,936 + 1,836,617 检查，0 失败 |
 
 HKO 交叉报告中还有 8 个“接近午夜”的边界案例（Zenodo 与 HKO 日期表对节气时刻的
@@ -297,9 +299,11 @@ child: upstream ~254 µs -> fork ~1.16 µs
 ## 8. 功能/工程验证
 
 ```text
-ctest -j24                9/9
+ctest -j24                全量通过
   qimen_abi_docs          自动 ABI 文档门禁
+  qimen_abi_docs_selftest ABI 生成器字段解析自测
   qimen_unit_tests        核心单测 + golden hash
+  qimen_app_tests         APP 服务状态/持久化
   6 × UI smoke            六盘
   mini/full smoke         迷你/完整窗口
 上游 tyme 测试             1/1

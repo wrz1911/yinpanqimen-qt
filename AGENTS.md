@@ -146,9 +146,10 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 4. **值符/值使落宫**：按固定公式，不要“顺手修正”。
 5. **刻盘局数**：独立公式，不是时盘结果加固定项。
 6. **伏吟暗干**：只查宫 1；不要化简。
-7. **tyme 头文件**：先 `#include <sstream>`；仅在
-   `libqimen/src/time/tyme_bridge.cpp` 包含 `tyme/tyme.h`，避免全局
-   `using namespace std` 污染公开头。
+7. **tyme 边界**：公共头不得暴露 tyme 类型；内部直接包含 tyme 头的适配点是
+   `libqimen/src/time/tyme_bridge.cpp`、`libqimen/src/time/bazi_bridge.cpp` 与
+   `libqimen/src/engine/shensha.cpp`。tyme 头文件没有全局 `using namespace std`；
+   `istringstream` 只在已包含 `<sstream>` 的实现文件中使用。
 8. **主题切换**：面板背景、导航图标、副盘、命理/详情都要刷新；
    `NativeStyle`/自绘控件实时读 Theme，面板调色板需显式重刷。
 9. **命理表宽度**：`MingLiView` 必须扣布局边距；整格链接与 run 链接都要处理。

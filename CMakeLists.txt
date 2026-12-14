@@ -24,6 +24,8 @@ if(MSVC)
     add_compile_options(/std:c++latest)
 endif()
 
+include(cmake/Arch.cmake)
+
 option(QIMEN_BUILD_APP   "Build the Qt Widgets application" ON)
 option(QIMEN_BUILD_TESTS "Build unit/UI tests"        ON)
 option(QIMEN_BUILD_TEXT_PROBE "Build the HarfBuzz/FreeType text probe (development)" OFF)

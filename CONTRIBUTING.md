@@ -8,6 +8,8 @@
   范围，不提供兼容层。旧环境只能自行用虚拟机/容器运行受支持的滚动环境。
 - **目标用户**：使用最新滚动 Arch + Wayland 的开发者；**X11/XWayland 与旧特性
   完全不支持**，正常 GUI 初始化失败直接抛异常，不回退。
+- **CPU 基线**：x86-64-v3 / ARMv9-A；更老 CPU 与其它架构不保证可运行，
+  构建期架构守卫会拒绝未启用基线指令的目标。
 - 开发前先运行 `./tools/check_versions.sh --strict`：Arch 滚动最新、关键包版本
   必须满足 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) 的最低要求；落后先
   `pacman -Syu`；

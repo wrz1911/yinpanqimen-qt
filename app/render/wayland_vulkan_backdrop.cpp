@@ -21,6 +21,7 @@
 #include <vulkan/vulkan_wayland.h>
 
 #include <cstdio>
+#include <bit>
 #include <cstring>
 #include <vector>
 
@@ -61,8 +62,10 @@ uint32_t find_memory_type(VkPhysicalDevice physical, uint32_t type_bits,
                           VkMemoryPropertyFlags properties) {
     VkPhysicalDeviceMemoryProperties memory{};
     vkGetPhysicalDeviceMemoryProperties(physical, &memory);
-    for (uint32_t i = 0; i < memory.memoryTypeCount; ++i) {
-        if ((type_bits & (1u << i)) &&
+    // x86-64-v3/ARMv9 的位扫描：只遍历置位，使用 TZCNT/CLZ 级指令。
+    for (uint32_t bits = type_bits; bits != 0; bits &= bits - 1) {
+        const uint32_t i = static_cast<uint32_t>(std::countr_zero(bits));
+        if (i < memory.memoryTypeCount &&
             (memory.memoryTypes[i].propertyFlags & properties) == properties) {
             return i;
         }

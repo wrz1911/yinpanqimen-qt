@@ -30,6 +30,8 @@ Linux 原生优先，Windows / macOS 共用同一套 C++ 核心与排版语言�
 **本项目纯属实验项目**，不是面向大众的兼容性产品，**不可能兼顾旧版本**：
 
 - 目标用户是使用最新滚动 Arch + Wayland 的**开发者**，不是普通用户；
+- **CPU 最低基线：x86-64-v3 / ARMv9-A**；更老 CPU、32 位、Apple Silicon
+  （低于 ARMv9）与其它架构一律不支持，不做运行时回退；
 - 只支持 Arch Linux 等滚动发行版的最新状态；
 - **过旧发行版完全不支持**；任何代码、构建脚本、检查脚本与文档命令都不是为
   旧发行版准备的，而是天生适合滚动更新；
@@ -133,7 +135,7 @@ docs/             架构与 C++26
 | Qt | 跟随系统最新 Qt 6（本机验证 6.12.1） |
 | 历法 | [tyme4cpp](https://github.com/6tail/tyme4cpp)（MIT，内置） |
 | 测试 | CTest、单测、六盘型 UI smoke、截图回归 |
-| 平台 | **Arch Linux 滚动最新 + Wayland 唯一**；X11/XWayland 已移除；Windows / macOS 二级 |
+| 平台 | **Arch Linux 滚动最新 + Wayland 唯一**；**x86-64-v3 / ARMv9-A 最低**；X11/XWayland 已移除；Windows x64 / macOS x64 二级 |
 | 渲染 | Wayland 原生 Vulkan 子表面（分数缩放/生命周期）；`SoftwareBackdrop` 仅离屏截图 |
 | 系统集成 | **systemd 262 强制基线**；单实例使用 sd-varlink + systemd user socket |
 

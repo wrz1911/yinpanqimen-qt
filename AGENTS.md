@@ -62,6 +62,10 @@
   为此提供适配、脚本或支持。
 - **目标用户**：面向使用最新滚动 Arch + Wayland 的**开发者**，不是普通用户产品；
   不提供 X11/XWayland 兼容，不维护旧特性、旧图形栈或旧桌面回退。
+- **CPU 基线**：**x86-64-v3**（AVX2/BMI1/BMI2/FMA/LZCNT/POPCNT）或
+  **ARMv9-A**；更老 CPU、32 位、Apple Silicon 与其它架构一律不支持。
+  构建期用 `-march=x86-64-v3`/`-march=armv9-a` 与架构守卫强制，不提供运行时回退；
+  旧硬件即使能启动也不在支持范围。
 - **systemd 强制基线**：Linux 构建与桌面集成以 **systemd 262 / libsystemd 262**
   为最低基线（本机 262.2，`varlinkctl` 同版本）。单实例/进程间通信使用
   `sd-varlink` + `sd-event`，systemd user socket 是系统集成路径；低于 262

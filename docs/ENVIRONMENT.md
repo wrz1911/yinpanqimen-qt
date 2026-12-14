@@ -11,6 +11,7 @@
 > **本项目纯属实验项目，不可能兼顾旧版本**；旧环境只能自行通过虚拟机/容器
 > 运行受支持的滚动环境，项目不提供适配、安装脚本或支持。
 > **目标用户是开发者**；X11/XWayland 与旧特性完全不支持。
+> **CPU 最低基线：x86-64-v3 / ARMv9-A**；更老硬件与其它架构不支持。
 
 ## 1. 当前版本（2026-12-14 实测）
 
@@ -37,9 +38,8 @@
 | 组件 | 最低 |
 |---|---|
 | Qt（qt6-base / qt6-wayland） | 6.12 |
-
-Qt 6.12 起项目在编译期设置 `QT_DISABLE_DEPRECATED_UP_TO=0x060c00`，
-并将弃用声明视为错误；容器统一使用 `QList`，不再使用 `QVector`。
+| CPU（x86） | **x86-64-v3**（AVX2/BMI1/BMI2/FMA/LZCNT/POPCNT） |
+| CPU（ARM） | **ARMv9-A** |
 | systemd / systemd-libs / libsystemd | 262 |
 | KWin / plasma-desktop | 6.8 |
 | Wayland | 1.26 |
@@ -50,6 +50,9 @@ Qt 6.12 起项目在编译期设置 `QT_DISABLE_DEPRECATED_UP_TO=0x060c00`，
 | Clang | 23 |
 | CMake | 3.25 |
 | Ninja | 1.13 |
+
+Qt 6.12 起项目在编译期设置 `QT_DISABLE_DEPRECATED_UP_TO=0x060c00`，
+并将弃用声明视为错误；容器统一使用 `QList`，不再使用 `QVector`。
 
 ## 2.1 基线快照与滚动策略
 

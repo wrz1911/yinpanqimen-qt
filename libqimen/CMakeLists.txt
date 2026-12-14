@@ -80,7 +80,8 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     set(CMAKE_REQUIRED_FLAGS "${_qimen_saved_required_flags}")
 
     if(QIMEN_HAS_REFLECTION)
-        target_compile_options(qimen PUBLIC -freflection)
+        target_compile_options(qimen PUBLIC
+            $<$<COMPILE_LANGUAGE:CXX>:-freflection>)
         target_compile_definitions(qimen PUBLIC QIMEN_HAS_REFLECTION=1)
         message(STATUS "libqimen: C++26 reflection enabled (-freflection)")
     endif()

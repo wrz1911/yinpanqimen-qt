@@ -19,7 +19,7 @@
 | 日期/四柱/农历 | 与上游 73,049 天逐项对比，仅 2 个边界“月柱”字段差异 |
 | 节气时刻 vs 上游 | 4,824 条中 1,888 条有秒级差异；日期不同 1 条；最大 119 s；1900–2011 完全一致 |
 | 童限 vs 上游 | 73,049 条中 28,870 条起运时刻不同；2,037 条年/月/日计数不同；2,198 条起运日期不同 |
-| 性能 | 四个共同工作负载约为上游的 75× / 165× / 271× / 219× |
+| 性能 | 四个共同工作负载约为上游的 285× / 155× / 262× / 215×（9 次采样复核） |
 | 本 fork 测试 | ctest 全量通过；ASan/UBSan 全日期与全功能矩阵通过 |
 | 上游测试 | 上游自带 CMake 测试 1/1 通过 |
 
@@ -284,44 +284,46 @@ ctest -j24 -> tyme_test 1/1 通过
 
 ### 7.2 结果
 
-本机一次完整采样（单位：µs；median 为去掉冷启动后的样本中位数）：
+本机 2026-12-14 当前代码复核（单位：µs；9 次采样；median 为去掉冷启动后的
+样本中位数）：
 
 | 工作负载 | upstream median | fork median | 加速 |
 |---|---:|---:|---:|
-| lunar_1900_2100 | 3,585,570 | 47,803.8 | 75.0× |
-| terms_1900_2100 | 52,937.5 | 321.252 | 164.8× |
-| bazi_1900_2100_6pa | 277,296 | 1,022.33 | 271.2× |
-| child_limit_1900_2100_6pa | 306,421 | 1,398.25 | 219.1× |
+| lunar_1900_2100 | 3,637,210 | 12,745.4 | 285.4× |
+| terms_1900_2100 | 53,111.5 | 342.672 | 155.0× |
+| bazi_1900_2100_6pa | 279,803 | 1,068.95 | 261.8× |
+| child_limit_1900_2100_6pa | 309,530 | 1,440.52 | 214.9× |
 
 冷启动/最小值示例：
 
 ```text
-lunar: upstream cold 3,943,040 / fork cold 54,367.8
-terms: upstream cold 52,241.2 / fork cold 321.945
-bazi:  upstream cold 275,873   / fork cold 1,497.12
-child: upstream cold 307,686   / fork cold 1,388.04
+lunar: upstream cold 3,810,340 / fork cold 66,498.5
+terms: upstream cold 53,132.5  / fork cold 353.881
+bazi:  upstream cold 279,826   / fork cold 1,553.95
+child: upstream cold 309,656   / fork cold 1,442.82
 ```
 
 折算到单次操作约：
 
 ```text
-lunar: upstream ~48.8 µs/天 -> fork ~0.65 µs/天
-terms: upstream ~11.0 µs/节气 -> fork ~0.067 µs/节气
-bazi:  upstream ~230 µs -> fork ~0.85 µs
-child: upstream ~254 µs -> fork ~1.16 µs
+lunar: upstream ~49.5 µs/天 -> fork ~0.17 µs/天
+terms: upstream ~11.0 µs/节气 -> fork ~0.071 µs/节气
+bazi:  upstream ~232 µs -> fork ~0.89 µs
+child: upstream ~257 µs -> fork ~1.19 µs
 ```
 
 说明：
 
 - fork 的最大收益来自 1890–2210 表驱动节气、农历缓存和名称表/数据结构优化；
 - 上游没有表驱动快路径，所以节气/农历工作负载差距最大；
-- `lunar` 的 fork 最小值/中位数波动比其他工作负载大（缓存清空、分配器和 CPU
-  调度影响），因此应看 median 和 cold，不应只看一次 min；
+- `lunar` 的 fork 中位数/最小值在不同采样轮次间可相差数倍（缓存清空、分配器和
+  CPU 调度影响），因此应结合 median、min 和 cold 阅读；`terms`/`bazi`/`child`
+  的中位数稳定；
 - `terms`、`child` 的 checksum 与上游不同，正是节气秒级差异导致；`lunar` 和
   `bazi` 的 checksum 一致。
 
-注：本节性能数字沿用此前的优化构建快照；本次 ΔT 修复未在同等优化构建下重测
-性能，表中的倍数仅作历史对照。
+注：本节为 2026-12-14 当前代码的 9 次采样复核（GCC 16、
+`-O3 -march=x86-64-v3 -DNDEBUG`、无 LTO）；性能倍数不是跨 CPU 常数。
 
 ## 8. 功能/工程验证
 

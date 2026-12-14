@@ -12,6 +12,7 @@
 #include <QStringList>
 
 #include <algorithm>
+#include <utility>
 
 namespace {
 
@@ -29,7 +30,7 @@ std::optional<std::string> readOpt(const QJsonObject& object, const QString& key
 
 QJsonObject HistoryEntry::optionsJson() const {
     QJsonObject o;
-    o["panType"] = static_cast<int>(options.pan_type);
+    o["panType"] = std::to_underlying(options.pan_type);
     o["year"] = options.time.year;
     o["month"] = options.time.month;
     o["day"] = options.time.day;

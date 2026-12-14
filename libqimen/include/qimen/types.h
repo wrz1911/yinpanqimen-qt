@@ -4,6 +4,7 @@
 
 #include <string>
 #include <string_view>
+#include <utility>
 
 namespace qimen {
 
@@ -48,7 +49,7 @@ struct CivilTime {
     int second = 0;
 };
 
-constexpr int pan_type_value(PanType t) noexcept { return static_cast<int>(t); }
+constexpr int pan_type_value(PanType t) noexcept { return std::to_underlying(t); }
 
 constexpr PanType pan_type_from_value(int v) noexcept {
     switch (v) {

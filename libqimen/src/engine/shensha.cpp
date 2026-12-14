@@ -59,9 +59,9 @@ int pillar_of(int code) {
 }
 
 void suppress(std::vector<std::string>& names, std::string_view higher, std::string_view lower) {
-    const auto hi = std::find(names.begin(), names.end(), higher);
+    const auto hi = std::ranges::find(names, higher);
     if (hi == names.end()) return;
-    const auto lo = std::find(names.begin(), names.end(), lower);
+    const auto lo = std::ranges::find(names, lower);
     if (lo != names.end()) names.erase(lo);
 }
 
@@ -157,7 +157,7 @@ std::array<std::vector<std::string>, 6> compute_shensha(
     std::array<std::vector<std::string>, 6> ordered;
     for (std::size_t i = 0; i < output.size(); ++i) {
         for (auto name : shensha::order()) {
-            if (std::find(output[i].begin(), output[i].end(), name) != output[i].end()) {
+            if (std::ranges::contains(output[i], name)) {
                 ordered[i].emplace_back(name);
             }
         }

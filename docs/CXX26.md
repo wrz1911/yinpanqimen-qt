@@ -30,6 +30,11 @@ MSVC 本机无工具链，未做实测，不声称支持。
 
 ## 3. 项目实际使用
 
+- `std::to_underlying`：枚举到整数显式转换，替代 `static_cast<int>(enum)`；
+- `std::ranges::find`/`std::ranges::contains`/`std::ranges::none_of`：
+  替代手写迭代器算法；
+- `std::expected`/`std::format`/`std::optional`/`std::string_view`：按实际标准使用；
+- Qt 6 容器统一 `QList`，Qt 6.12 弃用 API 在编译期禁用，弃用警告视为错误；
 - `libqimen/include/qimen/features.h`：`QIMEN_CXX_VERSION`、pack indexing、
   contracts、deducing this 能力探测；
 - 单测：pack indexing 编译期断言；
@@ -46,6 +51,7 @@ MSVC 本机无工具链，未做实测，不声称支持。
 | pack indexing | 单测探测；需要时按宏门控 |
 | MSVC | 未验证；发布前实测 |
 | C++20/23 特性 | 只按实际标准标注；不因其缺失而降低 C++26 基线 |
+| 旧 Qt API | 编译期禁用 6.12 及更早弃用声明；`QList` 取代 `QVector` |
 
 ## 5. 验证
 

@@ -44,7 +44,8 @@
 - **C++26 强制**：CMake 固定 `CXX_STANDARD 26`、`CXX_STANDARD_REQUIRED ON`；
   编译器必须支持 C++26。禁止降级到 C++23/20，禁止为兼容旧编译器删除新标准用法。
   reflection/contracts/pack indexing 等实验特性按能力宏使用，但代码、构建选项与
-  能力探测必须保留；新标准特性可用即用。
+  能力探测必须保留；新标准特性可用即用。当前统一使用
+  `std::expected`/`std::format`/`std::to_underlying`/`std::ranges`/`std::optional`。
 - **旧 API 禁止**：Qt 6.12 的弃用 API 在编译期禁用
   （`QT_DISABLE_DEPRECATED_UP_TO=0x060c00`，弃用警告视为错误）；
   容器使用 `QList`，不再使用 Qt 5 名称 `QVector`；禁止重新引入

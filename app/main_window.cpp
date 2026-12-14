@@ -27,6 +27,7 @@
 
 #include <QApplication>
 #include <stdexcept>
+#include <utility>
 #include <QAbstractItemView>
 #include <QPropertyAnimation>
 #include <QGraphicsOpacityEffect>
@@ -227,12 +228,12 @@ MainWindow::MainWindow(bool software_backdrop, QWidget* parent)
     QSettings settings(qimen::paths::settingsFile(), QSettings::IniFormat);
     const int saved_theme =
         qBound(0, settings.value(QStringLiteral("theme"),
-                                 static_cast<int>(Theme::instance().mode())).toInt(), 2);
+                                 std::to_underlying(Theme::instance().mode())).toInt(), 2);
     // 默认 Auto：跟随系统 dark/light，分别落到暗夜黑/象牙白。
     if (settings.contains(QStringLiteral("scheme"))) {
         settings.remove(QStringLiteral("scheme"));
     }
-    if (saved_theme != static_cast<int>(Theme::instance().mode())) {
+    if (saved_theme != std::to_underlying(Theme::instance().mode())) {
         Theme::instance().setMode(static_cast<Theme::Mode>(saved_theme));
     }
     const QByteArray geometry = settings.value(QStringLiteral("geometry")).toByteArray();
@@ -679,12 +680,12 @@ QWidget* MainWindow::buildNav() {
     for (const auto& item : items) {
         const QString full = QString::fromUtf8(item.text);
         const int row = nav_->addItem(
-            full + QStringLiteral("  %1").arg(static_cast<int>(item.type)),
+            full + QStringLiteral("  %1").arg(std::to_underlying(item.type)),
             panIcon(item.type).pixmap(20, 20));
-        nav_->setItemData(row, Qt::UserRole, static_cast<int>(item.type));
+        nav_->setItemData(row, Qt::UserRole, std::to_underlying(item.type));
         nav_->setItemData(row, Qt::UserRole + 1, full);
         nav_->setItemToolTip(row, full + QStringLiteral("（快捷键 %1）")
-                                      .arg(static_cast<int>(item.type)));
+                                      .arg(std::to_underlying(item.type)));
     }
 
     connect(nav_, &NativeList::currentRowChanged, this, &MainWindow::onPanTypeChanged);
@@ -1536,7 +1537,7 @@ void MainWindow::rememberCurrent() {
 void MainWindow::applyHistoryEntry(const HistoryEntry& entry) {
     controller_->applyOptions(entry.options);
 
-    const int pan = static_cast<int>(entry.options.pan_type);
+    const int pan = std::to_underlying(entry.options.pan_type);
     if (nav_ && pan >= 1 && pan <= 6) {
         const QSignalBlocker blocker(nav_);
         nav_->setCurrentRow(pan - 1);
@@ -1667,7 +1668,7 @@ void MainWindow::openHistory() {
         {"穿壬", qimen::PanType::ChuanRen}, {"命理", qimen::PanType::MingLi},
     }};
     for (const auto& [label, type] : modes) {
-        filter->addItem(QString::fromUtf8(label), static_cast<int>(type));
+        filter->addItem(QString::fromUtf8(label), std::to_underlying(type));
     }
     filter_row->addWidget(filter_label);
     filter_row->addWidget(filter);
@@ -1686,7 +1687,7 @@ void MainWindow::openHistory() {
         const int mode = filter->currentData().toInt();
         for (int i = 0; i < history_.size(); ++i) {
             const auto& entry = history_[i];
-            if (mode != 0 && static_cast<int>(entry.options.pan_type) != mode) continue;
+            if (mode != 0 && std::to_underlying(entry.options.pan_type) != mode) continue;
             visible_indices.push_back(i);
             const int row = list->addItem(
                 (entry.favorite ? QStringLiteral("★ ") : QStringLiteral("  ")) + entry.title +
@@ -1842,7 +1843,7 @@ void MainWindow::openSettings() {
     auto* theme = new NativeComboBox(&dialog);
     theme->addItems({QStringLiteral("跟随系统"), QStringLiteral("象牙白"),
                      QStringLiteral("暗夜黑")});
-    theme->setCurrentIndex(static_cast<int>(Theme::instance().mode()));
+    theme->setCurrentIndex(std::to_underlying(Theme::instance().mode()));
     form->addRow(QStringLiteral("主题"), theme);
 
     auto* settings_path = new QLabel(qimen::paths::settingsFile(), &dialog);
@@ -1871,7 +1872,7 @@ void MainWindow::openSettings() {
         setUpdatesEnabled(true);
         QSettings settings(qimen::paths::settingsFile(), QSettings::IniFormat);
         settings.setValue(QStringLiteral("theme"),
-                          static_cast<int>(Theme::instance().mode()));
+                          std::to_underlying(Theme::instance().mode()));
     }
 }
 
@@ -2026,7 +2027,7 @@ MainWindow::~MainWindow() {
 void MainWindow::closeEvent(QCloseEvent* event) {
     if (!transient_) {
         QSettings settings(qimen::paths::settingsFile(), QSettings::IniFormat);
-        settings.setValue(QStringLiteral("theme"), static_cast<int>(Theme::instance().mode()));
+        settings.setValue(QStringLiteral("theme"), std::to_underlying(Theme::instance().mode()));
         settings.setValue(QStringLiteral("geometry"), saveGeometry());
         if (splitter_) settings.setValue(QStringLiteral("splitter"), splitter_->saveState());
     }

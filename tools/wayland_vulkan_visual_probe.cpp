@@ -20,6 +20,7 @@
 
 #include <cstdio>
 #include <cstring>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -388,7 +389,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     std::printf("Vulkan present OK: extent=%ux%u format=%d scale=%d\n",
-                vulkan.extent.width, vulkan.extent.height, static_cast<int>(vulkan.format),
+                vulkan.extent.width, vulkan.extent.height, std::to_underlying(vulkan.format),
                 scale);
     std::fflush(stdout);
 

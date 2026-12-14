@@ -3,6 +3,8 @@
 #include <QDate>
 #include <QTime>
 
+#include <algorithm>
+
 #include "qimen/constants/names.h"
 #include "qimen/constants/sihai.h"
 #include "qimen/utf8.h"
@@ -211,8 +213,8 @@ void SessionController::setXinPanCell(int palace, const qimen::XinPanCell& cell)
 }
 
 void SessionController::clearXinPan() {
-    if (!xinpan_fill_ && std::none_of(xinpan_cells_.begin(), xinpan_cells_.end(),
-                                      [](const auto& c) { return c.has_value(); })) {
+    if (!xinpan_fill_ &&
+        std::ranges::none_of(xinpan_cells_, [](const auto& c) { return c.has_value(); })) {
         return;
     }
     xinpan_fill_.reset();

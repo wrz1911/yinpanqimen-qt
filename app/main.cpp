@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <optional>
 #include <stdexcept>
+#include <utility>
 
 #if defined(QIMEN_HAS_VARLINK)
 #include "instance_server.h"
@@ -82,7 +83,7 @@ int main(int argc, char** argv) {
         std::printf("platform=%s dpr=%.3f colorScheme=%s mode=%d\n",
                     QGuiApplication::platformName().toUtf8().constData(),
                     window.devicePixelRatioF(), scheme_name,
-                    static_cast<int>(theme.mode()));
+                    std::to_underlying(theme.mode()));
         std::printf("window=%s surface=%s card=%s subtle=%s border=%s\n",
                     theme.window().name().toUtf8().constData(),
                     theme.surface().name().toUtf8().constData(),

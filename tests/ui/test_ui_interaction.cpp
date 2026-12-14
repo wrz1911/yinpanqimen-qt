@@ -9,8 +9,10 @@
 #include <QLineEdit>
 #include <QPalette>
 #include <QPushButton>
+#include <QSignalSpy>
 #include <QSpinBox>
 #include <QStringList>
+#include <QTableView>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QtTest>
@@ -31,6 +33,7 @@
 #include "panels/native_combo_box.h"
 #include "panels/native_list.h"
 #include "render/help_parser.h"
+#include "render/mingli_view.h"
 #include "services/history_store.h"
 #include "services/session_controller.h"
 #include "theme/theme.h"
@@ -411,6 +414,51 @@ private slots:
         QCOMPARE(loaded.size(), 1);
         QCOMPARE(loaded.first().title, entry.title);
         QCOMPARE(loaded.first().options.degree, 123);
+    }
+
+    void mingliTableLinkClick() {
+        const auto cell = [](const QString& text, const QString& link = {}) {
+            MingLiCell result;
+            UiBlock block;
+            UiRun run;
+            run.text = text;
+            run.font_px = 14;
+            block.runs.append(run);
+            result.content.blocks.append(block);
+            result.link = link;
+            return result;
+        };
+        MingLiTable table;
+        table.caption = QStringLiteral("命理链接测试");
+        table.columns = 2;
+        QList<MingLiCell> row;
+        row.append(cell(QStringLiteral("项目")));
+        row.append(cell(QStringLiteral("大运"), QStringLiteral("dy:2")));
+        table.rows.append(row);
+        MingLiTableSet tables;
+        tables.tables.append(table);
+
+        MingLiView view;
+        view.setTables(tables);
+        view.resize(480, 300);
+        view.show();
+        QTableView* table_view = nullptr;
+        QTRY_VERIFY((table_view = view.findChild<QTableView*>()) != nullptr);
+        QVERIFY(table_view);
+        QTRY_VERIFY(table_view->isVisible());
+        QTest::qWait(120);
+
+        const QModelIndex index = table_view->model()->index(0, 1);
+        QVERIFY(index.isValid());
+        const QRect rect = table_view->visualRect(index);
+        QVERIFY(rect.isValid());
+        QSignalSpy spy(&view, &MingLiView::linkActivated);
+        QTest::mouseClick(table_view->viewport(), Qt::LeftButton, Qt::NoModifier,
+                          rect.center());
+        QCoreApplication::processEvents();
+        QCOMPARE(spy.count(), 1);
+        QCOMPARE(spy.takeFirst().at(0).toString(), QStringLiteral("dy:2"));
+        view.hide();
     }
 
     void singleInstanceActivation() {

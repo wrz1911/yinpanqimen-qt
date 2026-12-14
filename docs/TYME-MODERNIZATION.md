@@ -7,12 +7,16 @@
 
 ```text
 tyme/
-  core.h / core.cpp          已完成：Culture/AbstractCulture/单位/LoopTyme/基础枚举
-  loop_types.h / loop_types.cpp 已完成：干支/五行/星宿/神煞/民俗等循环类型
-  util.h / util.cpp          天文级数与 ΔT
-  calendar_tables.h          生成的历法表
-  tyme.h                     兼容聚合头 + 历法/八字/可选模块声明
-  tyme.cpp                   历法/八字/可选模块实现（继续拆分）
+  core.h / core.cpp             基础枚举、Culture、单位、LoopTyme
+  loop_types.h / loop_types.cpp 干支/五行/星宿/神煞/民俗循环类型
+  calendar.h                    儒略日、太阳历、农历、节气、EightChar
+  bazi.h / bazi.cpp             童限、大运、小运
+  optional.h / optional.cpp     节日、RabByung、Hijri、Event
+  tyme.h                        9 行兼容 umbrella
+  tyme.cpp                      历法实现（继续拆分）
+  internal/cache.h/.cpp         显式线程本地历法缓存
+  util.h / util.cpp             天文级数与 ΔT
+  calendar_tables.h             生成的历法表
 ```
 
 ## 已完成
@@ -62,13 +66,26 @@ compute_mingli    238.0 → 57.6 µs
 - `get_name_view()` 提供 `std::string_view`；
 - `Element` 自定义名称构造改用 `std::span`，明确生命周期要求。
 
-### 4. 拆分循环类型声明与实现
+### 4. 公共头与源码全面分层
 
-- `loop_types.h` 独立承载干支、五行、星宿、神煞、民俗等循环类型声明；
-- `loop_types.cpp` 承载对应实现；
-- 基础枚举移入 `core.h`；
-- `LunarYear` 等依赖历法表的类型留在历法单元；
-- `tyme.h` 仍是兼容聚合头，但不再是所有声明的唯一来源。
+- `loop_types.h/.cpp` 承载循环/干支/民俗类型；
+- `calendar.h` 承载历法核心声明；
+- `bazi.h/.cpp` 承载童限/大运/小运；
+- `optional.h/.cpp` 承载节日/RabByung/Hijri/Event；
+- `tyme.h` 从 5,647 行缩到 9 行兼容 umbrella；
+- 历法缓存移到 `internal/cache.h/.cpp`，不再藏在 `tyme.cpp` 匿名命名空间；
+- `LunarYear` 依赖历法表，保留在历法单元。
+
+当前规模：
+
+```text
+calendar.h   2,227 行
+loop_types.h 1,631 行
+optional.h     993 行
+bazi.h         423 行
+core.h         420 行
+tyme.h           9 行
+```
 
 ## 下一阶段
 

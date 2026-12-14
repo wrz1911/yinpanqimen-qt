@@ -46,7 +46,10 @@ add_library(tyme STATIC
     third_party/tyme4cpp/tyme/core.cpp
     third_party/tyme4cpp/tyme/loop_types.cpp
     third_party/tyme4cpp/tyme/tyme.cpp
-    third_party/tyme4cpp/tyme/util.cpp)
+    third_party/tyme4cpp/tyme/util.cpp
+    third_party/tyme4cpp/tyme/internal/cache.cpp
+    third_party/tyme4cpp/tyme/bazi.cpp
+    third_party/tyme4cpp/tyme/optional.cpp)
 target_include_directories(tyme PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/third_party/tyme4cpp)
 target_compile_features(tyme PUBLIC cxx_std_26)
 target_link_libraries(qimen PUBLIC tyme)

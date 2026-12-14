@@ -48,4 +48,15 @@ if(QIMEN_BUILD_WAYLAND_VULKAN_PROBE)
     if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
         target_compile_options(wayland_layering_probe PRIVATE -Wall -Wextra -Wpedantic)
     endif()
+
+    qt_add_executable(wayland_vulkan_visual_probe wayland_vulkan_visual_probe.cpp)
+    target_link_libraries(wayland_vulkan_visual_probe PRIVATE
+        Qt6::Widgets
+        PkgConfig::WAYLAND
+        PkgConfig::VULKAN)
+    target_compile_definitions(wayland_vulkan_visual_probe PRIVATE VK_USE_PLATFORM_WAYLAND_KHR)
+    target_compile_features(wayland_vulkan_visual_probe PRIVATE cxx_std_26)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(wayland_vulkan_visual_probe PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
 endif()

@@ -1,9 +1,9 @@
 #include "software_backdrop.h"
 
 #include <QPainter>
-#include <QRadialGradient>
 #include <QResizeEvent>
 
+#include "backdrop_image.h"
 #include "theme.h"
 
 SoftwareBackdrop::SoftwareBackdrop(QWidget* parent) : QWidget(parent) {
@@ -23,33 +23,24 @@ void SoftwareBackdrop::resizeEvent(QResizeEvent* event) {
 void SoftwareBackdrop::rebuild() {
     const QSize size = this->size();
     if (size.isEmpty()) return;
-    const qreal dpr = devicePixelRatioF();
-    QPixmap pixmap(qMax(1, qRound(size.width() * dpr)),
-                   qMax(1, qRound(size.height() * dpr)));
-    pixmap.setDevicePixelRatio(dpr);
-
-    QPainter painter(&pixmap);
-    painter.setRenderHint(QPainter::Antialiasing, true);
-    const auto& theme = Theme::instance();
-    const QColor surface = theme.surface();
-    painter.fillRect(QRectF(QPointF(0, 0), QSizeF(size)), surface);
-
-    // 与 backdrop.frag 等价的轻暗角：中心与边缘接近原色，中环略暗。
-    const qreal vignette = theme.isDark() ? 0.04 : 0.02;
-    const QPointF center(size.width() / 2.0, size.height() / 2.0);
-    const qreal radius = qMax(size.width(), size.height()) * 0.62;
-    QRadialGradient gradient(center, radius);
-    gradient.setColorAt(0.0, QColor(0, 0, 0, 0));
-    gradient.setColorAt(0.40, QColor(0, 0, 0, 0));
-    gradient.setColorAt(0.75, QColor(0, 0, 0, qRound(255.0 * vignette)));
-    gradient.setColorAt(1.0, QColor(0, 0, 0, 0));
-    painter.fillRect(QRectF(QPointF(0, 0), QSizeF(size)), gradient);
-
-    cache_ = pixmap;
+    const int scale = qMax(1, qRound(devicePixelRatioF()));
+    cache_ = QPixmap::fromImage(render_backdrop_image(size, scale));
+    cache_.setDevicePixelRatio(scale);
 }
 
 void SoftwareBackdrop::paintEvent(QPaintEvent*) {
+    if (!paint_enabled_) return;
     if (cache_.isNull()) rebuild();
     QPainter painter(this);
     painter.drawPixmap(0, 0, cache_);
+}
+
+void SoftwareBackdrop::setPaintEnabled(bool enabled) {
+    if (paint_enabled_ == enabled) return;
+    paint_enabled_ = enabled;
+    setAttribute(Qt::WA_OpaquePaintEvent, enabled);
+    setAttribute(Qt::WA_TranslucentBackground, !enabled);
+    setAutoFillBackground(false);
+    if (enabled) cache_ = QPixmap();
+    update();
 }

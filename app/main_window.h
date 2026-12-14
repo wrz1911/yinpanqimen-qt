@@ -44,11 +44,13 @@ class TimeSelector;
 
 class NavIndicator;
 class ToolButton;
+class WaylandVulkanBackdrop;
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
 public:
     explicit MainWindow(QWidget* parent = nullptr);
+    ~MainWindow() override;
 
     void selectPanType(int index);
     void selectPalace(int palace);
@@ -215,4 +217,5 @@ private:
     QPushButton* import_button_ = nullptr;
     QPushButton* history_button_ = nullptr;
     QToolButton* user_button_ = nullptr;
+    WaylandVulkanBackdrop* wayland_backdrop_ = nullptr;
 };

@@ -37,10 +37,17 @@ int main(int argc, char** argv) {
     // 截图模式不复用实例；正常启动时第二个实例只激活已有窗口。
     bool screenshot_mode = false;
     bool theme_dump = false;
+    bool force_full = false;
     for (int i = 1; i < argc; ++i) {
         const QString arg = QString::fromLocal8Bit(argv[i]);
         if (arg == QStringLiteral("--screenshot")) screenshot_mode = true;
         if (arg == QStringLiteral("--theme-dump")) theme_dump = true;
+        if (arg == QStringLiteral("--full")) force_full = true;
+    }
+    // 截图模式用 QWidget::grab，抓不到 Wayland 原生子表面；固定走软件背景，
+    // 保持离屏/UI smoke 截图完整且与主题 token 一致。
+    if (screenshot_mode && !qEnvironmentVariableIsSet("QIMEN_VULKAN")) {
+        qputenv("QIMEN_VULKAN", "0");
     }
 #if defined(QIMEN_HAS_DBUS)
     if (!screenshot_mode && !theme_dump && InstanceServer::activateExisting()) return 0;
@@ -129,7 +136,7 @@ int main(int argc, char** argv) {
         if (QString::fromLocal8Bit(argv[i]) == QStringLiteral("--mini")) window.setMiniMode(true);
     }
     // 默认启动即 Mini；--screenshot 开发截图保持完整窗口，便于回归比对。
-    if (screenshot.isEmpty()) window.setMiniMode(true);
+    if (screenshot.isEmpty() && !force_full) window.setMiniMode(true);
     window.selectPalace(selected_palace);
     if (ring_index >= 0) window.selectRing(ring_index);
     if (show_life) window.selectLifeStage(true);

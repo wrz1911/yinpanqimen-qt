@@ -9,6 +9,8 @@
 class SoftwareBackdrop : public QWidget {
 public:
     explicit SoftwareBackdrop(QWidget* parent = nullptr);
+    // 原生 Vulkan 背景接管时关闭软件绘制；失败回退时保持绘制。
+    void setPaintEnabled(bool enabled);
 
 protected:
     void paintEvent(QPaintEvent* event) override;
@@ -18,4 +20,5 @@ private:
     void rebuild();
 
     QPixmap cache_;
+    bool paint_enabled_ = true;
 };

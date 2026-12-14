@@ -20,6 +20,7 @@
 
 #if defined(QIMEN_VULKAN_BACKDROP)
 #include "backdrop_widget.h"
+#include "wayland_vulkan_backdrop.h"
 #endif
 #include "software_backdrop.h"
 
@@ -368,15 +369,21 @@ void MainWindow::buildUi() {
 
     QWidget* board_host = nullptr;
 #if defined(QIMEN_VULKAN_BACKDROP)
-    const bool vulkan_backdrop = BackdropWidget::available();
-    board_host = vulkan_backdrop ? static_cast<QWidget*>(new BackdropWidget(center))
-                                 : static_cast<QWidget*>(new SoftwareBackdrop(center));
+    const bool native_wayland = WaylandVulkanBackdrop::available();
+    if (native_wayland) {
+        board_host = new SoftwareBackdrop(center);
+    } else {
+        const bool vulkan_backdrop = BackdropWidget::available();
+        board_host = vulkan_backdrop ? static_cast<QWidget*>(new BackdropWidget(center))
+                                     : static_cast<QWidget*>(new SoftwareBackdrop(center));
+    }
 #else
+    const bool native_wayland = false;
     board_host = new SoftwareBackdrop(center);
 #endif
     board_host->setObjectName(QStringLiteral("boardHost"));
     board_host_ = board_host;
-    set_panel_color(board_host, Theme::instance().surface());
+    if (!native_wayland) set_panel_color(board_host, Theme::instance().surface());
     auto* board_host_layout = new QVBoxLayout(board_host);
     board_host_layout->setContentsMargins(8, 6, 8, 18);
     board_host_layout->setSpacing(0);
@@ -392,6 +399,31 @@ void MainWindow::buildUi() {
     board_row->addWidget(buildToolColumn(), 0, Qt::AlignVCenter);
     board_host_layout->addLayout(board_row, 1);
     center_layout->addWidget(board_host, 1);
+
+    if (native_wayland) {
+#if defined(QIMEN_VULKAN_BACKDROP)
+        setAttribute(Qt::WA_TranslucentBackground);
+        central->setAttribute(Qt::WA_TranslucentBackground);
+        central->setAutoFillBackground(false);
+        if (splitter_) splitter_->setAttribute(Qt::WA_TranslucentBackground);
+        if (center) {
+            center->setAttribute(Qt::WA_TranslucentBackground);
+            center->setAutoFillBackground(false);
+        }
+        wayland_backdrop_ = new WaylandVulkanBackdrop(board_host);
+        auto* software_backdrop = static_cast<SoftwareBackdrop*>(board_host);
+        QTimer::singleShot(0, this, [this, software_backdrop] {
+            if (!wayland_backdrop_) return;
+            if (wayland_backdrop_->attach()) {
+                // 原生 Vulkan 子表面接管；软件背景停止绘制，露出下方 Vulkan 背景。
+                if (software_backdrop) software_backdrop->setPaintEnabled(false);
+                qInfo("Wayland 原生 Vulkan 背景已启用（wl_subsurface + Vulkan swapchain）");
+            } else {
+                qWarning("Wayland Vulkan 背景初始化失败，回退为软件背景");
+            }
+        });
+#endif
+    }
 
     connect(board_, &BoardWidget::palaceClicked, this, &MainWindow::onPalaceClicked);
     connect(board_, &BoardWidget::palaceDoubleClicked, this, &MainWindow::onPalaceDoubleClicked);
@@ -1980,6 +2012,13 @@ void MainWindow::keyPressEvent(QKeyEvent* event) {
         }
     }
     QMainWindow::keyPressEvent(event);
+}
+
+MainWindow::~MainWindow() {
+#if defined(QIMEN_VULKAN_BACKDROP)
+    delete wayland_backdrop_;
+    wayland_backdrop_ = nullptr;
+#endif
 }
 
 void MainWindow::closeEvent(QCloseEvent* event) {

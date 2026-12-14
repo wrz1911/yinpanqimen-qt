@@ -12,6 +12,7 @@
 > 5. [`docs/ADR-UI-PURITY.md`](docs/ADR-UI-PURITY.md)：UI 纯化路线与边界。
 > 6. [`docs/NATIVE-TEXT-POC.md`](docs/NATIVE-TEXT-POC.md)：文本栈原型数据与结论。
 > 7. [`docs/AUDIT-WAYLAND-VULKAN.md`](docs/AUDIT-WAYLAND-VULKAN.md)：强制基线审核与 P0。
+> 8. [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)：滚动版本基线与开发前检查。
 
 > 当前阶段：最新技术实验项目；六盘型、纯 C++ UI、C++26、领域解耦均完成；
 > 持续跟进 Wayland/Vulkan/Qt/C++ 新特性，不以旧平台兼容为目标。
@@ -43,6 +44,10 @@
   编译器必须支持 C++26。禁止降级到 C++23/20，禁止为兼容旧编译器删除新标准用法。
   reflection/contracts/pack indexing 等实验特性按能力宏使用，但代码、构建选项与
   能力探测必须保留；新标准特性可用即用。
+- **滚动系统强制**：Arch Linux 或等价滚动发行版；Qt/Wayland/KWin/Mesa/GCC/Clang
+  等关键包必须为仓库最新。每次新特性开发/审核前运行
+  `./tools/check_versions.sh --strict`（需要在线对比时加 `--online`），
+  版本落后不得开始新特性。
 - **Wayland 强制一级平台**：Linux 桌面设计、主题、字体、DPI、输入法与截图验收
   以原生 Wayland 为准；X11/XWayland 仅兼容，不作为回退基线。
 - **Vulkan/RHI 强制实验路径**：Linux 构建强制包含 Vulkan/RHI 背景与依赖
@@ -117,7 +122,11 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
 
 ## 5. 环境与偏好
 
-- Arch Linux；Qt 6.12；CMake + Ninja；GCC 16.2.1 / Clang 23.1.7；
+- 强制 Arch Linux 滚动（本机 CachyOS 仓库）；Qt/Wayland/KWin/Mesa/编译器必须为
+  仓库最新，版本清单见 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)；
+- 每次新特性开发前运行 `./tools/check_versions.sh --strict`（必要时 `--online`），
+  落后先 `pacman -Syu`；
+- Qt 6.12.1、Wayland 1.26、KWin 6.8.4、CMake + Ninja、GCC 16.2.1 / Clang 23.1.7；
 - 主题：象牙白 / 暗夜黑 / 跟随系统；五行与四害语义色不变；
 - UI 风格：低饱和、圆角卡片、少硬线、自然动画；
 - 配置：`~/.config/DiTianTai/YinPanQiMen/settings.ini`；

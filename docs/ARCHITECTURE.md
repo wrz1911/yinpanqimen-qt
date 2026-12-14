@@ -8,7 +8,7 @@
 - `libqimen`：纯 C++ 领域核心，零 Qt，可被 CLI/WASM/其他 GUI 复用；
 - `app`：Qt 6 Widgets 前端，纯 C++ 自绘，不使用 HTML/QSS/QML/WebEngine；
 - 六盘型：时盘 / 刻盘 / 心盘 / 山向 / 穿壬 / 命理；
-- **强制技术基线**：C++26（不降级）、Wayland 一级、Vulkan/RHI 实验路径；
+- **强制技术基线**：Arch 滚动最新、C++26（不降级）、Wayland 一级、Vulkan/RHI 实验路径；
 - Linux 一级平台（Wayland 为准）；Windows/macOS 共用同一套代码，发布前单独验证。
 
 ## 2. 分层
@@ -127,6 +127,7 @@ ChartData.ming_li
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build build -j8
 ctest --test-dir build --output-on-failure
+./tools/check_versions.sh --strict
 ./tools/check_pure_cpp.sh
 ./tools/check_core_no_qt.sh
 ```
@@ -142,5 +143,6 @@ ctest --test-dir build --output-on-failure
 - 入口：[`../README.md`](../README.md)
 - C++26：[`CXX26.md`](CXX26.md)
 - 强制基线审核：[`AUDIT-WAYLAND-VULKAN.md`](AUDIT-WAYLAND-VULKAN.md)
+- 环境与版本：[`ENVIRONMENT.md`](ENVIRONMENT.md)
 - 贡献：[`../CONTRIBUTING.md`](../CONTRIBUTING.md)
 - 项目记忆：[`../AGENTS.md`](../AGENTS.md)

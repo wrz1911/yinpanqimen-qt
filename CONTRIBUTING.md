@@ -2,6 +2,9 @@
 
 ## 开发
 
+- 开发前先运行 `./tools/check_versions.sh --strict`：Arch 滚动最新、关键包版本
+  必须满足 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) 的最低要求；落后先
+  `pacman -Syu`；
 - 语言：**C++26 强制**；构建：CMake ≥ 3.25 + Ninja；禁止降级到 C++23/20；
 - 平台：**Wayland 强制一级**；X11/XWayland 仅兼容；验收以原生 Wayland 为准；
 - 渲染：**Vulkan/RHI 背景是强制实验路径**；`QIMEN_VULKAN_BACKDROP`、shader、
@@ -15,6 +18,7 @@
 
 这是最新技术实验项目，不面向旧发行版/旧编译器做兼容：
 
+- 系统：Arch Linux 或等价滚动发行版；关键包必须为仓库最新；
 - 不得降低 CMake 的 C++ 标准或删除 C++26 特性探测；
 - 不得因 X11 或旧 Qt 删除 Wayland/Vulkan 路径；
 - Wayland 下必须能通过 `QIMEN_VULKAN=1` 验证 Vulkan 路径；
@@ -34,6 +38,7 @@ cmake --build build -j8
 ctest --test-dir build --output-on-failure
 ./tools/check_pure_cpp.sh
 ./tools/check_core_no_qt.sh
+./tools/check_versions.sh --strict
 ```
 
 - `tests/unit`：核心单测；

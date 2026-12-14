@@ -84,6 +84,8 @@ docs/             架构与 C++26
 **强制技术基线**：本项目是最新技术实验项目，不面向旧发行版/旧编译器做兼容。
 
 - **C++26 强制**：CMake 固定 C++26，禁止降级到 C++23/20；
+- **滚动系统强制**：Arch Linux 或等价滚动发行版；关键包必须最新，开发前运行
+  `./tools/check_versions.sh --strict`；
 - **Wayland 强制一级**：主题、DPI、输入法与截图验收以原生 Wayland 为准；
 - **Vulkan/RHI 强制实验路径**：Linux 构建强制包含 `QIMEN_VULKAN_BACKDROP`、shader
   与 `BackdropWidget`，不能用 `-DQIMEN_VULKAN_BACKDROP=OFF` 排除；Wayland 下可用
@@ -97,7 +99,7 @@ docs/             架构与 C++26
 | Qt | 跟随系统最新 Qt 6（本机验证 6.12.1） |
 | 历法 | [tyme4cpp](https://github.com/6tail/tyme4cpp)（MIT，内置） |
 | 测试 | CTest、单测、六盘型 UI smoke、截图回归 |
-| 平台 | **Wayland 强制一级**；X11/XWayland 兼容；Windows / macOS 二级 |
+| 平台 | **Arch Linux 滚动最新 + Wayland 强制一级**；X11/XWayland 兼容；Windows / macOS 二级 |
 | 渲染 | Vulkan/RHI 背景为强制实验路径；Wayland 下 Qt 6.12 合成问题期间用 SoftwareBackdrop |
 
 C++26 实践与编译器矩阵见
@@ -109,6 +111,7 @@ C++26 实践与编译器矩阵见
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
+./tools/check_versions.sh --strict   # 开发前检查滚动版本
 ./build/app/qimen_app
 ```
 
@@ -130,6 +133,7 @@ ctest --test-dir build --output-on-failure
 
 - 架构与工程约束：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - C++26 与编译器：[`docs/CXX26.md`](docs/CXX26.md)
+- 环境与版本基线：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - 贡献指南：[`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 ## 许可

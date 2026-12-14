@@ -2,6 +2,9 @@
 
 ## 开发
 
+- **支持范围**：只支持 Arch Linux 等滚动发行版的最新状态；**过旧发行版完全
+  不支持**。任何代码、构建脚本、检查脚本与文档命令都不为旧发行版准备；
+  旧快照/LTS/stable/固定版本不在支持范围；
 - 开发前先运行 `./tools/check_versions.sh --strict`：Arch 滚动最新、关键包版本
   必须满足 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) 的最低要求；落后先
   `pacman -Syu`；

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # 开发前版本检查：Arch 滚动最新 + 关键包最低版本。
+# 仅面向 Arch Linux 等滚动发行版最新状态；过旧发行版完全不支持。
 # 用法：./tools/check_versions.sh [--strict] [--online]
 #   --strict  有可更新包或本机低于 Arch 最新时以非零退出
 #   --online  额外对比 Arch 官方仓库最新版本（需要网络）
@@ -13,7 +14,7 @@ for arg in "$@"; do
         --strict) strict=1 ;;
         --online) online=1 ;;
         -h|--help)
-            sed -n '2,7p' "$0" | sed 's/^# //'
+            sed -n '2,6p' "$0" | sed 's/^# //'
             exit 0
             ;;
         *)

@@ -44,6 +44,7 @@ target_compile_features(qimen PUBLIC cxx_std_26)
 # 内置 tyme4cpp：直接编静态库，不启用其 tests / SHARED 目标
 add_library(tyme STATIC
     third_party/tyme4cpp/tyme/core.cpp
+    third_party/tyme4cpp/tyme/loop_types.cpp
     third_party/tyme4cpp/tyme/tyme.cpp
     third_party/tyme4cpp/tyme/util.cpp)
 target_include_directories(tyme PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/third_party/tyme4cpp)

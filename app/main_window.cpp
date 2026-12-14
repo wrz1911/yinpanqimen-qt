@@ -9,6 +9,8 @@
 #include "native_text_view.h"
 #include "jinkou_view.h"
 #include "tool_button.h"
+#include "message_dialog.h"
+#include "text_input_dialog.h"
 
 #include "nav_indicator.h"
 
@@ -30,11 +32,9 @@
 #include <QKeyEvent>
 #include <QFile>
 #include <QFileDialog>
-#include <QInputDialog>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QSaveFile>
-#include <QMessageBox>
 #include <QDebug>
 #include <QSettings>
 #include <QShortcut>
@@ -720,9 +720,9 @@ QWidget* MainWindow::buildNav() {
         menu.addAction(QStringLiteral("主题切换"), this, &MainWindow::onTheme);
         menu.addSeparator();
         menu.addAction(QStringLiteral("关于"), this, [this] {
-            QMessageBox::about(this, QStringLiteral("关于"),
-                               QStringLiteral("阴盘奇门遁甲 · Qt/C++ 版\n"
-                                              "六盘型排盘 · 本地离线 · MIT"));
+            MessageDialog::about(this, QStringLiteral("关于"),
+                                 QStringLiteral("阴盘奇门遁甲 · Qt/C++ 版\n"
+                                                "六盘型排盘 · 本地离线 · MIT"));
         });
         menu.exec(user_button_->mapToGlobal(pos));
     });
@@ -1737,12 +1737,10 @@ void MainWindow::openHistory() {
     connect(note, &QPushButton::clicked, &dialog, [&] {
         const int index = currentIndex();
         if (index < 0) return;
-        bool ok = false;
-        const QString text = QInputDialog::getMultiLineText(
-            &dialog, QStringLiteral("备注"), QStringLiteral("记录说明："), history_[index].note,
-            &ok);
-        if (!ok) return;
-        history_[index].note = text;
+        const auto text = TextInputDialog::getMultiLineText(
+            &dialog, QStringLiteral("备注"), QStringLiteral("记录说明："), history_[index].note);
+        if (!text) return;
+        history_[index].note = *text;
         HistoryStore::save(history_);
         rebuild();
     });
@@ -1754,8 +1752,8 @@ void MainWindow::openHistory() {
         rebuild();
     });
     connect(clear, &QPushButton::clicked, &dialog, [&] {
-        if (QMessageBox::question(&dialog, QStringLiteral("清空历史"),
-                                  QStringLiteral("确定清空全部历史记录？")) != QMessageBox::Yes)
+        if (!MessageDialog::question(&dialog, QStringLiteral("清空历史"),
+                                     QStringLiteral("确定清空全部历史记录？")))
             return;
         history_.clear();
         HistoryStore::save(history_);
@@ -1785,7 +1783,7 @@ void MainWindow::exportHistory() {
     if (!file.open(QIODevice::WriteOnly) ||
         file.write(QJsonDocument(root).toJson(QJsonDocument::Indented)) < 0 ||
         !file.commit()) {
-        QMessageBox::warning(this, QStringLiteral("导出失败"), file.errorString());
+        MessageDialog::warning(this, QStringLiteral("导出失败"), file.errorString());
     }
 }
 
@@ -1796,18 +1794,18 @@ bool MainWindow::importHistory() {
     if (path.isEmpty()) return false;
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
-        QMessageBox::warning(this, QStringLiteral("导入失败"), file.errorString());
+        MessageDialog::warning(this, QStringLiteral("导入失败"), file.errorString());
         return false;
     }
     QJsonParseError error;
     const auto doc = QJsonDocument::fromJson(file.readAll(), &error);
     if (error.error != QJsonParseError::NoError || !doc.isObject()) {
-        QMessageBox::warning(this, QStringLiteral("导入失败"), QStringLiteral("不是有效的历史文件。"));
+        MessageDialog::warning(this, QStringLiteral("导入失败"), QStringLiteral("不是有效的历史文件。"));
         return false;
     }
     const auto arr = doc.object().value("entries").toArray();
     if (arr.isEmpty() && doc.object().value("entries").isUndefined()) {
-        QMessageBox::warning(this, QStringLiteral("导入失败"), QStringLiteral("文件里没有历史记录。"));
+        MessageDialog::warning(this, QStringLiteral("导入失败"), QStringLiteral("文件里没有历史记录。"));
         return false;
     }
     QVector<HistoryEntry> imported;
@@ -1816,7 +1814,7 @@ bool MainWindow::importHistory() {
         if (auto entry = HistoryEntry::fromJson(value.toObject())) imported.push_back(*entry);
     }
     if (imported.isEmpty()) {
-        QMessageBox::warning(this, QStringLiteral("导入失败"), QStringLiteral("没有可导入的记录。"));
+        MessageDialog::warning(this, QStringLiteral("导入失败"), QStringLiteral("没有可导入的记录。"));
         return false;
     }
     for (auto& entry : imported) {
@@ -1885,7 +1883,7 @@ void MainWindow::exportArchive() {
     if (path.isEmpty()) return;
     QFile file(path);
     if (!file.open(QIODevice::WriteOnly)) {
-        QMessageBox::warning(this, QStringLiteral("导出失败"), file.errorString());
+        MessageDialog::warning(this, QStringLiteral("导出失败"), file.errorString());
         return;
     }
     file.write(QJsonDocument(makeCurrentEntry().toJson()).toJson(QJsonDocument::Indented));
@@ -1899,19 +1897,19 @@ bool MainWindow::importArchive() {
     if (path.isEmpty()) return false;
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
-        QMessageBox::warning(this, QStringLiteral("导入失败"), file.errorString());
+        MessageDialog::warning(this, QStringLiteral("导入失败"), file.errorString());
         return false;
     }
     QJsonParseError error;
     const auto doc = QJsonDocument::fromJson(file.readAll(), &error);
     if (error.error != QJsonParseError::NoError || !doc.isObject()) {
-        QMessageBox::warning(this, QStringLiteral("导入失败"),
+        MessageDialog::warning(this, QStringLiteral("导入失败"),
                              QStringLiteral("文件不是有效的 .qimen 存档。"));
         return false;
     }
     auto entry = HistoryEntry::fromJson(doc.object());
     if (!entry) {
-        QMessageBox::warning(this, QStringLiteral("导入失败"),
+        MessageDialog::warning(this, QStringLiteral("导入失败"),
                              QStringLiteral("存档版本或字段不可识别。"));
         return false;
     }

@@ -12,6 +12,7 @@
 
 > 当前阶段：六盘型、纯 C++ UI、C++26、领域解耦审核均完成；进入维护与小步改进。
 > 已清除早期 Web 实现遗留：刻柱/起运描述纯文本化，注释与命名收敛。
+> 原生消息框与多行输入已由纯 C++ 对话框替换。
 > 项目完全独立，运行时不依赖任何外部实现或开发期数据。
 
 ---
@@ -30,6 +31,8 @@
 
 - **UI 纯 C++**：不使用 HTML、QSS/CSS、QML、WebEngine、`.ui`、`.html`；
 - **禁止新增** `setStyleSheet`、`setHtml`、HTML 字符串生成；
+- **禁止新增** `QMessageBox`、`QInputDialog`：消息框用 `dialogs/message_dialog.*`，
+  多行输入用 `dialogs/text_input_dialog.*`；
 - **libqimen 无 Qt/UI 类型**：不 include Qt，不使用 `QString/QColor/UiDocument`；
 - **领域规则在 libqimen**：年份/大运/流年/流月/流日/流时选择、十神/神煞分类等
   不写在 UI；
@@ -51,7 +54,7 @@ app/                         Qt 6 Widgets
 ├── main.cpp / win_main.cpp
 ├── main_window.{h,cpp}
 ├── assets/                  app.qrc、帮助文本、图标、shader
-├── dialogs/                 术语/详解/帮助/心盘/穿壬
+├── dialogs/                 术语/详解/帮助/心盘/穿壬/消息框/文本输入
 ├── panels/                  导航/信息栏/四柱/工具按钮/金口诀
 ├── render/                  盘面/文本视图/命理表/排版
 ├── services/                历史/会话/单实例/路径
@@ -112,6 +115,8 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
 10. **QTextCharFormat**：`setFont` 会覆盖 weight，先字体后 bold/underline。
 11. **领域层纯文本**：刻柱、起运描述直接输出纯文本，不要先生成标记再剥离；
     单测已锁定不含 `<`。
+12. **对话框**：消息框/多行输入用 `dialogs/message_dialog.*`、`text_input_dialog.*`；
+    不要新增 Qt 原生消息框，正文一律走 `NativeTextView`。
 
 ## 7. 许可
 

@@ -66,7 +66,7 @@ libqimen/         纯 C++ 领域核心（零 Qt）
   src/            实现与内部单测
 app/              Qt Widgets 前端
   assets/         qrc / 图标 / shader / 帮助文本
-  dialogs/        术语、宫位详解、帮助、心盘、穿壬弹窗
+  dialogs/        术语、宫位详解、帮助、心盘、穿壬、消息框、文本输入
   panels/         导航、信息栏、四柱、工具按钮、金口诀
   render/         盘面、文本视图、命理表、排版
   services/       历史、会话、单实例、路径

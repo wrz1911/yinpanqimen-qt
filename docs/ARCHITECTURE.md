@@ -39,7 +39,7 @@ app/
 ├── main.cpp / win_main.cpp
 ├── main_window.{h,cpp}     窗口组装、导航、信息栏、侧栏
 ├── assets/                 app.qrc、帮助文本、图标、shader
-├── dialogs/                术语/详解/帮助/心盘/穿壬
+├── dialogs/                术语/详解/帮助/心盘/穿壬/消息框/文本输入
 ├── panels/                 导航/信息栏/四柱/工具按钮/金口诀
 ├── render/                 盘面/文本视图/命理表/排版
 ├── services/               历史/会话/单实例/路径
@@ -63,7 +63,7 @@ licenses/                   运行时许可
 | `render/mingli_view.*` | QTableView + QTextLayout delegate |
 | `render/board_widget.*` | 九宫盘面、选择与动画 |
 | `panels/*` | 导航、信息栏、四柱、工具按钮、金口诀 |
-| `dialogs/*` | 术语/详解/帮助/心盘/穿壬 |
+| `dialogs/*` | 术语/详解/帮助/心盘/穿壬/消息框/文本输入 |
 | `services/*` | 历史、会话、单实例、路径 |
 
 详细渲染流：
@@ -87,6 +87,7 @@ ChartData.ming_li
 
 - 不使用 HTML、QSS/CSS、`.ui`、`.html`、QML、WebEngine；
 - 禁止 `setStyleSheet`、`setHtml`、HTML 字符串生成；
+- 消息框、多行输入由 `MessageDialog`/`TextInputDialog` 自绘，不使用 Qt 原生对话框；
 - 外观由 `QPainter`/`QTextLayout`、`NativeStyle`、`QPalette` 完成；
 - 输入控件保留 Qt 输入法/无障碍行为，只自绘外观；
 - 系统原生 `QFileDialog` 作为平台例外；
@@ -114,6 +115,7 @@ ChartData.ming_li
 - 纯 C++ UI、C++26、领域解耦审核完成；
 - 自带核心单测 + 六盘型 UI smoke；
 - 已知例外：Qt 输入控件/平台文件对话框、`NativeTextView` 只读、Windows/macOS 未在本机验证。
+- 原生消息框与多行输入已替换为纯 C++ 对话框。
 
 ## 8. 构建与验证
 

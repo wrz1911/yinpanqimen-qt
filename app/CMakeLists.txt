@@ -14,6 +14,10 @@ qt_add_executable(qimen_app
     dialogs/help_dialog.h
     assets/app.qrc
     dialogs/term_dialog.cpp
+    dialogs/message_dialog.cpp
+    dialogs/message_dialog.h
+    dialogs/text_input_dialog.cpp
+    dialogs/text_input_dialog.h
     panels/time_selector.h
     services/session_controller.cpp
     services/session_controller.h

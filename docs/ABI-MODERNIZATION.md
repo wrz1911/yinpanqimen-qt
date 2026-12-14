@@ -107,3 +107,8 @@ std::array<std::string, 12> duty_by_branch;
 `content` 的只读表由 `std::map<std::string,T>` 改为
 `ContentMap<T> = std::map<std::string,T,std::less<>>`。
 顺序不变，但 `find` 支持 `std::string_view` 异质查找。
+
+## PalaceNumber
+
+新增强类型宫号 `PalaceNumber`，并提供 `palace_index()` / `palace_number()`
+以及 `ChartData` / `ChartResult` 的重载访问器。旧的 int 访问器保留。

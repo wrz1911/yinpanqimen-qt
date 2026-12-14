@@ -39,6 +39,29 @@ enum class SiHai {
     Ma = 6,      ///< 驿马
 };
 
+/// 传统九宫宫号 1–9 的强类型版本。
+///
+/// 数组存储仍使用 0-based 下标；用 `palace_index()` 转换。
+enum class PalaceNumber : int {
+    One = 1,
+    Two = 2,
+    Three = 3,
+    Four = 4,
+    Five = 5,
+    Six = 6,
+    Seven = 7,
+    Eight = 8,
+    Nine = 9,
+};
+
+constexpr int palace_index(PalaceNumber palace) noexcept {
+    return static_cast<int>(palace) - 1;
+}
+
+constexpr int palace_number(PalaceNumber palace) noexcept {
+    return static_cast<int>(palace);
+}
+
 /// 民用时间（本地时间，不带时区）。
 ///
 /// 约定：

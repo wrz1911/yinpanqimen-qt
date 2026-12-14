@@ -428,6 +428,12 @@ int main() {
     }
 
     test_public_api_golden();
+    {
+        qimen::ChartData data;
+        data.palaces[0].palace_number = 1;
+        expect(data[qimen::PalaceNumber::One].palace_number == 1,
+               "strong palace accessor");
+    }
     test_tyme_lunar_year_months();
     test_tyme_regression();
 

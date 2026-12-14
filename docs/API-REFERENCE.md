@@ -135,3 +135,16 @@ golden_hash = 17621965798515939739
 
 `from_name` 与循环类型构造器接受 `std::string_view`；名称表为静态
 `std::array<std::string_view, N>`，不会复制输入名称。
+
+## 8. 宫号强类型
+
+推荐新代码使用：
+
+```cpp
+qimen::PalaceNumber::One
+qimen::palace_index(qimen::PalaceNumber::One) // 0
+qimen::palace_number(qimen::PalaceNumber::One) // 1
+```
+
+`ChartData::operator[](PalaceNumber)` 和 `ChartResult::palace(PalaceNumber)`
+提供强类型访问；旧 int 版本仍保留以支持现有调用。

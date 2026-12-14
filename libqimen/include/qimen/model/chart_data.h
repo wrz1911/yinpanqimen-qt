@@ -121,8 +121,16 @@ struct ChartData {
 
     std::string ju_label() const;
     int pillar_count() const { return static_cast<int>(pillars.size()); }
+    /// int 版本接受 1–9；越界返回空对象。
     const PalaceData& operator[](int palace_number) const;
     PalaceData& operator[](int palace_number);
+    /// 强类型版本；不会越界。
+    const PalaceData& operator[](PalaceNumber palace) const {
+        return (*this)[qimen::palace_number(palace)];
+    }
+    PalaceData& operator[](PalaceNumber palace) {
+        return (*this)[qimen::palace_number(palace)];
+    }
     std::string pillars_text() const;
     std::string to_accessible_summary() const;
 

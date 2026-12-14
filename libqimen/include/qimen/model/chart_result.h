@@ -108,6 +108,12 @@ struct ChartResult {
         auto &value = palaces[static_cast<std::size_t>(palace_number)];
         return value ? &*value : nullptr;
     }
+    const PalaceResult *palace(PalaceNumber palace) const noexcept {
+        return this->palace(palace_number(palace));
+    }
+    PalaceResult *palace(PalaceNumber palace) noexcept {
+        return this->palace(palace_number(palace));
+    }
 };
 
 }  // namespace qimen

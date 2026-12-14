@@ -32,6 +32,7 @@
 #include "qimen/time/tyme_bridge.h"
 #include "qimen/reflect.h"
 #include "qimen/utf8.h"
+#include "tyme/tyme.h"
 
 namespace {
 
@@ -124,6 +125,25 @@ void test_tyme_regression() {
         expect(chuanren->lunar_day == 25 && chuanren->term_index == 4,
                "chuanren no late-zi rollover");
         expect(chuanren->jieqi_short == "雨水~惊蛰", "chuanren jieqi");
+    }
+}
+
+void test_tyme_lunar_year_months() {
+    for (const int year : {1901, 2023, 2033, 2100}) {
+        const tyme::LunarYear lunar_year = tyme::LunarYear::from_year(year);
+        const auto months = lunar_year.get_months();
+        const int leap = lunar_year.get_leap_month();
+        expect(months.size() == static_cast<std::size_t>(leap > 0 ? 13 : 12),
+               "tyme lunar year month count");
+        int total = 0;
+        for (const auto& month : months) {
+            expect(month.get_day_count() == 29 || month.get_day_count() == 30,
+                   "tyme lunar month days");
+            total += month.get_day_count();
+        }
+        expect(lunar_year.get_day_count() == total, "tyme lunar year day sum");
+        expect(months.front().get_month() == 1, "tyme lunar year starts month 1");
+        expect(months.back().get_month() == 12, "tyme lunar year ends month 12");
     }
 }
 
@@ -261,6 +281,7 @@ int main() {
     const auto jk_chart = qimen::create_jinkou_panel(jk);
     expect(jk_chart.jin_kou.has_value(), "jinkou panel");
 
+    test_tyme_lunar_year_months();
     test_tyme_regression();
 
     if (failures == 0) {

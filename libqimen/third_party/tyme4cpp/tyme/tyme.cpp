@@ -2039,8 +2039,8 @@ namespace tyme {
     std::vector<LunarMonth> LunarYear::get_months() const {
         auto l = std::vector<LunarMonth>();
         const int leap_month = get_leap_month();
-        LunarMonth m = get_first_month();
-        for (int i = 0; i < 13; i++) {
+        l.reserve(static_cast<std::size_t>(leap_month > 0 ? 13 : 12));
+        for (int i = 1; i <= 12; i++) {
             l.push_back(LunarMonth::from_ym(year, i));
             if (i == leap_month) {
                 l.push_back(LunarMonth::from_ym(year, -i));
@@ -2067,7 +2067,7 @@ namespace tyme {
 
     void LunarMonth::validate(const int year, const int month) {
         if (month == 0 || month > 12 || month < -12) {
-            throw std::invalid_argument(&"illegal lunar month: "[month]);
+            throw std::invalid_argument("illegal lunar month: " + std::to_string(month));
         }
         if (month < 0 && -month != LunarYear::from_year(year).get_leap_month()) {
             throw std::invalid_argument("illegal leap month " + std::to_string(-month) + " in lunar year" + std::to_string(year));

@@ -120,7 +120,8 @@ ChartData.ming_li
 - 纯 C++ UI、C++26、领域解耦审核完成；
 - 强制基线：C++26、Wayland 一级、Vulkan/RHI；
 - systemd 262 / libsystemd 262 为强制基线；2026-12-14 当前快照即起点，
-  单实例正从 D-Bus 迁移到 `sd-varlink`；
+  单实例使用 `sd-varlink` + systemd user socket；项目不再直接链接 D-Bus
+  （Qt6Gui 仍可能带入系统级 libQt6DBus）；
 - Wayland 默认 `WaylandVulkanBackdrop`（原生 `wl_subsurface` + Vulkan swapchain），
   绕过 QRhiWidget 合成；`SoftwareBackdrop` 仅回退/截图；
 - 自带核心单测 + 六盘型 UI smoke；

@@ -45,8 +45,8 @@ Linux 原生优先，Windows / macOS 共用同一套 C++ 核心与排版语言�
   QRhiWidget 合成问题影响；
 - 原生背景支持 `fractional-scale-v1`/`viewporter` 分数缩放与
   `QPlatformSurfaceEvent` 生命周期重建；
-- 单实例当前仍走 D-Bus，正在迁移到 `sd-varlink`；systemd 262 / libsystemd 262
-  已纳入强制环境基线；
+- 单实例已迁移到 `sd-varlink` + systemd user socket；项目代码与链接不再直接
+  依赖 D-Bus（Qt6Gui 自身仍会带入 `libQt6DBus`，属 Qt 内部依赖）；
 - 自带单测与六盘型 UI smoke；Linux 为一级平台；
 - Windows / macOS 共用同一套代码，发布前需各自验证。
 
@@ -129,7 +129,7 @@ docs/             架构与 C++26
 | 测试 | CTest、单测、六盘型 UI smoke、截图回归 |
 | 平台 | **Arch Linux 滚动最新 + Wayland 强制一级**；X11/XWayland 兼容；Windows / macOS 二级 |
 | 渲染 | Wayland 原生 Vulkan 子表面（分数缩放/生命周期）；`SoftwareBackdrop` 仅回退/截图；xcb 用 QRhiWidget |
-| 系统集成 | **systemd 262 强制基线**；Varlink/sd-varlink（单实例迁移中，当前仍 D-Bus） |
+| 系统集成 | **systemd 262 强制基线**；单实例使用 sd-varlink + systemd user socket |
 
 C++26 实践与编译器矩阵见
 [`docs/CXX26.md`](docs/CXX26.md)：C++26 是强制基线，不维护 C++23/20 回退；
@@ -147,6 +147,20 @@ cmake --build build
 - 默认 Mini 窗口；`--full` 打开完整窗口；
 - `--screenshot out.png` 为开发截图（软件背景，便于 `QWidget::grab`）；
 - `QIMEN_VULKAN=0` 临时回退软件背景，`QIMEN_VULKAN=1` 强制 Vulkan 路径。
+- 单实例：直接运行会在 `$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink`
+  自行监听；安装并启用 systemd user socket 后可由 socket 按需启动：
+
+```bash
+cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build
+sudo cmake --install build
+systemctl --user daemon-reload
+systemctl --user enable --now qimen-app.socket
+varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
+```
+
+- 项目代码/链接不再直接依赖 D-Bus；Qt6Gui 自身仍会带入 `libQt6DBus`，
+  这是 Qt 内部依赖，不是本项目的单实例通道。
 
 回归：
 

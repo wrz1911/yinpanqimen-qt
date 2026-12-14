@@ -14,13 +14,13 @@
 namespace qimen {
 
 struct XinPanCell {
-    std::string deity;
-    std::string heaven_stem;
-    std::string heaven_stem2;
-    std::string earth_stem;
-    std::string earth_stem2;
-    std::string star;
-    std::string gate;
+    std::string deity;  ///< 八神
+    std::string heaven_stem;  ///< 天盘干
+    std::string heaven_stem2;  ///< 天盘第二干
+    std::string earth_stem;  ///< 地盘干
+    std::string earth_stem2;  ///< 地盘第二干
+    std::string star;  ///< 九星
+    std::string gate;  ///< 八门
 
     std::string heaven_text() const { return heaven_stem + heaven_stem2; }
     std::string earth_text() const { return earth_stem + earth_stem2; }
@@ -37,10 +37,10 @@ struct XinPanFillInput {
 };
 
 struct XinPanFillResult {
-    int ju_gong = 0;
-    std::array<XinPanCell, 9> cells;
-    std::array<std::string, 9> an_gan;
-    std::string error;
+    int ju_gong = 0;  ///< 局宫
+    std::array<XinPanCell, 9> cells;  ///< 九宫单元
+    std::array<std::string, 9> an_gan;  ///< 暗干
+    std::string error;  ///< 错误文本
 };
 
 /// 按锚点宫推演心盘。

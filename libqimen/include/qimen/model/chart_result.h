@@ -13,14 +13,14 @@
 namespace qimen {
 
 struct PillarResult {
-    std::string gan_zhi;
+    std::string gan_zhi;  ///< 干支
 };
 
 struct SiZhuResult {
-    PillarResult year;
-    PillarResult month;
-    PillarResult day;
-    PillarResult hour;
+    PillarResult year;  ///< 年
+    PillarResult month;  ///< 月
+    PillarResult day;  ///< 日
+    PillarResult hour;  ///< 时
 
     /// 刻柱（仅刻盘有值；上游历史片段字段）。
     std::optional<std::string> minute;
@@ -29,33 +29,33 @@ struct SiZhuResult {
 struct LocatedResult {
     std::string name;   // 全名，如「天蓬星」
     std::string short_name;  // 简称，如「蓬」
-    int palace = 0;
+    int palace = 0;  ///< 宫号（1–9）
 };
 
 struct MaResult {
-    std::string zhi;
-    int palace = 0;
+    std::string zhi;  ///< 地支
+    int palace = 0;  ///< 宫号（1–9）
     std::string position_id;  // ma1–ma4
 };
 
 struct PalaceResult {
-    std::string shen;
-    std::string tian;
-    std::string di;
-    std::string xing;
-    std::string men;
-    std::string an_gan;
-    bool kong = false;
-    bool ma = false;
-    bool tx = false;
-    bool tm = false;
-    bool dx = false;
-    bool dm = false;
-    bool mp = false;
+    std::string shen;  ///< 八神
+    std::string tian;  ///< 天盘干
+    std::string di;  ///< 地盘干
+    std::string xing;  ///< 九星
+    std::string men;  ///< 八门
+    std::string an_gan;  ///< 暗干
+    bool kong = false;  ///< 是否空亡
+    bool ma = false;  ///< 是否驿马
+    bool tx = false;  ///< 天盘干击刑
+    bool tm = false;  ///< 天盘干入墓
+    bool dx = false;  ///< 地盘干击刑
+    bool dm = false;  ///< 地盘干入墓
+    bool mp = false;  ///< 门迫
 };
 
 struct GzResult {
-    std::string gz;
+    std::string gz;  ///< 干支
 };
 
 /// 算法层完整结果。
@@ -83,9 +83,9 @@ struct ChartResult {
     LocatedResult zs;       ///< 值使
     /// 九宫暗干，下标 1–9；0 未用。
     std::array<std::string, 10> hidden_stems{};
-    int dgg = 0;
-    int sgg = 0;
-    int mg = 0;
+    int dgg = 0;  ///< 值符定位宫（1–9）
+    int sgg = 0;  ///< 值符落宫（1–9）
+    int mg = 0;  ///< 值使门落宫（1–9）
     /// 十二位天门，下标 0–11。
     std::array<std::string, 12> tian_men{};
     /// 十二位地户，下标 0–11。
@@ -94,8 +94,8 @@ struct ChartResult {
     /// 九宫结果，下标 1–9；中宫 5 允许为 nullopt，下标 0 未用。
     std::array<std::optional<PalaceResult>, 10> palaces{};
 
-    bool is_fu_all = false;
-    bool is_y = false;
+    bool is_fu_all = false;  ///< 是否全局伏吟
+    bool is_y = false;  ///< 是否阴遁
 
     /// 安全的宫号访问器；越界返回 nullptr。
     const PalaceResult *palace(int palace_number) const noexcept {

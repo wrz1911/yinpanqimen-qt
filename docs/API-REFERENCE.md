@@ -2,6 +2,8 @@
 
 > 本文件是给人类和 LLM 的入口说明：先看这里，再看头文件注释。
 > 这是 fork，允许破坏旧 ABI；迁移见 [`ABI-MODERNIZATION.md`](ABI-MODERNIZATION.md)。
+</br>
+> 实际字段/枚举表见 [`ABI-SURFACE.md`](ABI-SURFACE.md)，生成与门禁见 [`ABI-AUDIT.md`](ABI-AUDIT.md)。
 
 ## 1. 模块边界
 

@@ -26,16 +26,16 @@ struct PalaceData {
     std::optional<std::string> human_deity;       // 人八神
     std::optional<std::string> earth_deity;       // 地八神
 
-    bool is_kong = false;
-    bool is_ma = false;
+    bool is_kong = false;  ///< 是否空亡
+    bool is_ma = false;  ///< 是否驿马
 
-    SiHai heaven_state = SiHai::None;
-    SiHai heaven_state2 = SiHai::None;
-    SiHai earth_state = SiHai::None;
-    SiHai earth_state2 = SiHai::None;
+    SiHai heaven_state = SiHai::None;  ///< 天盘干四害
+    SiHai heaven_state2 = SiHai::None;  ///< 天盘第二干四害
+    SiHai earth_state = SiHai::None;  ///< 地盘干四害
+    SiHai earth_state2 = SiHai::None;  ///< 地盘第二干四害
 
-    std::optional<std::string> heaven_life_stage;
-    std::optional<std::string> earth_life_stage;
+    std::optional<std::string> heaven_life_stage;  ///< 天盘干十二长生
+    std::optional<std::string> earth_life_stage;  ///< 地盘干十二长生
 
     bool is_center() const noexcept { return palace_number == 5; }
     bool is_gate_po() const noexcept;

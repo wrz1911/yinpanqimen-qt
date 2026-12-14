@@ -95,6 +95,9 @@ struct BaziChart {
     int qi_yun_year = 0;
 };
 
+/// 计算八字四柱、藏干、十神、纳音与大运上下文。
+/// @param request 出生时间、性别、当前年份。
+/// @return 成功返回 BaziChart；非法时间或参数返回错误。
 std::expected<BaziChart, std::string> compute_bazi(const BaZiRequest& request);
 
 struct BaZiDaYunPillar {
@@ -172,6 +175,7 @@ std::expected<std::vector<LiuYueItem>, std::string> compute_liu_yue(int year);
 /// 流日列表；`month_gz` 非空且不匹配时返回错误，不静默返回空列表。
 std::expected<std::vector<LiuRiItem>, std::string> compute_liu_ri(int year, int month,
                                                                   const std::string& month_gz);
+/// 流时列表（12 个时辰）；失败返回 expected 错误。
 std::expected<std::vector<LiuShiItem>, std::string> compute_liu_shi(int year, int month, int day);
 
 }  // namespace qimen

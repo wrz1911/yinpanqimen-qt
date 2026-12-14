@@ -186,6 +186,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - tyme 目录：[`libqimen/third_party/tyme4cpp/tyme/README.md`](libqimen/third_party/tyme4cpp/tyme/README.md)
 - ABI 迁移：[`docs/ABI-MODERNIZATION.md`](docs/ABI-MODERNIZATION.md)
 - 公共 API：[`docs/API-REFERENCE.md`](docs/API-REFERENCE.md)
+- ABI 审计：[`docs/ABI-AUDIT.md`](docs/ABI-AUDIT.md)
 - 快速构建：`QIMEN_JOBS=24 ./tools/fast_cycle.sh`（[`docs/BUILD-FAST.md`](docs/BUILD-FAST.md)）
 - 内容表契约：[`docs/CONTENT-DATA.md`](docs/CONTENT-DATA.md)
 - 神煞归属：[`docs/SHENSHA-BOUNDARIES.md`](docs/SHENSHA-BOUNDARIES.md)

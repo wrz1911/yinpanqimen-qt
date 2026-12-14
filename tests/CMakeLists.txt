@@ -1,5 +1,13 @@
 add_subdirectory(unit)
 
+find_package(Python3 COMPONENTS Interpreter)
+if(Python3_Interpreter_FOUND)
+    add_test(NAME qimen_abi_docs
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/check_abi_docs.py --check)
+    set_tests_properties(qimen_abi_docs PROPERTIES
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+endif()
+
 if(TARGET qimen_app)
     foreach(pan RANGE 1 6)
         add_test(NAME qimen_ui_smoke_${pan}

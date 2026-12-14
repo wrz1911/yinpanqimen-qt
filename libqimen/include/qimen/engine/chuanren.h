@@ -27,59 +27,59 @@ struct ChuanRenRequest {
 };
 
 struct MoonGeneralInfo {
-    int idx = 0;
-    std::string name;
-    std::string zhi;
+    int idx = 0;  ///< 索引
+    std::string name;  ///< 名称
+    std::string zhi;  ///< 地支
 };
 
 struct NobleInfo {
-    std::string zhi;
-    int pos = 0;
-    bool sun = false;
+    std::string zhi;  ///< 地支
+    int pos = 0;  ///< 位置
+    bool sun = false;  ///< 是否昼贵
 };
 
 struct ChuanRenCustomJu {
-    std::string yin_yang;
-    int number = 0;
+    std::string yin_yang;  ///< 阴阳遁
+    int number = 0;  ///< 局数
 };
 
 struct ShiYunMing {
-    std::string shi;
-    std::string yun;
-    std::string ming;
+    std::string shi;  ///< 时
+    std::string yun;  ///< 运
+    std::string ming;  ///< 命
 };
 
 struct ChuanRenResult {
-    std::string gongli;
-    std::string nongli;
+    std::string gongli;  ///< 公历文本
+    std::string nongli;  ///< 农历文本
     std::string sizhu;       // 四柱
-    std::string jieqi;
-    std::string ju_label;
-    std::string zhi_fu;
-    std::string zhi_shi;
-    std::string xun_shou;
-    std::string kong_wang;
-    std::string ma_xing;
-    std::string ri_gz;
-    MoonGeneralInfo yue_jiang;
+    std::string jieqi;  ///< 节气区间
+    std::string ju_label;  ///< 局名
+    std::string zhi_fu;  ///< 值符
+    std::string zhi_shi;  ///< 值使
+    std::string xun_shou;  ///< 旬首
+    std::string kong_wang;  ///< 空亡
+    std::string ma_xing;  ///< 驿马
+    std::string ri_gz;  ///< 日干支
+    MoonGeneralInfo yue_jiang;  ///< 月将
 
     std::array<std::optional<std::string>, 13> tian_pan;   // 下标 1–12
     std::array<std::optional<std::string>, 13> tian_gans;  // 下标 1–12
 
-    NobleInfo gui_ren;
-    std::array<std::optional<std::string>, 13> tian_jiangs;
+    NobleInfo gui_ren;  ///< 贵人
+    std::array<std::optional<std::string>, 13> tian_jiangs;  ///< 十二天将
     /// 建除十二神，按地支索引 0–11；与 tian_pan 的地支对应。
     std::array<std::string, 12> duty_by_branch{};
 
-    int shi_zhi = 0;
-    std::string shi_zhi_name;
-    std::string shi_ke;
-    std::string ke_gz_str;
+    int shi_zhi = 0;  ///< 时支索引
+    std::string shi_zhi_name;  ///< 时支名
+    std::string shi_ke;  ///< 时/刻家
+    std::string ke_gz_str;  ///< 刻干支
     std::array<std::string, 5> tgsz;  // 下标 1–4
-    std::array<std::string, 5> dzsz;
-    bool is_fu_yin = false;
-    ShiYunMing shi_yun_ming;
-    std::optional<ChuanRenCustomJu> custom_ju;
+    std::array<std::string, 5> dzsz;  ///< 地支十神
+    bool is_fu_yin = false;  ///< 是否伏吟
+    ShiYunMing shi_yun_ming;  ///< 时运命
+    std::optional<ChuanRenCustomJu> custom_ju;  ///< 自选局
 };
 
 /// 计算穿壬盘。

@@ -1,6 +1,7 @@
 # 公共函数索引
 
 > 先读本表，再进对应公共头；下标/数组契约见 [`API-REFERENCE.md`](API-REFERENCE.md)。
+> 函数签名/注释自动门禁见 [`ABI-AUDIT.md`](ABI-AUDIT.md)。
 
 ## 时间桥
 

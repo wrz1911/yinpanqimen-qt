@@ -20,17 +20,17 @@ enum class PanType {
 
 /// 五行。数值属于稳定 ABI，不可更改。
 enum class WuXing {
-    None = 0,
-    Water = 1,
-    Wood = 2,
-    Fire = 3,
-    Earth = 4,
-    Metal = 5,
+    None = 0,  ///< 无
+    Water = 1,  ///< 水
+    Wood = 2,  ///< 木
+    Fire = 3,  ///< 火
+    Earth = 4,  ///< 土
+    Metal = 5,  ///< 金
 };
 
 /// 四害与盘面标记。
 enum class SiHai {
-    None = 0,
+    None = 0,  ///< 无
     Xing = 1,    ///< 击刑
     Mu = 2,      ///< 入墓
     XingMu = 3,  ///< 刑 + 墓
@@ -43,15 +43,15 @@ enum class SiHai {
 ///
 /// 数组存储仍使用 0-based 下标；用 `palace_index()` 转换。
 enum class PalaceNumber : int {
-    One = 1,
-    Two = 2,
-    Three = 3,
-    Four = 4,
-    Five = 5,
-    Six = 6,
-    Seven = 7,
-    Eight = 8,
-    Nine = 9,
+    One = 1,  ///< 一宫
+    Two = 2,  ///< 二宫
+    Three = 3,  ///< 三宫
+    Four = 4,  ///< 四宫
+    Five = 5,  ///< 五宫
+    Six = 6,  ///< 六宫
+    Seven = 7,  ///< 七宫
+    Eight = 8,  ///< 八宫
+    Nine = 9,  ///< 九宫
 };
 
 constexpr int palace_index(PalaceNumber palace) noexcept {
@@ -64,30 +64,30 @@ constexpr int palace_number(PalaceNumber palace) noexcept {
 
 /// 二十四节气序号，0=冬至，23=大雪。
 enum class SolarTermIndex : int {
-    WinterSolstice = 0,
-    MinorCold = 1,
-    MajorCold = 2,
-    StartOfSpring = 3,
-    RainWater = 4,
-    AwakeningOfInsects = 5,
-    SpringEquinox = 6,
-    ClearAndBright = 7,
-    GrainRain = 8,
-    StartOfSummer = 9,
-    GrainFull = 10,
-    GrainInEar = 11,
-    SummerSolstice = 12,
-    MinorHeat = 13,
-    MajorHeat = 14,
-    StartOfAutumn = 15,
-    EndOfHeat = 16,
-    WhiteDew = 17,
-    AutumnEquinox = 18,
-    ColdDew = 19,
-    FrostDescent = 20,
-    StartOfWinter = 21,
-    MinorSnow = 22,
-    MajorSnow = 23,
+    WinterSolstice = 0,  ///< 冬至
+    MinorCold = 1,  ///< 小寒
+    MajorCold = 2,  ///< 大寒
+    StartOfSpring = 3,  ///< 立春
+    RainWater = 4,  ///< 雨水
+    AwakeningOfInsects = 5,  ///< 惊蛰
+    SpringEquinox = 6,  ///< 春分
+    ClearAndBright = 7,  ///< 清明
+    GrainRain = 8,  ///< 谷雨
+    StartOfSummer = 9,  ///< 立夏
+    GrainFull = 10,  ///< 小满
+    GrainInEar = 11,  ///< 芒种
+    SummerSolstice = 12,  ///< 夏至
+    MinorHeat = 13,  ///< 小暑
+    MajorHeat = 14,  ///< 大暑
+    StartOfAutumn = 15,  ///< 立秋
+    EndOfHeat = 16,  ///< 处暑
+    WhiteDew = 17,  ///< 白露
+    AutumnEquinox = 18,  ///< 秋分
+    ColdDew = 19,  ///< 寒露
+    FrostDescent = 20,  ///< 霜降
+    StartOfWinter = 21,  ///< 立冬
+    MinorSnow = 22,  ///< 小雪
+    MajorSnow = 23,  ///< 大雪
 };
 
 constexpr int term_index_value(SolarTermIndex term) noexcept {

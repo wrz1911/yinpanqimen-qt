@@ -20,42 +20,42 @@ namespace qimen {
 
 // 命理扩展数据。
 struct DaYunItem {
-    int start_year = 0;
-    std::string gan_zhi;
-    std::string ten_god;
+    int start_year = 0;  ///< 起始年
+    std::string gan_zhi;  ///< 干支
+    std::string ten_god;  ///< 十神
 };
 
 struct LiuNianItem {
-    int year = 0;
-    std::string gan_zhi;
-    int age = 0;
-    std::vector<std::pair<std::string, std::string>> shen_sha;
+    int year = 0;  ///< 年
+    std::string gan_zhi;  ///< 干支
+    int age = 0;  ///< 年龄
+    std::vector<std::pair<std::string, std::string>> shen_sha;  ///< 神煞
 };
 
 struct MingLiData {
-    std::string name;
-    std::string gender;
-    std::string zodiac;
+    std::string name;  ///< 名称
+    std::string gender;  ///< 性别
+    std::string zodiac;  ///< 生肖
     std::array<std::string, 4> ten_gods{};
     std::array<std::string, 4> hidden_stems{};
     std::array<std::string, 4> na_yin{};
     std::array<std::string, 4> stage{};
     std::array<std::string, 4> self_sit{};
     std::array<std::string, 4> kong{};
-    std::vector<std::pair<std::string, std::string>> shen_sha;
+    std::vector<std::pair<std::string, std::string>> shen_sha;  ///< 神煞
     std::array<std::vector<std::pair<std::string, std::string>>, 4> pillar_shen_sha{};
-    std::string tai_yuan;
-    std::string tai_yuan_na_yin;
-    std::string ming_gong;
-    std::string ming_gong_na_yin;
-    std::string shen_gong;
-    std::string shen_gong_na_yin;
-    std::string wang_xiang;
-    std::string si_ling;
-    int birth_year = 0;
-    std::string qi_yun_desc;
-    std::vector<DaYunItem> da_yun;
-    std::vector<LiuNianItem> liu_nian;
+    std::string tai_yuan;  ///< 胎元
+    std::string tai_yuan_na_yin;  ///< 胎元纳音
+    std::string ming_gong;  ///< 命宫
+    std::string ming_gong_na_yin;  ///< 命宫纳音
+    std::string shen_gong;  ///< 身宫
+    std::string shen_gong_na_yin;  ///< 身宫纳音
+    std::string wang_xiang;  ///< 旺相休囚死
+    std::string si_ling;  ///< 人元司令
+    int birth_year = 0;  ///< 出生年
+    std::string qi_yun_desc;  ///< 起运描述
+    std::vector<DaYunItem> da_yun;  ///< 大运列表
+    std::vector<LiuNianItem> liu_nian;  ///< 流年列表
 };
 struct ChuanRenData {
     std::array<std::string, 12> ring_branches{};
@@ -64,46 +64,46 @@ struct ChuanRenData {
     std::array<std::string, 12> ring_duty{};
     std::array<std::string, 5> san_chuan_stems{};
     std::array<std::string, 5> san_chuan_branches{};
-    std::string gui_ren;
-    std::string yong_shen;
-    std::string nian_ming;
+    std::string gui_ren;  ///< 贵人
+    std::string yong_shen;  ///< 用神
+    std::string nian_ming;  ///< 年命
 };
 struct ShanXiangData {
-    int degree = 0;
-    int year = 0;
-    std::string mountain_name;
-    std::string huang_quan;
+    int degree = 0;  ///< 向角度
+    int year = 0;  ///< 年
+    std::string mountain_name;  ///< 山名
+    std::string huang_quan;  ///< 黄泉
 };
 
 struct ChartData {
-    PanType pan_type = PanType::Shi;
+    PanType pan_type = PanType::Shi;  ///< 盘型
 
     std::string solar_text;            // 用户选择的时刻
     std::string effective_solar_text;  // 排盘实际采用的时刻（晚子时进位后）
-    std::string lunar_text;
-    std::string lunar_text_full;
+    std::string lunar_text;  ///< 农历简式
+    std::string lunar_text_full;  ///< 农历全式
 
-    std::string yin_yang;
-    int ju_number = 0;
-    bool is_custom_ju = false;
-    std::string jie_qi_text;
-    std::string moon_general;
+    std::string yin_yang;  ///< 阴阳遁
+    int ju_number = 0;  ///< 局数（1–9）
+    bool is_custom_ju = false;  ///< 是否用户自选局
+    std::string jie_qi_text;  ///< 节气区间文本
+    std::string moon_general;  ///< 月将
 
-    std::vector<std::string> pillar_labels;
-    std::vector<std::string> pillars;
-    std::optional<std::string> life_style;
+    std::vector<std::string> pillar_labels;  ///< 柱标签
+    std::vector<std::string> pillars;  ///< 四柱/刻柱文本
+    std::optional<std::string> life_style;  ///< 命理风格标记
 
-    std::string xun_shou;
-    std::string zhi_fu;
-    std::string zhi_shi;
-    std::string ma_xing;
-    std::string kong_wang;
+    std::string xun_shou;  ///< 旬首
+    std::string zhi_fu;  ///< 值符
+    std::string zhi_shi;  ///< 值使
+    std::string ma_xing;  ///< 驿马
+    std::string kong_wang;  ///< 空亡
 
-    std::array<PalaceData, 9> palaces;
-    std::optional<std::array<PalaceData, 9>> background_palaces;
+    std::array<PalaceData, 9> palaces;  ///< 九宫数组（1–9）
+    std::optional<std::array<PalaceData, 9>> background_palaces;  ///< 背景九宫（心盘）
 
     std::array<std::string, 12> outer_ring{};
-    std::string outer_ring_mode;
+    std::string outer_ring_mode;  ///< 外环模式
     std::array<std::string, 9> hidden_stems{};
     std::array<std::string, 4> ma_markers{};
 
@@ -112,10 +112,10 @@ struct ChartData {
     std::array<std::string, 12> xuan_nv_ring{};
     std::array<std::string, 9> xuan_nv_corners{};
 
-    std::optional<JinKouPan> jin_kou;
-    std::optional<MingLiData> ming_li;
-    std::optional<ChuanRenData> chuan_ren;
-    std::optional<ShanXiangData> shan_xiang;
+    std::optional<JinKouPan> jin_kou;  ///< 金口诀数据
+    std::optional<MingLiData> ming_li;  ///< 命理数据
+    std::optional<ChuanRenData> chuan_ren;  ///< 穿壬数据
+    std::optional<ShanXiangData> shan_xiang;  ///< 山向数据
 
     ChartData();
 

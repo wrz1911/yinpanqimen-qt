@@ -91,6 +91,7 @@ struct LunarTexts {
     std::string short_text;
     std::string full_text;
 };
+/// 一次解析返回农历简式与全式，避免工厂层重复构造历法对象。
 LunarTexts lunar_texts(const CivilTime& time);
 
 

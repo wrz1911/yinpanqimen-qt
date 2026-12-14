@@ -148,6 +148,8 @@ std::expected<RawBaziChart, std::string> compute_bazi_raw(int year, int month, i
         const auto st = tyme::SolarTime::from_ymd_hms(year, month, day, hour, minute, 0);
         const auto lunar_hour = st.get_lunar_hour();
         const auto ec = lunar_hour.get_eight_char();
+        const auto lunar_day = lunar_hour.get_lunar_day();
+        const auto lunar_month = lunar_day.get_lunar_month();
         const std::array<tyme::SixtyCycle, 4> sc = {ec.get_year(), ec.get_month(), ec.get_day(),
                                                     ec.get_hour()};
         const auto day_gan = sc[2].get_heaven_stem();
@@ -280,7 +282,6 @@ std::expected<RawBaziChart, std::string> compute_bazi_raw(int year, int month, i
         out.jie_qi = term.get_name() + "后" + fmt_span(now_jd.subtract(term_jd)) + "，" +
                      next_term.get_name() + "前" + fmt_span(next_jd.subtract(now_jd));
 
-        const auto lunar_month = lunar_hour.get_lunar_day().get_lunar_month();
         const int lm = lunar_month.get_month_with_leap();
         static const char* kMonths[] = {"正月", "二月", "三月", "四月", "五月", "六月",
                                         "七月", "八月", "九月", "十月", "十一月", "十二月"};
@@ -288,7 +289,7 @@ std::expected<RawBaziChart, std::string> compute_bazi_raw(int year, int month, i
         out.date_text = std::to_string(year) + "年" + std::to_string(month) + "月" +
                         std::to_string(day) + "日 " + hour_text(hour) + "时" +
                         std::to_string(minute) + "分(" + (lm < 0 ? "闰" : "") +
-                        kMonths[lm_abs - 1] + lunar_hour.get_lunar_day().get_name() + ")";
+                        kMonths[lm_abs - 1] + lunar_day.get_name() + ")";
 
         out.tai_yuan = ec.get_fetal_origin().get_name();
         out.tai_yuan_na_yin = na_yin_fix(ec.get_fetal_origin().get_sound().get_name());

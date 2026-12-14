@@ -136,8 +136,9 @@ ChartData create_shanxiang(const ChartDataOptions& options) {
     chart.pan_type = PanType::ShanXiang;
     chart.solar_text = solar_text(options.time);
     chart.effective_solar_text = chart.solar_text;
-    chart.lunar_text = time::lunar_short(options.time);
-    chart.lunar_text_full = time::lunar_full(options.time);
+    const auto lunar = time::lunar_texts(options.time);
+    chart.lunar_text = lunar.short_text;
+    chart.lunar_text_full = lunar.full_text;
     chart.yin_yang = item.ju_label.rfind("阴", 0) == 0 ? "阴" : "阳";
     chart.ju_number = extract_ju_number(item.ju_label);
     chart.jie_qi_text.clear();
@@ -410,8 +411,9 @@ ChartData create_chart_data_from_result(const ChartResult& r, const ChartDataOpt
     chart.pan_type = options.pan_type;
     chart.solar_text = solar_text(options.time);
     chart.effective_solar_text = parse_gongli(r.gongli).value_or(chart.solar_text);
-    chart.lunar_text = time::lunar_short(options.time);
-    chart.lunar_text_full = time::lunar_full(options.time);
+    const auto lunar = time::lunar_texts(options.time);
+    chart.lunar_text = lunar.short_text;
+    chart.lunar_text_full = lunar.full_text;
     chart.yin_yang = r.yin_yang;
     chart.ju_number = r.ju_num;
     chart.is_custom_ju = options.custom_ju > 0;
@@ -470,8 +472,9 @@ ChartData create_chart_data(const ChartDataOptions& options) {
             chart.pan_type = options.pan_type;
             chart.solar_text = solar_text(options.time);
             chart.effective_solar_text = chart.solar_text;
-            chart.lunar_text = time::lunar_short(options.time);
-            chart.lunar_text_full = time::lunar_full(options.time);
+            const auto lunar = time::lunar_texts(options.time);
+            chart.lunar_text = lunar.short_text;
+            chart.lunar_text_full = lunar.full_text;
             chart.pillar_labels.clear();
             chart.pillars.clear();
             chart.yin_yang.clear();

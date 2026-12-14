@@ -14,6 +14,25 @@ namespace qimen::time {
 
 namespace {
 
+struct LunarTextCache {
+    CivilTime key;
+    LunarTexts texts;
+    bool valid = false;
+};
+
+thread_local LunarTextCache lunar_text_cache;
+
+LunarTexts compose_lunar_texts(std::string year_name, std::string month_name,
+                               std::string day_name) {
+    return {month_name + day_name,
+            year_name + month_name + day_name + "日"};
+}
+
+bool same_time(const CivilTime& a, const CivilTime& b) {
+    return a.year == b.year && a.month == b.month && a.day == b.day &&
+           a.hour == b.hour && a.minute == b.minute && a.second == b.second;
+}
+
 std::string make_gongli(const CivilTime& t) {
     return std::format("{}年{}月{}日{}时{:02}分", t.year, t.month, t.day, t.hour, t.minute);
 }
@@ -54,9 +73,14 @@ std::expected<SolarContext, std::string> resolve_time(const ChartRequest& reques
         const auto lunar_hour = solar.get_lunar_hour();
         const auto lunar_day = lunar_hour.get_lunar_day();
         const auto lunar_month = lunar_day.get_lunar_month();
+        const auto lunar_year = lunar_month.get_lunar_year();
 
         const int month_with_leap = lunar_month.get_month_with_leap();
         const bool is_leap = month_with_leap < 0;
+        const auto year_cycle = sch.get_year();
+        const auto month_cycle = sch.get_month();
+        const auto day_cycle = sch.get_day();
+        const auto hour_cycle = sch.get_sixty_cycle();
 
         const auto term = solar.get_term();
         const int term_index = (term.get_index() % 24 + 24) % 24;
@@ -68,16 +92,16 @@ std::expected<SolarContext, std::string> resolve_time(const ChartRequest& reques
         SolarContext ctx;
         ctx.effective = CivilTime{cal_year, cal_month, cal_day, cal_hour, request.minute, 0};
         ctx.gongli = make_gongli(ctx.effective);
-        ctx.nongli = make_nongli(lunar_month.get_lunar_year().get_year(), std::abs(month_with_leap),
+        ctx.nongli = make_nongli(lunar_year.get_year(), std::abs(month_with_leap),
                                  lunar_day.get_day(), is_leap);
-        ctx.year_gz = sch.get_year().get_name();
-        ctx.month_gz = sch.get_month().get_name();
-        ctx.day_gz = sch.get_day().get_name();
-        ctx.hour_gz = sch.get_sixty_cycle().get_name();
-        ctx.year_index = sch.get_year().get_index();
-        ctx.hour_index = sch.get_sixty_cycle().get_index();
-        ctx.hour_branch_index = sch.get_sixty_cycle().get_earth_branch().get_index();
-        ctx.lunar_year = lunar_month.get_lunar_year().get_year();
+        ctx.year_gz = year_cycle.get_name();
+        ctx.month_gz = month_cycle.get_name();
+        ctx.day_gz = day_cycle.get_name();
+        ctx.hour_gz = hour_cycle.get_name();
+        ctx.year_index = year_cycle.get_index();
+        ctx.hour_index = hour_cycle.get_index();
+        ctx.hour_branch_index = hour_cycle.get_earth_branch().get_index();
+        ctx.lunar_year = lunar_year.get_year();
         ctx.lunar_month = std::abs(month_with_leap);
         ctx.lunar_day = lunar_day.get_day();
         ctx.is_leap = is_leap;
@@ -85,6 +109,16 @@ std::expected<SolarContext, std::string> resolve_time(const ChartRequest& reques
         ctx.is_yin = is_yin;
         ctx.yue_jiang = std::string(names::kEarthBranches[static_cast<std::size_t>(jiang)]);
         ctx.yue_jiang_index = jiang;
+
+        // 排盘引擎紧接着会请求同一时刻的农历文本；晚子时使用原始日期，跳过缓存。
+        if (request.hour < 23) {
+            lunar_text_cache.key = CivilTime{request.year, request.month, request.day,
+                                             request.hour, request.minute, 0};
+            lunar_text_cache.texts = compose_lunar_texts(lunar_year.get_name(),
+                                                         lunar_month.get_name(),
+                                                         lunar_day.get_name());
+            lunar_text_cache.valid = true;
+        }
         return ctx;
     } catch (const std::exception& e) {
         return std::unexpected(std::string("时间解析失败: ") + e.what());
@@ -101,6 +135,7 @@ std::expected<ChuanRenContext, std::string> resolve_chuanren_time(const ChartReq
         const auto lunar_hour = solar.get_lunar_hour();
         const auto lunar_day = lunar_hour.get_lunar_day();
         const auto lunar_month = lunar_day.get_lunar_month();
+        const auto lunar_year = lunar_month.get_lunar_year();
         const int month_with_leap = lunar_month.get_month_with_leap();
         const bool is_leap = month_with_leap < 0;
         const auto solar_day = tyme::SolarDay::from_ymd(request.year, request.month, request.day);
@@ -117,7 +152,7 @@ std::expected<ChuanRenContext, std::string> resolve_chuanren_time(const ChartReq
                                   request.minute, 0};
         ctx.gongli = std::format("{}年{}月{}日 {}:{:02}", request.year, request.month, request.day,
                                  request.hour, request.minute);
-        ctx.nongli = make_nongli(lunar_month.get_lunar_year().get_year(),
+        ctx.nongli = make_nongli(lunar_year.get_year(),
                                  std::abs(month_with_leap), lunar_day.get_day(), is_leap, false);
         ctx.year_gz = y_gz.get_name();
         ctx.month_gz = m_gz.get_name();
@@ -131,7 +166,7 @@ std::expected<ChuanRenContext, std::string> resolve_chuanren_time(const ChartReq
         ctx.day_stem_index = d_gz.get_heaven_stem().get_index();
         ctx.day_branch_index = d_gz.get_earth_branch().get_index();
         ctx.hour_branch_index = h_gz.get_earth_branch().get_index();
-        ctx.lunar_year = lunar_month.get_lunar_year().get_year();
+        ctx.lunar_year = lunar_year.get_year();
         ctx.lunar_month = std::abs(month_with_leap);
         ctx.lunar_day = lunar_day.get_day();
         ctx.is_leap = is_leap;
@@ -162,32 +197,34 @@ std::string jie_qi_text(const CivilTime& time) {
     }
 }
 
-std::string lunar_short(const CivilTime& time) {
+LunarTexts lunar_texts(const CivilTime& time) {
+    if (lunar_text_cache.valid && same_time(lunar_text_cache.key, time)) {
+        return lunar_text_cache.texts;
+    }
     try {
         const auto lh = tyme::SolarTime::from_ymd_hms(time.year, time.month, time.day, time.hour,
                                                       time.minute, 0)
                             .get_lunar_hour();
         const auto ld = lh.get_lunar_day();
         const auto lm = ld.get_lunar_month();
-        return std::string(lm.get_name()) + std::string(ld.get_name());
+        const std::string month_name = lm.get_name();
+        const std::string day_name = ld.get_name();
+        const auto texts = compose_lunar_texts(lm.get_lunar_year().get_name(), month_name, day_name);
+        lunar_text_cache.key = time;
+        lunar_text_cache.texts = texts;
+        lunar_text_cache.valid = true;
+        return texts;
     } catch (...) {
         return {};
     }
 }
 
+std::string lunar_short(const CivilTime& time) {
+    return lunar_texts(time).short_text;
+}
+
 std::string lunar_full(const CivilTime& time) {
-    try {
-        const auto lh = tyme::SolarTime::from_ymd_hms(time.year, time.month, time.day, time.hour,
-                                                      time.minute, 0)
-                            .get_lunar_hour();
-        const auto ld = lh.get_lunar_day();
-        const auto lm = ld.get_lunar_month();
-        // LunarYear::get_name() 已是「农历丙午年」，不要再加「年」。
-        return std::string(lm.get_lunar_year().get_name()) + std::string(lm.get_name()) +
-               std::string(ld.get_name()) + "日";
-    } catch (...) {
-        return {};
-    }
+    return lunar_texts(time).full_text;
 }
 
 }  // namespace qimen::time

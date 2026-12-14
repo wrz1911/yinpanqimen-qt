@@ -119,15 +119,15 @@ varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
 [tyme4cpp](https://github.com/6tail/tyme4cpp) 的 **fork**，不是未修改的上游副本。
 
 - 原作者：6tail；许可证：MIT；上游基线：`v1.2.1`；
-- 上游最新提交仍为 `a95c11d21c7f82ae1aa5aef2698bad3080757002`，
-  本项目在该基线上做本地 fork；
+- 上游基线为 `a95c11d21c7f82ae1aa5aef2698bad3080757002`；本项目**不再跟随上游更新**，
+  该 fork 随 libqimen 一起自行演化、一起发布；
 - fork 已升级到 **C++26+**，与主项目标准一致；
 - 移除全局 `using namespace`，显式限定 `std::`；
 - 使用 `#pragma once`、`std::numbers`、`std::format`；
-- 保留上游算法与公开 API 行为，仅做编译标准/类型/表达方式演进；
-- 演化前后 API 输出快照一致，`ctest` 通过。
+- 保留上游算法与公开 API 行为，重写性能关键路径并做等价的缓存/融合优化；
+- 演化前后 API 输出快照一致，`ctest` 通过；时间桥+农历文本约 6.9×、八字约 3.6× 加速。
 
-变更明细与上游同步方式见
+变更明细与设计说明见
 [`libqimen/third_party/tyme4cpp/FORK.md`](libqimen/third_party/tyme4cpp/FORK.md)
 与 [`BUNDLED.md`](libqimen/third_party/tyme4cpp/BUNDLED.md)。
 

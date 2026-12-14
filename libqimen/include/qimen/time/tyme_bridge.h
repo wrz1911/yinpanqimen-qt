@@ -76,5 +76,12 @@ std::string lunar_short(const CivilTime& time);
 /// 农历全式：「农历丙午年八月十三日」。
 std::string lunar_full(const CivilTime& time);
 
+/// 农历简式/全式一次计算，避免重复构造同一套 tyme 对象。
+struct LunarTexts {
+    std::string short_text;
+    std::string full_text;
+};
+LunarTexts lunar_texts(const CivilTime& time);
+
 
 }  // namespace qimen::time

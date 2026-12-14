@@ -3489,6 +3489,12 @@ namespace tyme {
          * @return 月相
          */
         Phase get_phase() const;
+
+    private:
+        // 同一时刻的节气和农历时辰会被多个历法对象重复请求。
+        // SolarTime 本身是值对象，日期不可变；缓存随对象生命周期结束。
+        mutable std::optional<SolarTerm> term_cache;
+        mutable std::optional<LunarHour> lunar_hour_cache;
     };
 
     /**

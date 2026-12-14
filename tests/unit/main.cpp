@@ -94,6 +94,11 @@ void test_tyme_regression() {
                "tyme lunar short");
         expect(qimen::time::lunar_full(y2023->effective).find("农历癸卯年") != std::string::npos,
                "tyme lunar full");
+        const auto texts = qimen::time::lunar_texts(y2023->effective);
+        expect(texts.short_text == qimen::time::lunar_short(y2023->effective),
+               "tyme lunar texts short agrees");
+        expect(texts.full_text == qimen::time::lunar_full(y2023->effective),
+               "tyme lunar texts full agrees");
     }
 
     const auto y2030 = resolve(2030, 12, 31, 23, 59);

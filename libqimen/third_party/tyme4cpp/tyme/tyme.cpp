@@ -8,10 +8,46 @@
 #include <iostream>
 #include <sstream>
 #include <format>
+#include <unordered_map>
+#include <tuple>
+#include <algorithm>
 #include "tyme.h"
 
 
 namespace tyme {
+
+    namespace {
+
+        // 确定性缓存：只缓存纯函数式结果，键包含完整输入；线程本地，避免锁。
+        // 上限防止跨年份批量查询时无界增长。
+        constexpr std::size_t kCacheLimit = 8192;
+
+        template <typename K, typename V>
+        void cache_put(std::unordered_map<K, V> &cache, const K &key, const V &value) {
+            if (cache.size() >= kCacheLimit) {
+                cache.clear();
+            }
+            cache.emplace(key, value);
+        }
+
+        constexpr int term_key(const int year, const int index) {
+            return year * 24 + index;
+        }
+
+        constexpr int date_key(const int year, const int month, const int day) {
+            return year * 10000 + month * 100 + day;
+        }
+
+        constexpr int lunar_month_key(const int year, const int month, const bool leap) {
+            return year * 32 + (month - 1) * 2 + (leap ? 1 : 0);
+        }
+
+        thread_local std::unordered_map<int, double> term_cursory_cache;
+        thread_local std::unordered_map<int, double> term_julian_cache;
+        thread_local std::unordered_map<int, SolarTermDay> term_day_cache;
+        thread_local std::unordered_map<int, double> lunar_new_moon_cache;
+
+    }  // namespace
 
     void AbstractCulture::validate_range(const int value, const int min, const int max, const std::string& field) {
         if (value < min || value > max) {
@@ -1966,7 +2002,8 @@ namespace tyme {
             return 11;
         }
         for (int i = 0; i < 12; i++) {
-            if (std::vector<int> l = LEAP[i]; std::find(l.begin(), l.end(), year) != l.end()) {
+            const auto &l = LEAP[i];
+            if (std::ranges::find(l, year) != l.end()) {
                 return i + 1;
             }
         }
@@ -2032,6 +2069,10 @@ namespace tyme {
     }
 
     double LunarMonth::get_new_moon() const {
+        const int key = lunar_month_key(year, month < 0 ? -month : month, leap);
+        if (const auto it = lunar_new_moon_cache.find(key); it != lunar_new_moon_cache.end()) {
+            return it->second;
+        }
         // 冬至
         const double dong_zhi_jd = SolarTerm::from_index(year, 0).get_cursory_julian_day();
 
@@ -2050,7 +2091,9 @@ namespace tyme {
         }
 
         // 本月初一
-        return w + 29.5306 * (offset + get_index_in_year());
+        const double new_moon = w + 29.5306 * (offset + get_index_in_year());
+        cache_put(lunar_new_moon_cache, key, new_moon);
+        return new_moon;
     }
 
 
@@ -2303,11 +2346,19 @@ namespace tyme {
     }
 
     bool LunarDay::is_before(const LunarDay& other) const {
-        return get_compare_index() < other.get_compare_index();
+        const auto index = [](const LunarDay &value) {
+            return static_cast<std::int64_t>(value.year) * 10000 +
+                   (value.month > 0 ? value.month * 2LL : -value.month * 2LL + 1) * 100 + value.day;
+        };
+        return index(*this) < index(other);
     }
 
     bool LunarDay::is_after(const LunarDay& other) const {
-        return get_compare_index() > other.get_compare_index();
+        const auto index = [](const LunarDay &value) {
+            return static_cast<std::int64_t>(value.year) * 10000 +
+                   (value.month > 0 ? value.month * 2LL : -value.month * 2LL + 1) * 100 + value.day;
+        };
+        return index(*this) > index(other);
     }
 
     Week LunarDay::get_week() const {
@@ -2433,11 +2484,23 @@ namespace tyme {
     }
 
     bool LunarHour::is_before(const LunarHour &other) const {
-        return get_compare_index() < other.get_compare_index();
+        const auto index = [](const LunarHour &value) {
+            return (static_cast<std::int64_t>(value.year) * 10000 +
+                    (value.month > 0 ? value.month * 2LL : -value.month * 2LL + 1) * 100 + value.day) *
+                       86400 +
+                   value.get_seconds_in_day();
+        };
+        return index(*this) < index(other);
     }
 
     bool LunarHour::is_after(const LunarHour &other) const {
-        return get_compare_index() > other.get_compare_index();
+        const auto index = [](const LunarHour &value) {
+            return (static_cast<std::int64_t>(value.year) * 10000 +
+                    (value.month > 0 ? value.month * 2LL : -value.month * 2LL + 1) * 100 + value.day) *
+                       86400 +
+                   value.get_seconds_in_day();
+        };
+        return index(*this) > index(other);
     }
 
     SixtyCycle LunarHour::get_sixty_cycle() const {
@@ -2501,6 +2564,12 @@ namespace tyme {
     };
 
     void SolarTerm::init_by_year(const int y, const int offset) {
+        const int key = term_key(y, offset);
+        if (const auto it = term_cursory_cache.find(key); it != term_cursory_cache.end()) {
+            year = y;
+            cursory_julian_day = it->second;
+            return;
+        }
         const double jd = std::floor((y - 2000) * 365.2422 + 180);
         // 355是2000.12冬至，得到较靠近jd的冬至估计值
         double w = std::floor((jd - 355 + 183) / 365.2422) * 365.2422 + 355;
@@ -2509,6 +2578,7 @@ namespace tyme {
         }
         this->year = y;
         cursory_julian_day = util::ShouXingUtil::calc_qi(w + 15.2184 * offset);
+        cache_put(term_cursory_cache, key, cursory_julian_day);
     }
 
     SolarTerm SolarTerm::from_index(const int year, const int index) {
@@ -2534,7 +2604,13 @@ namespace tyme {
     }
 
     JulianDay SolarTerm::get_julian_day() const {
-        return JulianDay::from_julian_day(util::ShouXingUtil::qi_accurate2(cursory_julian_day) + JulianDay::J2000);
+        const int key = term_key(year, index);
+        if (const auto it = term_julian_cache.find(key); it != term_julian_cache.end()) {
+            return JulianDay::from_julian_day(it->second + JulianDay::J2000);
+        }
+        const double jd = util::ShouXingUtil::qi_accurate2(cursory_julian_day);
+        cache_put(term_julian_cache, key, jd);
+        return JulianDay::from_julian_day(jd + JulianDay::J2000);
     }
 
     SolarDay SolarTerm::get_solar_day() const {
@@ -2925,11 +3001,11 @@ namespace tyme {
     }
 
     bool SolarDay::is_before(const SolarDay &other) const {
-        return get_compare_index() < other.get_compare_index();
+        return std::tie(year, month, day) < std::tie(other.year, other.month, other.day);
     }
 
     bool SolarDay::is_after(const SolarDay &other) const {
-        return get_compare_index() > other.get_compare_index();
+        return std::tie(year, month, day) > std::tie(other.year, other.month, other.day);
     }
 
     SolarTerm SolarDay::get_term() const {
@@ -2937,6 +3013,10 @@ namespace tyme {
     }
 
     SolarTermDay SolarDay::get_term_day() const {
+        const int key = date_key(year, month, day);
+        if (const auto it = term_day_cache.find(key); it != term_day_cache.end()) {
+            return it->second;
+        }
         int y = year;
         int i = month * 2;
         if (i == 24) {
@@ -2949,7 +3029,9 @@ namespace tyme {
             term = term.next(-1);
             d = term.get_solar_day();
         }
-        return SolarTermDay(term, subtract(d));
+        SolarTermDay result(term, subtract(d));
+        cache_put(term_day_cache, key, result);
+        return result;
     }
 
     SolarWeek SolarDay::get_solar_week(const int start) const {
@@ -3142,6 +3224,8 @@ namespace tyme {
         hour = other.hour;
         minute = other.minute;
         second = other.second;
+        term_cache.reset();
+        lunar_hour_cache.reset();
         return *this;
     }
 
@@ -3177,18 +3261,24 @@ namespace tyme {
     }
 
     bool SolarTime::is_before(const SolarTime &other) const {
-        return get_compare_index() < other.get_compare_index();
+        return std::tie(year, month, day, hour, minute, second) <
+               std::tie(other.year, other.month, other.day, other.hour, other.minute, other.second);
     }
 
     bool SolarTime::is_after(const SolarTime &other) const {
-        return get_compare_index() > other.get_compare_index();
+        return std::tie(year, month, day, hour, minute, second) >
+               std::tie(other.year, other.month, other.day, other.hour, other.minute, other.second);
     }
 
     SolarTerm SolarTime::get_term() const {
+        if (term_cache) {
+            return *term_cache;
+        }
         SolarTerm term = get_solar_day().get_term();
         if (is_before(term.get_julian_day().get_solar_time())) {
             term = term.next(-1);
         }
+        term_cache = term;
         return term;
     }
 
@@ -3217,8 +3307,12 @@ namespace tyme {
     }
 
     LunarHour SolarTime::get_lunar_hour() const {
+        if (lunar_hour_cache) {
+            return *lunar_hour_cache;
+        }
         const LunarDay d = get_solar_day().get_lunar_day();
-        return LunarHour::from_ymd_hms(d.get_year(), d.get_month(), d.get_day(), hour, minute, second);
+        lunar_hour_cache = LunarHour::from_ymd_hms(d.get_year(), d.get_month(), d.get_day(), hour, minute, second);
+        return *lunar_hour_cache;
     }
 
     Phase SolarTime::get_phase() const {

@@ -3,9 +3,36 @@
 #include <string_view>
 #include <cmath>
 #include <numbers>
+#include <array>
+#include <bit>
+#include <cstdint>
+#include <span>
 
 
 namespace tyme::util {
+
+    namespace {
+
+        // 天文级数在同一个时间点会被多个历法对象重复求值；按输入位精确保存。
+        // 直接映射表固定大小，命中率不重要，避免哈希/分配开销。
+        constexpr std::size_t kMathCacheSize = 1024;
+
+        struct MathCacheEntry {
+            std::uint64_t bits = 0;
+            int n = 0;
+            double value = 0;
+            bool used = false;
+        };
+
+        constexpr std::size_t math_cache_slot(const std::uint64_t bits, const int n) {
+            const auto mixed = bits ^ (static_cast<std::uint64_t>(static_cast<std::uint32_t>(n)) * 0x9E3779B97F4A7C15ULL);
+            return static_cast<std::size_t>((mixed ^ (mixed >> 29)) & (kMathCacheSize - 1));
+        }
+
+        thread_local std::array<MathCacheEntry, kMathCacheSize> e_lon_cache{};
+        thread_local std::array<MathCacheEntry, kMathCacheSize> m_lon_cache{};
+
+    }  // namespace
     const double ShouXingUtil::PI_2 = 2 * std::numbers::pi;
 
     const double ShouXingUtil::ONE_THIRD = 1.0 / 3;
@@ -385,6 +412,11 @@ namespace tyme::util {
     }
 
     double ShouXingUtil::e_lon(double t, const int n) {
+        const auto bits = std::bit_cast<std::uint64_t>(t);
+        const auto slot = math_cache_slot(bits, n);
+        if (const auto &entry = e_lon_cache[slot]; entry.used && entry.bits == bits && entry.n == n) {
+            return entry.value;
+        }
         t /= 10;
         double v = 0;
         double tn = 1;
@@ -417,10 +449,17 @@ namespace tyme::util {
         }
         v /= XL0[0];
         const double t2 = t * t;
-        return v + (-0.0728 - 2.7702 * t - 1.1019 * t2 - 0.0996 * t2 * t) / SECOND_PER_RAD;
+        const double result = v + (-0.0728 - 2.7702 * t - 1.1019 * t2 - 0.0996 * t2 * t) / SECOND_PER_RAD;
+        e_lon_cache[slot] = MathCacheEntry{bits, n, result, true};
+        return result;
     }
 
     double ShouXingUtil::m_lon(const double t, int n) {
+        const auto bits = std::bit_cast<std::uint64_t>(t);
+        const auto slot = math_cache_slot(bits, n);
+        if (const auto &entry = m_lon_cache[slot]; entry.used && entry.bits == bits && entry.n == n) {
+            return entry.value;
+        }
         constexpr int obl0 = 2652;
         constexpr int obl[] = {obl0, 893, 204, 12};
         double tn = 1;
@@ -447,7 +486,7 @@ namespace tyme::util {
         }
         constexpr int x = 4;
         for (int i = 0; i < x; i++, tn *= t) {
-            const std::vector<double>& f = XL1[i];
+            const std::span<const double> f = XL1[i];
             const int l = obl[i];
             int m = static_cast<int>(std::floor(n * l * 1.0 / obl0 + 0.5));
             if (i > 0) {
@@ -461,7 +500,9 @@ namespace tyme::util {
             }
             v += c * tn;
         }
-        return v / SECOND_PER_RAD;
+        const double result = v / SECOND_PER_RAD;
+        m_lon_cache[slot] = MathCacheEntry{bits, n, result, true};
+        return result;
     }
 
     double ShouXingUtil::gxc_sun_lon(const double t) {

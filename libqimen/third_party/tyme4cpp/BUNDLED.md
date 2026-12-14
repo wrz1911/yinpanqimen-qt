@@ -1,14 +1,15 @@
 # tyme4cpp（内置）
 
 本目录是 [tyme4cpp](https://github.com/6tail/tyme4cpp) 的 **fork**，
-由 libqimen 静态编译使用；既保留上游署名与许可，也包含本地 C++26 演进。
+由 libqimen 静态编译使用；既保留上游署名与 MIT 许可，也包含本地 C++26 演进。
+**本 fork 不再跟随上游更新，后续修改随 libqimen 一起发布。**
 
 | 项 | 值 |
 |---|---|
 | 版本 | v1.2.1 |
 | 提交 | `a95c11d21c7f82ae1aa5aef2698bad3080757002` |
 | 日期 | 2026-11-05 |
-| 核对 | 2026-12-14：上游 `master` 与 tag `v1.2.1` 同为 `a95c11d` |
+| 关系 | 2026-12-14 后停止跟随上游；fork 与 libqimen 同版发布 |
 | 作者 / 版权 | Copyright (c) 6tail |
 | 许可证 | MIT，全文见本目录 `LICENSE` |
 | 上游 README | 本目录 `README.md` |
@@ -47,7 +48,7 @@ target_include_directories(tyme PUBLIC libqimen/third_party/tyme4cpp)
 3. 上游 `long` 型比较索引/时间常量在 32 位/Windows 上宽度不一致；
    本地将 `get_compare_index()` 改为 `int64_t`，相关常量改用 `LL`，
    并补充 `<cstdint>`；不改变算法。
-4. 除上述类型适配外，未修改上游算法源码；只按静态库方式编译。
+4. 历法规则、公开类型语义与输出格式保持不变；内部可做等价缓存/实现优化。
 
 ## Fork 演进
 

@@ -55,6 +55,10 @@ set_target_properties(tyme PROPERTIES
     CXX_STANDARD_REQUIRED ON
     CXX_EXTENSIONS OFF)
 
+# 历法数学只使用返回值，不检查 errno；允许编译器做等价的 libm 优化。
+target_compile_options(tyme PRIVATE
+    $<$<COMPILE_LANGUAGE:CXX>:-fno-math-errno>)
+
 # ── C++26 实验特性探测（GCC 16+）──────────────────────────────────────────
 # 反射：GCC 需 -std=c++26 -freflection；Clang 23 上游尚未实现；MSVC 无。
 # 契约：GCC 需 -std=c++26 -fcontracts；Clang 23 上游无。

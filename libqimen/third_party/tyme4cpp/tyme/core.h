@@ -3,6 +3,7 @@
 // tyme core：文化基类、年月日单位与轮回名称视图。
 // 只依赖标准库；不包含历法算法、缓存或 UI 契约。
 
+#include <array>
 #include <cstdint>
 #include <span>
 #include <string>
@@ -213,7 +214,7 @@ namespace tyme {
     public:
         ~WeekUnit() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 6> NAMES;
 
         explicit WeekUnit(const int year, const int month, const int index, const int start) : MonthUnit(year, month) {
             this->index = index;
@@ -318,7 +319,7 @@ namespace tyme {
          * @param names 名称列表
          * @param index 索引，支持负数，自动轮转
          */
-        LoopTyme(const std::span<const std::string> names, const int index)
+        LoopTyme(const std::span<const std::string_view> names, const int index)
             : names(names), index(index_of(index)) {
         }
 
@@ -327,7 +328,7 @@ namespace tyme {
          * @param names 名称列表
          * @param name 名称
          */
-        LoopTyme(const std::span<const std::string> names, const std::string &name)
+        LoopTyme(const std::span<const std::string_view> names, const std::string &name)
             : names(names), index(index_of(name)) {
         }
 
@@ -406,7 +407,7 @@ namespace tyme {
          */
         /// 指向静态名称表的只读视图；不拥有名称，调用方必须保证表生命周期
         /// 覆盖对象生命周期。所有内置 LoopTyme 都指向静态 NAMES。
-        std::span<const std::string> names;
+        std::span<const std::string_view> names;
 
         /**
          * @brief 索引，从0开始

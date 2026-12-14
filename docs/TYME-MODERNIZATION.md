@@ -56,7 +56,13 @@ compute_mingli    238.0 → 57.6 µs
 原因：干支/节气/循环类型是热路径对象，过去每次构造都复制名称向量；
 现在对象只保存索引和指向静态表的 span。
 
-### 2. 抽出 core 模块
+### 2. 名称表改为 string_view
+
+所有 `NAMES` 从 `std::vector<std::string>` 改为
+`std::array<std::string_view, N>`；`LoopTyme` 的 span 元素类型同步改为
+`std::string_view`，对象不再拥有任何名称字符串。
+
+### 3. 抽出 core 模块
 
 `core.h/core.cpp` 只包含：
 

@@ -86,7 +86,7 @@ namespace tyme {
     public:
         ~SolarTerm() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 24> NAMES;
 
         explicit SolarTerm(const int year, const int index) : LoopTyme(NAMES, index) {
             const int size = get_size();
@@ -264,7 +264,7 @@ namespace tyme {
     public:
         ~SolarHalfYear() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 2> NAMES;
 
         explicit SolarHalfYear(const int year, const int index) : YearUnit(year) {
             validate(year, index);
@@ -318,7 +318,7 @@ namespace tyme {
     public:
         ~SolarSeason() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 4> NAMES;
 
         explicit SolarSeason(const int year, const int index) : YearUnit(year) {
             validate(year, index);
@@ -366,7 +366,7 @@ namespace tyme {
     public:
         ~SolarMonth() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 12> NAMES;
         static const int DAYS[];
 
         explicit SolarMonth(const int year, const int month) : MonthUnit(year, month) {
@@ -440,7 +440,7 @@ namespace tyme {
     public:
         ~SolarDay() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 31> NAMES;
 
         explicit SolarDay(const int year, const int month, const int day) : DayUnit(year, month, day) {
             validate(year, month, day);

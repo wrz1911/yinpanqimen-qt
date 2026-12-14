@@ -87,7 +87,7 @@ JieDate jie_of_month(int year, int month) {
     const auto st = term.get_julian_day().get_solar_time();
     const auto& names_vec = tyme::SolarTerm::NAMES;
     std::string name = (idx >= 0 && static_cast<std::size_t>(idx) < names_vec.size())
-                           ? names_vec[static_cast<std::size_t>(idx)]
+                           ? std::string(names_vec[static_cast<std::size_t>(idx)])
                            : term.get_name();
     return JieDate{st.get_year(), st.get_month(), st.get_day(), name};
 }

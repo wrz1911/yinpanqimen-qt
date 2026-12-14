@@ -11,7 +11,7 @@ namespace tyme {
     public:
         ~FetusMonth() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 12> NAMES;
 
         explicit FetusMonth(const int index) : LoopTyme(NAMES, index) {
         }
@@ -430,7 +430,7 @@ namespace tyme {
     public:
         ~Phenology() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 72> NAMES;
 
         explicit Phenology(const int year, const int index) : LoopTyme(NAMES, index) {
             this->year = year;

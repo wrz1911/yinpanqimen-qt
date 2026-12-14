@@ -110,7 +110,7 @@ namespace tyme {
         return l;
     }
 
-    const std::vector<std::string> LunarSeason::NAMES = {"孟春", "仲春", "季春", "孟夏", "仲夏", "季夏", "孟秋", "仲秋", "季秋", "孟冬", "仲冬", "季冬"};
+    const std::array<std::string_view, 60> LunarSeason::NAMES = {"孟春", "仲春", "季春", "孟夏", "仲夏", "季夏", "孟秋", "仲秋", "季秋", "孟冬", "仲冬", "季冬"};
 
     LunarSeason LunarSeason::from_index(const int index) {
         return LunarSeason(index);
@@ -124,7 +124,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> LunarMonth::NAMES = {"正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"};
+    const std::array<std::string_view, 12> LunarMonth::NAMES = {"正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"};
 
     void LunarMonth::validate(const int year, const int month) {
         if (month == 0 || month > 12 || month < -12) {
@@ -232,7 +232,7 @@ namespace tyme {
     }
 
     std::string LunarMonth::get_name() const {
-        std::string s = NAMES[month - 1];
+        std::string s(NAMES[month - 1]);
         if (leap) {
             return "闰" + s;
         }
@@ -346,7 +346,7 @@ namespace tyme {
     }
 
     std::string LunarWeek::get_name() const {
-        return NAMES[index];
+        return std::string(NAMES[index]);
     }
 
     std::string LunarWeek::to_string() const {
@@ -397,7 +397,7 @@ namespace tyme {
         return get_first_day().equals(other.get_first_day());
     }
 
-    const std::vector<std::string> LunarDay::NAMES = {
+    const std::array<std::string_view, 30> LunarDay::NAMES = {
         "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十", "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"
     };
 
@@ -419,7 +419,7 @@ namespace tyme {
     }
 
     std::string LunarDay::get_name() const {
-        return NAMES[day - 1];
+        return std::string(NAMES[day - 1]);
     }
 
     std::string LunarDay::to_string() const {

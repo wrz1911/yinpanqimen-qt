@@ -18,7 +18,7 @@
 
 namespace tyme {
 
-    const std::vector<std::string> Phase::NAMES = {
+    const std::array<std::string_view, 8> Phase::NAMES = {
         "新月", "蛾眉月", "上弦月", "盈凸月", "满月", "亏凸月", "下弦月", "残月"
     };
 
@@ -87,7 +87,7 @@ namespace tyme {
         return phase.to_string() + "第" + std::to_string(day_index + 1) + "天";
     }
 
-    const std::vector<std::string> Sixty::NAMES = {
+    const std::array<std::string_view, 3> Sixty::NAMES = {
         "上元", "中元", "下元"
     };
 
@@ -103,7 +103,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> Sound::NAMES = {
+    const std::array<std::string_view, 30> Sound::NAMES = {
         "海中金", "炉中火", "大林木", "路旁土", "剑锋金", "山头火", "涧下水", "城头土", "白蜡金", "杨柳木", "泉中水", "屋上土", "霹雳火", "松柏木", "长流水", "沙中金", "山下火", "平地木", "壁上土", "金箔金", "覆灯火", "天河水", "大驿土", "钗钏金", "桑柘木", "大溪水", "沙中土", "天上火", "石榴木", "大海水"
     };
 
@@ -119,7 +119,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> Taboo::NAMES = {
+    const std::array<std::string_view, 140> Taboo::NAMES = {
         "祭祀", "祈福", "求嗣", "开光", "塑绘", "齐醮", "斋醮", "沐浴", "酬神", "造庙", "祀灶", "焚香", "谢土", "出火", "雕刻", "嫁娶", "订婚", "纳采", "问名", "纳婿", "归宁", "安床", "合帐", "冠笄", "订盟", "进人口", "裁衣", "挽面", "开容", "修坟", "启钻", "破土", "安葬", "立碑", "成服", "除服", "开生坟", "合寿木", "入殓", "移柩", "普渡", "入宅", "安香", "安门", "修造", "起基", "动土", "上梁", "竖柱", "开井开池", "作陂放水", "拆卸", "破屋", "坏垣", "补垣", "伐木做梁", "作灶", "解除", "开柱眼", "穿屏扇架", "盖屋合脊", "开厕", "造仓", "塞穴", "平治道涂", "造桥", "作厕", "筑堤", "开池", "伐木", "开渠", "掘井", "扫舍", "放水", "造屋", "合脊", "造畜稠", "修门", "定磉", "作梁", "修饰垣墙", "架马", "开市", "挂匾", "纳财", "求财", "开仓", "买车", "置产", "雇佣", "出货财", "安机械", "造车器", "经络", "酝酿", "作染", "鼓铸", "造船", "割蜜", "栽种", "取渔", "结网", "牧养", "安碓磑", "习艺", "入学", "理发", "探病", "见贵", "乘船", "渡水", "针灸", "出行", "移徙", "分居", "剃头", "整手足甲", "纳畜", "捕捉", "畋猎", "教牛马", "会亲友", "赴任", "求医", "治病", "词讼", "起基动土", "破屋坏垣", "盖屋", "造仓库", "交易", "立券", "安机", "会友", "求医疗病", "诸事不宜", "馀事勿取", "行丧", "断蚁", "归岫"
     };
 
@@ -207,7 +207,7 @@ namespace tyme {
         return get_taboos(HOUR_TABOO, hour.get_earth_branch().get_index(), day.get_index(), 1);
     }
 
-    const std::vector<std::string> Ten::NAMES = {
+    const std::array<std::string_view, 6> Ten::NAMES = {
         "甲子", "甲戌", "甲申", "甲午", "甲辰", "甲寅"
     };
 
@@ -223,7 +223,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> Terrain::NAMES = {
+    const std::array<std::string_view, 12> Terrain::NAMES = {
         "长生", "沐浴", "冠带", "临官", "帝旺", "衰", "病", "死", "墓", "绝", "胎", "养"
     };
 
@@ -239,7 +239,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> Twenty::NAMES = {
+    const std::array<std::string_view, 9> Twenty::NAMES = {
         "一运", "二运", "三运", "四运", "五运", "六运", "七运", "八运", "九运"
     };
 
@@ -259,7 +259,7 @@ namespace tyme {
         return Sixty::from_index(index / 3);
     }
 
-    const std::vector<std::string> Week::NAMES = {
+    const std::array<std::string_view, 7> Week::NAMES = {
         "日", "一", "二", "三", "四", "五", "六"
     };
 
@@ -279,7 +279,7 @@ namespace tyme {
         return SevenStar::from_index(index);
     }
 
-    const std::vector<std::string> Zodiac::NAMES = {
+    const std::array<std::string_view, 12> Zodiac::NAMES = {
         "鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"
     };
 
@@ -303,7 +303,7 @@ namespace tyme {
         return EarthBranch::from_index(index);
     }
 
-    const std::vector<std::string> Zone::NAMES = {
+    const std::array<std::string_view, 4> Zone::NAMES = {
         "东", "北", "西", "南"
     };
 
@@ -403,7 +403,7 @@ namespace tyme {
         return "灶马头";
     }
 
-    const std::vector<std::string> Dog::NAMES = {
+    const std::array<std::string_view, 3> Dog::NAMES = {
         "初伏", "中伏", "末伏"
     };
 
@@ -435,7 +435,7 @@ namespace tyme {
         return dog.to_string() + "第" + std::to_string(day_index + 1) + "天";
     }
 
-    const std::vector<std::string> FetusHeavenStem::NAMES = {
+    const std::array<std::string_view, 5> FetusHeavenStem::NAMES = {
         "门", "碓磨", "厨灶", "仓库", "房床"
     };
 
@@ -447,7 +447,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> FetusEarthBranch::NAMES = {
+    const std::array<std::string_view, 6> FetusEarthBranch::NAMES = {
         "碓", "厕", "炉", "门", "栖", "床"
     };
 
@@ -459,7 +459,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> FetusMonth::NAMES = {
+    const std::array<std::string_view, 12> FetusMonth::NAMES = {
         "占房床", "占户窗", "占门堂", "占厨灶", "占房床", "占床仓", "占碓磨", "占厕户", "占门房", "占房床", "占灶炉", "占房床"
     };
 
@@ -524,7 +524,7 @@ namespace tyme {
         return fetus_earth_branch;
     }
 
-    const std::vector<std::string> Nine::NAMES = {
+    const std::array<std::string_view, 9> Nine::NAMES = {
         "一九", "二九", "三九", "四九", "五九", "六九", "七九", "八九", "九九"
     };
 
@@ -556,7 +556,7 @@ namespace tyme {
         return nine.to_string() + "第" + std::to_string(day_index + 1) + "天";
     }
 
-    const std::vector<std::string> PengZuHeavenStem::NAMES = {
+    const std::array<std::string_view, 10> PengZuHeavenStem::NAMES = {
         "甲不开仓财物耗散", "乙不栽植千株不长", "丙不修灶必见灾殃", "丁不剃头头必生疮", "戊不受田田主不祥", "己不破券二比并亡", "庚不经络织机虚张", "辛不合酱主人不尝", "壬不泱水更难提防", "癸不词讼理弱敌强"
     };
 
@@ -572,7 +572,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> PengZuEarthBranch::NAMES = {
+    const std::array<std::string_view, 12> PengZuEarthBranch::NAMES = {
         "子不问卜自惹祸殃", "丑不冠带主不还乡", "寅不祭祀神鬼不尝", "卯不穿井水泉不香", "辰不哭泣必主重丧", "巳不远行财物伏藏", "午不苫盖屋主更张", "未不服药毒气入肠", "申不安床鬼祟入房", "酉不会客醉坐颠狂", "戌不吃犬作怪上床", "亥不嫁娶不利新郎"
     };
 
@@ -604,7 +604,7 @@ namespace tyme {
         return peng_zu_earth_branch;
     }
 
-    const std::vector<std::string> Phenology::NAMES = {
+    const std::array<std::string_view, 72> Phenology::NAMES = {
         "蚯蚓结", "麋角解", "水泉动", "雁北乡", "鹊始巢", "雉始雊", "鸡始乳", "征鸟厉疾", "水泽腹坚", "东风解冻", "蛰虫始振", "鱼陟负冰", "獭祭鱼", "候雁北", "草木萌动", "桃始华", "仓庚鸣", "鹰化为鸠", "玄鸟至", "雷乃发声", "始电", "桐始华", "田鼠化为鴽", "虹始见", "萍始生", "鸣鸠拂其羽", "戴胜降于桑", "蝼蝈鸣", "蚯蚓出", "王瓜生", "苦菜秀", "靡草死", "麦秋至", "螳螂生", "鵙始鸣", "反舌无声", "鹿角解", "蜩始鸣", "半夏生", "温风至", "蟋蟀居壁", "鹰始挚", "腐草为萤", "土润溽暑", "大雨行时", "凉风至", "白露降", "寒蝉鸣", "鹰乃祭鸟", "天地始肃", "禾乃登", "鸿雁来", "玄鸟归", "群鸟养羞", "雷始收声", "蛰虫坯户", "水始涸", "鸿雁来宾", "雀入大水为蛤", "菊有黄花", "豺乃祭兽", "草木黄落", "蛰虫咸俯", "水始冰", "地始冻", "雉入大水为蜃", "虹藏不见", "天气上升地气下降", "闭塞而成冬", "鹖鴠不鸣", "虎始交", "荔挺出"
     };
 
@@ -651,7 +651,7 @@ namespace tyme {
         return phenology.to_string() + "第" + std::to_string(day_index + 1) + "天";
     }
 
-    const std::vector<std::string> ThreePhenology::NAMES = {
+    const std::array<std::string_view, 3> ThreePhenology::NAMES = {
         "初候", "二候", "三候"
     };
 
@@ -667,7 +667,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> PlumRain::NAMES = {
+    const std::array<std::string_view, 2> PlumRain::NAMES = {
         "入梅", "出梅"
     };
 
@@ -699,7 +699,7 @@ namespace tyme {
         return get_plum_rain().get_index() == 0 ? plum_rain.to_string() + "第" + std::to_string(day_index + 1) + "天" : get_name();
     }
 
-    const std::vector<std::string> MinorRen::NAMES = {
+    const std::array<std::string_view, 6> MinorRen::NAMES = {
         "大安", "留连", "速喜", "赤口", "小吉", "空亡"
     };
 
@@ -724,7 +724,7 @@ namespace tyme {
         return Element::from_index(indices[index]);
     }
 
-    const std::vector<std::string> Dipper::NAMES = {
+    const std::array<std::string_view, 9> Dipper::NAMES = {
         "天枢", "天璇", "天玑", "天权", "玉衡", "开阳", "摇光", "洞明", "隐元"
     };
 
@@ -740,7 +740,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> NineStar::NAMES = {
+    const std::array<std::string_view, 9> NineStar::NAMES = {
         "一", "二", "三", "四", "五", "六", "七", "八", "九"
     };
 
@@ -780,7 +780,7 @@ namespace tyme {
         return get_name() + get_color() + get_element().to_string();
     }
 
-    const std::vector<std::string> SevenStar::NAMES = {
+    const std::array<std::string_view, 7> SevenStar::NAMES = {
         "日", "月", "火", "水", "木", "金", "土"
     };
 
@@ -800,7 +800,7 @@ namespace tyme {
         return Week::from_index(index);
     }
 
-    const std::vector<std::string> SixStar::NAMES = {
+    const std::array<std::string_view, 6> SixStar::NAMES = {
         "先胜", "友引", "先负", "佛灭", "大安", "赤口"
     };
 
@@ -816,7 +816,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> TenStar::NAMES = {
+    const std::array<std::string_view, 10> TenStar::NAMES = {
         "比肩", "劫财", "食神", "伤官", "偏财", "正财", "七杀", "正官", "偏印", "正印"
     };
 
@@ -832,7 +832,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> Ecliptic::NAMES = {
+    const std::array<std::string_view, 2> Ecliptic::NAMES = {
         "黄道", "黑道"
     };
 
@@ -852,7 +852,7 @@ namespace tyme {
         return Luck::from_index(index);
     }
 
-    const std::vector<std::string> TwelveStar::NAMES = {
+    const std::array<std::string_view, 12> TwelveStar::NAMES = {
         "青龙", "明堂", "天刑", "朱雀", "金匮", "天德", "白虎", "玉堂", "天牢", "玄武", "司命", "勾陈"
     };
 
@@ -873,7 +873,7 @@ namespace tyme {
         return Ecliptic::from_index(indices[index]);
     }
 
-    const std::vector<std::string> TwentyEightStar::NAMES = {
+    const std::array<std::string_view, 28> TwentyEightStar::NAMES = {
         "角", "亢", "氐", "房", "心", "尾", "箕", "斗", "牛", "女", "虚", "危", "室", "壁", "奎", "娄", "胃", "昴", "毕", "觜", "参", "井", "鬼", "柳", "星", "张", "翼", "轸"
     };
 
@@ -994,7 +994,7 @@ namespace tyme {
         return get_solar_time().get_solar_day();
     }
 
-    const std::vector<std::string> HeavenStem::NAMES = {
+    const std::array<std::string_view, 10> HeavenStem::NAMES = {
         "甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"
     };
 
@@ -1110,7 +1110,7 @@ namespace tyme {
         return to_string() == other.to_string();
     }
 
-    const std::vector<std::string> EarthBranch::NAMES = {
+    const std::array<std::string_view, 12> EarthBranch::NAMES = {
         "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"
     };
 
@@ -1210,7 +1210,7 @@ namespace tyme {
         return std::nullopt;
     }
 
-    const std::vector<std::string> SixtyCycle::NAMES = {
+    const std::array<std::string_view, 60> SixtyCycle::NAMES = {
         "甲子", "乙丑", "丙寅", "丁卯", "戊辰", "己巳", "庚午", "辛未", "壬申", "癸酉", "甲戌", "乙亥", "丙子", "丁丑", "戊寅", "己卯", "庚辰", "辛巳", "壬午", "癸未", "甲申", "乙酉", "丙戌", "丁亥", "戊子", "己丑", "庚寅", "辛卯", "壬辰", "癸巳", "甲午", "乙未", "丙申", "丁酉", "戊戌", "己亥", "庚子", "辛丑", "壬寅", "癸卯", "甲辰", "乙巳", "丙午", "丁未", "戊申", "己酉", "庚戌", "辛亥", "壬子", "癸丑", "甲寅", "乙卯", "丙辰", "丁巳", "戊午", "己未", "庚申", "辛酉", "壬戌", "癸亥"
     };
 

@@ -8,7 +8,7 @@
 
 namespace tyme {
 
-    const std::vector<std::string> Animal::NAMES = {
+    const std::array<std::string_view, 28> Animal::NAMES = {
         "蛟", "龙", "貉", "兔", "狐", "虎", "豹", "獬", "牛", "蝠", "鼠", "燕", "猪", "獝", "狼", "狗", "彘", "鸡", "乌", "猴", "猿", "犴", "羊", "獐", "马", "鹿", "蛇", "蚓"
     };
 
@@ -28,7 +28,7 @@ namespace tyme {
         return TwentyEightStar::from_index(index);
     }
 
-    const std::vector<std::string> Beast::NAMES = {
+    const std::array<std::string_view, 4> Beast::NAMES = {
         "青龙", "玄武", "白虎", "朱雀"
     };
 
@@ -48,7 +48,7 @@ namespace tyme {
         return Zone::from_index(index);
     }
 
-    const std::vector<std::string> Constellation::NAMES = {
+    const std::array<std::string_view, 12> Constellation::NAMES = {
         "白羊", "金牛", "双子", "巨蟹", "狮子", "处女", "天秤", "天蝎", "射手", "摩羯", "水瓶", "双鱼"
     };
 
@@ -67,7 +67,7 @@ namespace tyme {
     /**
      * @brief 依据后天八卦排序（0坎北, 1坤西南, 2震东, 3巽东南, 4中, 5乾西北, 6兑西, 7艮东北, 8离南）
      */
-    const std::vector<std::string> Direction::NAMES = {
+    const std::array<std::string_view, 9> Direction::NAMES = {
         "北", "西南", "东", "东南", "中", "西北", "西", "东北", "南"
     };
 
@@ -92,7 +92,7 @@ namespace tyme {
         return Element::from_index(indices[index]);
     }
 
-    const std::vector<std::string> Duty::NAMES = {
+    const std::array<std::string_view, 12> Duty::NAMES = {
         "建", "除", "满", "平", "定", "执", "破", "危", "成", "收", "开", "闭"
     };
 
@@ -108,7 +108,7 @@ namespace tyme {
         return from_index(next_index(n));
     }
 
-    const std::vector<std::string> Element::NAMES = {
+    const std::array<std::string_view, 5> Element::NAMES = {
         "木", "火", "土", "金", "水"
     };
 
@@ -150,7 +150,7 @@ namespace tyme {
         return Direction::from_index(indices[index]);
     }
 
-    const std::vector<std::string> God::NAMES = {
+    const std::array<std::string_view, 151> God::NAMES = {
         "天恩", "鸣吠", "母仓", "不将", "四相", "鸣吠对", "五合", "三合", "除神", "月德", "月空", "月德合", "月恩", "时阴", "五富", "生气", "金匮", "相日", "阴德", "六合", "益后", "青龙", "续世", "明堂", "王日", "要安", "官日", "吉期", "福德", "六仪", "金堂", "宝光", "民日", "临日", "天马", "敬安", "普护", "驿马", "天后", "阳德", "天喜", "天医", "司命", "圣心", "玉宇", "守日", "时德", "解神", "时阳", "天仓", "天巫", "玉堂", "福生", "天德", "天德合", "天愿", "天赦", "天符", "阴神", "解除", "五虚", "五离", "重日", "复日", "血支", "天贼", "土符", "游祸", "白虎", "小耗", "致死", "河魁", "劫煞", "月煞", "月建", "往亡", "大时", "大败", "咸池", "厌对", "招摇", "九坎", "九焦", "天罡", "死神", "月害", "死气", "月破", "大耗", "天牢", "元武", "月厌", "月虚", "归忌", "小时", "天刑", "朱雀", "九空", "天吏", "地火", "四击", "大煞", "勾陈", "八专", "灾煞", "天火", "血忌", "土府", "月刑", "触水龙", "地囊", "八风", "四废", "四忌", "四穷", "五墓", "阴错", "四耗", "阳错", "孤辰", "小会", "大会", "八龙", "七鸟", "九虎", "六蛇", "天狗", "行狠", "了戾", "岁薄", "逐阵", "三丧", "三阴", "阴道冲阳", "阴位", "阴阳交破", "阴阳俱错", "阴阳击冲", "鬼哭", "单阴", "绝阴", "纯阳", "阳错阴冲", "七符", "成日", "孤阳", "绝阳", "纯阴", "大退", "四离", "阳破阴冲"
     };
 
@@ -199,7 +199,7 @@ namespace tyme {
         return l;
     }
 
-    const std::vector<std::string> Land::NAMES = {
+    const std::array<std::string_view, 9> Land::NAMES = {
         "玄天", "朱天", "苍天", "阳天", "钧天", "幽天", "颢天", "变天", "炎天"
     };
 
@@ -219,7 +219,7 @@ namespace tyme {
         return Direction::from_index(index);
     }
 
-    const std::vector<std::string> Luck::NAMES = {
+    const std::array<std::string_view, 2> Luck::NAMES = {
         "吉", "凶"
     };
 

@@ -132,7 +132,7 @@ namespace tyme {
     public:
         ~LunarSeason() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 60> NAMES;
 
         explicit LunarSeason(const int index) : LoopTyme(NAMES, index) {
         }
@@ -155,7 +155,7 @@ namespace tyme {
     public:
         ~LunarMonth() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 12> NAMES;
 
         LunarMonth(const LunarMonth &other): MonthUnit(other.year, other.month), leap(other.leap) {
         }
@@ -330,7 +330,7 @@ namespace tyme {
     public:
         ~LunarDay() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 30> NAMES;
 
         explicit LunarDay(const int year, const int month, const int day) : DayUnit(year, month, day) {
             validate(year, month, day);

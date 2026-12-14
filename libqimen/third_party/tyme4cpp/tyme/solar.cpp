@@ -18,7 +18,7 @@
 
 namespace tyme {
 
-    const std::vector<std::string> SolarTerm::NAMES = {
+    const std::array<std::string_view, 24> SolarTerm::NAMES = {
         "冬至", "小寒", "大寒", "立春", "雨水", "惊蛰", "春分", "清明", "谷雨", "立夏", "小满", "芒种", "夏至", "小暑", "大暑", "立秋", "处暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪"
     };
 
@@ -166,7 +166,7 @@ namespace tyme {
         return l;
     }
 
-    const std::vector<std::string> SolarHalfYear::NAMES = {
+    const std::array<std::string_view, 2> SolarHalfYear::NAMES = {
         "上半年", "下半年"
     };
 
@@ -188,7 +188,7 @@ namespace tyme {
     }
 
     std::string SolarHalfYear::get_name() const {
-        return NAMES[index];
+        return std::string(NAMES[index]);
     }
 
     std::string SolarHalfYear::to_string() const {
@@ -216,7 +216,7 @@ namespace tyme {
         return l;
     }
 
-    const std::vector<std::string> SolarSeason::NAMES = {
+    const std::array<std::string_view, 4> SolarSeason::NAMES = {
         "一季度", "二季度", "三季度", "四季度"
     };
 
@@ -238,7 +238,7 @@ namespace tyme {
     }
 
     std::string SolarSeason::get_name() const {
-        return NAMES[index];
+        return std::string(NAMES[index]);
     }
 
     std::string SolarSeason::to_string() const {
@@ -258,7 +258,7 @@ namespace tyme {
         return l;
     }
 
-    const std::vector<std::string> SolarMonth::NAMES = {
+    const std::array<std::string_view, 12> SolarMonth::NAMES = {
         "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"
     };
 
@@ -302,7 +302,7 @@ namespace tyme {
     }
 
     std::string SolarMonth::get_name() const {
-        return NAMES[get_index_in_year()];
+        return std::string(NAMES[get_index_in_year()]);
     }
 
     std::string SolarMonth::to_string() const {
@@ -364,7 +364,7 @@ namespace tyme {
     }
 
     std::string SolarWeek::get_name() const {
-        return NAMES[index];
+        return std::string(NAMES[index]);
     }
 
     std::string SolarWeek::to_string() const {
@@ -415,7 +415,7 @@ namespace tyme {
         return get_first_day().equals(other.get_first_day());
     }
 
-    const std::vector<std::string> SolarDay::NAMES = {
+    const std::array<std::string_view, 31> SolarDay::NAMES = {
         "1日", "2日", "3日", "4日", "5日", "6日", "7日", "8日", "9日", "10日", "11日", "12日", "13日", "14日", "15日", "16日", "17日", "18日", "19日", "20日", "21日", "22日", "23日", "24日", "25日", "26日", "27日", "28日", "29日", "30日", "31日"
     };
 
@@ -453,7 +453,7 @@ namespace tyme {
     }
 
     std::string SolarDay::get_name() const {
-        return NAMES[day - 1];
+        return std::string(NAMES[day - 1]);
     }
 
     std::string SolarDay::to_string() const {

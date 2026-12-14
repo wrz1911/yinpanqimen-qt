@@ -63,7 +63,7 @@ namespace tyme {
         return MonthUnit::get_compare_index() + day;
     }
 
-    const std::vector<std::string> WeekUnit::NAMES = {
+    const std::array<std::string_view, 6> WeekUnit::NAMES = {
         "第一周", "第二周", "第三周", "第四周", "第五周", "第六周"
     };
 
@@ -124,7 +124,7 @@ namespace tyme {
 
     int LoopTyme::index_of(const std::string &name) const {
         for (int i = 0, j = get_size(); i < j; i++) {
-            if (name == names[i]) {
+            if (std::string_view(name) == names[i]) {
                 return i;
             }
         }

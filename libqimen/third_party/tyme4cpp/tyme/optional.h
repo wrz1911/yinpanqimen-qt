@@ -15,10 +15,10 @@ namespace tyme {
     public:
         ~LegalHoliday() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 9> NAMES;
         static std::string DATA;
 
-        explicit LegalHoliday(const int year, const int month, const int day, const std::string &data): day(SolarDay::from_ymd(year, month, day)), name(NAMES[data[9] - '0']), work(data[8] == '0'), target(compute_target(data)) {
+        explicit LegalHoliday(const int year, const int month, const int day, const std::string &data): day(SolarDay::from_ymd(year, month, day)), name(std::string(NAMES[data[9] - '0'])), work(data[8] == '0'), target(compute_target(data)) {
         }
 
         static std::optional<LegalHoliday> from_ymd(int year, int month, int day);
@@ -65,7 +65,7 @@ namespace tyme {
      */
     class RabByungElement : public Element {
     public:
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 5> NAMES;
 
         ~RabByungElement() override = default;
 
@@ -346,7 +346,7 @@ namespace tyme {
     public:
         ~RabByungDay() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 30> NAMES;
 
         explicit RabByungDay(const int year, const int month, const int day): DayUnit(year, month, std::abs(day)), leap(day < 0) {
             validate(year, month, day);
@@ -408,7 +408,7 @@ namespace tyme {
     public:
         ~Phase() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 8> NAMES;
 
         explicit Phase(const int lunar_year, const int lunar_month, const int index) : LoopTyme(NAMES, index) {
             const LunarMonth m = LunarMonth::from_ym(lunar_year, lunar_month).next(index / static_cast<int>(NAMES.size()));
@@ -772,7 +772,7 @@ namespace tyme {
     public:
         ~SolarFestival() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 10> NAMES;
         static std::string DATA;
 
         explicit SolarFestival(const int index, const Event& event, const SolarDay& day) : AbstractFestival(index, event, day) {
@@ -798,7 +798,7 @@ namespace tyme {
     public:
         ~LunarFestival() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 13> NAMES;
         static std::string DATA;
 
         explicit LunarFestival(const int index, const Event& event, const LunarDay& day) : AbstractFestival(index, event, day) {
@@ -873,7 +873,7 @@ namespace tyme {
     public:
         ~HijriMonth() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 12> NAMES;
 
         explicit HijriMonth(const int year, const int month) : MonthUnit(year, month) {
             validate(year, month);
@@ -927,7 +927,7 @@ namespace tyme {
     public:
         ~HijriDay() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 30> NAMES;
 
         explicit HijriDay(const int year, const int month, const int day) : DayUnit(year, month, day) {
             validate(year, month, day);

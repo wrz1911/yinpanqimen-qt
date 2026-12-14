@@ -18,7 +18,7 @@ namespace tyme {
     public:
         ~Animal() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 28> NAMES;
 
         explicit Animal(const int index) : LoopTyme(NAMES, index) {
         }
@@ -46,7 +46,7 @@ namespace tyme {
     public:
         ~Constellation() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 12> NAMES;
 
         explicit Constellation(const int index) : LoopTyme(NAMES, index) {
         }
@@ -73,7 +73,7 @@ namespace tyme {
     public:
         ~Element() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 5> NAMES;
 
         explicit Element(const int index) : LoopTyme(NAMES, index) {
         }
@@ -81,11 +81,11 @@ namespace tyme {
         explicit Element(const std::string &name) : LoopTyme(NAMES, name) {
         }
 
-        explicit Element(const std::span<const std::string> names, const int index)
+        explicit Element(const std::span<const std::string_view> names, const int index)
             : LoopTyme(names, index) {
         }
 
-        explicit Element(const std::span<const std::string> names, const std::string &name)
+        explicit Element(const std::span<const std::string_view> names, const std::string &name)
             : LoopTyme(names, name) {
         }
 
@@ -135,7 +135,7 @@ namespace tyme {
     public:
         ~Land() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 9> NAMES;
 
         explicit Land(const int index) : LoopTyme(NAMES, index) {
         }
@@ -163,7 +163,7 @@ namespace tyme {
     public:
         ~Direction() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 9> NAMES;
 
         explicit Direction(const int index) : LoopTyme(NAMES, index) {
         }
@@ -197,7 +197,7 @@ namespace tyme {
     public:
         ~Duty() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 12> NAMES;
 
         explicit Duty(const int index) : LoopTyme(NAMES, index) {
         }
@@ -219,7 +219,7 @@ namespace tyme {
     public:
         ~Luck() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 2> NAMES;
 
         explicit Luck(const int index) : LoopTyme(NAMES, index) {
         }
@@ -241,7 +241,7 @@ namespace tyme {
     public:
         ~Sixty() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 3> NAMES;
 
         explicit Sixty(const int index) : LoopTyme(NAMES, index) {
         }
@@ -263,7 +263,7 @@ namespace tyme {
     public:
         ~Sound() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 30> NAMES;
 
         explicit Sound(const int index) : LoopTyme(NAMES, index) {
         }
@@ -285,7 +285,7 @@ namespace tyme {
     public:
         ~Ten() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 6> NAMES;
 
         explicit Ten(const int index) : LoopTyme(NAMES, index) {
         }
@@ -307,7 +307,7 @@ namespace tyme {
     public:
         ~Terrain() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 12> NAMES;
 
         explicit Terrain(const int index) : LoopTyme(NAMES, index) {
         }
@@ -329,7 +329,7 @@ namespace tyme {
     public:
         ~Twenty() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 9> NAMES;
 
         explicit Twenty(const int index) : LoopTyme(NAMES, index) {
         }
@@ -361,7 +361,7 @@ namespace tyme {
     public:
         ~Week() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 7> NAMES;
 
         explicit Week(const int index) : LoopTyme(NAMES, index) {
         }
@@ -389,7 +389,7 @@ namespace tyme {
     public:
         ~SevenStar() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 7> NAMES;
 
         explicit SevenStar(const int index) : LoopTyme(NAMES, index) {
         }
@@ -422,7 +422,7 @@ namespace tyme {
     public:
         ~Zodiac() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 12> NAMES;
 
         explicit Zodiac(const int index) : LoopTyme(NAMES, index) {
         }
@@ -457,7 +457,7 @@ namespace tyme {
     public:
         ~Zone() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 4> NAMES;
 
         explicit Zone(const int index) : LoopTyme(NAMES, index) {
         }
@@ -491,7 +491,7 @@ namespace tyme {
     public:
         ~Beast() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 4> NAMES;
 
         explicit Beast(const int index) : LoopTyme(NAMES, index) {
         }
@@ -519,7 +519,7 @@ namespace tyme {
     public:
         ~TwentyEightStar() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 28> NAMES;
 
         explicit TwentyEightStar(const int index) : LoopTyme(NAMES, index) {
         }
@@ -571,7 +571,7 @@ namespace tyme {
     public:
         ~Dipper() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 9> NAMES;
 
         explicit Dipper(const int index) : LoopTyme(NAMES, index) {
         }
@@ -593,7 +593,7 @@ namespace tyme {
     public:
         ~NineStar() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 9> NAMES;
 
         static const std::vector<std::string> COLORS;
 
@@ -643,7 +643,7 @@ namespace tyme {
     public:
         ~SixStar() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 6> NAMES;
 
         explicit SixStar(const int index) : LoopTyme(NAMES, index) {
         }
@@ -665,7 +665,7 @@ namespace tyme {
     public:
         ~TenStar() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 10> NAMES;
 
         explicit TenStar(const int index) : LoopTyme(NAMES, index) {
         }
@@ -687,7 +687,7 @@ namespace tyme {
     public:
         ~Ecliptic() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 2> NAMES;
 
         explicit Ecliptic(const int index) : LoopTyme(NAMES, index) {
         }
@@ -715,7 +715,7 @@ namespace tyme {
     public:
         ~TwelveStar() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 12> NAMES;
 
         explicit TwelveStar(const int index) : LoopTyme(NAMES, index) {
         }
@@ -743,7 +743,7 @@ namespace tyme {
     public:
         ~Dog() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 3> NAMES;
 
         explicit Dog(const int index) : LoopTyme(NAMES, index) {
         }
@@ -794,7 +794,7 @@ namespace tyme {
     public:
         ~FetusHeavenStem() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 5> NAMES;
 
         explicit FetusHeavenStem(const int index) : LoopTyme(NAMES, index) {
         }
@@ -811,7 +811,7 @@ namespace tyme {
     public:
         ~FetusEarthBranch() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 6> NAMES;
 
         explicit FetusEarthBranch(const int index) : LoopTyme(NAMES, index) {
         }
@@ -828,7 +828,7 @@ namespace tyme {
     public:
         ~Nine() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 9> NAMES;
 
         explicit Nine(const int index) : LoopTyme(NAMES, index) {
         }
@@ -879,7 +879,7 @@ namespace tyme {
     public:
         ~PengZuHeavenStem() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 10> NAMES;
 
         explicit PengZuHeavenStem(const int index) : LoopTyme(NAMES, index) {
         }
@@ -901,7 +901,7 @@ namespace tyme {
     public:
         ~PengZuEarthBranch() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 12> NAMES;
 
         explicit PengZuEarthBranch(const int index) : LoopTyme(NAMES, index) {
         }
@@ -923,7 +923,7 @@ namespace tyme {
     public:
         ~ThreePhenology() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 3> NAMES;
 
         explicit ThreePhenology(const int index) : LoopTyme(NAMES, index) {
         }
@@ -945,7 +945,7 @@ namespace tyme {
     public:
         ~PlumRain() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 2> NAMES;
 
         explicit PlumRain(const int index) : LoopTyme(NAMES, index) {
         }
@@ -996,7 +996,7 @@ namespace tyme {
     public:
         ~MinorRen() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 6> NAMES;
 
         explicit MinorRen(const int index) : LoopTyme(NAMES, index) {
         }
@@ -1030,7 +1030,7 @@ namespace tyme {
     public:
         ~HeavenStem() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 10> NAMES;
 
         explicit HeavenStem(const int index) : LoopTyme(NAMES, index) {
         }
@@ -1206,7 +1206,7 @@ namespace tyme {
     public:
         ~EarthBranch() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 12> NAMES;
 
         explicit EarthBranch(const int index) : LoopTyme(NAMES, index) {
         }
@@ -1318,7 +1318,7 @@ namespace tyme {
     public:
         ~SixtyCycle() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 60> NAMES;
 
         explicit SixtyCycle(const int index) : LoopTyme(NAMES, index) {
         }
@@ -1376,7 +1376,7 @@ namespace tyme {
     public:
         ~God() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 151> NAMES;
 
         explicit God(const int index) : LoopTyme(NAMES, index) {
         }
@@ -1409,7 +1409,7 @@ namespace tyme {
     public:
         ~Taboo() override = default;
 
-        static const std::vector<std::string> NAMES;
+        static const std::array<std::string_view, 140> NAMES;
 
         explicit Taboo(const int index) : LoopTyme(NAMES, index) {
         }

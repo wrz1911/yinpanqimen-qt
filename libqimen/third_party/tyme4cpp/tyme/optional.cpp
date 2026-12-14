@@ -9,7 +9,7 @@
 
 namespace tyme {
 
-    const std::vector<std::string> LegalHoliday::NAMES = {
+    const std::array<std::string_view, 9> LegalHoliday::NAMES = {
         "元旦", "春节", "清明节", "劳动节", "端午节", "中秋节", "国庆节", "国庆中秋", "抗战胜利日"
     };
 
@@ -130,7 +130,7 @@ namespace tyme {
         return event.get_name();
     }
 
-    const std::vector<std::string> SolarFestival::NAMES = {
+    const std::array<std::string_view, 10> SolarFestival::NAMES = {
         "元旦", "妇女节", "植树节", "劳动节", "青年节", "儿童节", "建党节", "建军节", "教师节", "国庆节"
     };
 
@@ -141,7 +141,7 @@ namespace tyme {
             return std::nullopt;
         }
         const int start = index * 8;
-        const auto e = Event(NAMES[index], "@" + DATA.substr(start, 8));
+        const auto e = Event(std::string(NAMES[index]), "@" + DATA.substr(start, 8));
         if (year < e.get_start_year()) {
             return std::nullopt;
         }
@@ -153,7 +153,7 @@ namespace tyme {
         const int size = static_cast<int>(NAMES.size());
         for (int i = 0; i < size; i++) {
             const int start = i * 8;
-            if (const auto e = Event(NAMES[i], "@" + DATA.substr(start, 8)); d.get_year() >= e.get_start_year() && d.get_month() == e.get_value(2) && d.get_day() == e.get_value(3)) {
+            if (const auto e = Event(std::string(NAMES[i]), "@" + DATA.substr(start, 8)); d.get_year() >= e.get_start_year() && d.get_month() == e.get_value(2) && d.get_day() == e.get_value(3)) {
                 return SolarFestival(i, e, d);
             }
         }
@@ -178,7 +178,7 @@ namespace tyme {
         return get_day().to_string() + " " + get_name();
     }
 
-    const std::vector<std::string> LunarFestival::NAMES = {
+    const std::array<std::string_view, 13> LunarFestival::NAMES = {
         "春节", "元宵节", "龙头节", "上巳节", "清明节", "端午节", "七夕节", "中元节", "中秋节", "重阳节", "冬至节", "腊八节", "除夕"
     };
 
@@ -189,7 +189,7 @@ namespace tyme {
             return std::nullopt;
         }
         const int start = index * 8;
-        const auto e = Event(NAMES[index], "@" + DATA.substr(start, 8));
+        const auto e = Event(std::string(NAMES[index]), "@" + DATA.substr(start, 8));
         const EventType t = e.get_type();
         if (t == EventType::LUNAR_DAY) {
             const std::array<int, 2> m = e.get_month(year);
@@ -208,7 +208,7 @@ namespace tyme {
         const int size = static_cast<int>(NAMES.size());
         for (int i = 0; i < size; i++) {
             const int start = i * 8;
-            const auto e = Event(NAMES[i], "@" + DATA.substr(start, 8));
+            const auto e = Event(std::string(NAMES[i]), "@" + DATA.substr(start, 8));
             const EventType t = e.get_type();
             if (t == EventType::LUNAR_DAY) {
                 if (const int offset = e.get_value(5); 0 == offset) {
@@ -252,7 +252,7 @@ namespace tyme {
         return get_day().to_string() + " " + get_name();
     }
 
-    const std::vector<std::string> RabByungElement::NAMES = {
+    const std::array<std::string_view, 5> RabByungElement::NAMES = {
         "木", "火", "土", "铁", "水"
     };
 
@@ -446,7 +446,7 @@ namespace tyme {
     }
 
     std::string RabByungMonth::get_name() const {
-        return (leap ? "闰" : "") + LunarMonth::NAMES[month - 1];
+        return std::string(leap ? "闰" : "") + std::string(LunarMonth::NAMES[month - 1]);
     }
 
     std::string RabByungMonth::get_alias() const {
@@ -547,7 +547,7 @@ namespace tyme {
         return l;
     }
 
-    const std::vector<std::string> RabByungDay::NAMES = {
+    const std::array<std::string_view, 30> RabByungDay::NAMES = {
         "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十", "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"
     };
 
@@ -615,7 +615,7 @@ namespace tyme {
     }
 
     std::string RabByungDay::get_name() const {
-        return (leap ? "闰" : "") + NAMES[day - 1];
+        return std::string(leap ? "闰" : "") + std::string(NAMES[day - 1]);
     }
 
     std::string RabByungDay::to_string() const {
@@ -1006,7 +1006,7 @@ namespace tyme {
         return HijriMonth::from_ym(year, 1);
     }
 
-    const std::vector<std::string> HijriMonth::NAMES = {
+    const std::array<std::string_view, 12> HijriMonth::NAMES = {
         "穆哈兰姆月", "色法尔月", "赖比尔·敖外鲁月", "赖比尔·阿色尼月", "主马达·敖外鲁月", "主马达·阿色尼月", "赖哲卜月", "舍尔邦月", "赖买丹月", "闪瓦鲁月", "都尔喀尔德月", "都尔黑哲月"
     };
 
@@ -1036,7 +1036,7 @@ namespace tyme {
     }
 
     std::string HijriMonth::get_name() const {
-        return NAMES[get_index_in_year()];
+        return std::string(NAMES[get_index_in_year()]);
     }
 
     std::string HijriMonth::to_string() const {
@@ -1061,7 +1061,7 @@ namespace tyme {
         return HijriDay::from_ymd(year, month, 1);
     }
 
-    const std::vector<std::string> HijriDay::NAMES = {
+    const std::array<std::string_view, 30> HijriDay::NAMES = {
         "1日", "2日", "3日", "4日", "5日", "6日", "7日", "8日", "9日", "10日", "11日", "12日", "13日", "14日", "15日", "16日", "17日", "18日", "19日", "20日", "21日", "22日", "23日", "24日", "25日", "26日", "27日", "28日", "29日", "30日"
     };
 
@@ -1080,7 +1080,7 @@ namespace tyme {
     }
 
     std::string HijriDay::get_name() const {
-        return NAMES[day - 1];
+        return std::string(NAMES[day - 1]);
     }
 
     std::string HijriDay::to_string() const {

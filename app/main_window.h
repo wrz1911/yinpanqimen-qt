@@ -49,8 +49,11 @@ class WaylandVulkanBackdrop;
 class MainWindow : public QMainWindow {
     Q_OBJECT
 public:
-    explicit MainWindow(QWidget* parent = nullptr);
+    explicit MainWindow(bool software_backdrop = false, QWidget* parent = nullptr);
     ~MainWindow() override;
+
+    // 正常 Wayland 路径必须在事件循环前成功接管原生 Vulkan；失败即抛异常。
+    void attachWaylandBackdrop();
 
     void selectPanType(int index);
     void selectPalace(int palace);
@@ -164,6 +167,7 @@ private:
     InfoRows* info_right_rows_ = nullptr;
     QByteArray pre_mini_geometry_;
     bool mini_mode_ = false;
+    bool software_backdrop_ = false;
     bool transient_ = false;
     bool mode_transitions_ready_ = false;
     bool mode_switch_animating_ = false;

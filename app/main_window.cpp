@@ -26,6 +26,7 @@
 #include "text_shadow.h"
 
 #include <QApplication>
+#include <stdexcept>
 #include <QAbstractItemView>
 #include <QPropertyAnimation>
 #include <QGraphicsOpacityEffect>
@@ -204,7 +205,8 @@ QString panTypeName(qimen::PanType type) {
 
 }  // namespace
 
-MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
+MainWindow::MainWindow(bool software_backdrop, QWidget* parent)
+    : QMainWindow(parent), software_backdrop_(software_backdrop) {
     controller_ = new SessionController(this);
     history_ = HistoryStore::load();
     buildUi();
@@ -367,10 +369,17 @@ void MainWindow::buildUi() {
     center_layout->addWidget(notice_);
 
     QWidget* board_host = nullptr;
+    bool native_wayland = false;
 #if defined(QIMEN_WAYLAND_VULKAN)
-    const bool native_wayland = WaylandVulkanBackdrop::available();
-#else
-    const bool native_wayland = false;
+    // --screenshot/--theme-dump 是开发工具，用软件背景；正常 GUI 只允许
+    // 原生 Wayland + Vulkan，失败不回退 XWayland/软件背景。
+    if (!software_backdrop_) {
+        native_wayland = true;
+        if (!WaylandVulkanBackdrop::available()) {
+            throw std::runtime_error(
+                "Wayland 原生 Vulkan 背景不可用；项目只支持原生 Wayland，不回退 XWayland");
+        }
+    }
 #endif
     board_host = new SoftwareBackdrop(center);
     board_host->setObjectName(QStringLiteral("boardHost"));
@@ -402,17 +411,6 @@ void MainWindow::buildUi() {
             center->setAutoFillBackground(false);
         }
         wayland_backdrop_ = new WaylandVulkanBackdrop(board_host);
-        auto* software_backdrop = static_cast<SoftwareBackdrop*>(board_host);
-        QTimer::singleShot(0, this, [this, software_backdrop] {
-            if (!wayland_backdrop_) return;
-            if (wayland_backdrop_->attach()) {
-                // 原生 Vulkan 子表面接管；软件背景停止绘制，露出下方 Vulkan 背景。
-                if (software_backdrop) software_backdrop->setPaintEnabled(false);
-                qInfo("Wayland 原生 Vulkan 背景已启用（wl_subsurface + Vulkan swapchain）");
-            } else {
-                qWarning("Wayland Vulkan 背景初始化失败，回退为软件背景");
-            }
-        });
     }
 #endif
 
@@ -2003,6 +2001,19 @@ void MainWindow::keyPressEvent(QKeyEvent* event) {
         }
     }
     QMainWindow::keyPressEvent(event);
+}
+
+void MainWindow::attachWaylandBackdrop() {
+#if defined(QIMEN_WAYLAND_VULKAN)
+    if (software_backdrop_) return;
+    if (!wayland_backdrop_->attach()) {
+        throw std::runtime_error(
+            "Wayland 原生 Vulkan 背景初始化失败；项目拒绝回退 XWayland/软件背景");
+    }
+    auto* software = static_cast<SoftwareBackdrop*>(board_host_);
+    if (software) software->setPaintEnabled(false);
+    qInfo("Wayland 原生 Vulkan 背景已启用（wl_subsurface + Vulkan swapchain）");
+#endif
 }
 
 MainWindow::~MainWindow() {

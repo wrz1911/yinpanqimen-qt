@@ -7,6 +7,7 @@
 
 #include <cstdio>
 #include <optional>
+#include <stdexcept>
 
 #if defined(QIMEN_HAS_VARLINK)
 #include "instance_server.h"
@@ -16,11 +17,11 @@
 #include "theme.h"
 
 int main(int argc, char** argv) {
+    try {
     // X11/xcb 支持已移除；在 QApplication 初始化前直接拒绝强制 xcb。
     if (qEnvironmentVariable("QT_QPA_PLATFORM") == QLatin1String("xcb")) {
-        std::fprintf(stderr,
-                     "YinPanQiMen 仅支持原生 Wayland；X11/xcb 支持已移除。\n");
-        return 1;
+        throw std::runtime_error(
+            "YinPanQiMen 仅支持原生 Wayland；X11/xcb 已移除，不回退 XWayland");
     }
     QApplication app(argc, argv);
     QApplication::setApplicationName(QStringLiteral("YinPanQiMen"));
@@ -50,16 +51,15 @@ int main(int argc, char** argv) {
         if (arg == QStringLiteral("--theme-dump")) theme_dump = true;
         if (arg == QStringLiteral("--full")) force_full = true;
     }
-    // 截图模式用 QWidget::grab，抓不到 Wayland 原生子表面；固定走软件背景，
-    // 保持离屏/UI smoke 截图完整且与主题 token 一致。
-    if (screenshot_mode && !qEnvironmentVariableIsSet("QIMEN_VULKAN")) {
-        qputenv("QIMEN_VULKAN", "0");
+    // 截图/主题导出是开发工具，固定走软件背景；正常 GUI 不允许软件回退。
+    const bool software_backdrop = screenshot_mode || theme_dump;
+#if defined(Q_OS_LINUX)
+    if (!software_backdrop &&
+        QGuiApplication::platformName() != QLatin1String("wayland")) {
+        throw std::runtime_error(
+            "YinPanQiMen 仅支持原生 Wayland；当前平台不是 Wayland，不回退 XWayland");
     }
-    if (QGuiApplication::platformName() == QLatin1String("xcb")) {
-        std::fprintf(stderr,
-                     "YinPanQiMen 仅支持原生 Wayland；X11/xcb 支持已移除。\n");
-        return 1;
-    }
+#endif
 #if defined(QIMEN_HAS_VARLINK)
     if (!screenshot_mode && !theme_dump && !InstanceServer::isSocketActivated() &&
         InstanceServer::activateExisting()) {
@@ -67,10 +67,11 @@ int main(int argc, char** argv) {
     }
 #endif
 
-    MainWindow window;
+    MainWindow window(software_backdrop);
     window.setTransient(screenshot_mode || theme_dump);
     if (theme_override) Theme::instance().setMode(*theme_override);
     window.show();
+    window.attachWaylandBackdrop();
 
     if (theme_dump) {
         const Theme& theme = Theme::instance();
@@ -164,4 +165,8 @@ int main(int argc, char** argv) {
     }
 
     return app.exec();
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "YinPanQiMen 致命错误: %s\n", e.what());
+        return 1;
+    }
 }

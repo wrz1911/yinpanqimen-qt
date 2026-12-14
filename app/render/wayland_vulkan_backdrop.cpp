@@ -667,10 +667,6 @@ WaylandVulkanBackdrop::~WaylandVulkanBackdrop() {
 
 bool WaylandVulkanBackdrop::available() {
     if (QGuiApplication::platformName() != QLatin1String("wayland")) return false;
-    if (qEnvironmentVariableIsSet("QIMEN_VULKAN") &&
-        qEnvironmentVariableIntValue("QIMEN_VULKAN") == 0) {
-        return false;
-    }
     if (!qApp->nativeInterface<QNativeInterface::QWaylandApplication>()) return false;
     QLibrary lib(QStringLiteral("vulkan"), QStringLiteral("1"));
     return lib.load() && lib.resolve("vkCreateInstance") != nullptr;

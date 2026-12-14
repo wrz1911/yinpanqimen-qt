@@ -5,10 +5,10 @@
 > 英文只允许出现在代码、命令、路径、API、标准名与第三方专有名词中。
 
 > **会话重载先读这里**
-> 1. [`docs/DOCS-INDEX.md`](docs/DOCS-INDEX.md)：读哪份文档；
-> 2. [`docs/CODE-MAP.md`](docs/CODE-MAP.md)：模块与数据流；
-> 3. [`docs/STATUS.md`](docs/STATUS.md)：现在做到哪；
-> 4. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)：架构。
+> 1. [`README.md`](README.md)：项目入口；
+> 2. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)：架构、模块、约束、状态；
+> 3. [`docs/CXX26.md`](docs/CXX26.md)：C++26/编译器矩阵；
+> 4. [`CONTRIBUTING.md`](CONTRIBUTING.md)：开发与验证。
 
 > 当前阶段：六盘型、纯 C++ UI、C++26、领域解耦审核均完成；进入维护与小步改进。
 > 项目完全独立，运行时不依赖任何外部实现或开发期数据。
@@ -58,7 +58,7 @@ app/                         Qt 6 Widgets
 
 tests/unit/                  核心单测
 data/linux/                  桌面/AppStream/MIME 元数据
-docs/                        当前文档
+docs/                        ARCHITECTURE.md、CXX26.md、截图
 licenses/                    运行时第三方许可
 ```
 

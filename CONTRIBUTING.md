@@ -10,9 +10,8 @@
 
 ## 代码结构
 
-- 模块职责：[`docs/CODE-MAP.md`](docs/CODE-MAP.md)
-- 架构：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- 纯 C++ UI 约束：[`docs/PURE_CPP_UI.md`](docs/PURE_CPP_UI.md)
+- 架构、模块与约束：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- C++26/编译器：[`docs/CXX26.md`](docs/CXX26.md)
 
 ## 测试
 
@@ -36,5 +35,5 @@ ctest --test-dir build --output-on-failure
 
 ## 文档
 
-- 当前入口：[`docs/DOCS-INDEX.md`](docs/DOCS-INDEX.md)
+- 项目入口：[`README.md`](README.md)
 - 不提交开发期外部数据、截图或测试快照。

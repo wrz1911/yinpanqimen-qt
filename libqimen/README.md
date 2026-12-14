@@ -4,7 +4,7 @@
 **不依赖 Qt**，可被 Qt Widgets 前端、命令行工具或其他语言绑定复用。
 
 > 应用层（`app/`）是 Qt Widgets 桌面程序；本库只负责“算”，不负责“画”。
-> 当前状态见 [`../docs/STATUS.md`](../docs/STATUS.md)。
+> 当前状态见 [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md)。
 
 ## 模块
 

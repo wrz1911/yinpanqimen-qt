@@ -73,10 +73,10 @@ app/              Qt Widgets 前端
   theme/          主题、NativeStyle、标签调色板
   main_window.*   窗口组装
 tests/            自带单测与 UI smoke
-docs/             需求、架构、代码地图、审核记录
+docs/             架构与 C++26
 ```
 
-详细模块职责与数据流见 [`docs/CODE-MAP.md`](docs/CODE-MAP.md)。
+详细模块职责、数据流与工程约束见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。
 
 ## 技术栈
 
@@ -91,7 +91,7 @@ docs/             需求、架构、代码地图、审核记录
 | 平台 | Linux 一级；Windows / macOS 二级 |
 
 C++26 实践与编译器矩阵见
-[`docs/CXX26-AUDIT.md`](docs/CXX26-AUDIT.md)：真正的 C++26 特性只在编译器支持且可回退时使用；
+[`docs/CXX26.md`](docs/CXX26.md)：真正的 C++26 特性只在编译器支持且可回退时使用；
 `std::expected`/`std::format` 等不冒充 C++26。
 
 ## 构建与运行
@@ -118,13 +118,9 @@ ctest --test-dir build --output-on-failure
 
 ## 文档
 
-- 代码地图：[`docs/CODE-MAP.md`](docs/CODE-MAP.md)
-- 架构：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- 当前状态：[`docs/STATUS.md`](docs/STATUS.md)
-- 纯 C++ UI：[`docs/PURE_CPP_UI.md`](docs/PURE_CPP_UI.md)
-- C++26 审核：[`docs/CXX26-AUDIT.md`](docs/CXX26-AUDIT.md)
-- 领域层解耦：[`docs/LIBQIMEN-AUDIT.md`](docs/LIBQIMEN-AUDIT.md)
-- 文档索引：[`docs/DOCS-INDEX.md`](docs/DOCS-INDEX.md)
+- 架构与工程约束：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- C++26 与编译器：[`docs/CXX26.md`](docs/CXX26.md)
+- 贡献指南：[`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 ## 许可
 

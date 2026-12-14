@@ -1,90 +1,137 @@
-# 架构设计
+# 架构与工程约束
 
 > 更新：2026-12-14
-> 当前模块/文件职责看 [`CODE-MAP.md`](CODE-MAP.md)。
+> 项目完全独立；本文合并了原架构、代码地图、状态、纯 C++ UI 与领域层审核内容。
 
-## 1. 分层
+## 1. 定位
+
+- `libqimen`：纯 C++ 领域核心，零 Qt，可被 CLI/WASM/其他 GUI 复用；
+- `app`：Qt 6 Widgets 前端，纯 C++ 自绘，不使用 HTML/QSS/QML/WebEngine；
+- 六盘型：时盘 / 刻盘 / 心盘 / 山向 / 穿壬 / 命理；
+- Linux 一级平台；Windows/macOS 共用同一套代码，发布前单独验证。
+
+## 2. 分层
 
 ```
-libqimen（纯 C++，零 Qt）
-   engine / model / content / analysis
+libqimen（零 Qt）
+  engine / model / constants / content / analysis
         │ 只读领域数据
         ▼
 app（Qt Widgets）
-   dialogs / panels / render / services / theme
+  dialogs / panels / render / services / theme
         │
         ▼
 Qt：窗口、事件、输入法、无障碍、QTextLayout、QPainter
 ```
 
-- `libqimen` 负责排盘、命理、金口诀、内容数据；不出现 Qt/UI 类型；
-- `app` 负责布局、颜色、字体、动画、链接导航与绘制；
-- 前端可替换：CLI/其他 GUI 可以只依赖 `libqimen`。
+- `libqimen` 不知道颜色、字体、表格列宽、链接协议；
+- `app` 不计算大运/流年/流月/流日/流时规则，只把它们映射成 `UiDocument`。
 
-## 2. app 目录
+## 3. 目录与模块
 
 ```
+libqimen/
+├── include/qimen/  types/utf8/format/constants/model/time/engine/analysis/content
+├── src/
+└── third_party/tyme4cpp/   历法库（运行时依赖，保留许可）
+
 app/
 ├── main.cpp / win_main.cpp
-├── main_window.{h,cpp}
-├── assets/        qrc / 图标 / shader / 帮助文本
-├── dialogs/       术语、宫位详解、帮助、心盘、穿壬
-├── panels/        导航、信息栏、四柱、工具按钮、金口诀
-├── render/        盘面、文本视图、命理表、排版
-├── services/      历史、会话、单实例、路径
-└── theme/         主题、NativeStyle、标签调色板
+├── main_window.{h,cpp}     窗口组装、导航、信息栏、侧栏
+├── assets/                 app.qrc、帮助文本、图标、shader
+├── dialogs/                术语/详解/帮助/心盘/穿壬
+├── panels/                 导航/信息栏/四柱/工具按钮/金口诀
+├── render/                 盘面/文本视图/命理表/排版
+├── services/               历史/会话/单实例/路径
+└── theme/                  主题/NativeStyle/标签调色板
+
+tests/unit/                 核心单测
+data/linux/                 桌面/AppStream/MIME 元数据
+licenses/                   运行时许可
 ```
 
-## 3. 渲染
+| 模块 | 职责 |
+|---|---|
+| `main_window.*` | 窗口组装、主题切换刷新 |
+| `theme/theme.*` | 颜色/字体、`QPalette`、主题模式 |
+| `theme/native_style.*` | QProxyStyle：按钮/Combo/Spin/LineEdit/Tab/滚动条 |
+| `theme/label_role_filter.*` | `QLabel[role]` → `QPalette` |
+| `render/native_document.h` | `UiRun/UiBlock/UiDocument` |
+| `render/native_text_view.*` | 只读文本：QTextLayout 排版、滚动、链接 |
+| `render/typography.h` | 弹窗/详情统一字号与段距 |
+| `render/mingli_tables.*` | 命理表结构与配色 |
+| `render/mingli_view.*` | QTableView + QTextLayout delegate |
+| `render/board_widget.*` | 九宫盘面、选择与动画 |
+| `panels/*` | 导航、信息栏、四柱、工具按钮、金口诀 |
+| `dialogs/*` | 术语/详解/帮助/心盘/穿壬 |
+| `services/*` | 历史、会话、单实例、路径 |
 
-### 文本
+详细渲染流：
 
 ```
 UiDocument -> UiBlock -> UiRun
-   NativeTextView：QTextLayout + QPainter + 链接命中
-   MingLiDelegate：逐单元格 QTextLayout
+  ├─ NativeTextView：QTextLayout + QPainter + 链接命中
+  └─ MingLiDelegate：逐单元格 QTextLayout
 ```
 
-不加载 HTML，不使用 QTextDocument/QTextBrowser/QTextEdit。
+命理数据流：
 
-### 盘面/面板
+```
+ChartData.ming_li
+  ├─ qimen::analysis::build_mingli_view（选择/年龄/流月起点/流日时）
+  └─ build_mingli_tables（app：表格结构与颜色）
+       └─ MingLiView（QTableView + delegate）
+```
 
-- `BoardWidget`：九宫、符号、选择与动画；
-- `JinKouView`：4×4 宫格/中宫；
-- `PillarStrip` / `InfoRows`：四柱/信息栏；
-- `NavItemDelegate`、`ToolButton`、`NativeStyle`：控件外观。
+## 4. 纯 C++ UI 约束
 
-## 4. 主题
+- 不使用 HTML、QSS/CSS、`.ui`、`.html`、QML、WebEngine；
+- 禁止 `setStyleSheet`、`setHtml`、HTML 字符串生成；
+- 外观由 `QPainter`/`QTextLayout`、`NativeStyle`、`QPalette` 完成；
+- 输入控件保留 Qt 输入法/无障碍行为，只自绘外观；
+- 系统原生 `QFileDialog` 作为平台例外；
+- 静态检查：`tools/check_pure_cpp.sh`。
+
+## 5. libqimen 边界
+
+- 不 include 任何 Qt 头文件；
+- 不使用 `QString/QColor/UiDocument`；
+- 年份/大运/流年/流月/流日/流时选择、十神/神煞分类等规则在领域层；
+- UI 只做布局、颜色、字体、动画、链接导航；
+- 静态检查：`tools/check_core_no_qt.sh`。
+
+## 6. 主题与控件
 
 - `Theme` 维护颜色/字体并写入 `QPalette`；
-- `NativeStyle` 用 C++ 绘制按钮/ToolButton/Combo/Spin/LineEdit/Tab/滚动条；
-- `LabelRoleFilter` 把 `QLabel[role]` 转为调色板；
-- 主题切换时 `MainWindow` 重刷面板、导航、副盘、命理与详情；
-- 没有 QSS/样式表。
+- `NativeStyle` 实时读 Theme；
+- `LabelRoleFilter` 响应 `Theme::changed`；
+- `MainWindow` 在主题切换时重刷面板背景、导航图标、副盘、命理/详情；
+- 没有样式表；面板背景由调色板/自绘承担。
 
-## 5. 领域数据
+## 7. 当前状态
 
-- `ChartData`：盘型、时间、四柱、九宫、附加盘；
-- `qimen::analysis::build_mingli_view`：大运/流年/流月/流日/流时选择；
-- UI 只把领域数据映射为表格/颜色/链接。
+- 六盘型、八字/大运/神煞、心盘、金口诀、内容数据完成；
+- 纯 C++ UI、C++26、领域解耦审核完成；
+- 自带核心单测 + 六盘型 UI smoke；
+- 已知例外：Qt 输入控件/平台文件对话框、`NativeTextView` 只读、Windows/macOS 未在本机验证。
 
-## 6. 构建与验证
+## 8. 构建与验证
 
 ```bash
-cmake -S . -B build -G Ninja
-cmake --build build
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build -j8
 ctest --test-dir build --output-on-failure
 ./tools/check_pure_cpp.sh
 ./tools/check_core_no_qt.sh
 ```
 
-- GCC 16 / Clang 23 双编译器；
-- 自带单测 + 六盘型 UI smoke；
-- Linux 一级平台；Windows/macOS 发布前单独验证。
+- `ctest`：核心单测 + 6 个 UI smoke；
+- GCC 16 / Clang 23；
+- C++26 详见 [`CXX26.md`](CXX26.md)。
 
-## 7. 文档
+## 9. 文档
 
-- [`CODE-MAP.md`](CODE-MAP.md)：模块/数据流
-- [`PURE_CPP_UI.md`](PURE_CPP_UI.md)：无 HTML/QSS 约束
-- [`CXX26-AUDIT.md`](CXX26-AUDIT.md)：C++26 特性矩阵
-- [`LIBQIMEN-AUDIT.md`](LIBQIMEN-AUDIT.md)：领域层解耦
+- 入口：[`../README.md`](../README.md)
+- C++26：[`CXX26.md`](CXX26.md)
+- 贡献：[`../CONTRIBUTING.md`](../CONTRIBUTING.md)
+- 项目记忆：[`../AGENTS.md`](../AGENTS.md)

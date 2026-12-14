@@ -47,6 +47,8 @@ Linux 原生优先，Windows / macOS 共用同一套 C++ 核心与排版语言�
 - `libqimen`：六盘型、八字、大运、神煞、心盘、金口诀全部打通；
 - Qt Widgets 六盘型界面完成，纯 C++ UI 迁移与 C++26 审核已完成；
 - 强制基线：C++26、Wayland 唯一、原生 Vulkan、systemd 262；
+- Vulkan 1.4 + `synchronization2`/`vkQueueSubmit2`；systemd `Type=notify`
+  + watchdog；C++23 `std::stacktrace` 致命错误回溯；Linux 工具链加固；
 - Qt 6.12 弃用 API 在编译期禁用，弃用警告视为错误；容器统一使用 `QList`；
   C++ 侧使用 `std::expected`/`std::format`/`std::to_underlying`/`std::ranges`；
 - Wayland 只启用原生 Vulkan 背景（`wl_subsurface` + swapchain）；

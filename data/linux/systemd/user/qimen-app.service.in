@@ -5,6 +5,10 @@ After=graphical-session.target
 PartOf=graphical-session.target
 
 [Service]
+Type=notify
+NotifyAccess=main
+WatchdogSec=30
+TimeoutStartSec=15
 ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/qimen_app
 Environment=QT_QPA_PLATFORM=wayland
 PassEnvironment=WAYLAND_DISPLAY DISPLAY XDG_RUNTIME_DIR XDG_SESSION_TYPE XDG_CURRENT_DESKTOP QT_IM_MODULE

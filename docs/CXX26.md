@@ -40,6 +40,8 @@ MSVC 本机无工具链，未做实测，不声称支持。
 - 启动自检实际执行 AVX2/FMA/BMI1/BMI2/LZCNT/POPCNT 或 ARM NEON/FMA/CLZ/CNT
   代表指令，失败直接抛异常；
 - `std::expected`/`std::format`/`std::optional`/`std::string_view`：按实际标准使用；
+- `std::stacktrace`：致命错误输出调用栈；
+- `std::flat_map`/`std::generator`/`std::mdspan`/`std::print`：单测实际执行；
 - Qt 6 容器统一 `QList`，Qt 6.12 弃用 API 在编译期禁用，弃用警告视为错误；
 - `libqimen/include/qimen/features.h`：`QIMEN_CXX_VERSION`、pack indexing、
   contracts、deducing this 能力探测；

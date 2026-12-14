@@ -2,6 +2,22 @@
 #include <iostream>
 #include <string>
 
+#include <array>
+#include <cstddef>
+
+#if __cpp_lib_flat_map
+#include <flat_map>
+#endif
+#if __cpp_lib_generator
+#include <generator>
+#endif
+#if __cpp_lib_mdspan
+#include <mdspan>
+#endif
+#if __cpp_lib_print
+#include <print>
+#endif
+
 #include "qimen/analysis/mingli_view.h"
 #include "qimen/constants/changsheng.h"
 #include "qimen/features.h"
@@ -37,6 +53,29 @@ static_assert(first_pack_value<1, 2, 3>() == 1, "pack indexing");
 int main() {
     using namespace qimen;
     using namespace qimen::utf8;
+
+#if __cpp_lib_flat_map
+    const std::flat_map<int, int> flat{{1, 10}, {2, 20}};
+    expect(flat.at(2) == 20, "std::flat_map");
+#endif
+#if __cpp_lib_generator
+    auto numbers = []() -> std::generator<int> {
+        co_yield 1;
+        co_yield 2;
+        co_yield 3;
+    };
+    int generated = 0;
+    for (int value : numbers()) generated += value;
+    expect(generated == 6, "std::generator");
+#endif
+#if __cpp_lib_mdspan
+    std::array<int, 6> grid{1, 2, 3, 4, 5, 6};
+    std::mdspan<int, std::extents<std::size_t, 2, 3>> view(grid.data());
+    expect(view[1, 2] == 6, "std::mdspan");
+#endif
+#if __cpp_lib_print
+    std::print("latest libraries: flat_map/generator/mdspan/print\n");
+#endif
 
     expect(count("") == 0, "empty count");
     expect(count("abc") == 3, "ascii count");

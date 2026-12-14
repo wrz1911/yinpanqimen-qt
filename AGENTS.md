@@ -70,7 +70,8 @@
   旧硬件即使能启动也不在支持范围。
 - **systemd 强制基线**：Linux 构建与桌面集成以 **systemd 262 / libsystemd 262**
   为最低基线（本机 262.2，`varlinkctl` 同版本）。单实例/进程间通信使用
-  `sd-varlink` + `sd-event`，systemd user socket 是系统集成路径；低于 262
+  `sd-varlink` + `sd-event`，systemd user socket 是系统集成路径；
+  service 使用 `Type=notify`、`sd_notify(READY=1)` 与 watchdog；低于 262
   不保证兼容，不提供非 systemd 回退，也不为旧版本写兼容层。
 - **基线快照**：**2026-12-14 当前系统状态即基线**（Qt 6.12.1、Wayland 1.26、
   KWin 6.8.4、systemd 262.2、Mesa 26.3.2、GCC 16.2.1、Clang 23.1.7、
@@ -81,8 +82,9 @@
 - **Vulkan 强制路径**：Linux 仅使用原生 Wayland Vulkan 子表面
   （`WaylandVulkanBackdrop`）；`QRhiWidget`、`BackdropWidget`、backdrop shader、
   ShaderTools/GuiPrivate 与 `QIMEN_VULKAN_BACKDROP` 已删除。原生 Vulkan 初始化
-  失败直接抛异常退出，**不回退 XWayland，也不回退软件背景**；`--screenshot`
-  离屏开发模式是唯一软件背景例外。
+  使用 Vulkan 1.4 core + `synchronization2`（`vkCmdPipelineBarrier2`/
+  `vkQueueSubmit2`）；失败直接抛异常退出，**不回退 XWayland，也不回退软件背景**；`--screenshot`
+ 离屏开发模式是唯一软件背景例外。
 - **Wayland 原生 Vulkan 背景**：Wayland 默认使用 `WaylandVulkanBackdrop`
   （`QWaylandApplication` + `wl_subsurface` + `VkSurfaceKHR/swapchain`），不再依赖
   `QRhiWidget` 的 texture-backed 合成（该路径已删除）；`SoftwareBackdrop`

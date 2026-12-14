@@ -26,6 +26,15 @@ endif()
 
 include(cmake/Arch.cmake)
 
+# Linux 现代工具链加固；不改变业务逻辑。
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(-fstack-protector-strong -fstack-clash-protection)
+    add_link_options(-Wl,-z,relro,-z,now)
+    if(QIMEN_ARCH_X86_64_V3)
+        add_compile_options(-fcf-protection=full)
+    endif()
+endif()
+
 option(QIMEN_BUILD_APP   "Build the Qt Widgets application" ON)
 option(QIMEN_BUILD_TESTS "Build unit/UI tests"        ON)
 option(QIMEN_BUILD_TEXT_PROBE "Build the HarfBuzz/FreeType text probe (development)" OFF)

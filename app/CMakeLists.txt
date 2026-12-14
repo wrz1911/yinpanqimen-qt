@@ -75,6 +75,11 @@ target_link_libraries(qimen_app PRIVATE
     Qt6::Widgets
     qimen)
 
+# GCC/Clang libstdc++ 的 std::stacktrace 实现位于 libstdc++exp。
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_link_libraries(qimen_app PRIVATE stdc++exp)
+endif()
+
 target_include_directories(qimen_app PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/dialogs

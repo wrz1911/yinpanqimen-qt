@@ -1,4 +1,5 @@
 #include <QApplication>
+#include <QChronoTimer>
 #include <QGuiApplication>
 #include <QDateTime>
 #include <QIcon>
@@ -6,12 +7,22 @@
 #include <QTimer>
 
 #include <cstdio>
+#include <chrono>
 #include <optional>
 #include <stdexcept>
+#include <string>
 #include <utility>
+
+#if defined(__linux__) && defined(__has_include)
+#if __has_include(<stacktrace>)
+#include <stacktrace>
+#define QIMEN_HAS_STACKTRACE 1
+#endif
+#endif
 
 #if defined(QIMEN_HAS_VARLINK)
 #include "instance_server.h"
+#include <systemd/sd-daemon.h>
 #endif
 #include "arch/cpu_features.h"
 #include "app_paths.h"
@@ -167,9 +178,21 @@ int main(int argc, char** argv) {
         });
     }
 
+#if defined(QIMEN_HAS_VARLINK)
+    // systemd Type=notify：所有初始化完成后才报告 READY；运行期发送 watchdog。
+    QChronoTimer watchdog(std::chrono::seconds(10));
+    watchdog.callOnTimeout([] { sd_notify(0, "WATCHDOG=1"); });
+    watchdog.start();
+    sd_notify(0, "READY=1");
+#endif
+
     return app.exec();
     } catch (const std::exception& e) {
         std::fprintf(stderr, "YinPanQiMen 致命错误: %s\n", e.what());
+#if defined(QIMEN_HAS_STACKTRACE)
+        std::fprintf(stderr, "%s\n",
+                     std::to_string(std::stacktrace::current()).c_str());
+#endif
         return 1;
     }
 }

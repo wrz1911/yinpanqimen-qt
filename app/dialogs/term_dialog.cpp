@@ -17,8 +17,9 @@
 
 namespace {
 
-const qimen::content::TermTip* find_in(const std::map<std::string, qimen::content::TermTip>& table,
-                                       const std::string& key) {
+const qimen::content::TermTip* find_in(
+    const qimen::content::ContentMap<qimen::content::TermTip>& table,
+    std::string_view key) {
     const auto it = table.find(key);
     return it == table.end() ? nullptr : &it->second;
 }

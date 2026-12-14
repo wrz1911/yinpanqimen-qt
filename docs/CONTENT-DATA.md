@@ -33,3 +33,9 @@ std::map<std::string, std::string> d; // 查法参数
 - 生成文件不要手改，改生成器和源数据；
 - 公共 map 的键/顺序如果变化，必须同步测试；
 - 算法结果结构与内容查表分离，避免把 UI 文案硬编码进算法。
+
+## 透明查找
+
+`content::ContentMap<T>` 使用 `std::map<std::string, T, std::less<>>`。
+排序/遍历语义保持不变，但 `find(std::string_view)` 不再构造临时
+`std::string`。神煞规则 `Rule::d` 也使用透明比较器。

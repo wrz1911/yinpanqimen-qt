@@ -5,6 +5,7 @@
 // 规则表只读，不承载 UI 状态，也不承诺顺序 ABI。
 #pragma once
 
+#include <functional>
 #include <map>
 #include <string>
 #include <string_view>
@@ -19,7 +20,7 @@ struct Rule {
     std::vector<int> t;
     int x = 0;
     /// 查法参数，键为规则字段名，值为对应参数。
-    std::map<std::string, std::string> d;
+    std::map<std::string, std::string, std::less<>> d;
 };
 
 const std::vector<Rule>& rules();

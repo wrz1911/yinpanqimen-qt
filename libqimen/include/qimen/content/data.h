@@ -8,11 +8,16 @@
 // - 这些表是术语/释义内容，不是算法结果 ABI。
 #pragma once
 
+#include <functional>
 #include <map>
 #include <string>
 #include <string_view>
 
 namespace qimen::content {
+
+/// 只读内容表：键为显示名，使用透明比较器，查找时可直接传 string_view。
+template <typename T>
+using ContentMap = std::map<std::string, T, std::less<>>;
 
 /// 九宫术语。键为宫号字符串（"1"…"9"）。
 struct GongFull {
@@ -30,22 +35,22 @@ struct TermTip {
 };
 
 /// 九宫术语表；只读。
-const std::map<std::string, GongFull>& gong_full();
-const std::map<std::string, std::string>& shen_full();
-const std::map<std::string, std::string>& xing_full();
-const std::map<std::string, std::string>& men_full();
-const std::map<std::string, std::string>& gan_full();
-const std::map<std::string, std::string>& wu_cheng_shen();
-const std::map<std::string, std::string>& wu_cheng_xing();
-const std::map<std::string, std::string>& wu_cheng_men();
-const std::map<std::string, std::string>& wu_cheng_gan_ke_ying();
-const std::map<std::string, std::string>& wu_cheng_san_qi();
-const std::map<std::string, std::string>& ge_ju81();
+const ContentMap<GongFull>& gong_full();
+const ContentMap<std::string>& shen_full();
+const ContentMap<std::string>& xing_full();
+const ContentMap<std::string>& men_full();
+const ContentMap<std::string>& gan_full();
+const ContentMap<std::string>& wu_cheng_shen();
+const ContentMap<std::string>& wu_cheng_xing();
+const ContentMap<std::string>& wu_cheng_men();
+const ContentMap<std::string>& wu_cheng_gan_ke_ying();
+const ContentMap<std::string>& wu_cheng_san_qi();
+const ContentMap<std::string>& ge_ju81();
 
-const std::map<std::string, TermTip>& shi_shen_tips();
-const std::map<std::string, TermTip>& zhang_sheng_tips();
-const std::map<std::string, TermTip>& na_yin_tips();
-const std::map<std::string, TermTip>& shen_sha_tips();
+const ContentMap<TermTip>& shi_shen_tips();
+const ContentMap<TermTip>& zhang_sheng_tips();
+const ContentMap<TermTip>& na_yin_tips();
+const ContentMap<TermTip>& shen_sha_tips();
 
 /// 神煞简称 → 释义键（精确，或唯一前缀）。
 std::string_view resolve_shen_sha_key(std::string_view name);

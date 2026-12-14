@@ -101,3 +101,9 @@ std::array<std::string, 12> duty_by_branch;
 所有 `LoopTyme` 派生类型和 `from_name` 的名称参数由
 `const std::string&` 改为 `std::string_view`。调用方传 `std::string`、
 字面量或已有字符串视图都不需要额外分配；名称表本身仍是只读静态视图。
+
+## content 查表返回类型
+
+`content` 的只读表由 `std::map<std::string,T>` 改为
+`ContentMap<T> = std::map<std::string,T,std::less<>>`。
+顺序不变，但 `find` 支持 `std::string_view` 异质查找。

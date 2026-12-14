@@ -2,6 +2,8 @@
 // 心盘「以此宫推算全盘」
 #pragma once
 
+// 心盘推演入口。输入不足时返回带 error 的结果，不抛异常。
+
 #include <array>
 #include <utility>
 #include <string>

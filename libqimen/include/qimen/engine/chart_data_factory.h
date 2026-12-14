@@ -2,6 +2,9 @@
 // 算法结果 → 界面契约（ChartDataFactory）
 #pragma once
 
+// 算法结果 -> 界面/外部数据契约。create_chart_data 无错误通道；非法时间会得到空盘，
+// 调用方应先用 ChartRequest/resolve_time 校验输入。数组下标和可选值见 docs/API-REFERENCE.md。
+
 #include <optional>
 #include <string>
 

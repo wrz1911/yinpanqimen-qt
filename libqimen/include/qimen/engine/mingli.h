@@ -2,6 +2,8 @@
 // 命理奇门（九宫 + 八字 + 大运组合层）
 #pragma once
 
+// 命理组合入口。PillarSlot 固定年/月/日/时顺序；失败返回 std::expected。
+
 #include <array>
 #include <cstdint>
 #include <expected>

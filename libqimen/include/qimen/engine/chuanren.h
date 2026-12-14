@@ -2,6 +2,8 @@
 // 穿壬：奇门九宫 + 大六壬十二天盘/天将/三传四课
 #pragma once
 
+// 穿壬入口。tian_pan/tian_gans/tian_jiangs 为 1–12 下标；duty_by_branch 为 0–11 地支下标。
+
 #include <array>
 #include <expected>
 #include <optional>

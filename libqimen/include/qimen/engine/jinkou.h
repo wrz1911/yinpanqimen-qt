@@ -2,6 +2,8 @@
 // 金口诀：四位课体 + 起法（遁法 / 六亲课 / 隐课法 / 报数先起）
 #pragma once
 
+// 金口诀入口。houses 固定 12 宫；可选字段表示该课法不适用，不是错误。
+
 #include <array>
 #include <expected>
 #include <optional>

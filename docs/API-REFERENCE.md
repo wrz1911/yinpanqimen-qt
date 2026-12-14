@@ -1,0 +1,109 @@
+# qimen 公共 API 参考
+
+> 本文件是给人类和 LLM 的入口说明：先看这里，再看头文件注释。
+> 这是 fork，允许破坏旧 ABI；迁移见 [`ABI-MODERNIZATION.md`](ABI-MODERNIZATION.md)。
+
+## 1. 模块边界
+
+```text
+qimen/time/      民用时间 -> 历法/四柱/节气上下文
+qimen/engine/    六盘、八字、命理、穿壬、山向、金口诀、心盘
+qimen/model/     ChartData / ChartResult / PalaceData
+qimen/content/   术语与详细内容表
+qimen/constants/ 名称、神煞、五行、长生等表
+```
+
+`libqimen` 不依赖 Qt/UI；UI 只能通过 `qimen::` 公共头调用。
+
+## 2. 错误语义
+
+| API | 失败表现 |
+|---|---|
+| `time::resolve_time` | `std::expected`，返回错误字符串 |
+| `compute_chart` | `std::expected` |
+| `compute_bazi` / `compute_dayun` | `std::expected` |
+| `compute_mingli` | `std::expected` |
+| `compute_chuanren` | `std::expected` |
+| `compute_jinkou` | `std::expected` |
+| `create_chart_data` | 当前无错误通道；非法时间返回空盘，调用方应先校验 |
+| `compute_xinpan_fill` | 返回结果对象内的 `error` 字段，不抛异常 |
+
+纯查询/构造器仍可能对非法索引抛出 `std::invalid_argument`；公共入口应先用
+`resolve_time` 或显式范围检查。
+
+## 3. 下标和可选值
+
+### ChartResult
+
+```cpp
+std::array<std::string, 10> hidden_stems;  // [1..9]，[0] 未用
+std::array<std::string, 12> tian_men;      // [0..11]
+std::array<std::string, 12> di_hu;         // [0..11]
+std::array<std::optional<PalaceResult>, 10> palaces; // [1..9]
+```
+
+推荐：
+
+```cpp
+const qimen::PalaceResult* p = result.palace(3);
+if (p) { /* ... */ }
+```
+
+中宫 5 可以为 `std::nullopt`。
+
+### MingLiResult
+
+```cpp
+enum class PillarSlot : std::uint8_t { Year, Month, Day, Hour };
+std::array<std::string, 4> si_zhu; // 年、月、日、时
+std::array<std::string, 4> kong;
+```
+
+使用 `pillar_slot_index(PillarSlot::Year)` 或固定下标，不拼字符串键。
+
+### ChuanRenResult
+
+```cpp
+std::array<std::optional<std::string>, 13> tian_pan; // [1..12]
+std::array<std::optional<std::string>, 13> tian_gans;
+std::array<std::optional<std::string>, 13> tian_jiangs;
+std::array<std::string, 12> duty_by_branch; // [0..11] 地支索引
+```
+
+### ChartData
+
+`ChartData::palaces` 是算法结果转到 UI 的 0-based 存储；`PalaceData::palace_number`
+保留传统宫号 1–9。不要混用两个下标约定。
+
+## 4. 典型调用
+
+```cpp
+qimen::ChartRequest request;
+request.year = 2026; request.month = 9; request.day = 23;
+request.hour = 14; request.minute = 0;
+
+auto result = qimen::compute_chart(request);
+if (!result) {
+    // 显示 result.error()
+}
+```
+
+```cpp
+qimen::ChartDataOptions options;
+options.time = {2026, 9, 23, 14, 0, 0};
+auto data = qimen::create_chart_data(options);
+```
+
+```cpp
+qimen::BaZiRequest request;
+request.year = 1986; request.month = 5; request.day = 29;
+request.hour = 14; request.now_year = 2026;
+auto bazi = qimen::compute_bazi(request);
+```
+
+## 5. 注释/文档规范
+
+- 公共字段必须说明下标范围、0 值语义、可空语义；
+- 返回值如果可能破坏 ABI，必须同步 `ABI-MODERNIZATION.md`；
+- 算法不变量写在模块头；UI 字符串拼接只放在工厂/渲染层；
+- 改动必须通过：HKO 日期、Zenodo 干支、ASan/UBSan、ctest、GCC/Clang。

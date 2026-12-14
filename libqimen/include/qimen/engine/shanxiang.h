@@ -2,6 +2,8 @@
 // 山向排盘（按向角度；一次 13 张副盘）
 #pragma once
 
+// 山向入口。palaces/kong_palaces/expectations 均以 1–9 宫号索引，0 未用。
+
 #include <array>
 #include <string>
 #include <vector>

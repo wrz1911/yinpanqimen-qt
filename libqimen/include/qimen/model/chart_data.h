@@ -2,6 +2,8 @@
 // 界面契约：一局盘
 #pragma once
 
+// 界面/外部数据契约。palaces 等数组为 0-based 存储；宫号与存储下标见 docs/API-REFERENCE.md。
+
 #include <array>
 #include <optional>
 #include <utility>

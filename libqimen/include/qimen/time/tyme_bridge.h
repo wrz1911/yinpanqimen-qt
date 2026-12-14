@@ -2,6 +2,8 @@
 // tyme4cpp 桥：时间口径解析（唯一包含 tyme.h 的模块）
 #pragma once
 
+// 时间桥：输入民用时间，输出历法/四柱/节气上下文；失败返回 std::expected。
+
 #include <expected>
 #include <string>
 

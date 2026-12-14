@@ -2,6 +2,8 @@
 // 八字 / 大运 / 流月日时
 #pragma once
 
+// 八字/大运入口。compute_bazi 和 compute_dayun 返回 std::expected，失败不抛异常。
+
 #include <expected>
 #include <string>
 #include <vector>

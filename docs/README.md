@@ -26,6 +26,7 @@
 | [`FUNCTIONAL-AUDIT.md`](FUNCTIONAL-AUDIT.md) | 全功能矩阵、Sanitizer 结果与剩余提升点 |
 | [`TYME-MODERNIZATION.md`](TYME-MODERNIZATION.md) | tyme 模块拆分、span 名称表与现代化路线 |
 | [`ABI-MODERNIZATION.md`](ABI-MODERNIZATION.md) | qimen 公共结果结构的破坏性 ABI 迁移说明 |
+| [`API-REFERENCE.md`](API-REFERENCE.md) | 公共 API 入口、错误语义和下标契约 |
 
 ## 项目外材料
 

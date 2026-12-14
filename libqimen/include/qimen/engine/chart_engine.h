@@ -2,6 +2,8 @@
 // 主盘引擎（时/刻/心）
 #pragma once
 
+// 排盘入口：输入无效或时间解析失败时返回 std::unexpected(error)。
+
 #include <expected>
 #include <string>
 

@@ -60,17 +60,18 @@ Arch 官方仓库。版本落后时**先 `pacman -Syu`**，再开始新特性。
 - **Qt 6.12.2 计划 2027-01-14**；
 - Qt 6.13 最终版计划 2027-03-17。
 
-因此在 2027-01-14 之前，**Wayland 下的 QRhiWidget 合成问题不能靠升级 Qt 解决**；
-P0 需要使用应用层 workaround 或等待 Qt 6.12.2。
+该时间线不再阻塞 P0：Wayland 已改用原生子表面，不依赖 QRhiWidget 合成修复；
+Qt 6.12.2 发布后仍应回归验证。
 
-## 5. 与 P0（Wayland Vulkan）的关系
+## 5. 原生 Vulkan 背景（P0 已解决）
 
-- 当前 Wayland 默认 `SoftwareBackdrop`，`QIMEN_VULKAN=1` 可复现盘面黑屏；
-- 社区经验指出：`QRhiWidget` 没有原生窗口时会把整个顶层窗口提升为 RHI 合成
-  （AetherSDR #4704/#3617），这与本项目“整窗/盘面颜色异常”的现象一致；
-- 候选 workaround：给 `QRhiWidget` 设置 `WA_NativeWindow`，避免整窗 RHI 合成；
-  需在 Qt 6.12.1 上实测颜色与性能；
-- 若 workaround 不成立，P0 阻塞到 Qt 6.12.2（2027-01-14）后再验证。
+- Wayland 默认 `WaylandVulkanBackdrop`：`wl_subsurface` 放到 Qt 内容下方，
+  Vulkan swapchain 呈现 `render_backdrop_image`；不再经过 QRhiWidget；
+- 实测：浅色中心 `#FDFDFB`、暗色中心 `#18181B`，完整窗口/小窗口/resize 正常，
+  `QIMEN_VULKAN=1` 不再黑屏或反相；
+- `QIMEN_VULKAN=0` 回退 `SoftwareBackdrop`；`--screenshot` 也固定软件背景
+  （`QWidget::grab` 抓不到原生子表面）；
+- Qt 6.12.2（2027-01-14）发布后回归 QRhiWidget 路径，但原生路径不依赖它。
 
 参考：
 
@@ -81,6 +82,6 @@ P0 需要使用应用层 workaround 或等待 Qt 6.12.2。
 
 ## 6. 已知例外
 
-- Wayland 下 QRhiWidget 合成异常期间，默认使用 `SoftwareBackdrop`；
-  这是临时路径，不是对 Vulkan 强制基线的豁免；
+- `--screenshot` 走软件背景；原生 Vulkan 验收需用桌面截图（如 spectacle）；
+- 分数缩放、多合成器、多 GPU 的 Vulkan 子表面矩阵尚未验证；
 - 无障碍/输入法例外仍需人工回归，见 [`ADR-UI-PURITY.md`](ADR-UI-PURITY.md)。

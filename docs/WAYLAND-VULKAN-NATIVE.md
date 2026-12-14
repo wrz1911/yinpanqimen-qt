@@ -1,7 +1,7 @@
 # 原生 Wayland/Vulkan 背景方案
 
 > 日期：2026-12-14
-> 状态：可行性已验证；待实现 `WaylandVulkanBackdrop`
+> 状态：**已实现并默认启用**；P0 已关闭
 > 关联：[`AUDIT-WAYLAND-VULKAN.md`](AUDIT-WAYLAND-VULKAN.md)
 
 ## 1. 为什么另起一路
@@ -44,13 +44,21 @@ result: SUBSURFACE VULKAN OK
 - 半透明 `QWidget` 顶层窗口 + `wl_subsurface(place_below)` + `wl_shm` 纯色缓冲；
 - 截图中心像素为缓冲区颜色 `(32,32,255)`，背景确实能从 Qt 内容下方透出；
 - 说明“原生子表面放 Qt 内容下方 + 顶层透明”这条分层路径成立，
-  下一步只需把 wl_shm 换成 Vulkan swapchain。
+  后续已把 wl_shm 换成 Vulkan swapchain。
 
-## 3. 集成设计（待实现）
+### Vulkan swapchain 验证
+
+`tools/wayland_vulkan_visual_probe` 把主题渐变上传到 Vulkan swapchain：
+
+- extent `1280x960`、`VK_FORMAT_B8G8R8A8_UNORM`、buffer scale 2；
+- 截图中心 `(253,253,251)`，与主题 `surface` 一致；
+- 说明原生子表面上的 Vulkan present 颜色正确。
+
+## 3. 实现（已完成）
 
 ```
 QWidget 主窗口
-  └─ board_host（QWidget，透明/无底色）
+  └─ board_host（SoftwareBackdrop，原生 attach 后停绘）
        ├─ BoardWidget（QWidget，透明，盘面符号/文字）
        └─ WaylandVulkanBackdrop（原生 wl_subsurface + Vulkan swapchain）
 ```
@@ -61,7 +69,8 @@ QWidget 主窗口
     `wl_subsurface`，`place_below(parent)`，`set_desync`；
   - 创建 `VkInstance`（`VK_KHR_surface` + `VK_KHR_wayland_surface`）、物理设备、
     逻辑设备、swapchain（`VK_FORMAT_B8G8R8A8_UNORM`/`SRGB`，FIFO）；
-  - 渲染静态渐变：复用 `backdrop.frag` 的数学，编译为 SPIR-V（glslang/glslc）；
+  - 渲染静态渐变：复用 `render_backdrop_image`（QPainter，与软件背景同源），
+    上传到 staging buffer 后复制到 swapchain；不依赖 shader/SPIR-V；
   - 仅在窗口 resize、主题变化、父 surface 重建时重绘；背景静态，不需要逐帧。
 - 几何同步：
   - `board_host` 的 `mapTo(window, QPoint(0,0))`/`size()` 换算为父 surface 局部坐标；
@@ -73,7 +82,8 @@ QWidget 主窗口
   - Wayland 协议错误/设备丢失时回退 `SoftwareBackdrop`。
 - 回退：
   - `QIMEN_VULKAN=0`、非 Wayland、无 Vulkan loader/驱动 → `SoftwareBackdrop`；
-  - Wayland 默认优先 `WaylandVulkanBackdrop`，成功后再替换当前默认。
+  - Wayland 默认 `WaylandVulkanBackdrop`；attach 成功后 `SoftwareBackdrop` 停绘，
+    失败则保留软件绘制。
 
 ## 4. 风险
 
@@ -84,20 +94,32 @@ QWidget 主窗口
 | 合成器差异 | KWin 验证通过；其他 compositor 未测 | 记录支持矩阵，失败回退软件背景 |
 | Vulkan 子表面 present | 驱动/RADV 验证通过，未测其他 GPU | 启动时探测 capabilities，失败回退 |
 | 性能 | 背景静态，重绘少 | 只增 dirty 标记，不逐帧 present |
+| 截图 | `QWidget::grab` 抓不到原生子表面 | `--screenshot` 固定软件背景，原生用桌面截图 |
 
-## 5. 下一步
+## 5. 验证与剩余
 
-1. 实现 `WaylandVulkanBackdrop`（Vulkan instance/device/swapchain + SPIR-V 渐变）；
-2. 绑定 `board_host` 几何、DPR 与主题变化；
-3. Wayland 下默认启用，`SoftwareBackdrop` 保留回退；
-4. 截图/颜色回归：默认路径中心色与主题 token 一致，`QIMEN_VULKAN=1` 不再反相；
-5. 完成后更新审核报告 P0 状态。
+已验证：
+
+- 默认 Wayland：浅色中心 `#FDFDFB`、暗色中心 `#18181B`；
+- 完整窗口（`--full`）、小窗口、运行时 resize 背景同步；
+- `QIMEN_VULKAN=1` 强制 Vulkan 正常，`QIMEN_VULKAN=0` 软件回退正常；
+- `--screenshot` 软件背景截图完整；`ctest` 7/7。
+
+剩余：
+
+- 分数缩放/多合成器/多 GPU 矩阵验证；
+- Wayland 自动冒烟与 CI；
+- xcb Vulkan shader 与 Wayland 背景约 7 色阶补偿差异。
 
 ## 6. 复现
 
 ```bash
 ./tools/check_versions.sh --strict
 cmake -S . -B build -G Ninja -DQIMEN_BUILD_WAYLAND_VULKAN_PROBE=ON
-cmake --build build -j8 --target wayland_vulkan_probe
+cmake --build build -j8 --target wayland_vulkan_probe wayland_vulkan_visual_probe
 WAYLAND_DISPLAY=wayland-1 QT_QPA_PLATFORM=wayland ./build/tools/wayland_vulkan_probe
+WAYLAND_DISPLAY=wayland-1 QT_QPA_PLATFORM=wayland ./build/tools/wayland_vulkan_visual_probe
+
+# 正式程序（默认原生 Vulkan）
+WAYLAND_DISPLAY=wayland-1 QT_QPA_PLATFORM=wayland ./build/app/qimen_app --full
 ```

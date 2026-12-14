@@ -51,13 +51,14 @@
   版本落后不得开始新特性。
 - **Wayland 强制一级平台**：Linux 桌面设计、主题、字体、DPI、输入法与截图验收
   以原生 Wayland 为准；X11/XWayland 仅兼容，不作为回退基线。
-- **Vulkan/RHI 强制实验路径**：Linux 构建强制包含 Vulkan/RHI 背景与依赖
+- **Vulkan/RHI 强制路径**：Linux 构建强制包含 Vulkan/RHI 背景与依赖
   （CMake 强制 ON，不允许 `-DQIMEN_VULKAN_BACKDROP=OFF` 排除）；`BackdropWidget`、
   shader、ShaderTools/GuiPrivate 必须保留；Wayland 下必须能通过 `QIMEN_VULKAN=1`
   强制启用验证；`QIMEN_VULKAN=0` 仅用于诊断临时回退软件背景。
-- **已知临时例外**：Qt 6.12 Wayland 下 `QRhiWidget` 与 QWidget 合成会把整窗颜色
-  反相，因此 Wayland 默认使用 `SoftwareBackdrop`；这是等待 Qt 修复的临时路径，
-  恢复 Vulkan 默认是待办，不是可选项。
+- **Wayland 原生 Vulkan 背景**：Wayland 默认使用 `WaylandVulkanBackdrop`
+  （`QWaylandApplication` + `wl_subsurface` + `VkSurfaceKHR/swapchain`），不再依赖
+  `QRhiWidget` 的 texture-backed 合成；`SoftwareBackdrop` 仅用于
+  `QIMEN_VULKAN=0`、截图/离屏与非 Wayland 回退。
 - **不为兼容性降级**：不因旧发行版、旧 Qt、旧编译器或 X11 而移除上述基线。
 
 ### 2.2 UI 与领域约束
@@ -160,10 +161,10 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
     Qt 断言 abort（年份 101 项曾复现）。菜单高度上限取屏幕可用高度的 3/4。
 15. **Mini 顶栏**：时间选择器最小宽度取 `sizeHint`，窗口宽度按顶栏内容自适应；
     否则小窗会把年/月/日/时/分压到互相重叠。
-16. **Wayland QRhiWidget**：Qt 6.12 Wayland 下 `QRhiWidget` 与 QWidget 合成会把整窗
-    颜色反相（浅色主题显示成黑底白字）。Wayland 默认改用 `SoftwareBackdrop`
-    （QPainter 渐变+轻暗角，缓存 QPixmap），xcb 保留 Vulkan 背景；
-    `QIMEN_VULKAN=1` 可强制启用 Vulkan 做实验。
+16. **Wayland 背景**：Wayland 默认走原生 `WaylandVulkanBackdrop`（`wl_subsurface`
+    + Vulkan swapchain），绕过 QRhiWidget 合成；主窗口需透明，`board_host` 用
+    `SoftwareBackdrop` 并在原生 attach 成功后关闭绘制。`--screenshot` 固定软件背景
+    （`QWidget::grab` 抓不到原生子表面）；`QIMEN_VULKAN=0` 回退软件背景。
 
 ## 7. 许可
 

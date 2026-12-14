@@ -114,9 +114,9 @@ ChartData.ming_li
 
 - 六盘型、八字/大运/神煞、心盘、金口诀、内容数据完成；
 - 纯 C++ UI、C++26、领域解耦审核完成；
-- 强制基线：C++26、Wayland 一级、Vulkan/RHI 实验路径；
-- 临时例外：Qt 6.12 Wayland 下 `QRhiWidget` 合成会把整窗颜色反相，
-  Wayland 默认使用 `SoftwareBackdrop`；恢复 Vulkan 默认是待办；
+- 强制基线：C++26、Wayland 一级、Vulkan/RHI；
+- Wayland 默认 `WaylandVulkanBackdrop`（原生 `wl_subsurface` + Vulkan swapchain），
+  绕过 QRhiWidget 合成；`SoftwareBackdrop` 仅回退/截图；
 - 自带核心单测 + 六盘型 UI smoke；
 - 已知例外：Qt 输入控件/平台文件对话框、`NativeTextView` 只读、Windows/macOS 未在本机验证。
 - 原生消息框与多行输入已替换为纯 C++ 对话框。
@@ -135,7 +135,8 @@ ctest --test-dir build --output-on-failure
 - `ctest`：核心单测 + 6 个 UI smoke；
 - GCC 16 / Clang 23；
 - Linux 构建强制包含 Vulkan/RHI 背景（CMake 强制 ON，不可用 OFF 排除）；
-- Wayland 验收：原生 Wayland 运行主程序，并额外验证 `QIMEN_VULKAN=1` 路径；
+- Wayland 验收：原生 Wayland 运行主程序（默认原生 Vulkan），额外验证
+  `QIMEN_VULKAN=1` 与 `QIMEN_VULKAN=0`；`--screenshot` 固定软件背景；
 - C++26 详见 [`CXX26.md`](CXX26.md)。
 
 ## 9. 文档

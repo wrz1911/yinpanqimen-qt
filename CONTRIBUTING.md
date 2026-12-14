@@ -7,8 +7,10 @@
   `pacman -Syu`；
 - 语言：**C++26 强制**；构建：CMake ≥ 3.25 + Ninja；禁止降级到 C++23/20；
 - 平台：**Wayland 强制一级**；X11/XWayland 仅兼容；验收以原生 Wayland 为准；
-- 渲染：**Vulkan/RHI 背景是强制实验路径**；`QIMEN_VULKAN_BACKDROP`、shader、
-  `BackdropWidget` 与 ShaderTools/GuiPrivate 依赖必须保留，不得删除；
+- 渲染：**Vulkan/RHI 是强制路径**；Wayland 默认 `WaylandVulkanBackdrop`
+  （`wl_subsurface` + Vulkan swapchain），xcb 保留 `BackdropWidget`；
+  `QIMEN_VULKAN_BACKDROP`、shader、`BackdropWidget` 与 ShaderTools/GuiPrivate
+  依赖必须保留，不得删除；`SoftwareBackdrop` 仅回退/截图；
 - 核心：`libqimen` 不依赖 Qt/UI 类型；
 - 前端：Qt 6 Widgets，不使用 HTML/QSS/QML/WebEngine；
 - 领域规则放 `libqimen`，UI 只做布局、颜色、字体、动画与绘制；
@@ -21,9 +23,10 @@
 - 系统：Arch Linux 或等价滚动发行版；关键包必须为仓库最新；
 - 不得降低 CMake 的 C++ 标准或删除 C++26 特性探测；
 - 不得因 X11 或旧 Qt 删除 Wayland/Vulkan 路径；
-- Wayland 下必须能通过 `QIMEN_VULKAN=1` 验证 Vulkan 路径；
-- 已知临时例外：Qt 6.12 Wayland 下 `QRhiWidget` 合成导致整窗颜色反相，
-  Wayland 默认使用 `SoftwareBackdrop`；恢复 Vulkan 默认是待办，不是可选。
+- Wayland 默认已是原生 Vulkan；`QIMEN_VULKAN=1` 仍必须能强制验证，
+  `QIMEN_VULKAN=0` 只用于诊断回退；
+- `--screenshot` 固定走软件背景（`QWidget::grab` 抓不到原生子表面），
+  原生路径验收用桌面截图（spectacle/grim）。
 
 ## 代码结构
 
@@ -43,7 +46,8 @@ ctest --test-dir build --output-on-failure
 
 - `tests/unit`：核心单测；
 - `qimen_ui_smoke_*`：六盘型离屏截图 smoke；
-- Wayland 验收：在原生 Wayland 会话运行主程序，并额外验证 `QIMEN_VULKAN=1` 路径；
+- Wayland 验收：在原生 Wayland 会话运行主程序，额外验证 `QIMEN_VULKAN=1`；
+  颜色验收用活动窗口截图采样，不用 `--screenshot` 代替原生路径；
 - 不把开发期外部数据、测试快照或第三方私有代码提交到仓库。
 
 ## 提交

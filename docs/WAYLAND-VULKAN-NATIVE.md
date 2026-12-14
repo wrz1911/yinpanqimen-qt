@@ -37,6 +37,15 @@ result: SUBSURFACE VULKAN OK
 - **Vulkan WSI 接受 wl_subsurface**：`vkCreateWaylandSurfaceKHR`、surface
   capabilities、present 队列均成功。
 
+### 分层/透明度验证（wl_shm）
+
+用 `tools/wayland_layering_probe` 进一步验证：
+
+- 半透明 `QWidget` 顶层窗口 + `wl_subsurface(place_below)` + `wl_shm` 纯色缓冲；
+- 截图中心像素为缓冲区颜色 `(32,32,255)`，背景确实能从 Qt 内容下方透出；
+- 说明“原生子表面放 Qt 内容下方 + 顶层透明”这条分层路径成立，
+  下一步只需把 wl_shm 换成 Vulkan swapchain。
+
 ## 3. 集成设计（待实现）
 
 ```

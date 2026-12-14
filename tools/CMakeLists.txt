@@ -23,7 +23,7 @@ if(QIMEN_BUILD_TEXT_PROBE)
 endif()
 
 if(QIMEN_BUILD_WAYLAND_VULKAN_PROBE)
-    find_package(Qt6 REQUIRED COMPONENTS Gui)
+    find_package(Qt6 REQUIRED COMPONENTS Gui Widgets)
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(WAYLAND REQUIRED IMPORTED_TARGET wayland-client)
     pkg_check_modules(VULKAN REQUIRED IMPORTED_TARGET vulkan)
@@ -38,5 +38,14 @@ if(QIMEN_BUILD_WAYLAND_VULKAN_PROBE)
 
     if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
         target_compile_options(wayland_vulkan_probe PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+
+    qt_add_executable(wayland_layering_probe wayland_layering_probe.cpp)
+    target_link_libraries(wayland_layering_probe PRIVATE
+        Qt6::Widgets
+        PkgConfig::WAYLAND)
+    target_compile_features(wayland_layering_probe PRIVATE cxx_std_26)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(wayland_layering_probe PRIVATE -Wall -Wextra -Wpedantic)
     endif()
 endif()

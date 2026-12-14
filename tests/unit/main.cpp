@@ -198,8 +198,33 @@ void test_public_api_golden() {
             golden_mix(jinkou->to_accessible_summary());
             golden_mix(jinkou->jin_kou.has_value());
         }
+        const auto liu_yue = qimen::compute_liu_yue(2026);
+        golden_mix(liu_yue.has_value());
+        if (liu_yue) {
+            for (const auto& item : *liu_yue) {
+                golden_mix(item.gan); golden_mix(item.zhi); golden_mix(item.gz);
+                golden_mix(item.jie); golden_mix(item.jie_y); golden_mix(item.jie_m);
+                golden_mix(item.jie_d); golden_mix(item.solar_y); golden_mix(item.solar_m);
+            }
+        }
+        const auto liu_ri = qimen::compute_liu_ri(2026, 9, "");
+        golden_mix(liu_ri.has_value());
+        if (liu_ri) {
+            for (const auto& item : *liu_ri) {
+                golden_mix(item.gan); golden_mix(item.zhi); golden_mix(item.gz);
+                golden_mix(item.y); golden_mix(item.m); golden_mix(item.d);
+            }
+        }
+        const auto liu_shi = qimen::compute_liu_shi(2026, 9, 15);
+        golden_mix(liu_shi.has_value());
+        if (liu_shi) {
+            for (const auto& item : *liu_shi) {
+                golden_mix(item.gan); golden_mix(item.zhi); golden_mix(item.gz);
+                golden_mix(item.hour);
+            }
+        }
     }
-    expect(golden_hash == 3494513762326271263ULL, "public API golden hash");
+    expect(golden_hash == 10149500842232060465ULL, "public API golden hash");
 }
 void expect(bool condition, const char* message) {
     if (!condition) {

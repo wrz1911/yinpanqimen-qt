@@ -525,8 +525,8 @@ namespace tyme::util {
     }
 
     double ShouXingUtil::dt_calc(double y) {
-        // length of DT_AT
-        constexpr int size = 122;
+        // DT_AT 已扩展到 2050；必须使用真实长度，不能沿用旧的 122。
+        constexpr int size = static_cast<int>(sizeof(DT_AT) / sizeof(DT_AT[0]));
         const double y0 = DT_AT[size - 2];
         const double t0 = DT_AT[size - 1];
         if (y >= y0) {

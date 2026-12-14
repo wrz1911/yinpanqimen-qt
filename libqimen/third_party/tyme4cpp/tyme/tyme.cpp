@@ -44,7 +44,13 @@ namespace tyme {
         }
 
         constexpr bool table_year(const int year) {
+#ifdef TYME_DISABLE_TABLES
+            // 仅供表生成器：强制走原始天文算法，避免用旧表生成新表。
+            (void)year;
+            return false;
+#else
             return year >= calendar_table::kFirstYear && year <= calendar_table::kLastYear;
+#endif
         }
 
         constexpr std::size_t table_row(const int year) {

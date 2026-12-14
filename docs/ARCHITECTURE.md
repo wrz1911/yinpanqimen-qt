@@ -10,6 +10,8 @@
 - 六盘型：时盘 / 刻盘 / 心盘 / 山向 / 穿壬 / 命理；
 - **强制技术基线**：Arch 滚动最新、C++26（不降级）、Wayland 唯一、原生 Vulkan、
   systemd 262 / libsystemd 262；
+- **目标用户**：使用最新滚动 Arch + Wayland 的开发者，不是普通用户；
+  X11/XWayland、旧图形栈与旧特性完全不支持；
 - **发行版范围**：本项目纯属实验项目，不可能兼顾旧版本；只支持滚动发行版最新
   状态，**过旧发行版完全不支持**，任何代码/脚本都不为旧发行版准备；旧环境只能
   自行用虚拟机/容器运行受支持的滚动环境；
@@ -142,8 +144,8 @@ ctest --test-dir build --output-on-failure
 - `ctest`：核心单测 + 6 个 UI smoke；
 - GCC 16 / Clang 23；
 - Linux 构建只包含原生 Wayland Vulkan 背景（无 RHI/xcb 开关）；
-- Wayland 验收：原生 Wayland 运行主程序（默认原生 Vulkan），额外验证
-  `QIMEN_VULKAN=1` 与 `QIMEN_VULKAN=0`；`--screenshot` 固定软件背景；
+- 正常启动验收：原生 Wayland + 原生 Vulkan 成功；失败抛异常退出，不回退
+  XWayland/软件背景；`--screenshot` 离屏开发模式固定软件背景；
 - C++26 详见 [`CXX26.md`](CXX26.md)。
 
 ## 9. 文档

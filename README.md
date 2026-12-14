@@ -29,12 +29,15 @@ Linux 原生优先，Windows / macOS 共用同一套 C++ 核心与排版语言�
 
 **本项目纯属实验项目**，不是面向大众的兼容性产品，**不可能兼顾旧版本**：
 
+- 目标用户是使用最新滚动 Arch + Wayland 的**开发者**，不是普通用户；
 - 只支持 Arch Linux 等滚动发行版的最新状态；
 - **过旧发行版完全不支持**；任何代码、构建脚本、检查脚本与文档命令都不是为
   旧发行版准备的，而是天生适合滚动更新；
 - 旧 Arch 快照、LTS、stable、固定版本环境不在支持范围，不提供兼容层；
 - 如果非要在旧环境使用，只能**自行通过虚拟机/容器运行受支持的滚动环境**；
   项目不为此提供适配、安装脚本或支持。
+- **X11/XWayland 完全不支持，旧特性不维护**；正常启动只接受原生 Wayland +
+  原生 Vulkan，初始化失败直接抛异常退出，不回退任何旧图形路径。
 
 ## 当前状态
 
@@ -117,7 +120,8 @@ docs/             架构与 C++26
   **X11/XWayland 支持已移除**，xcb 正常启动直接拒绝；
 - **Vulkan 强制路径**：Linux 仅使用 `WaylandVulkanBackdrop` 原生 Vulkan 子表面；
   `QRhiWidget`/`BackdropWidget`/backdrop shader/ShaderTools/GuiPrivate 已删除；
-  `QIMEN_VULKAN=0` 仅用于诊断/离屏软件背景。
+  原生初始化失败直接抛异常退出，不回退 XWayland/软件背景；`--screenshot`
+  离屏开发模式是唯一软件背景例外。
 
 | 项 | 选择 |
 |---|---|
@@ -128,7 +132,7 @@ docs/             架构与 C++26
 | 历法 | [tyme4cpp](https://github.com/6tail/tyme4cpp)（MIT，内置） |
 | 测试 | CTest、单测、六盘型 UI smoke、截图回归 |
 | 平台 | **Arch Linux 滚动最新 + Wayland 唯一**；X11/XWayland 已移除；Windows / macOS 二级 |
-| 渲染 | Wayland 原生 Vulkan 子表面（分数缩放/生命周期）；`SoftwareBackdrop` 仅回退/截图 |
+| 渲染 | Wayland 原生 Vulkan 子表面（分数缩放/生命周期）；`SoftwareBackdrop` 仅离屏截图 |
 | 系统集成 | **systemd 262 强制基线**；单实例使用 sd-varlink + systemd user socket |
 
 C++26 实践与编译器矩阵见
@@ -146,7 +150,7 @@ cmake --build build
 
 - 默认 Mini 窗口；`--full` 打开完整窗口；
 - `--screenshot out.png` 为开发截图（软件背景，便于 `QWidget::grab`）；
-- `QIMEN_VULKAN=0` 临时回退软件背景，`QIMEN_VULKAN=1` 强制 Vulkan 路径。
+- 正常启动必须原生 Wayland + Vulkan；失败抛异常退出，**不回退 XWayland**。
 - 单实例：直接运行会在 `$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink`
   自行监听；安装并启用 systemd user socket 后可由 socket 按需启动：
 

@@ -55,6 +55,8 @@
   Arch 快照、LTS、stable、固定版本等落后环境不在支持范围，不提供旧版本兼容层。
   如果非要在旧环境使用，只能自行通过虚拟机/容器运行受支持的滚动环境；项目不
   为此提供适配、脚本或支持。
+- **目标用户**：面向使用最新滚动 Arch + Wayland 的**开发者**，不是普通用户产品；
+  不提供 X11/XWayland 兼容，不维护旧特性、旧图形栈或旧桌面回退。
 - **systemd 强制基线**：Linux 构建与桌面集成以 **systemd 262 / libsystemd 262**
   为最低基线（本机 262.2，`varlinkctl` 同版本）。单实例/进程间通信使用
   `sd-varlink` + `sd-event`，systemd user socket 是系统集成路径；低于 262
@@ -67,12 +69,13 @@
   全部以原生 Wayland 为准；**X11/XWayland 支持已移除**，xcb 正常启动直接拒绝。
 - **Vulkan 强制路径**：Linux 仅使用原生 Wayland Vulkan 子表面
   （`WaylandVulkanBackdrop`）；`QRhiWidget`、`BackdropWidget`、backdrop shader、
-  ShaderTools/GuiPrivate 与 `QIMEN_VULKAN_BACKDROP` 已删除。必须能通过
-  `QIMEN_VULKAN=1` 强制启用验证；`QIMEN_VULKAN=0` 仅用于诊断/离屏软件背景。
+  ShaderTools/GuiPrivate 与 `QIMEN_VULKAN_BACKDROP` 已删除。原生 Vulkan 初始化
+  失败直接抛异常退出，**不回退 XWayland，也不回退软件背景**；`--screenshot`
+  离屏开发模式是唯一软件背景例外。
 - **Wayland 原生 Vulkan 背景**：Wayland 默认使用 `WaylandVulkanBackdrop`
   （`QWaylandApplication` + `wl_subsurface` + `VkSurfaceKHR/swapchain`），不再依赖
   `QRhiWidget` 的 texture-backed 合成（该路径已删除）；`SoftwareBackdrop`
-  仅用于 `QIMEN_VULKAN=0`、截图/离屏与原生背景失败回退。
+  仅用于截图/离屏开发工具，不作为运行时回退。
 - **不为兼容性降级**：不因旧发行版、旧 Qt、旧 systemd、旧编译器或旧平台而移除
   上述基线，也不添加面向更低版本的兼容分支。
 
@@ -180,7 +183,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
 16. **Wayland 背景**：Wayland 只走原生 `WaylandVulkanBackdrop`（`wl_subsurface`
     + Vulkan swapchain）；`QRhiWidget`/`BackdropWidget`/xcb 已删除。主窗口需透明，
     `board_host` 用 `SoftwareBackdrop` 并在原生 attach 成功后关闭绘制。`--screenshot` 固定软件背景
-    （`QWidget::grab` 抓不到原生子表面）；`QIMEN_VULKAN=0` 回退软件背景。分数缩放
+    （`QWidget::grab` 抓不到原生子表面）；正常启动失败直接抛异常，不回退。分数缩放
     走 `wp_viewporter` + `fractional-scale-v1`（buffer scale 1、viewport destination），
     父 surface 重建必须处理 `QPlatformSurfaceEvent`，不能只比较 `winId` 指针。
 

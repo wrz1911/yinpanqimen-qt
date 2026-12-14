@@ -7,7 +7,7 @@
 ## 1. 为什么另起一路
 
 - Qt 6.12.1 Wayland 下 `QRhiWidget` 与 QWidget 合成异常（盘面黑屏/颜色反相），
-  `QIMEN_VULKAN=1` 可复现；
+  历史复现时使用过 `QIMEN_VULKAN=1`；该开关已删除；
 - `WA_NativeWindow` + `WA_DontCreateNativeAncestors` 隔离 QRhiWidget 直接段错误，
   该 workaround 在 Qt 6.12.1 不可用；
 - Qt 6.12.2 计划 2027-01-14，当前 Arch 已是最新，无法靠升级绕过；
@@ -90,15 +90,15 @@ QWidget 主窗口
   - 父 `QWindow` resize/show/hide、Qt Wayland 重建 surface 时重新绑定；
   - 每次成功 present 后请求 `wl_surface.frame` 回调，避免重复呈现；
   - 窗口销毁前销毁 swapchain/subsurface/VkSurface/instance；
-  - Wayland 协议错误/设备丢失时回退 `SoftwareBackdrop`。
+  - Wayland 协议错误/设备丢失时记录并终止；不回退 `SoftwareBackdrop`。
 - 交换链：
   - `oldSwapchain` 链式重建；
   - `minImageCount >= 3`；
   - `OUT_OF_DATE`/`SUBOPTIMAL` 后重建并重试一次。
-- 回退：
-  - `QIMEN_VULKAN=0`、离屏截图、无 Vulkan loader/驱动 → `SoftwareBackdrop`；
-  - Wayland 默认 `WaylandVulkanBackdrop`；attach 成功后 `SoftwareBackdrop` 停绘，
-    失败则保留软件绘制。
+- 硬失败：
+  - 正常 Wayland 启动必须原生 Vulkan 成功；不可用/attach 失败 → 抛异常退出，
+    **不回退 XWayland，也不回退软件背景**；
+  - `SoftwareBackdrop` 只用于 `--screenshot` 离屏开发工具。
 
 ## 4. 风险
 
@@ -106,8 +106,8 @@ QWidget 主窗口
 |---|---|---|
 | 父 surface 重建 | Qt 可能在 resize/隐藏/输出迁移时重建 wl_surface | 监听 `QPlatformSurfaceEvent`，失败重建 |
 | 分数缩放 | 协议要求 buffer scale 1 + viewport destination | 已实现；本机 1.5× 实测 |
-| 合成器差异 | KWin 验证通过；其他 compositor 未测 | 记录支持矩阵，失败回退软件背景 |
-| Vulkan 子表面 present | 驱动/RADV 验证通过，未测其他 GPU | 启动时探测 capabilities，失败回退 |
+| 合成器差异 | KWin 验证通过；其他 compositor 未测 | 记录支持矩阵，失败即抛异常 |
+| Vulkan 子表面 present | 驱动/RADV 验证通过，未测其他 GPU | 启动时探测 capabilities，失败即抛异常 |
 | 性能 | 背景静态，重绘少 | dirty + frame callback，不逐帧 present |
 | 截图 | `QWidget::grab` 抓不到原生子表面 | `--screenshot` 固定软件背景，原生用桌面截图 |
 | `winId` 契约 | Qt 文档未承诺 Wayland 下为 `wl_surface*` | 集中封装，Qt 升级重点回归 |
@@ -118,7 +118,7 @@ QWidget 主窗口
 
 - 默认 Wayland：浅色中心 `#FDFDFB`、暗色中心 `#18181B`；
 - 完整窗口（`--full`）、小窗口、运行时 resize 背景同步；
-- `QIMEN_VULKAN=1` 强制 Vulkan 正常，`QIMEN_VULKAN=0` 软件回退正常；
+- 正常 Wayland 必须原生 Vulkan 成功；失败直接抛异常；
 - `--screenshot` 软件背景截图完整；`ctest` 7/7。
 
 本次新增验证：
@@ -151,7 +151,7 @@ QWidget 主窗口
 | `wl_surface.frame` | 呈现生命周期/避免重复提交 |
 | 空输入区域 + 不透明区域 | 背景不拦截 Qt 输入，合成器可优化 |
 | `oldSwapchain`/`minImageCount`/OUT_OF_DATE 重试 | resize/缩放切换更稳 |
-| `QIMEN_VULKAN=0`/软件回退 | 驱动/合成器异常时的可用性 |
+| 离屏截图软件背景 | 仅 `--screenshot` 开发工具，不是运行时回退 |
 
 未采用（记录理由）：
 

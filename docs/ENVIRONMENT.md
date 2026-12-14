@@ -10,6 +10,7 @@
 > 的，而是天生适合滚动更新；旧快照/LTS/stable/固定版本环境不在支持范围。
 > **本项目纯属实验项目，不可能兼顾旧版本**；旧环境只能自行通过虚拟机/容器
 > 运行受支持的滚动环境，项目不提供适配、安装脚本或支持。
+> **目标用户是开发者**；X11/XWayland 与旧特性完全不支持。
 
 ## 1. 当前版本（2026-12-14 实测）
 
@@ -65,6 +66,8 @@
 - **本项目纯属实验项目，不可能兼顾旧版本**；过旧发行版完全不支持。不要尝试在
   旧快照、LTS、stable 或固定版本环境中运行本项目代码/脚本，也不要求项目为这些
   环境做适配；旧环境只能自行用虚拟机/容器运行受支持的滚动环境；
+- 目标用户是使用最新滚动 Arch + Wayland 的开发者；X11/XWayland、旧图形栈和
+  旧特性不在支持范围；
 - 单实例/进程间通信的 systemd 依赖使用 `sd-varlink` + `sd-event`；
   systemd user socket 是系统集成路径。
 
@@ -96,12 +99,12 @@ Qt 6.12.2 发布后仅需回归原生路径。
 
 ## 5. 原生 Vulkan 背景（P0 已解决）
 
-- Wayland 默认 `WaylandVulkanBackdrop`：`wl_subsurface` 放到 Qt 内容下方，
+- Wayland 只使用 `WaylandVulkanBackdrop`：`wl_subsurface` 放到 Qt 内容下方，
   Vulkan swapchain 呈现 `render_backdrop_image`；QRhiWidget 路径已删除；
 - 实测：浅色中心 `#FDFDFB`、暗色中心 `#18181B`，完整窗口/小窗口/resize 正常，
-  `QIMEN_VULKAN=1` 不再黑屏或反相；
-- `QIMEN_VULKAN=0` 回退 `SoftwareBackdrop`；`--screenshot` 也固定软件背景
-  （`QWidget::grab` 抓不到原生子表面）；
+  不再黑屏或反相；
+- 正常启动失败直接抛异常，不回退 XWayland/软件背景；`--screenshot` 离屏开发
+  模式固定软件背景（`QWidget::grab` 抓不到原生子表面）；
 - Qt 6.12.2（2027-01-14）发布后回归原生路径；X11/xcb 不再支持。
 
 参考：

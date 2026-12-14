@@ -6,6 +6,8 @@
   等滚动发行版的最新状态，**过旧发行版完全不支持**。任何代码、构建脚本、
   检查脚本与文档命令都不为旧发行版准备；旧快照/LTS/stable/固定版本不在支持
   范围，不提供兼容层。旧环境只能自行用虚拟机/容器运行受支持的滚动环境。
+- **目标用户**：使用最新滚动 Arch + Wayland 的开发者；**X11/XWayland 与旧特性
+  完全不支持**，正常 GUI 初始化失败直接抛异常，不回退。
 - 开发前先运行 `./tools/check_versions.sh --strict`：Arch 滚动最新、关键包版本
   必须满足 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) 的最低要求；落后先
   `pacman -Syu`；
@@ -31,8 +33,7 @@
   只允许滚动升级，低于基线不保证兼容；
 - 不得降低 CMake 的 C++ 标准或删除 C++26 特性探测；
 - 不得因旧平台或旧 Qt 删除 Wayland/Vulkan 路径；
-- Wayland 默认已是原生 Vulkan；`QIMEN_VULKAN=1` 仍必须能强制验证，
-  `QIMEN_VULKAN=0` 只用于诊断回退；
+- 正常 Wayland 必须原生 Vulkan 成功；失败直接抛异常，不回退；
 - `--screenshot` 固定走软件背景（`QWidget::grab` 抓不到原生子表面），
   原生路径验收用桌面截图（spectacle/grim）。
 
@@ -54,7 +55,7 @@ ctest --test-dir build --output-on-failure
 
 - `tests/unit`：核心单测；
 - `qimen_ui_smoke_*`：六盘型离屏截图 smoke；
-- Wayland 验收：在原生 Wayland 会话运行主程序，额外验证 `QIMEN_VULKAN=1`；
+- Wayland 验收：在原生 Wayland 会话运行主程序；xcb 启动必须失败；
   颜色验收用活动窗口截图采样，不用 `--screenshot` 代替原生路径；
 - 不把开发期外部数据、测试快照或第三方私有代码提交到仓库。
 

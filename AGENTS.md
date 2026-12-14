@@ -11,6 +11,7 @@
 > 4. [`CONTRIBUTING.md`](CONTRIBUTING.md)：开发与验证。
 > 5. [`docs/ADR-UI-PURITY.md`](docs/ADR-UI-PURITY.md)：UI 纯化路线与边界。
 > 6. [`docs/NATIVE-TEXT-POC.md`](docs/NATIVE-TEXT-POC.md)：文本栈原型数据与结论。
+> 7. [`docs/AUDIT-WAYLAND-VULKAN.md`](docs/AUDIT-WAYLAND-VULKAN.md)：强制基线审核与 P0。
 
 > 当前阶段：最新技术实验项目；六盘型、纯 C++ UI、C++26、领域解耦均完成；
 > 持续跟进 Wayland/Vulkan/Qt/C++ 新特性，不以旧平台兼容为目标。
@@ -44,9 +45,10 @@
   能力探测必须保留；新标准特性可用即用。
 - **Wayland 强制一级平台**：Linux 桌面设计、主题、字体、DPI、输入法与截图验收
   以原生 Wayland 为准；X11/XWayland 仅兼容，不作为回退基线。
-- **Vulkan/RHI 强制实验路径**：Linux 默认构建 `QIMEN_VULKAN_BACKDROP=ON`；
-  `BackdropWidget`、shader、ShaderTools/GuiPrivate 依赖必须保留，不得删除；
-  Wayland 下必须能通过 `QIMEN_VULKAN=1` 强制启用 Vulkan 做验证。
+- **Vulkan/RHI 强制实验路径**：Linux 构建强制包含 Vulkan/RHI 背景与依赖
+  （CMake 强制 ON，不允许 `-DQIMEN_VULKAN_BACKDROP=OFF` 排除）；`BackdropWidget`、
+  shader、ShaderTools/GuiPrivate 必须保留；Wayland 下必须能通过 `QIMEN_VULKAN=1`
+  强制启用验证；`QIMEN_VULKAN=0` 仅用于诊断临时回退软件背景。
 - **已知临时例外**：Qt 6.12 Wayland 下 `QRhiWidget` 与 QWidget 合成会把整窗颜色
   反相，因此 Wayland 默认使用 `SoftwareBackdrop`；这是等待 Qt 修复的临时路径，
   恢复 Vulkan 默认是待办，不是可选项。

@@ -389,7 +389,7 @@ void BoardWidget::paintEvent(QPaintEvent*) {
         painter.translate(-center);
     }
     // 统一单底色：盘面区与面板同色，不额外铺背景块。
-    // Vulkan 背景模式下改成透明，让父级 QRhiWidget 的渐变透出。
+    // 背景模式下改成透明，让父级背景（Vulkan 或软件渐变）透出。
     if (opaque_background_) painter.fillRect(rect(), Theme::instance().surface());
 
     const auto g = geometry();

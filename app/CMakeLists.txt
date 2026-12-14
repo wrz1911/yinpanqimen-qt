@@ -129,7 +129,11 @@ endif()
 # Linux 专属：用 Qt RHI（Vulkan 后端）给盘面画柔和渐变背景。
 # 只影响 Linux；其它平台保持原来的 QWidget 平涂背景。
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    option(QIMEN_VULKAN_BACKDROP "Use Qt RHI/Vulkan backdrop on Linux" ON)
+    # 强制实验路径：Linux 构建必须包含 Vulkan/RHI 背景与依赖，
+    # 不允许用 -DQIMEN_VULKAN_BACKDROP=OFF 排除。运行时仍可用
+    # QIMEN_VULKAN=0 临时回退 SoftwareBackdrop（仅诊断）。
+    set(QIMEN_VULKAN_BACKDROP ON CACHE BOOL
+        "Use Qt RHI/Vulkan backdrop on Linux (forced ON)" FORCE)
     if(QIMEN_VULKAN_BACKDROP)
         find_package(Qt6 REQUIRED COMPONENTS ShaderTools ShaderToolsTools GuiPrivate)
         target_sources(qimen_app PRIVATE render/backdrop_widget.cpp render/backdrop_widget.h)

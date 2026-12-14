@@ -85,8 +85,9 @@ docs/             架构与 C++26
 
 - **C++26 强制**：CMake 固定 C++26，禁止降级到 C++23/20；
 - **Wayland 强制一级**：主题、DPI、输入法与截图验收以原生 Wayland 为准；
-- **Vulkan/RHI 强制实验路径**：`QIMEN_VULKAN_BACKDROP`、shader 与 `BackdropWidget`
-  必须保留；Wayland 下可用 `QIMEN_VULKAN=1` 强制启用验证。
+- **Vulkan/RHI 强制实验路径**：Linux 构建强制包含 `QIMEN_VULKAN_BACKDROP`、shader
+  与 `BackdropWidget`，不能用 `-DQIMEN_VULKAN_BACKDROP=OFF` 排除；Wayland 下可用
+  `QIMEN_VULKAN=1` 强制启用验证，`QIMEN_VULKAN=0` 仅用于诊断。
 
 | 项 | 选择 |
 |---|---|

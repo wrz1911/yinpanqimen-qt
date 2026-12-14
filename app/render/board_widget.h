@@ -44,7 +44,7 @@ public:
     void setRotation(int rotation);
     void setPreviewMode(bool preview);
     void setShowHumanDeities(bool show);
-    // Vulkan 背景模式：不铺盘面底色，让父级 QRhiWidget 的渐变透出。
+    // 背景模式：不铺盘面底色，让父级背景（Vulkan 或软件渐变）透出。
     void setOpaqueBackground(bool opaque);
     // 盘型切换：盘面内容 160ms 淡入。
     void animateContentIn();

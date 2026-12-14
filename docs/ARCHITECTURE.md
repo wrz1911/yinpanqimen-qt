@@ -133,6 +133,7 @@ ctest --test-dir build --output-on-failure
 
 - `ctest`：核心单测 + 6 个 UI smoke；
 - GCC 16 / Clang 23；
+- Linux 构建强制包含 Vulkan/RHI 背景（CMake 强制 ON，不可用 OFF 排除）；
 - Wayland 验收：原生 Wayland 运行主程序，并额外验证 `QIMEN_VULKAN=1` 路径；
 - C++26 详见 [`CXX26.md`](CXX26.md)。
 
@@ -140,5 +141,6 @@ ctest --test-dir build --output-on-failure
 
 - 入口：[`../README.md`](../README.md)
 - C++26：[`CXX26.md`](CXX26.md)
+- 强制基线审核：[`AUDIT-WAYLAND-VULKAN.md`](AUDIT-WAYLAND-VULKAN.md)
 - 贡献：[`../CONTRIBUTING.md`](../CONTRIBUTING.md)
 - 项目记忆：[`../AGENTS.md`](../AGENTS.md)

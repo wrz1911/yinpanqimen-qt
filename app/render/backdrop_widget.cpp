@@ -32,15 +32,15 @@ bool BackdropWidget::available() {
     static const bool ok = [] {
         const bool forced_on = qEnvironmentVariableIsSet("QIMEN_VULKAN") &&
                                qEnvironmentVariableIntValue("QIMEN_VULKAN") == 1;
-        // 允许用 QIMEN_VULKAN=0 强制回退到 QPainter 平涂背景。
+        // QIMEN_VULKAN=0 仅用于诊断：临时回退到 SoftwareBackdrop 软件背景。
         if (qEnvironmentVariableIsSet("QIMEN_VULKAN") &&
             qEnvironmentVariableIntValue("QIMEN_VULKAN") == 0) {
             return false;
         }
         const QString platform = QGuiApplication::platformName();
         // Qt 6.12 的 Wayland 后端下，QRhiWidget 与 QWidget 合成异常：
-        // 整窗颜色被反相（浅色主题显示成黑底白字）。默认回退平涂，
-        // 需要用 QIMEN_VULKAN=1 可强制启用做实验；xcb 不受影响。
+        // 盘面区黑屏/颜色异常。默认使用 SoftwareBackdrop（临时路径），
+        // QIMEN_VULKAN=1 可强制启用 Vulkan 做验证；xcb 不受影响。
         if (platform == QLatin1String("wayland")) {
             if (!forced_on) return false;
         } else if (platform != QLatin1String("xcb")) {

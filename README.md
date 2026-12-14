@@ -144,6 +144,12 @@ varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
 Swiss Ephemeris 的精度、AGPL 边界与验收用法见 [`docs/SWISS-EPHEMERIS.md`](docs/SWISS-EPHEMERIS.md)。
 多来源并行交叉对拍见 [`docs/CROSS-VALIDATION.md`](docs/CROSS-VALIDATION.md)，运行 `python3 tools/cross_validate_astronomy.py`。
 
+可验证性边界：
+
+- 日期级：HKO 全量一致；秒级：Zenodo 最大 46 秒、60 秒容差内；
+- 多源一致不等于绝对权威；HKO/Zenodo 可能共享 JPL/ΔT/规则假设；
+- 紫金山/GB/T 是最终历法权威，本项目只证明“多方对拍可复现”。
+
 ## 结构
 
 ```

@@ -12,6 +12,7 @@
 #include <tuple>
 #include <algorithm>
 #include "tyme.h"
+#include "calendar_tables.h"
 
 
 namespace tyme {
@@ -40,6 +41,14 @@ namespace tyme {
 
         constexpr int lunar_month_key(const int year, const int month, const bool leap) {
             return year * 32 + (month - 1) * 2 + (leap ? 1 : 0);
+        }
+
+        constexpr bool table_year(const int year) {
+            return year >= calendar_table::kFirstYear && year <= calendar_table::kLastYear;
+        }
+
+        constexpr std::size_t table_row(const int year) {
+            return static_cast<std::size_t>(year - calendar_table::kFirstYear);
         }
 
         thread_local std::unordered_map<int, double> term_cursory_cache;
@@ -2001,6 +2010,9 @@ namespace tyme {
         if (year == -1) {
             return 11;
         }
+        if (table_year(year)) {
+            return calendar_table::kLunar[table_row(year)].leap;
+        }
         for (int i = 0; i < 12; i++) {
             const auto &l = LEAP[i];
             if (std::ranges::find(l, year) != l.end()) {
@@ -2109,6 +2121,11 @@ namespace tyme {
     }
 
     int LunarMonth::get_day_count() const {
+        if (table_year(year)) {
+            const auto &row = calendar_table::kLunar[table_row(year)];
+            const int index = leap ? 12 : month - 1;
+            return row.days[static_cast<std::size_t>(index)];
+        }
         const double w = get_new_moon();
         // 本月天数 = 下月初一 - 本月初一
         return static_cast<int>(util::ShouXingUtil::calc_shuo(w + 29.5306) - util::ShouXingUtil::calc_shuo(w));
@@ -2131,6 +2148,11 @@ namespace tyme {
     }
 
     JulianDay LunarMonth::get_first_julian_day() const {
+        if (table_year(year)) {
+            const auto &row = calendar_table::kLunar[table_row(year)];
+            const int index = leap ? 12 : month - 1;
+            return JulianDay::from_julian_day(row.starts[static_cast<std::size_t>(index)]);
+        }
         return JulianDay::from_julian_day(JulianDay::J2000 + util::ShouXingUtil::calc_shuo(get_new_moon()));
     }
 
@@ -2564,6 +2586,11 @@ namespace tyme {
     };
 
     void SolarTerm::init_by_year(const int y, const int offset) {
+        if (table_year(y)) {
+            year = y;
+            cursory_julian_day = calendar_table::kTerms[table_row(y)].cursory[static_cast<std::size_t>(offset)];
+            return;
+        }
         const int key = term_key(y, offset);
         if (const auto it = term_cursory_cache.find(key); it != term_cursory_cache.end()) {
             year = y;
@@ -2604,6 +2631,10 @@ namespace tyme {
     }
 
     JulianDay SolarTerm::get_julian_day() const {
+        if (table_year(year)) {
+            return JulianDay::from_julian_day(
+                calendar_table::kTerms[table_row(year)].accurate[static_cast<std::size_t>(index)]);
+        }
         const int key = term_key(year, index);
         if (const auto it = term_julian_cache.find(key); it != term_julian_cache.end()) {
             return JulianDay::from_julian_day(it->second + JulianDay::J2000);

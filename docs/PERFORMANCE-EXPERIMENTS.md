@@ -13,7 +13,7 @@ AVX2/FMA/BMI2，无 AVX-512），Release + LTO。
 | 山向九宫数组化 | `compute_shanxiang` 67.1→33.2 µs |
 | 神煞 `std::set` → 向量去重 | `compute_shensha` 50.2→30.2 µs |
 | 命理复用 `BaziChart` | `compute_mingli` 465→238 µs |
-| `DT_AT` 真实表长 | 2050 ΔT 108.8→71.05 秒 |
+| `DT_AT` 真实表长（历史修复） | 2050 ΔT 108.8→71.05 秒；后续改用 PCHIP + SHM 2016，见 ALGORITHM-ACCURACY |
 
 ## 2. 验证后未采用
 

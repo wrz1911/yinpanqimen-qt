@@ -88,7 +88,8 @@ Swiss Ephemeris 提供太阳/月亮的地心视黄经，但不直接实现中国
 
 **不能省略 ΔT**：
 
-- Swiss 自带 ΔT 模型（1948 年前用 Stephenson–Morrison–Hohenkerk 2016）；
+- Swiss 自带 ΔT 模型（历史段采用 IERS/天文年历表，长期段采用
+  Stephenson–Morrison–Hohenkerk 2016）；
 - JPL Horizons 与 Swiss 的 TT−UT 取值不同，世纪尺度会影响秒级；
 - 若要求秒级，必须统一 IERS EOP/ΔT，并记录版本；
 - 否则“星历精度 1 mas”会被几十秒的时间尺度误差吞掉。
@@ -113,9 +114,9 @@ Swiss Ephemeris 的 0.2–0.74 mas 星历精度高于当前 tyme 所需，但它
 使用 `sepl_18.se1`、`semo_18.se1`（1800–2399）复算节气太阳视黄经根：
 
 ```text
-修正 DT_AT 表长度后项目 vs Swiss/DE441（project−Swiss）：
-  1900–2052：最大 5.91 秒（整秒 6 秒），平均 +0.62 秒
-  1900–2100：最大 95 秒，平均 −10.87 秒
+2012–2024 ΔT 连续化、远期采用 SHM 2016 后项目 vs Swiss/DE441（project−Swiss）：
+  1900–2052：最大 3.34 秒，平均 +0.25 秒
+  1900–2100：最大 3.34 秒，平均 +0.25 秒
 Zenodo/DE421 旧记录 vs Swiss：最大 44.9 秒，平均 −8.56 秒
 ```
 
@@ -123,9 +124,11 @@ Zenodo/DE421 旧记录 vs Swiss：最大 44.9 秒，平均 −8.56 秒
 
 - Swiss 的 DE441 星历精度极高，但它自带 ΔT 模型，和 Zenodo/DE421 的时间尺度
   不完全一致；
-- 修正前 2050 附近偏晚约 35 秒，根因是 DT_AT 表长度硬编码；
-- 修正后与 Swiss/DE441 在 1900–2052 最大 5.91 秒（整秒 6 秒）、平均 +0.62 秒；
-  1900–2100 最大 95 秒、平均 −10.87 秒（2053 年后主要来自未来 ΔT 预测差异）；
+- 已修复 2012–2050 分段在节点处的跳变，并把远期外推统一为公开发表的
+  SHM 2016 三次式（2024–2036 为平滑过渡）；
+- 修复后与 Swiss/DE441 在 1900–2052 与 1900–2100 最大均为 3.34 秒、
+  平均 +0.25 秒；5 秒目标在两个范围均已达到；
+- 剩余约 2.79 秒来自截断星历/章动模型，0.05″（约 1.2 秒）模型目标仍未达到；
 - 单源记录校准已回滚，不再作为目标；
 - 日期级 HKO 仍全量一致；
 - 这正是为什么需要多来源 + 官方秒级数据，而不是单源校准。
@@ -148,6 +151,8 @@ Swiss 源码/数据只存在于本机临时目录与 `data/astronomy/raw/swissep
 - [Swiss Ephemeris 官方文档](https://www.astro.com/swisseph/swisseph.htm)
 - [Swiss Ephemeris GitHub](https://github.com/aloistr/swisseph)
 - [官方许可证说明](https://github.com/aloistr/swisseph/blob/master/LICENSE)
+- [Stephenson, Morrison & Hohenkerk (2016), Measurement of the Earth's
+  rotation: 720 BC to AD 2015](https://doi.org/10.1098/rspa.2016.0404)
 - [pyswisseph（AGPL）](https://pypi.org/project/pyswisseph/)
 - [JPL DE441](https://ssd.jpl.nasa.gov/planets/eph_export.html)
 - [GB/T 33661-2017](https://std.samr.gov.cn/gb/search/gbDetailed?id=n4aXcLrEnvA%3D&mode=p)

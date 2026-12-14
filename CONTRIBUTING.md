@@ -29,6 +29,8 @@ ctest --test-dir build --output-on-failure
 ./tools/check_versions.sh --strict
 ./tools/run_sanitizers.sh tsan          # TSan；默认 8 线程 × 200 轮
 ./tools/run_sanitizers.sh asan-ubsan    # ASan+UBSan；--full 可跑全部 ctest
+cmake -S . -B build-fuzz -G Ninja -DCMAKE_CXX_COMPILER=clang++ \
+  -DQIMEN_BUILD_APP=OFF -DQIMEN_BUILD_TESTS=OFF -DQIMEN_BUILD_FUZZERS=ON
 ```
 
 测试范围：
@@ -41,6 +43,8 @@ ctest --test-dir build --output-on-failure
 - `tests/python`：ABI 生成器字段解析回归（`qimen_abi_docs_selftest`）；
 - `tests/oracle`：由旧 JS 独立实现冻结的规则样例对拍（时盘、刻盘、山向、穿壬、
   命理、神煞、金口诀）；
+- `tests/fuzz`：Clang/libFuzzer 目标（`parse_gongli`、`HistoryEntry::fromJson`），
+  需显式开启 `QIMEN_BUILD_FUZZERS` 并关闭 APP/TESTS；
 - `qimen_ui_smoke_*`：六盘型离屏截图；
 - `qimen_ui_smoke_mini_full`：mini → 完整模式切换回归；
 - 原生 Wayland 验收：真实会话运行主程序；xcb 启动必须失败；

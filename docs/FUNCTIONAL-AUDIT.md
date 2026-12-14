@@ -120,8 +120,10 @@ ASan/UBSan：0 错误
 8. **解析器/序列化 fuzz**
    - `parse_gongli`、`HistoryEntry::fromJson`（随机字段变异与变异 JSON 文本）、
      帮助文本 `help_text::parse` 已加入固定种子的随机/变异性质测试；
-   - 通过文件对话框导入历史/存档的路径已有 UI 往返测试，但长期 libFuzzer
-     目标及该路径的随机输入 fuzz 仍未覆盖。
+   - 新增 `tests/fuzz` libFuzzer 目标：`qimen_fuzz_parse_gongli` 与
+     `qimen_fuzz_history_json`（Clang + ASan/UBSan，独立构建开关）；
+   - 通过文件对话框导入历史/存档的路径已有 UI 往返测试，但该路径的随机输入
+     fuzz 仍未覆盖。
 
 ### 当前补充验证
 

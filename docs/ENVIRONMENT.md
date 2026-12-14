@@ -3,6 +3,8 @@
 > 日期：2026-12-14
 > 本项目强制使用 **Arch Linux 等滚动发行版的最新版本**；每次新特性开发/审核前
 > 必须运行 `./tools/check_versions.sh --strict`，版本落后不得开始开发。
+> **2026-12-14 当前系统状态即基线快照**：只允许滚动升级，不允许降级；低于该
+> 快照的版本不保证兼容，也不写面向低版本的兼容分支。
 
 ## 1. 当前版本（2026-12-14 实测）
 
@@ -10,6 +12,9 @@
 |---|---|---|---|
 | 系统 | Arch Linux rolling（CachyOS 仓库） | 滚动 | `pacman -Qu` 为 0 |
 | 内核 | 7.3.8-x64v3-xanmod-custom | 自定义内核 | 按项目内核方案构建 |
+| systemd | 262.2-1 | Arch core 262.2-1 | `sd-varlink` / `varlinkctl` |
+| systemd-libs | 262.2-1 | Arch core 262.2-1 | libsystemd |
+| libsystemd（pkg-config） | 262 | 262 | 强制基线 |
 | Qt | 6.12.1-2.1 | Arch extra 6.12.1-2 | CachyOS 重建，等价上游 |
 | qt6-wayland | 6.12.1-1.1 | 6.12.1-1 | 等价 |
 | qt6-shadertools | 6.12.1-1.1 | 6.12.1-1 | 等价 |
@@ -27,6 +32,7 @@
 | 组件 | 最低 |
 |---|---|
 | Qt（qt6-base / qt6-wayland / qt6-shadertools） | 6.12 |
+| systemd / systemd-libs / libsystemd | 262 |
 | KWin / plasma-desktop | 6.8 |
 | Wayland | 1.26 |
 | wayland-protocols | 1.50 |
@@ -36,6 +42,24 @@
 | Clang | 23 |
 | CMake | 3.25 |
 | Ninja | 1.13 |
+
+## 2.1 基线快照与滚动策略
+
+2026-12-14 的当前系统状态就是项目基线：
+
+- Qt 6.12.1、Wayland 1.26、wayland-protocols 1.50、KWin/Plasma 6.8.4；
+- systemd 262.2 / libsystemd 262（`sd-varlink`、`varlinkctl`）；
+- Mesa/vulkan-radeon 26.3.2、Vulkan loader 1.4.363；
+- GCC 16.2.1、Clang 23.1.7、CMake 4.5.1、Ninja 1.13.2。
+
+策略：
+
+- **只允许滚动更新**，以当前基线为起点；不允许锁定旧版本；
+- 低于基线（尤其 systemd < 262、libsystemd < 262）不保证兼容，可能缺少
+  `sd-varlink`/`varlinkctl` 行为；
+- 不为旧版本增加兼容分支或回退实现；遇到兼容问题优先升级系统；
+- 单实例/进程间通信的 systemd 依赖使用 `sd-varlink` + `sd-event`；
+  systemd user socket 是系统集成路径。
 
 ## 3. 开发前检查
 

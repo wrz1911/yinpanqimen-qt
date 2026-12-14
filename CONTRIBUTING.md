@@ -5,6 +5,8 @@
 - 开发前先运行 `./tools/check_versions.sh --strict`：Arch 滚动最新、关键包版本
   必须满足 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) 的最低要求；落后先
   `pacman -Syu`；
+- 系统基线：**systemd 262 / libsystemd 262**（本机 262.2）；单实例/Varlink
+  使用 `sd-varlink`/`sd-event`；低于 262 不保证兼容，不写非 systemd 回退；
 - 语言：**C++26 强制**；构建：CMake ≥ 3.25 + Ninja；禁止降级到 C++23/20；
 - 平台：**Wayland 强制一级**；X11/XWayland 仅兼容；验收以原生 Wayland 为准；
 - 渲染：**Vulkan/RHI 是强制路径**；Wayland 默认 `WaylandVulkanBackdrop`
@@ -21,6 +23,8 @@
 这是最新技术实验项目，不面向旧发行版/旧编译器做兼容：
 
 - 系统：Arch Linux 或等价滚动发行版；关键包必须为仓库最新；
+- systemd：262 / libsystemd 262 为强制最低版本；2026-12-14 当前状态即基线，
+  只允许滚动升级，低于基线不保证兼容；
 - 不得降低 CMake 的 C++ 标准或删除 C++26 特性探测；
 - 不得因 X11 或旧 Qt 删除 Wayland/Vulkan 路径；
 - Wayland 默认已是原生 Vulkan；`QIMEN_VULKAN=1` 仍必须能强制验证，

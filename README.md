@@ -29,11 +29,13 @@ Linux 原生优先，Windows / macOS 共用同一套 C++ 核心与排版语言�
 
 - `libqimen`：六盘型、八字、大运、神煞、心盘、金口诀全部打通；
 - Qt Widgets 六盘型界面完成，纯 C++ UI 迁移与 C++26 审核已完成；
-- 强制基线：C++26、Wayland 一级、Vulkan/RHI；
+- 强制基线：C++26、Wayland 一级、Vulkan/RHI、systemd 262；
 - Wayland 默认启用原生 Vulkan 背景（`wl_subsurface` + swapchain），不再受
   QRhiWidget 合成问题影响；
 - 原生背景支持 `fractional-scale-v1`/`viewporter` 分数缩放与
   `QPlatformSurfaceEvent` 生命周期重建；
+- 单实例当前仍走 D-Bus，正在迁移到 `sd-varlink`；systemd 262 / libsystemd 262
+  已纳入强制环境基线；
 - 自带单测与六盘型 UI smoke；Linux 为一级平台；
 - Windows / macOS 共用同一套代码，发布前需各自验证。
 
@@ -90,6 +92,11 @@ docs/             架构与 C++26
 - **C++26 强制**：CMake 固定 C++26，禁止降级到 C++23/20；
 - **滚动系统强制**：Arch Linux 或等价滚动发行版；关键包必须最新，开发前运行
   `./tools/check_versions.sh --strict`；
+- **systemd 强制基线**：systemd 262 / libsystemd 262（本机 262.2），单实例/
+  Varlink 使用 `sd-varlink` + `sd-event`；低于 262 不保证兼容，不提供非 systemd
+  回退；
+- **基线快照**：2026-12-14 当前系统状态即开发基线，只允许滚动升级，不允许降级；
+  低于该快照的版本不保证兼容；
 - **Wayland 强制一级**：主题、DPI、输入法与截图验收以原生 Wayland 为准；
 - **Vulkan/RHI 强制路径**：Linux 构建强制包含 `QIMEN_VULKAN_BACKDROP`、shader
   与 `BackdropWidget`，不能用 `-DQIMEN_VULKAN_BACKDROP=OFF` 排除；Wayland 默认
@@ -106,6 +113,7 @@ docs/             架构与 C++26
 | 测试 | CTest、单测、六盘型 UI smoke、截图回归 |
 | 平台 | **Arch Linux 滚动最新 + Wayland 强制一级**；X11/XWayland 兼容；Windows / macOS 二级 |
 | 渲染 | Wayland 原生 Vulkan 子表面（分数缩放/生命周期）；`SoftwareBackdrop` 仅回退/截图；xcb 用 QRhiWidget |
+| 系统集成 | **systemd 262 强制基线**；Varlink/sd-varlink（单实例迁移中，当前仍 D-Bus） |
 
 C++26 实践与编译器矩阵见
 [`docs/CXX26.md`](docs/CXX26.md)：C++26 是强制基线，不维护 C++23/20 回退；

@@ -49,6 +49,14 @@
   等关键包必须为仓库最新。每次新特性开发/审核前运行
   `./tools/check_versions.sh --strict`（需要在线对比时加 `--online`），
   版本落后不得开始新特性。
+- **systemd 强制基线**：Linux 构建与桌面集成以 **systemd 262 / libsystemd 262**
+  为最低基线（本机 262.2，`varlinkctl` 同版本）。单实例/进程间通信使用
+  `sd-varlink` + `sd-event`，systemd user socket 是系统集成路径；低于 262
+  不保证兼容，不提供非 systemd 回退，也不为旧版本写兼容层。
+- **基线快照**：**2026-12-14 当前系统状态即基线**（Qt 6.12.1、Wayland 1.26、
+  KWin 6.8.4、systemd 262.2、Mesa 26.3.2、GCC 16.2.1、Clang 23.1.7、
+  CMake 4.5.1、Ninja 1.13.2）。从该快照开始开发，只允许滚动升级，不允许降级；
+  低于该快照的版本不保证兼容。
 - **Wayland 强制一级平台**：Linux 桌面设计、主题、字体、DPI、输入法与截图验收
   以原生 Wayland 为准；X11/XWayland 仅兼容，不作为回退基线。
 - **Vulkan/RHI 强制路径**：Linux 构建强制包含 Vulkan/RHI 背景与依赖
@@ -59,7 +67,8 @@
   （`QWaylandApplication` + `wl_subsurface` + `VkSurfaceKHR/swapchain`），不再依赖
   `QRhiWidget` 的 texture-backed 合成；`SoftwareBackdrop` 仅用于
   `QIMEN_VULKAN=0`、截图/离屏与非 Wayland 回退。
-- **不为兼容性降级**：不因旧发行版、旧 Qt、旧编译器或 X11 而移除上述基线。
+- **不为兼容性降级**：不因旧发行版、旧 Qt、旧 systemd、旧编译器或 X11 而移除
+  上述基线，也不添加面向更低版本的兼容分支。
 
 ### 2.2 UI 与领域约束
 
@@ -124,11 +133,12 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
 
 ## 5. 环境与偏好
 
-- 强制 Arch Linux 滚动（本机 CachyOS 仓库）；Qt/Wayland/KWin/Mesa/编译器必须为
-  仓库最新，版本清单见 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)；
+- 强制 Arch Linux 滚动（本机 CachyOS 仓库）；Qt/Wayland/KWin/Mesa/systemd/
+  编译器必须为仓库最新，版本清单见 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)；
 - 每次新特性开发前运行 `./tools/check_versions.sh --strict`（必要时 `--online`），
   落后先 `pacman -Syu`；
-- Qt 6.12.1、Wayland 1.26、KWin 6.8.4、CMake + Ninja、GCC 16.2.1 / Clang 23.1.7；
+- 基线快照（2026-12-14）：Qt 6.12.1、Wayland 1.26、KWin 6.8.4、systemd 262.2、
+  CMake 4.5.1、Ninja 1.13.2、GCC 16.2.1 / Clang 23.1.7；只升不降；
 - 主题：象牙白 / 暗夜黑 / 跟随系统；五行与四害语义色不变；
 - UI 风格：低饱和、圆角卡片、少硬线、自然动画；
 - 配置：`~/.config/DiTianTai/YinPanQiMen/settings.ini`；

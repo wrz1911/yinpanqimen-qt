@@ -8,7 +8,8 @@
 - `libqimen`：纯 C++ 领域核心，零 Qt，可被 CLI/WASM/其他 GUI 复用；
 - `app`：Qt 6 Widgets 前端，纯 C++ 自绘，不使用 HTML/QSS/QML/WebEngine；
 - 六盘型：时盘 / 刻盘 / 心盘 / 山向 / 穿壬 / 命理；
-- **强制技术基线**：Arch 滚动最新、C++26（不降级）、Wayland 一级、Vulkan/RHI 实验路径；
+- **强制技术基线**：Arch 滚动最新、C++26（不降级）、Wayland 一级、Vulkan/RHI、
+  systemd 262 / libsystemd 262；
 - Linux 一级平台（Wayland 为准）；Windows/macOS 共用同一套代码，发布前单独验证。
 
 ## 2. 分层
@@ -115,6 +116,8 @@ ChartData.ming_li
 - 六盘型、八字/大运/神煞、心盘、金口诀、内容数据完成；
 - 纯 C++ UI、C++26、领域解耦审核完成；
 - 强制基线：C++26、Wayland 一级、Vulkan/RHI；
+- systemd 262 / libsystemd 262 为强制基线；2026-12-14 当前快照即起点，
+  单实例正从 D-Bus 迁移到 `sd-varlink`；
 - Wayland 默认 `WaylandVulkanBackdrop`（原生 `wl_subsurface` + Vulkan swapchain），
   绕过 QRhiWidget 合成；`SoftwareBackdrop` 仅回退/截图；
 - 自带核心单测 + 六盘型 UI smoke；

@@ -1,9 +1,10 @@
 #include "message_dialog.h"
 
-#include <QDialogButtonBox>
+#include <QPushButton>
 #include <QStringList>
 #include <QVBoxLayout>
 
+#include "native_button_row.h"
 #include "native_document.h"
 #include "native_text_view.h"
 #include "typography.h"
@@ -29,15 +30,16 @@ MessageDialog::MessageDialog(QWidget* parent, const QString& title, const QStrin
     view->setDocument(document);
     layout->addWidget(view, 1);
 
-    auto* buttons = new QDialogButtonBox(this);
+    auto* buttons = new NativeButtonRow(this);
     if (kind == Kind::Question) {
-        buttons->addButton(QStringLiteral("确定"), QDialogButtonBox::AcceptRole);
-        buttons->addButton(QStringLiteral("取消"), QDialogButtonBox::RejectRole);
+        auto* ok = buttons->addButton(QStringLiteral("确定"), NativeButtonRow::Role::Primary);
+        auto* cancel = buttons->addButton(QStringLiteral("取消"));
+        connect(ok, &QPushButton::clicked, this, &QDialog::accept);
+        connect(cancel, &QPushButton::clicked, this, &QDialog::reject);
     } else {
-        buttons->addButton(QStringLiteral("关闭"), QDialogButtonBox::AcceptRole);
+        auto* close = buttons->addButton(QStringLiteral("关闭"), NativeButtonRow::Role::Primary);
+        connect(close, &QPushButton::clicked, this, &QDialog::accept);
     }
-    connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
     layout->addWidget(buttons);
 
     const int rows = qMax(1, static_cast<int>(lines.size()));

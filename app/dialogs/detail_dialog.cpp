@@ -1,7 +1,6 @@
 #include "detail_dialog.h"
 
-#include <QDialogButtonBox>
-
+#include <QPushButton>
 #include <QTabWidget>
 #include <QVBoxLayout>
 
@@ -14,6 +13,7 @@
 #include "qimen/utf8.h"
 
 #include "native_document.h"
+#include "native_button_row.h"
 #include "native_text_view.h"
 #include "typography.h"
 #include "theme.h"
@@ -176,8 +176,9 @@ DetailDialog::DetailDialog(const qimen::ChartData& chart, int palace, QWidget* p
         }
     }
 
-    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close, this);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    auto* buttons = new NativeButtonRow(this);
+    auto* close = buttons->addButton(QStringLiteral("关闭"));
+    connect(close, &QPushButton::clicked, this, &QDialog::reject);
     outer->addWidget(buttons);
 }
 

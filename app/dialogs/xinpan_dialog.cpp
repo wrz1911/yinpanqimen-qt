@@ -1,6 +1,5 @@
 #include "xinpan_dialog.h"
 
-#include <QDialogButtonBox>
 #include <QFontMetrics>
 #include <QGroupBox>
 #include <QHBoxLayout>
@@ -9,6 +8,7 @@
 #include <QVBoxLayout>
 
 #include "qimen/constants/names.h"
+#include "native_button_row.h"
 #include "theme.h"
 
 namespace {
@@ -126,11 +126,12 @@ void XinPanDialog::buildUi(const qimen::ChartData& chart) {
     status_->setProperty("role", "muted");
     outer->addWidget(status_);
 
-    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close, this);
+    auto* buttons = new NativeButtonRow(this);
     auto* compute = buttons->addButton(QStringLiteral("以此宫推算全盘"),
-                                       QDialogButtonBox::ActionRole);
+                                       NativeButtonRow::Role::Primary);
+    auto* close = buttons->addButton(QStringLiteral("关闭"));
     connect(compute, &QPushButton::clicked, this, &XinPanDialog::computeFill);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    connect(close, &QPushButton::clicked, this, &QDialog::reject);
     outer->addWidget(buttons);
 
     refreshChips();

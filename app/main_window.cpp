@@ -11,6 +11,7 @@
 #include "tool_button.h"
 #include "message_dialog.h"
 #include "text_input_dialog.h"
+#include "native_button_row.h"
 
 #include "nav_indicator.h"
 
@@ -40,9 +41,7 @@
 #include <QShortcut>
 #include <QResizeEvent>
 #include <QDialog>
-#include <QDialogButtonBox>
 #include <QFormLayout>
-#include <QDialogButtonBox>
 #include <QFrame>
 #include <QGridLayout>
 #include <QGuiApplication>
@@ -1624,9 +1623,11 @@ void MainWindow::saveHistory() {
     note_edit->setPlaceholderText(QStringLiteral("缘由 / 事项（可空）"));
     note_edit->setFixedHeight(90);
     form->addRow(QStringLiteral("备注"), note_edit);
-    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dialog);
-    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    auto* buttons = new NativeButtonRow(&dialog);
+    auto* save = buttons->addButton(QStringLiteral("保存"), NativeButtonRow::Role::Primary);
+    auto* cancel = buttons->addButton(QStringLiteral("取消"));
+    connect(save, &QPushButton::clicked, &dialog, &QDialog::accept);
+    connect(cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
     form->addRow(buttons);
     if (dialog.exec() != QDialog::Accepted) return;
     const QString title = title_edit->text().trimmed().isEmpty() ? draft.title
@@ -1859,9 +1860,11 @@ void MainWindow::openSettings() {
     layout->addWidget(new QLabel(QStringLiteral("窗口尺寸、分隔位置会随关闭自动保存。"), &dialog));
     layout->addStretch(1);
 
-    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
-    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    auto* buttons = new NativeButtonRow(&dialog);
+    auto* ok = buttons->addButton(QStringLiteral("确定"), NativeButtonRow::Role::Primary);
+    auto* cancel = buttons->addButton(QStringLiteral("取消"));
+    connect(ok, &QPushButton::clicked, &dialog, &QDialog::accept);
+    connect(cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
     layout->addWidget(buttons);
 
     fadeInDialog(&dialog);

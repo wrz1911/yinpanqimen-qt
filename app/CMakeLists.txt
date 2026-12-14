@@ -19,6 +19,8 @@ qt_add_executable(qimen_app
     dialogs/text_input_dialog.cpp
     dialogs/text_input_dialog.h
     panels/time_selector.h
+    panels/native_button_row.cpp
+    panels/native_button_row.h
     services/session_controller.cpp
     services/session_controller.h
     render/board_widget.cpp

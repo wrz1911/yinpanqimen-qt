@@ -1,6 +1,6 @@
 #include "term_dialog.h"
 
-#include <QDialogButtonBox>
+#include <QPushButton>
 #include <QVBoxLayout>
 
 #include <string>
@@ -10,6 +10,7 @@
 #include "qimen/content/detail_formatter.h"
 
 #include "native_document.h"
+#include "native_button_row.h"
 #include "native_text_view.h"
 #include "typography.h"
 #include "theme.h"
@@ -155,7 +156,8 @@ TermTipDialog::TermTipDialog(const QString& name, QWidget* parent) : QDialog(par
 
     view->setDocument(document);
 
-    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close, this);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    auto* buttons = new NativeButtonRow(this);
+    auto* close = buttons->addButton(QStringLiteral("关闭"));
+    connect(close, &QPushButton::clicked, this, &QDialog::reject);
     layout->addWidget(buttons);
 }

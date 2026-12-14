@@ -1,10 +1,12 @@
 #include "text_input_dialog.h"
 
-#include <QDialogButtonBox>
 #include <QLabel>
 #include <QPlainTextEdit>
+#include <QPushButton>
 #include <QTextCursor>
 #include <QVBoxLayout>
+
+#include "native_button_row.h"
 
 TextInputDialog::TextInputDialog(QWidget* parent, const QString& title, const QString& label,
                                  const QString& text)
@@ -27,11 +29,11 @@ TextInputDialog::TextInputDialog(QWidget* parent, const QString& title, const QS
     edit_->moveCursor(QTextCursor::End);
     layout->addWidget(edit_, 1);
 
-    auto* buttons = new QDialogButtonBox(this);
-    buttons->addButton(QStringLiteral("确定"), QDialogButtonBox::AcceptRole);
-    buttons->addButton(QStringLiteral("取消"), QDialogButtonBox::RejectRole);
-    connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    auto* buttons = new NativeButtonRow(this);
+    auto* ok = buttons->addButton(QStringLiteral("确定"), NativeButtonRow::Role::Primary);
+    auto* cancel = buttons->addButton(QStringLiteral("取消"));
+    connect(ok, &QPushButton::clicked, this, &QDialog::accept);
+    connect(cancel, &QPushButton::clicked, this, &QDialog::reject);
     layout->addWidget(buttons);
 
     edit_->setFocus();

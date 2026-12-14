@@ -1,11 +1,12 @@
 #include "chuanren_dialog.h"
 
 #include <QComboBox>
-#include <QDialogButtonBox>
 #include <QFormLayout>
+#include <QPushButton>
 #include <QVBoxLayout>
 
 #include "qimen/constants/names.h"
+#include "native_button_row.h"
 
 namespace {
 
@@ -65,9 +66,11 @@ ChuanRenDialog::ChuanRenDialog(const qimen::ChartDataOptions& options, QWidget* 
 
     outer->addLayout(form);
     outer->addStretch(1);
-    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
-    connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    auto* buttons = new NativeButtonRow(this);
+    auto* ok = buttons->addButton(QStringLiteral("确定"), NativeButtonRow::Role::Primary);
+    auto* cancel = buttons->addButton(QStringLiteral("取消"));
+    connect(ok, &QPushButton::clicked, this, &QDialog::accept);
+    connect(cancel, &QPushButton::clicked, this, &QDialog::reject);
     outer->addWidget(buttons);
 }
 

@@ -93,11 +93,11 @@ ASan/UBSan：0 错误
 
 5. **独立规则 oracle（已补首批）**
    - 新增 `qimen_rule_oracle_tests`：读取旧 JS 独立实现冻结的
-     [`rule_oracle.json`](../tests/data/rule_oracle.json)，对拍时盘、八字神煞
-     （含大运/流年槽位）与金口诀核心字段；
+     [`rule_oracle.json`](../tests/data/rule_oracle.json)，对拍时盘、刻盘、山向、
+     八字神煞（含大运/流年槽位）与金口诀字段；
    - 金口诀四个旺衰字段已按旧 JS 版口径纳入对拍，fixture 含显式地分用例；
      生成器提交为 [`tools/gen_rule_oracle.cjs`](../tools/gen_rule_oracle.cjs)；
-   - 奇门其他盘型、命理大运/流年全字段仍没有同级独立 oracle。
+   - 心盘（手工自定义）、穿壬与命理全字段仍没有同级独立 oracle。
 
 ### P2 性能/工程
 

@@ -37,6 +37,7 @@
           "丁酉",
           "戊申"
         ],
+        "minute": null,
         "xs": "甲辰",
         "kw": "寅卯",
         "ma": {
@@ -202,6 +203,7 @@
           "戊戌",
           "壬戌"
         ],
+        "minute": null,
         "xs": "甲寅",
         "kw": "子丑",
         "ma": {
@@ -367,6 +369,7 @@
           "丁酉",
           "甲辰"
         ],
+        "minute": null,
         "xs": "甲辰",
         "kw": "寅卯",
         "ma": {
@@ -532,6 +535,7 @@
           "辛未",
           "戊子"
         ],
+        "minute": null,
         "xs": "甲申",
         "kw": "午未",
         "ma": {
@@ -697,6 +701,7 @@
           "癸亥",
           "戊午"
         ],
+        "minute": null,
         "xs": "甲寅",
         "kw": "子丑",
         "ma": {
@@ -862,6 +867,7 @@
           "庚午",
           "丙子"
         ],
+        "minute": null,
         "xs": "甲戌",
         "kw": "申酉",
         "ma": {
@@ -1006,6 +1012,6931 @@
             "mp": true
           }
         }
+      }
+    }
+  ],
+  "qimenKe": [
+    {
+      "id": "ke-2026-05-23-1500",
+      "year": 2026,
+      "month": 5,
+      "day": 23,
+      "hour": 15,
+      "minute": 0,
+      "expect": {
+        "ju_label": "阳遁1局",
+        "ju_num": 1,
+        "yin_yang": "阳",
+        "jieqi": "小满～芒种",
+        "yue_jiang": "申",
+        "si_zhu": [
+          "丙午",
+          "癸巳",
+          "丁酉",
+          "戊申"
+        ],
+        "minute": "壬子",
+        "xs": "甲辰",
+        "kw": "寅卯",
+        "ma": {
+          "zhi": "寅",
+          "palace": 8,
+          "position_id": "ma3"
+        },
+        "zf": {
+          "name": "天禽星",
+          "short_name": "禽",
+          "palace": 5
+        },
+        "zs": {
+          "name": "死门",
+          "short_name": "死",
+          "palace": 4
+        },
+        "is_fu_all": false,
+        "is_y": false,
+        "dgg": 5,
+        "sgg": 5,
+        "mg": 4,
+        "palaces": {
+          "1": {
+            "shen": "六",
+            "tian": "戊",
+            "di": "戊",
+            "xing": "蓬",
+            "men": "伤",
+            "an_gan": "庚",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": false
+          },
+          "2": {
+            "shen": "符",
+            "tian": "己壬",
+            "di": "己壬",
+            "xing": "芮",
+            "men": "开",
+            "an_gan": "癸",
+            "kong": false,
+            "ma": false,
+            "tx": true,
+            "tm": false,
+            "dx": true,
+            "dm": false,
+            "mp": true
+          },
+          "3": {
+            "shen": "玄",
+            "tian": "庚",
+            "di": "庚",
+            "xing": "冲",
+            "men": "景",
+            "an_gan": "乙",
+            "kong": true,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": false
+          },
+          "4": {
+            "shen": "地",
+            "tian": "辛",
+            "di": "辛",
+            "xing": "辅",
+            "men": "死",
+            "an_gan": "己壬",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": true,
+            "dx": false,
+            "dm": true,
+            "mp": false
+          },
+          "6": {
+            "shen": "阴",
+            "tian": "癸",
+            "di": "癸",
+            "xing": "心",
+            "men": "生",
+            "an_gan": "丙",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": false
+          },
+          "7": {
+            "shen": "蛇",
+            "tian": "丁",
+            "di": "丁",
+            "xing": "柱",
+            "men": "休",
+            "an_gan": "戊",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": false
+          },
+          "8": {
+            "shen": "白",
+            "tian": "丙",
+            "di": "丙",
+            "xing": "任",
+            "men": "杜",
+            "an_gan": "辛",
+            "kong": true,
+            "ma": true,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "9": {
+            "shen": "天",
+            "tian": "乙",
+            "di": "乙",
+            "xing": "英",
+            "men": "惊",
+            "an_gan": "丁",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ke-2026-07-23-1900",
+      "year": 2026,
+      "month": 7,
+      "day": 23,
+      "hour": 19,
+      "minute": 30,
+      "expect": {
+        "ju_label": "阴遁2局",
+        "ju_num": 2,
+        "yin_yang": "阴",
+        "jieqi": "大暑～立秋",
+        "yue_jiang": "午",
+        "si_zhu": [
+          "丙午",
+          "乙未",
+          "戊戌",
+          "壬戌"
+        ],
+        "minute": "癸卯",
+        "xs": "甲午",
+        "kw": "辰巳",
+        "ma": {
+          "zhi": "巳",
+          "palace": 4,
+          "position_id": "ma1"
+        },
+        "zf": {
+          "name": "天任星",
+          "short_name": "任",
+          "palace": 6
+        },
+        "zs": {
+          "name": "生门",
+          "short_name": "生",
+          "palace": 8
+        },
+        "is_fu_all": false,
+        "is_y": true,
+        "dgg": 8,
+        "sgg": 6,
+        "mg": 8,
+        "palaces": {
+          "1": {
+            "shen": "天",
+            "tian": "乙",
+            "di": "己",
+            "xing": "冲",
+            "men": "休",
+            "an_gan": "壬",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "2": {
+            "shen": "阴",
+            "tian": "癸",
+            "di": "戊丁",
+            "xing": "心",
+            "men": "死",
+            "an_gan": "丙",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": true,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "3": {
+            "shen": "玄",
+            "tian": "庚",
+            "di": "乙",
+            "xing": "英",
+            "men": "伤",
+            "an_gan": "己",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "4": {
+            "shen": "白",
+            "tian": "戊丁",
+            "di": "丙",
+            "xing": "芮",
+            "men": "杜",
+            "an_gan": "辛",
+            "kong": true,
+            "ma": true,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "6": {
+            "shen": "符",
+            "tian": "辛",
+            "di": "癸",
+            "xing": "任",
+            "men": "开",
+            "an_gan": "戊丁",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "7": {
+            "shen": "蛇",
+            "tian": "己",
+            "di": "壬",
+            "xing": "蓬",
+            "men": "惊",
+            "an_gan": "庚",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "8": {
+            "shen": "地",
+            "tian": "丙",
+            "di": "辛",
+            "xing": "辅",
+            "men": "生",
+            "an_gan": "癸",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "9": {
+            "shen": "六",
+            "tian": "壬",
+            "di": "庚",
+            "xing": "柱",
+            "men": "景",
+            "an_gan": "乙",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ke-2025-01-01-2330",
+      "year": 2025,
+      "month": 1,
+      "day": 1,
+      "hour": 23,
+      "minute": 30,
+      "expect": {
+        "ju_label": "阳遁7局",
+        "ju_num": 7,
+        "yin_yang": "阳",
+        "jieqi": "冬至～小寒",
+        "yue_jiang": "丑",
+        "si_zhu": [
+          "甲辰",
+          "丙子",
+          "辛未",
+          "戊子"
+        ],
+        "minute": "乙卯",
+        "xs": "甲寅",
+        "kw": "子丑",
+        "ma": {
+          "zhi": "巳",
+          "palace": 4,
+          "position_id": "ma1"
+        },
+        "zf": {
+          "name": "天冲星",
+          "short_name": "冲",
+          "palace": 6
+        },
+        "zs": {
+          "name": "伤门",
+          "short_name": "伤",
+          "palace": 4
+        },
+        "is_fu_all": false,
+        "is_y": false,
+        "dgg": 3,
+        "sgg": 6,
+        "mg": 4,
+        "palaces": {
+          "1": {
+            "shen": "蛇",
+            "tian": "丁",
+            "di": "辛",
+            "xing": "辅",
+            "men": "开",
+            "an_gan": "庚",
+            "kong": true,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": false
+          },
+          "2": {
+            "shen": "地",
+            "tian": "辛",
+            "di": "壬丙",
+            "xing": "蓬",
+            "men": "景",
+            "an_gan": "己",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "3": {
+            "shen": "六",
+            "tian": "壬丙",
+            "di": "癸",
+            "xing": "芮",
+            "men": "生",
+            "an_gan": "戊",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "4": {
+            "shen": "白",
+            "tian": "戊",
+            "di": "丁",
+            "xing": "柱",
+            "men": "伤",
+            "an_gan": "乙",
+            "kong": false,
+            "ma": true,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "6": {
+            "shen": "符",
+            "tian": "癸",
+            "di": "乙",
+            "xing": "冲",
+            "men": "惊",
+            "an_gan": "丁",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": true,
+            "mp": true
+          },
+          "7": {
+            "shen": "天",
+            "tian": "己",
+            "di": "戊",
+            "xing": "任",
+            "men": "死",
+            "an_gan": "癸",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": true
+          },
+          "8": {
+            "shen": "阴",
+            "tian": "庚",
+            "di": "己",
+            "xing": "英",
+            "men": "休",
+            "an_gan": "壬丙",
+            "kong": true,
+            "ma": false,
+            "tx": false,
+            "tm": true,
+            "dx": false,
+            "dm": true,
+            "mp": false
+          },
+          "9": {
+            "shen": "玄",
+            "tian": "乙",
+            "di": "庚",
+            "xing": "心",
+            "men": "杜",
+            "an_gan": "辛",
+            "kong": false,
+            "ma": false,
+            "tx": false,
+            "tm": false,
+            "dx": false,
+            "dm": false,
+            "mp": false
+          }
+        }
+      }
+    }
+  ],
+  "shanxiang": [
+    {
+      "id": "shanxiang-123-2026",
+      "degree": 123,
+      "year": 2026,
+      "expect": {
+        "items": [
+          {
+            "deg": 93,
+            "deg_start": 90,
+            "deg_end": 94,
+            "sx_name": "辛山乙向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 壬辰",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "壬辰"
+            ],
+            "ju_label": "阴遁5局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "冲",
+            "zhi_shi": "伤",
+            "sx_hq": "巳8",
+            "palaces": {
+              "1": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "壬",
+                "xing": "冲",
+                "men": "开",
+                "an_gan": "辛戊",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "辛戊",
+                "xing": "心",
+                "men": "景",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "庚",
+                "xing": "英",
+                "men": "生",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "玄",
+                "tian": "辛戊",
+                "di": "己",
+                "xing": "芮",
+                "men": "伤",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "乙",
+                "xing": "任",
+                "men": "惊",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "阴",
+                "tian": "壬",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "死",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "天",
+                "tian": "己",
+                "di": "丁",
+                "xing": "辅",
+                "men": "休",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "白",
+                "tian": "丙",
+                "di": "癸",
+                "xing": "柱",
+                "men": "杜",
+                "an_gan": "丁",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "壬",
+                "xing": "冲",
+                "men": "开"
+              },
+              "2": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "辛戊",
+                "xing": "心",
+                "men": "景"
+              },
+              "3": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "庚",
+                "xing": "英",
+                "men": "生"
+              },
+              "4": {
+                "shen": "玄",
+                "tian": "辛戊",
+                "di": "己",
+                "xing": "芮",
+                "men": "伤"
+              },
+              "6": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "乙",
+                "xing": "任",
+                "men": "惊"
+              },
+              "7": {
+                "shen": "阴",
+                "tian": "壬",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "死"
+              },
+              "8": {
+                "shen": "天",
+                "tian": "己",
+                "di": "丁",
+                "xing": "辅",
+                "men": "休"
+              },
+              "9": {
+                "shen": "白",
+                "tian": "丙",
+                "di": "癸",
+                "xing": "柱",
+                "men": "杜"
+              }
+            }
+          },
+          {
+            "deg": 98,
+            "deg_start": 95,
+            "deg_end": 99,
+            "sx_name": "辛山乙向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 壬辰",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "壬辰"
+            ],
+            "ju_label": "阴遁8局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "心",
+            "zhi_shi": "开",
+            "sx_hq": "巳8",
+            "palaces": {
+              "1": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "丙",
+                "xing": "英",
+                "men": "生",
+                "an_gan": "丁辛",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "丁辛",
+                "xing": "任",
+                "men": "惊",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "蛇",
+                "tian": "己",
+                "di": "癸",
+                "xing": "柱",
+                "men": "杜",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "壬",
+                "xing": "心",
+                "men": "景",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "白",
+                "tian": "壬",
+                "di": "庚",
+                "xing": "辅",
+                "men": "休",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "己",
+                "xing": "冲",
+                "men": "开",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "阴",
+                "tian": "丁辛",
+                "di": "戊",
+                "xing": "芮",
+                "men": "伤",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "天",
+                "tian": "丙",
+                "di": "乙",
+                "xing": "蓬",
+                "men": "死",
+                "an_gan": "戊",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "丙",
+                "xing": "英",
+                "men": "生"
+              },
+              "2": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "丁辛",
+                "xing": "任",
+                "men": "惊"
+              },
+              "3": {
+                "shen": "蛇",
+                "tian": "己",
+                "di": "癸",
+                "xing": "柱",
+                "men": "杜"
+              },
+              "4": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "壬",
+                "xing": "心",
+                "men": "景"
+              },
+              "6": {
+                "shen": "白",
+                "tian": "壬",
+                "di": "庚",
+                "xing": "辅",
+                "men": "休"
+              },
+              "7": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "己",
+                "xing": "冲",
+                "men": "开"
+              },
+              "8": {
+                "shen": "阴",
+                "tian": "丁辛",
+                "di": "戊",
+                "xing": "芮",
+                "men": "伤"
+              },
+              "9": {
+                "shen": "天",
+                "tian": "丙",
+                "di": "乙",
+                "xing": "蓬",
+                "men": "死"
+              }
+            }
+          },
+          {
+            "deg": 103,
+            "deg_start": 100,
+            "deg_end": 104,
+            "sx_name": "辛山乙向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 壬辰",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "壬辰"
+            ],
+            "ju_label": "阴遁2局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "英",
+            "zhi_shi": "景",
+            "sx_hq": "巳8",
+            "palaces": {
+              "1": {
+                "shen": "地",
+                "tian": "壬",
+                "di": "己",
+                "xing": "柱",
+                "men": "景",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "蛇",
+                "tian": "丙",
+                "di": "戊丁",
+                "xing": "辅",
+                "men": "生",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "白",
+                "tian": "己",
+                "di": "乙",
+                "xing": "蓬",
+                "men": "惊",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "六",
+                "tian": "辛",
+                "di": "丙",
+                "xing": "任",
+                "men": "开",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "天",
+                "tian": "戊丁",
+                "di": "癸",
+                "xing": "芮",
+                "men": "杜",
+                "an_gan": "戊丁",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "壬",
+                "xing": "英",
+                "men": "伤",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "辛",
+                "xing": "心",
+                "men": "死",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "庚",
+                "xing": "冲",
+                "men": "休",
+                "an_gan": "乙",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "地",
+                "tian": "壬",
+                "di": "己",
+                "xing": "柱",
+                "men": "景"
+              },
+              "2": {
+                "shen": "蛇",
+                "tian": "丙",
+                "di": "戊丁",
+                "xing": "辅",
+                "men": "生"
+              },
+              "3": {
+                "shen": "白",
+                "tian": "己",
+                "di": "乙",
+                "xing": "蓬",
+                "men": "惊"
+              },
+              "4": {
+                "shen": "六",
+                "tian": "辛",
+                "di": "丙",
+                "xing": "任",
+                "men": "开"
+              },
+              "6": {
+                "shen": "天",
+                "tian": "戊丁",
+                "di": "癸",
+                "xing": "芮",
+                "men": "杜"
+              },
+              "7": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "壬",
+                "xing": "英",
+                "men": "伤"
+              },
+              "8": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "辛",
+                "xing": "心",
+                "men": "死"
+              },
+              "9": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "庚",
+                "xing": "冲",
+                "men": "休"
+              }
+            }
+          },
+          {
+            "deg": 108,
+            "deg_start": 105,
+            "deg_end": 109,
+            "sx_name": "戌山辰向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 壬辰",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "壬辰"
+            ],
+            "ju_label": "阴遁6局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "辅",
+            "zhi_shi": "杜",
+            "sx_hq": "午3",
+            "palaces": {
+              "1": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "癸",
+                "xing": "柱",
+                "men": "惊",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "壬己",
+                "xing": "辅",
+                "men": "杜",
+                "an_gan": "壬己",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "六",
+                "tian": "癸",
+                "di": "辛",
+                "xing": "蓬",
+                "men": "休",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "丙",
+                "di": "庚",
+                "xing": "任",
+                "men": "生",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "地",
+                "tian": "壬己",
+                "di": "戊",
+                "xing": "芮",
+                "men": "死",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "天",
+                "tian": "丁",
+                "di": "乙",
+                "xing": "英",
+                "men": "景",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "白",
+                "tian": "戊",
+                "di": "丙",
+                "xing": "心",
+                "men": "开",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "辛",
+                "di": "丁",
+                "xing": "冲",
+                "men": "伤",
+                "an_gan": "丁",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "癸",
+                "xing": "柱",
+                "men": "惊"
+              },
+              "2": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "壬己",
+                "xing": "辅",
+                "men": "杜"
+              },
+              "3": {
+                "shen": "六",
+                "tian": "癸",
+                "di": "辛",
+                "xing": "蓬",
+                "men": "休"
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "丙",
+                "di": "庚",
+                "xing": "任",
+                "men": "生"
+              },
+              "6": {
+                "shen": "地",
+                "tian": "壬己",
+                "di": "戊",
+                "xing": "芮",
+                "men": "死"
+              },
+              "7": {
+                "shen": "天",
+                "tian": "丁",
+                "di": "乙",
+                "xing": "英",
+                "men": "景"
+              },
+              "8": {
+                "shen": "白",
+                "tian": "戊",
+                "di": "丙",
+                "xing": "心",
+                "men": "开"
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "辛",
+                "di": "丁",
+                "xing": "冲",
+                "men": "伤"
+              }
+            }
+          },
+          {
+            "deg": 113,
+            "deg_start": 110,
+            "deg_end": 114,
+            "sx_name": "戌山辰向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 壬辰",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "壬辰"
+            ],
+            "ju_label": "阴遁9局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "柱",
+            "zhi_shi": "惊",
+            "sx_hq": "午3",
+            "palaces": {
+              "1": {
+                "shen": "玄",
+                "tian": "己",
+                "di": "乙",
+                "xing": "任",
+                "men": "死",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "丙壬",
+                "xing": "柱",
+                "men": "伤",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "六",
+                "tian": "癸",
+                "di": "丁",
+                "xing": "辅",
+                "men": "开",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "戊",
+                "di": "癸",
+                "xing": "英",
+                "men": "休",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "辛",
+                "xing": "蓬",
+                "men": "景",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "天",
+                "tian": "辛",
+                "di": "庚",
+                "xing": "心",
+                "men": "杜",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "白",
+                "tian": "丁",
+                "di": "己",
+                "xing": "冲",
+                "men": "惊",
+                "an_gan": "丙壬",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "丙壬",
+                "di": "戊",
+                "xing": "芮",
+                "men": "生",
+                "an_gan": "乙",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "玄",
+                "tian": "己",
+                "di": "乙",
+                "xing": "任",
+                "men": "死"
+              },
+              "2": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "丙壬",
+                "xing": "柱",
+                "men": "伤"
+              },
+              "3": {
+                "shen": "六",
+                "tian": "癸",
+                "di": "丁",
+                "xing": "辅",
+                "men": "开"
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "戊",
+                "di": "癸",
+                "xing": "英",
+                "men": "休"
+              },
+              "6": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "辛",
+                "xing": "蓬",
+                "men": "景"
+              },
+              "7": {
+                "shen": "天",
+                "tian": "辛",
+                "di": "庚",
+                "xing": "心",
+                "men": "杜"
+              },
+              "8": {
+                "shen": "白",
+                "tian": "丁",
+                "di": "己",
+                "xing": "冲",
+                "men": "惊"
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "丙壬",
+                "di": "戊",
+                "xing": "芮",
+                "men": "生"
+              }
+            }
+          },
+          {
+            "deg": 118,
+            "deg_start": 115,
+            "deg_end": 119,
+            "sx_name": "戌山辰向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 壬辰",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "壬辰"
+            ],
+            "ju_label": "阴遁3局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "蓬",
+            "zhi_shi": "休",
+            "sx_hq": "午3",
+            "palaces": {
+              "1": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "庚",
+                "xing": "心",
+                "men": "杜",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "己丙",
+                "xing": "英",
+                "men": "休",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "天",
+                "tian": "壬",
+                "di": "戊",
+                "xing": "任",
+                "men": "死",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "乙",
+                "xing": "冲",
+                "men": "惊",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "阴",
+                "tian": "癸",
+                "di": "丁",
+                "xing": "柱",
+                "men": "伤",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "六",
+                "tian": "己丙",
+                "di": "癸",
+                "xing": "芮",
+                "men": "生",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "景",
+                "an_gan": "己丙",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "辛",
+                "xing": "辅",
+                "men": "开",
+                "an_gan": "庚",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "庚",
+                "xing": "心",
+                "men": "杜"
+              },
+              "2": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "己丙",
+                "xing": "英",
+                "men": "休"
+              },
+              "3": {
+                "shen": "天",
+                "tian": "壬",
+                "di": "戊",
+                "xing": "任",
+                "men": "死"
+              },
+              "4": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "乙",
+                "xing": "冲",
+                "men": "惊"
+              },
+              "6": {
+                "shen": "阴",
+                "tian": "癸",
+                "di": "丁",
+                "xing": "柱",
+                "men": "伤"
+              },
+              "7": {
+                "shen": "六",
+                "tian": "己丙",
+                "di": "癸",
+                "xing": "芮",
+                "men": "生"
+              },
+              "8": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "景"
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "辛",
+                "xing": "辅",
+                "men": "开"
+              }
+            }
+          },
+          {
+            "deg": 123,
+            "deg_start": 120,
+            "deg_end": 124,
+            "sx_name": "乾山巽向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 癸巳",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "癸巳"
+            ],
+            "ju_label": "阴遁5局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "冲",
+            "zhi_shi": "伤",
+            "sx_hq": "午4",
+            "palaces": {
+              "1": {
+                "shen": "白",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "柱",
+                "men": "休",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "天",
+                "tian": "己",
+                "di": "辛戊",
+                "xing": "辅",
+                "men": "死",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "阴",
+                "tian": "壬",
+                "di": "庚",
+                "xing": "蓬",
+                "men": "伤",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "己",
+                "xing": "任",
+                "men": "杜",
+                "an_gan": "辛戊",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "玄",
+                "tian": "辛戊",
+                "di": "乙",
+                "xing": "芮",
+                "men": "开",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "丙",
+                "xing": "英",
+                "men": "惊",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "丁",
+                "xing": "心",
+                "men": "生",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "冲",
+                "men": "景",
+                "an_gan": "丙",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "白",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "柱",
+                "men": "休"
+              },
+              "2": {
+                "shen": "天",
+                "tian": "己",
+                "di": "辛戊",
+                "xing": "辅",
+                "men": "死"
+              },
+              "3": {
+                "shen": "阴",
+                "tian": "壬",
+                "di": "庚",
+                "xing": "蓬",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "己",
+                "xing": "任",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "玄",
+                "tian": "辛戊",
+                "di": "乙",
+                "xing": "芮",
+                "men": "开"
+              },
+              "7": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "丙",
+                "xing": "英",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "丁",
+                "xing": "心",
+                "men": "生"
+              },
+              "9": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "冲",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 128,
+            "deg_start": 125,
+            "deg_end": 129,
+            "sx_name": "乾山巽向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 癸巳",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "癸巳"
+            ],
+            "ju_label": "阴遁8局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "心",
+            "zhi_shi": "开",
+            "sx_hq": "午4",
+            "palaces": {
+              "1": {
+                "shen": "阴",
+                "tian": "丁辛",
+                "di": "丙",
+                "xing": "芮",
+                "men": "休",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "丁辛",
+                "xing": "冲",
+                "men": "死",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "心",
+                "men": "伤",
+                "an_gan": "丁辛",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "天",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "杜",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "庚",
+                "xing": "英",
+                "men": "开",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "白",
+                "tian": "壬",
+                "di": "己",
+                "xing": "辅",
+                "men": "惊",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "蛇",
+                "tian": "己",
+                "di": "戊",
+                "xing": "柱",
+                "men": "生",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "乙",
+                "xing": "任",
+                "men": "景",
+                "an_gan": "庚",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "阴",
+                "tian": "丁辛",
+                "di": "丙",
+                "xing": "芮",
+                "men": "休"
+              },
+              "2": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "丁辛",
+                "xing": "冲",
+                "men": "死"
+              },
+              "3": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "心",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "天",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "庚",
+                "xing": "英",
+                "men": "开"
+              },
+              "7": {
+                "shen": "白",
+                "tian": "壬",
+                "di": "己",
+                "xing": "辅",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "蛇",
+                "tian": "己",
+                "di": "戊",
+                "xing": "柱",
+                "men": "生"
+              },
+              "9": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "乙",
+                "xing": "任",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 133,
+            "deg_start": 130,
+            "deg_end": 134,
+            "sx_name": "乾山巽向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 癸巳",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "癸巳"
+            ],
+            "ju_label": "阴遁2局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "英",
+            "zhi_shi": "景",
+            "sx_hq": "午4",
+            "palaces": {
+              "1": {
+                "shen": "天",
+                "tian": "戊丁",
+                "di": "己",
+                "xing": "芮",
+                "men": "休",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "戊丁",
+                "xing": "冲",
+                "men": "死",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "乙",
+                "xing": "心",
+                "men": "伤",
+                "an_gan": "戊丁",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "白",
+                "tian": "己",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "杜",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "英",
+                "men": "开",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "蛇",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "辅",
+                "men": "惊",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "地",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "柱",
+                "men": "生",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "六",
+                "tian": "辛",
+                "di": "庚",
+                "xing": "任",
+                "men": "景",
+                "an_gan": "癸",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "天",
+                "tian": "戊丁",
+                "di": "己",
+                "xing": "芮",
+                "men": "休"
+              },
+              "2": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "戊丁",
+                "xing": "冲",
+                "men": "死"
+              },
+              "3": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "乙",
+                "xing": "心",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "白",
+                "tian": "己",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "英",
+                "men": "开"
+              },
+              "7": {
+                "shen": "蛇",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "辅",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "地",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "柱",
+                "men": "生"
+              },
+              "9": {
+                "shen": "六",
+                "tian": "辛",
+                "di": "庚",
+                "xing": "任",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 138,
+            "deg_start": 135,
+            "deg_end": 139,
+            "sx_name": "亥山巳向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 癸巳",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "癸巳"
+            ],
+            "ju_label": "阳遁4局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "心",
+            "zhi_shi": "开",
+            "sx_hq": "午4",
+            "palaces": {
+              "1": {
+                "shen": "白",
+                "tian": "戊",
+                "di": "丁",
+                "xing": "辅",
+                "men": "休",
+                "an_gan": "丙己",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "丙己",
+                "xing": "蓬",
+                "men": "死",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "地",
+                "tian": "丙己",
+                "di": "乙",
+                "xing": "芮",
+                "men": "伤",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "天",
+                "tian": "辛",
+                "di": "戊",
+                "xing": "柱",
+                "men": "杜",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "庚",
+                "xing": "冲",
+                "men": "开",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "阴",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "任",
+                "men": "惊",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "壬",
+                "xing": "英",
+                "men": "生",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "心",
+                "men": "景",
+                "an_gan": "壬",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "白",
+                "tian": "戊",
+                "di": "丁",
+                "xing": "辅",
+                "men": "休"
+              },
+              "2": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "丙己",
+                "xing": "蓬",
+                "men": "死"
+              },
+              "3": {
+                "shen": "地",
+                "tian": "丙己",
+                "di": "乙",
+                "xing": "芮",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "天",
+                "tian": "辛",
+                "di": "戊",
+                "xing": "柱",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "庚",
+                "xing": "冲",
+                "men": "开"
+              },
+              "7": {
+                "shen": "阴",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "任",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "壬",
+                "xing": "英",
+                "men": "生"
+              },
+              "9": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "心",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 143,
+            "deg_start": 140,
+            "deg_end": 144,
+            "sx_name": "亥山巳向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 癸巳",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "癸巳"
+            ],
+            "ju_label": "阳遁1局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "冲",
+            "zhi_shi": "伤",
+            "sx_hq": "午4",
+            "palaces": {
+              "1": {
+                "shen": "蛇",
+                "tian": "辛",
+                "di": "戊",
+                "xing": "辅",
+                "men": "休",
+                "an_gan": "己壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "己壬",
+                "xing": "蓬",
+                "men": "死",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "六",
+                "tian": "己壬",
+                "di": "庚",
+                "xing": "芮",
+                "men": "伤",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "白",
+                "tian": "丁",
+                "di": "辛",
+                "xing": "柱",
+                "men": "杜",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "冲",
+                "men": "开",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "天",
+                "tian": "丙",
+                "di": "丁",
+                "xing": "任",
+                "men": "惊",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "丙",
+                "xing": "英",
+                "men": "生",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "乙",
+                "xing": "心",
+                "men": "景",
+                "an_gan": "丙",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "蛇",
+                "tian": "辛",
+                "di": "戊",
+                "xing": "辅",
+                "men": "休"
+              },
+              "2": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "己壬",
+                "xing": "蓬",
+                "men": "死"
+              },
+              "3": {
+                "shen": "六",
+                "tian": "己壬",
+                "di": "庚",
+                "xing": "芮",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "白",
+                "tian": "丁",
+                "di": "辛",
+                "xing": "柱",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "冲",
+                "men": "开"
+              },
+              "7": {
+                "shen": "天",
+                "tian": "丙",
+                "di": "丁",
+                "xing": "任",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "丙",
+                "xing": "英",
+                "men": "生"
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "乙",
+                "xing": "心",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 148,
+            "deg_start": 145,
+            "deg_end": 149,
+            "sx_name": "亥山巳向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 癸巳",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "癸巳"
+            ],
+            "ju_label": "阳遁7局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "英",
+            "zhi_shi": "景",
+            "sx_hq": "午4",
+            "palaces": {
+              "1": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "辛",
+                "xing": "冲",
+                "men": "休",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "壬丙",
+                "xing": "心",
+                "men": "死",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "英",
+                "men": "伤",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "蛇",
+                "tian": "壬丙",
+                "di": "丁",
+                "xing": "芮",
+                "men": "杜",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "玄",
+                "tian": "己",
+                "di": "乙",
+                "xing": "任",
+                "men": "开",
+                "an_gan": "壬丙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "戊",
+                "xing": "蓬",
+                "men": "惊",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "天",
+                "tian": "丁",
+                "di": "己",
+                "xing": "辅",
+                "men": "生",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "阴",
+                "tian": "戊",
+                "di": "庚",
+                "xing": "柱",
+                "men": "景",
+                "an_gan": "癸",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "辛",
+                "xing": "冲",
+                "men": "休"
+              },
+              "2": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "壬丙",
+                "xing": "心",
+                "men": "死"
+              },
+              "3": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "英",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "蛇",
+                "tian": "壬丙",
+                "di": "丁",
+                "xing": "芮",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "玄",
+                "tian": "己",
+                "di": "乙",
+                "xing": "任",
+                "men": "开"
+              },
+              "7": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "戊",
+                "xing": "蓬",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "天",
+                "tian": "丁",
+                "di": "己",
+                "xing": "辅",
+                "men": "生"
+              },
+              "9": {
+                "shen": "阴",
+                "tian": "戊",
+                "di": "庚",
+                "xing": "柱",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 153,
+            "deg_start": 150,
+            "deg_end": 154,
+            "sx_name": "壬山丙向",
+            "sx_year_gan": "丙",
+            "sx_year_zhi": "午",
+            "sx_shi_zhu": "丙午 甲午",
+            "sx_shi_zhu_parts": [
+              "丙午",
+              "甲午"
+            ],
+            "ju_label": "阳遁1局",
+            "xun_shou_gz": "甲午",
+            "kong_wang_str": "辰巳",
+            "ma_str": "申",
+            "ma_gong": 2,
+            "ma_pos_id": "ma2",
+            "zhi_fu": "辅",
+            "zhi_shi": "杜",
+            "sx_hq": "辰3",
+            "palaces": {
+              "1": {
+                "shen": "玄",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "蓬",
+                "men": "休",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "阴",
+                "tian": "己壬",
+                "di": "己壬",
+                "xing": "芮",
+                "men": "死",
+                "an_gan": "戊辛",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "天",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "冲",
+                "men": "伤",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "符",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "辅",
+                "men": "杜",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "白",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "心",
+                "men": "开",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "六",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "柱",
+                "men": "惊",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "丙",
+                "xing": "任",
+                "men": "生",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "英",
+                "men": "景",
+                "an_gan": "丙",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": true,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "玄",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "蓬",
+                "men": "休"
+              },
+              "2": {
+                "shen": "阴",
+                "tian": "己壬",
+                "di": "己壬",
+                "xing": "芮",
+                "men": "死"
+              },
+              "3": {
+                "shen": "天",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "冲",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "符",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "辅",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "白",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "心",
+                "men": "开"
+              },
+              "7": {
+                "shen": "六",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "柱",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "丙",
+                "xing": "任",
+                "men": "生"
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "英",
+                "men": "景"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shanxiang-0-2024",
+      "degree": 0,
+      "year": 2024,
+      "expect": {
+        "items": [
+          {
+            "deg": 330,
+            "deg_start": 330,
+            "deg_end": 334,
+            "sx_name": "丙山壬向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 甲子",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "甲子"
+            ],
+            "ju_label": "阴遁9局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "英",
+            "zhi_shi": "景",
+            "sx_hq": "亥8",
+            "palaces": {
+              "1": {
+                "shen": "白",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "蓬",
+                "men": "休",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "天",
+                "tian": "丙壬",
+                "di": "丙壬",
+                "xing": "芮",
+                "men": "死",
+                "an_gan": "辛戊",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "阴",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "冲",
+                "men": "伤",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "辅",
+                "men": "杜",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "玄",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "心",
+                "men": "开",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "地",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "柱",
+                "men": "惊",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "六",
+                "tian": "己",
+                "di": "己",
+                "xing": "任",
+                "men": "生",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "英",
+                "men": "景",
+                "an_gan": "癸",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "白",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "蓬",
+                "men": "休"
+              },
+              "2": {
+                "shen": "天",
+                "tian": "丙壬",
+                "di": "丙壬",
+                "xing": "芮",
+                "men": "死"
+              },
+              "3": {
+                "shen": "阴",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "冲",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "辅",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "玄",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "心",
+                "men": "开"
+              },
+              "7": {
+                "shen": "地",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "柱",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "六",
+                "tian": "己",
+                "di": "己",
+                "xing": "任",
+                "men": "生"
+              },
+              "9": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "英",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 335,
+            "deg_start": 335,
+            "deg_end": 339,
+            "sx_name": "丙山壬向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 甲子",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "甲子"
+            ],
+            "ju_label": "阴遁3局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "冲",
+            "zhi_shi": "伤",
+            "sx_hq": "亥8",
+            "palaces": {
+              "1": {
+                "shen": "阴",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "蓬",
+                "men": "休",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "玄",
+                "tian": "己丙",
+                "di": "己丙",
+                "xing": "芮",
+                "men": "死",
+                "an_gan": "辛戊",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "冲",
+                "men": "伤",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "天",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "辅",
+                "men": "杜",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "六",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "心",
+                "men": "开",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "白",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "柱",
+                "men": "惊",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "蛇",
+                "tian": "壬",
+                "di": "壬",
+                "xing": "任",
+                "men": "生",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "地",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "英",
+                "men": "景",
+                "an_gan": "癸",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "阴",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "蓬",
+                "men": "休"
+              },
+              "2": {
+                "shen": "玄",
+                "tian": "己丙",
+                "di": "己丙",
+                "xing": "芮",
+                "men": "死"
+              },
+              "3": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "冲",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "天",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "辅",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "六",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "心",
+                "men": "开"
+              },
+              "7": {
+                "shen": "白",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "柱",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "蛇",
+                "tian": "壬",
+                "di": "壬",
+                "xing": "任",
+                "men": "生"
+              },
+              "9": {
+                "shen": "地",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "英",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 340,
+            "deg_start": 340,
+            "deg_end": 344,
+            "sx_name": "丙山壬向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 甲子",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "甲子"
+            ],
+            "ju_label": "阴遁6局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "心",
+            "zhi_shi": "开",
+            "sx_hq": "亥8",
+            "palaces": {
+              "1": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "蓬",
+                "men": "休",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "阴",
+                "tian": "壬己",
+                "di": "壬己",
+                "xing": "芮",
+                "men": "死",
+                "an_gan": "辛戊",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "玄",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "冲",
+                "men": "伤",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "白",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "辅",
+                "men": "杜",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "心",
+                "men": "开",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "蛇",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "柱",
+                "men": "惊",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "丙",
+                "xing": "任",
+                "men": "生",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "六",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "英",
+                "men": "景",
+                "an_gan": "癸",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "蓬",
+                "men": "休"
+              },
+              "2": {
+                "shen": "阴",
+                "tian": "壬己",
+                "di": "壬己",
+                "xing": "芮",
+                "men": "死"
+              },
+              "3": {
+                "shen": "玄",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "冲",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "白",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "辅",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "心",
+                "men": "开"
+              },
+              "7": {
+                "shen": "蛇",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "柱",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "丙",
+                "xing": "任",
+                "men": "生"
+              },
+              "9": {
+                "shen": "六",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "英",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 345,
+            "deg_start": 345,
+            "deg_end": 349,
+            "sx_name": "午山子向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 甲子",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "甲子"
+            ],
+            "ju_label": "阴遁8局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "任",
+            "zhi_shi": "生",
+            "sx_hq": "亥8",
+            "palaces": {
+              "1": {
+                "shen": "蛇",
+                "tian": "丙",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "休",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "白",
+                "tian": "丁辛",
+                "di": "丁辛",
+                "xing": "芮",
+                "men": "死",
+                "an_gan": "辛戊",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "冲",
+                "men": "伤",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "地",
+                "tian": "壬",
+                "di": "壬",
+                "xing": "辅",
+                "men": "杜",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "阴",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "心",
+                "men": "开",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "六",
+                "tian": "己",
+                "di": "己",
+                "xing": "柱",
+                "men": "惊",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "任",
+                "men": "生",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "英",
+                "men": "景",
+                "an_gan": "癸",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "蛇",
+                "tian": "丙",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "休"
+              },
+              "2": {
+                "shen": "白",
+                "tian": "丁辛",
+                "di": "丁辛",
+                "xing": "芮",
+                "men": "死"
+              },
+              "3": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "冲",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "地",
+                "tian": "壬",
+                "di": "壬",
+                "xing": "辅",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "阴",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "心",
+                "men": "开"
+              },
+              "7": {
+                "shen": "六",
+                "tian": "己",
+                "di": "己",
+                "xing": "柱",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "任",
+                "men": "生"
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "英",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 350,
+            "deg_start": 350,
+            "deg_end": 354,
+            "sx_name": "午山子向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 甲子",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "甲子"
+            ],
+            "ju_label": "阴遁2局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "芮",
+            "zhi_shi": "死",
+            "sx_hq": "亥8",
+            "palaces": {
+              "1": {
+                "shen": "玄",
+                "tian": "己",
+                "di": "己",
+                "xing": "蓬",
+                "men": "休",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "符",
+                "tian": "戊丁",
+                "di": "戊丁",
+                "xing": "芮",
+                "men": "死",
+                "an_gan": "辛戊",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "冲",
+                "men": "伤",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "丙",
+                "di": "丙",
+                "xing": "辅",
+                "men": "杜",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "心",
+                "men": "开",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "天",
+                "tian": "壬",
+                "di": "壬",
+                "xing": "柱",
+                "men": "惊",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "任",
+                "men": "生",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "英",
+                "men": "景",
+                "an_gan": "癸",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "玄",
+                "tian": "己",
+                "di": "己",
+                "xing": "蓬",
+                "men": "休"
+              },
+              "2": {
+                "shen": "符",
+                "tian": "戊丁",
+                "di": "戊丁",
+                "xing": "芮",
+                "men": "死"
+              },
+              "3": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "冲",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "丙",
+                "di": "丙",
+                "xing": "辅",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "心",
+                "men": "开"
+              },
+              "7": {
+                "shen": "天",
+                "tian": "壬",
+                "di": "壬",
+                "xing": "柱",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "任",
+                "men": "生"
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "英",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 355,
+            "deg_start": 355,
+            "deg_end": 359,
+            "sx_name": "午山子向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 甲子",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "甲子"
+            ],
+            "ju_label": "阴遁5局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "禽",
+            "zhi_shi": "死",
+            "sx_hq": "亥8",
+            "palaces": {
+              "1": {
+                "shen": "玄",
+                "tian": "壬",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "休",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "符",
+                "tian": "辛戊",
+                "di": "辛戊",
+                "xing": "芮",
+                "men": "死",
+                "an_gan": "丁辛",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "六",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "冲",
+                "men": "伤",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "己",
+                "di": "己",
+                "xing": "辅",
+                "men": "杜",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "心",
+                "men": "开",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "天",
+                "tian": "丙",
+                "di": "丙",
+                "xing": "柱",
+                "men": "惊",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "白",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "任",
+                "men": "生",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "英",
+                "men": "景",
+                "an_gan": "乙",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "玄",
+                "tian": "壬",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "休"
+              },
+              "2": {
+                "shen": "符",
+                "tian": "辛戊",
+                "di": "辛戊",
+                "xing": "芮",
+                "men": "死"
+              },
+              "3": {
+                "shen": "六",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "冲",
+                "men": "伤"
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "己",
+                "di": "己",
+                "xing": "辅",
+                "men": "杜"
+              },
+              "6": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "心",
+                "men": "开"
+              },
+              "7": {
+                "shen": "天",
+                "tian": "丙",
+                "di": "丙",
+                "xing": "柱",
+                "men": "惊"
+              },
+              "8": {
+                "shen": "白",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "任",
+                "men": "生"
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "英",
+                "men": "景"
+              }
+            }
+          },
+          {
+            "deg": 0,
+            "deg_start": 0,
+            "deg_end": 4,
+            "sx_name": "丁山癸向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 乙丑",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "乙丑"
+            ],
+            "ju_label": "阴遁7局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "柱",
+            "zhi_shi": "惊",
+            "sx_hq": "亥3",
+            "palaces": {
+              "1": {
+                "shen": "蛇",
+                "tian": "癸庚",
+                "di": "丁",
+                "xing": "芮",
+                "men": "开",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "白",
+                "tian": "壬",
+                "di": "癸庚",
+                "xing": "冲",
+                "men": "景",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "天",
+                "tian": "己",
+                "di": "壬",
+                "xing": "心",
+                "men": "生",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "地",
+                "tian": "丁",
+                "di": "辛",
+                "xing": "蓬",
+                "men": "伤",
+                "an_gan": "癸庚",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "阴",
+                "tian": "丙",
+                "di": "己",
+                "xing": "英",
+                "men": "惊",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "六",
+                "tian": "辛",
+                "di": "戊",
+                "xing": "辅",
+                "men": "死",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "乙",
+                "xing": "柱",
+                "men": "休",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "丙",
+                "xing": "任",
+                "men": "杜",
+                "an_gan": "戊",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "蛇",
+                "tian": "癸庚",
+                "di": "丁",
+                "xing": "芮",
+                "men": "开"
+              },
+              "2": {
+                "shen": "白",
+                "tian": "壬",
+                "di": "癸庚",
+                "xing": "冲",
+                "men": "景"
+              },
+              "3": {
+                "shen": "天",
+                "tian": "己",
+                "di": "壬",
+                "xing": "心",
+                "men": "生"
+              },
+              "4": {
+                "shen": "地",
+                "tian": "丁",
+                "di": "辛",
+                "xing": "蓬",
+                "men": "伤"
+              },
+              "6": {
+                "shen": "阴",
+                "tian": "丙",
+                "di": "己",
+                "xing": "英",
+                "men": "惊"
+              },
+              "7": {
+                "shen": "六",
+                "tian": "辛",
+                "di": "戊",
+                "xing": "辅",
+                "men": "死"
+              },
+              "8": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "乙",
+                "xing": "柱",
+                "men": "休"
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "丙",
+                "xing": "任",
+                "men": "杜"
+              }
+            }
+          },
+          {
+            "deg": 5,
+            "deg_start": 5,
+            "deg_end": 9,
+            "sx_name": "丁山癸向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 乙丑",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "乙丑"
+            ],
+            "ju_label": "阴遁1局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "蓬",
+            "zhi_shi": "休",
+            "sx_hq": "亥3",
+            "palaces": {
+              "1": {
+                "shen": "玄",
+                "tian": "丁",
+                "di": "戊",
+                "xing": "辅",
+                "men": "景",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "乙癸",
+                "xing": "蓬",
+                "men": "生",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "六",
+                "tian": "乙癸",
+                "di": "丙",
+                "xing": "芮",
+                "men": "惊",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "辛",
+                "di": "丁",
+                "xing": "柱",
+                "men": "开",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "冲",
+                "men": "杜",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "天",
+                "tian": "庚",
+                "di": "辛",
+                "xing": "任",
+                "men": "伤",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "白",
+                "tian": "己",
+                "di": "庚",
+                "xing": "英",
+                "men": "死",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "壬",
+                "di": "己",
+                "xing": "心",
+                "men": "休",
+                "an_gan": "乙癸",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "玄",
+                "tian": "丁",
+                "di": "戊",
+                "xing": "辅",
+                "men": "景"
+              },
+              "2": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "乙癸",
+                "xing": "蓬",
+                "men": "生"
+              },
+              "3": {
+                "shen": "六",
+                "tian": "乙癸",
+                "di": "丙",
+                "xing": "芮",
+                "men": "惊"
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "辛",
+                "di": "丁",
+                "xing": "柱",
+                "men": "开"
+              },
+              "6": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "冲",
+                "men": "杜"
+              },
+              "7": {
+                "shen": "天",
+                "tian": "庚",
+                "di": "辛",
+                "xing": "任",
+                "men": "伤"
+              },
+              "8": {
+                "shen": "白",
+                "tian": "己",
+                "di": "庚",
+                "xing": "英",
+                "men": "死"
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "壬",
+                "di": "己",
+                "xing": "心",
+                "men": "休"
+              }
+            }
+          },
+          {
+            "deg": 10,
+            "deg_start": 10,
+            "deg_end": 14,
+            "sx_name": "丁山癸向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 乙丑",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "乙丑"
+            ],
+            "ju_label": "阴遁4局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "辅",
+            "zhi_shi": "杜",
+            "sx_hq": "亥3",
+            "palaces": {
+              "1": {
+                "shen": "玄",
+                "tian": "丁",
+                "di": "辛",
+                "xing": "柱",
+                "men": "生",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "庚乙",
+                "xing": "辅",
+                "men": "惊",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "六",
+                "tian": "辛",
+                "di": "己",
+                "xing": "蓬",
+                "men": "杜",
+                "an_gan": "庚乙",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "癸",
+                "di": "戊",
+                "xing": "任",
+                "men": "景",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "地",
+                "tian": "庚乙",
+                "di": "丙",
+                "xing": "芮",
+                "men": "休",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "天",
+                "tian": "壬",
+                "di": "丁",
+                "xing": "英",
+                "men": "开",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "白",
+                "tian": "丙",
+                "di": "癸",
+                "xing": "心",
+                "men": "伤",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "己",
+                "di": "壬",
+                "xing": "冲",
+                "men": "死",
+                "an_gan": "丙",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "玄",
+                "tian": "丁",
+                "di": "辛",
+                "xing": "柱",
+                "men": "生"
+              },
+              "2": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "庚乙",
+                "xing": "辅",
+                "men": "惊"
+              },
+              "3": {
+                "shen": "六",
+                "tian": "辛",
+                "di": "己",
+                "xing": "蓬",
+                "men": "杜"
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "癸",
+                "di": "戊",
+                "xing": "任",
+                "men": "景"
+              },
+              "6": {
+                "shen": "地",
+                "tian": "庚乙",
+                "di": "丙",
+                "xing": "芮",
+                "men": "休"
+              },
+              "7": {
+                "shen": "天",
+                "tian": "壬",
+                "di": "丁",
+                "xing": "英",
+                "men": "开"
+              },
+              "8": {
+                "shen": "白",
+                "tian": "丙",
+                "di": "癸",
+                "xing": "心",
+                "men": "伤"
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "己",
+                "di": "壬",
+                "xing": "冲",
+                "men": "死"
+              }
+            }
+          },
+          {
+            "deg": 15,
+            "deg_start": 15,
+            "deg_end": 19,
+            "sx_name": "未山丑向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 乙丑",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "乙丑"
+            ],
+            "ju_label": "阴遁2局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "芮",
+            "zhi_shi": "死",
+            "sx_hq": "卯2",
+            "palaces": {
+              "1": {
+                "shen": "阴",
+                "tian": "丙",
+                "di": "己",
+                "xing": "辅",
+                "men": "死",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "玄",
+                "tian": "己",
+                "di": "戊丁",
+                "xing": "蓬",
+                "men": "伤",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "符",
+                "tian": "戊丁",
+                "di": "乙",
+                "xing": "芮",
+                "men": "开",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "天",
+                "tian": "壬",
+                "di": "丙",
+                "xing": "柱",
+                "men": "休",
+                "an_gan": "戊丁",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "癸",
+                "xing": "冲",
+                "men": "景",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "壬",
+                "xing": "任",
+                "men": "杜",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "蛇",
+                "tian": "庚",
+                "di": "辛",
+                "xing": "英",
+                "men": "惊",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "庚",
+                "xing": "心",
+                "men": "生",
+                "an_gan": "壬",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "阴",
+                "tian": "丙",
+                "di": "己",
+                "xing": "辅",
+                "men": "死"
+              },
+              "2": {
+                "shen": "玄",
+                "tian": "己",
+                "di": "戊丁",
+                "xing": "蓬",
+                "men": "伤"
+              },
+              "3": {
+                "shen": "符",
+                "tian": "戊丁",
+                "di": "乙",
+                "xing": "芮",
+                "men": "开"
+              },
+              "4": {
+                "shen": "天",
+                "tian": "壬",
+                "di": "丙",
+                "xing": "柱",
+                "men": "休"
+              },
+              "6": {
+                "shen": "六",
+                "tian": "乙",
+                "di": "癸",
+                "xing": "冲",
+                "men": "景"
+              },
+              "7": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "壬",
+                "xing": "任",
+                "men": "杜"
+              },
+              "8": {
+                "shen": "蛇",
+                "tian": "庚",
+                "di": "辛",
+                "xing": "英",
+                "men": "惊"
+              },
+              "9": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "庚",
+                "xing": "心",
+                "men": "生"
+              }
+            }
+          },
+          {
+            "deg": 20,
+            "deg_start": 20,
+            "deg_end": 24,
+            "sx_name": "未山丑向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 乙丑",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "乙丑"
+            ],
+            "ju_label": "阴遁5局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "禽",
+            "zhi_shi": "死",
+            "sx_hq": "卯2",
+            "palaces": {
+              "1": {
+                "shen": "天",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "柱",
+                "men": "伤",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "阴",
+                "tian": "己",
+                "di": "辛戊",
+                "xing": "辅",
+                "men": "开",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "玄",
+                "tian": "壬",
+                "di": "庚",
+                "xing": "蓬",
+                "men": "景",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "白",
+                "tian": "丁",
+                "di": "己",
+                "xing": "任",
+                "men": "死",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "符",
+                "tian": "辛戊",
+                "di": "乙",
+                "xing": "芮",
+                "men": "生",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "丙",
+                "xing": "英",
+                "men": "休",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "丁",
+                "xing": "心",
+                "men": "杜",
+                "an_gan": "辛戊",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "六",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "冲",
+                "men": "惊",
+                "an_gan": "壬",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "天",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "柱",
+                "men": "伤"
+              },
+              "2": {
+                "shen": "阴",
+                "tian": "己",
+                "di": "辛戊",
+                "xing": "辅",
+                "men": "开"
+              },
+              "3": {
+                "shen": "玄",
+                "tian": "壬",
+                "di": "庚",
+                "xing": "蓬",
+                "men": "景"
+              },
+              "4": {
+                "shen": "白",
+                "tian": "丁",
+                "di": "己",
+                "xing": "任",
+                "men": "死"
+              },
+              "6": {
+                "shen": "符",
+                "tian": "辛戊",
+                "di": "乙",
+                "xing": "芮",
+                "men": "生"
+              },
+              "7": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "丙",
+                "xing": "英",
+                "men": "休"
+              },
+              "8": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "丁",
+                "xing": "心",
+                "men": "杜"
+              },
+              "9": {
+                "shen": "六",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "冲",
+                "men": "惊"
+              }
+            }
+          },
+          {
+            "deg": 25,
+            "deg_start": 25,
+            "deg_end": 29,
+            "sx_name": "未山丑向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 乙丑",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "乙丑"
+            ],
+            "ju_label": "阴遁8局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "任",
+            "zhi_shi": "生",
+            "sx_hq": "卯2",
+            "palaces": {
+              "1": {
+                "shen": "白",
+                "tian": "丁辛",
+                "di": "丙",
+                "xing": "芮",
+                "men": "杜",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "丁辛",
+                "xing": "冲",
+                "men": "休",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "阴",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "心",
+                "men": "死",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "蛇",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "惊",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "庚",
+                "xing": "英",
+                "men": "伤",
+                "an_gan": "丁辛",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "地",
+                "tian": "壬",
+                "di": "己",
+                "xing": "辅",
+                "men": "生",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "六",
+                "tian": "己",
+                "di": "戊",
+                "xing": "柱",
+                "men": "景",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "乙",
+                "xing": "任",
+                "men": "开",
+                "an_gan": "癸",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "白",
+                "tian": "丁辛",
+                "di": "丙",
+                "xing": "芮",
+                "men": "杜"
+              },
+              "2": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "丁辛",
+                "xing": "冲",
+                "men": "休"
+              },
+              "3": {
+                "shen": "阴",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "心",
+                "men": "死"
+              },
+              "4": {
+                "shen": "蛇",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "惊"
+              },
+              "6": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "庚",
+                "xing": "英",
+                "men": "伤"
+              },
+              "7": {
+                "shen": "地",
+                "tian": "壬",
+                "di": "己",
+                "xing": "辅",
+                "men": "生"
+              },
+              "8": {
+                "shen": "六",
+                "tian": "己",
+                "di": "戊",
+                "xing": "柱",
+                "men": "景"
+              },
+              "9": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "乙",
+                "xing": "任",
+                "men": "开"
+              }
+            }
+          },
+          {
+            "deg": 30,
+            "deg_start": 30,
+            "deg_end": 34,
+            "sx_name": "坤山艮向",
+            "sx_year_gan": "甲",
+            "sx_year_zhi": "辰",
+            "sx_shi_zhu": "甲辰 丙寅",
+            "sx_shi_zhu_parts": [
+              "甲辰",
+              "丙寅"
+            ],
+            "ju_label": "阴遁1局",
+            "xun_shou_gz": "甲子",
+            "kong_wang_str": "戌亥",
+            "ma_str": "申",
+            "ma_gong": 2,
+            "ma_pos_id": "ma2",
+            "zhi_fu": "蓬",
+            "zhi_shi": "休",
+            "sx_hq": "卯2",
+            "palaces": {
+              "1": {
+                "shen": "阴",
+                "tian": "辛",
+                "di": "戊",
+                "xing": "柱",
+                "men": "开",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "玄",
+                "tian": "丁",
+                "di": "乙癸",
+                "xing": "辅",
+                "men": "景",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "生",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "天",
+                "tian": "庚",
+                "di": "丁",
+                "xing": "任",
+                "men": "伤",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "六",
+                "tian": "乙癸",
+                "di": "壬",
+                "xing": "芮",
+                "men": "惊",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "白",
+                "tian": "己",
+                "di": "辛",
+                "xing": "英",
+                "men": "死",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "蛇",
+                "tian": "壬",
+                "di": "庚",
+                "xing": "心",
+                "men": "休",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "己",
+                "xing": "冲",
+                "men": "杜",
+                "an_gan": "乙癸",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "6": true,
+              "7": false,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "阴",
+                "tian": "辛",
+                "di": "戊",
+                "xing": "柱",
+                "men": "开"
+              },
+              "2": {
+                "shen": "玄",
+                "tian": "丁",
+                "di": "乙癸",
+                "xing": "辅",
+                "men": "景"
+              },
+              "3": {
+                "shen": "符",
+                "tian": "戊",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "生"
+              },
+              "4": {
+                "shen": "天",
+                "tian": "庚",
+                "di": "丁",
+                "xing": "任",
+                "men": "伤"
+              },
+              "6": {
+                "shen": "六",
+                "tian": "乙癸",
+                "di": "壬",
+                "xing": "芮",
+                "men": "惊"
+              },
+              "7": {
+                "shen": "白",
+                "tian": "己",
+                "di": "辛",
+                "xing": "英",
+                "men": "死"
+              },
+              "8": {
+                "shen": "蛇",
+                "tian": "壬",
+                "di": "庚",
+                "xing": "心",
+                "men": "休"
+              },
+              "9": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "己",
+                "xing": "冲",
+                "men": "杜"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shanxiang-359-2025",
+      "degree": 359,
+      "year": 2025,
+      "expect": {
+        "items": [
+          {
+            "deg": 329,
+            "deg_start": 325,
+            "deg_end": 329,
+            "sx_name": "巳山亥向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丁亥",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丁亥"
+            ],
+            "ju_label": "阴遁3局",
+            "xun_shou_gz": "甲申",
+            "kong_wang_str": "午未",
+            "ma_str": "巳",
+            "ma_gong": 4,
+            "ma_pos_id": "ma1",
+            "zhi_fu": "蓬",
+            "zhi_shi": "休",
+            "sx_hq": "酉1",
+            "palaces": {
+              "1": {
+                "shen": "天",
+                "tian": "壬",
+                "di": "庚",
+                "xing": "任",
+                "men": "伤",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "阴",
+                "tian": "癸",
+                "di": "己丙",
+                "xing": "柱",
+                "men": "开",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "戊",
+                "xing": "辅",
+                "men": "景",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "乙",
+                "xing": "英",
+                "men": "死",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "丁",
+                "xing": "蓬",
+                "men": "生",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "癸",
+                "xing": "心",
+                "men": "休",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "壬",
+                "xing": "冲",
+                "men": "杜",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "六",
+                "tian": "己丙",
+                "di": "辛",
+                "xing": "芮",
+                "men": "惊",
+                "an_gan": "己丙",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": true
+            },
+            "expectations": {
+              "1": {
+                "shen": "天",
+                "tian": "壬",
+                "di": "庚",
+                "xing": "任",
+                "men": "伤"
+              },
+              "2": {
+                "shen": "阴",
+                "tian": "癸",
+                "di": "己丙",
+                "xing": "柱",
+                "men": "开"
+              },
+              "3": {
+                "shen": "玄",
+                "tian": "乙",
+                "di": "戊",
+                "xing": "辅",
+                "men": "景"
+              },
+              "4": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "乙",
+                "xing": "英",
+                "men": "死"
+              },
+              "6": {
+                "shen": "符",
+                "tian": "庚",
+                "di": "丁",
+                "xing": "蓬",
+                "men": "生"
+              },
+              "7": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "癸",
+                "xing": "心",
+                "men": "休"
+              },
+              "8": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "壬",
+                "xing": "冲",
+                "men": "杜"
+              },
+              "9": {
+                "shen": "六",
+                "tian": "己丙",
+                "di": "辛",
+                "xing": "芮",
+                "men": "惊"
+              }
+            }
+          },
+          {
+            "deg": 334,
+            "deg_start": 330,
+            "deg_end": 334,
+            "sx_name": "丙山壬向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丙子",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丙子"
+            ],
+            "ju_label": "阴遁9局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "任",
+            "zhi_shi": "生",
+            "sx_hq": "亥3",
+            "palaces": {
+              "1": {
+                "shen": "玄",
+                "tian": "戊",
+                "di": "乙",
+                "xing": "英",
+                "men": "伤",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丙壬",
+                "xing": "任",
+                "men": "开",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "六",
+                "tian": "庚",
+                "di": "丁",
+                "xing": "柱",
+                "men": "景",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "辛",
+                "di": "癸",
+                "xing": "心",
+                "men": "死",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "辛",
+                "xing": "辅",
+                "men": "生",
+                "an_gan": "丙壬",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "天",
+                "tian": "丁",
+                "di": "庚",
+                "xing": "冲",
+                "men": "休",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "白",
+                "tian": "丙壬",
+                "di": "己",
+                "xing": "芮",
+                "men": "杜",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "乙",
+                "di": "戊",
+                "xing": "蓬",
+                "men": "惊",
+                "an_gan": "丁",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "玄",
+                "tian": "戊",
+                "di": "乙",
+                "xing": "英",
+                "men": "伤"
+              },
+              "2": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丙壬",
+                "xing": "任",
+                "men": "开"
+              },
+              "3": {
+                "shen": "六",
+                "tian": "庚",
+                "di": "丁",
+                "xing": "柱",
+                "men": "景"
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "辛",
+                "di": "癸",
+                "xing": "心",
+                "men": "死"
+              },
+              "6": {
+                "shen": "地",
+                "tian": "癸",
+                "di": "辛",
+                "xing": "辅",
+                "men": "生"
+              },
+              "7": {
+                "shen": "天",
+                "tian": "丁",
+                "di": "庚",
+                "xing": "冲",
+                "men": "休"
+              },
+              "8": {
+                "shen": "白",
+                "tian": "丙壬",
+                "di": "己",
+                "xing": "芮",
+                "men": "杜"
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "乙",
+                "di": "戊",
+                "xing": "蓬",
+                "men": "惊"
+              }
+            }
+          },
+          {
+            "deg": 339,
+            "deg_start": 335,
+            "deg_end": 339,
+            "sx_name": "丙山壬向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丙子",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丙子"
+            ],
+            "ju_label": "阴遁3局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "芮",
+            "zhi_shi": "死",
+            "sx_hq": "亥3",
+            "palaces": {
+              "1": {
+                "shen": "玄",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "蓬",
+                "men": "生",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "符",
+                "tian": "己丙",
+                "di": "己丙",
+                "xing": "芮",
+                "men": "惊",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "六",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "冲",
+                "men": "杜",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "辅",
+                "men": "景",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "地",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "心",
+                "men": "休",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "柱",
+                "men": "开",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "白",
+                "tian": "壬",
+                "di": "壬",
+                "xing": "任",
+                "men": "伤",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "英",
+                "men": "死",
+                "an_gan": "己丙",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "玄",
+                "tian": "庚",
+                "di": "庚",
+                "xing": "蓬",
+                "men": "生"
+              },
+              "2": {
+                "shen": "符",
+                "tian": "己丙",
+                "di": "己丙",
+                "xing": "芮",
+                "men": "惊"
+              },
+              "3": {
+                "shen": "六",
+                "tian": "戊",
+                "di": "戊",
+                "xing": "冲",
+                "men": "杜"
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "乙",
+                "xing": "辅",
+                "men": "景"
+              },
+              "6": {
+                "shen": "地",
+                "tian": "丁",
+                "di": "丁",
+                "xing": "心",
+                "men": "休"
+              },
+              "7": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "癸",
+                "xing": "柱",
+                "men": "开"
+              },
+              "8": {
+                "shen": "白",
+                "tian": "壬",
+                "di": "壬",
+                "xing": "任",
+                "men": "伤"
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "辛",
+                "di": "辛",
+                "xing": "英",
+                "men": "死"
+              }
+            }
+          },
+          {
+            "deg": 344,
+            "deg_start": 340,
+            "deg_end": 344,
+            "sx_name": "丙山壬向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丙子",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丙子"
+            ],
+            "ju_label": "阴遁6局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "禽",
+            "zhi_shi": "死",
+            "sx_hq": "亥3",
+            "palaces": {
+              "1": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "癸",
+                "xing": "英",
+                "men": "杜",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "白",
+                "tian": "丙",
+                "di": "壬己",
+                "xing": "任",
+                "men": "休",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "天",
+                "tian": "乙",
+                "di": "辛",
+                "xing": "柱",
+                "men": "死",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "庚",
+                "xing": "心",
+                "men": "惊",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "阴",
+                "tian": "庚",
+                "di": "戊",
+                "xing": "辅",
+                "men": "伤",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "六",
+                "tian": "辛",
+                "di": "乙",
+                "xing": "冲",
+                "men": "生",
+                "an_gan": "壬己",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "符",
+                "tian": "壬己",
+                "di": "丙",
+                "xing": "芮",
+                "men": "景",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "丁",
+                "xing": "蓬",
+                "men": "开",
+                "an_gan": "庚",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "癸",
+                "xing": "英",
+                "men": "杜"
+              },
+              "2": {
+                "shen": "白",
+                "tian": "丙",
+                "di": "壬己",
+                "xing": "任",
+                "men": "休"
+              },
+              "3": {
+                "shen": "天",
+                "tian": "乙",
+                "di": "辛",
+                "xing": "柱",
+                "men": "死"
+              },
+              "4": {
+                "shen": "地",
+                "tian": "戊",
+                "di": "庚",
+                "xing": "心",
+                "men": "惊"
+              },
+              "6": {
+                "shen": "阴",
+                "tian": "庚",
+                "di": "戊",
+                "xing": "辅",
+                "men": "伤"
+              },
+              "7": {
+                "shen": "六",
+                "tian": "辛",
+                "di": "乙",
+                "xing": "冲",
+                "men": "生"
+              },
+              "8": {
+                "shen": "符",
+                "tian": "壬己",
+                "di": "丙",
+                "xing": "芮",
+                "men": "景"
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "癸",
+                "di": "丁",
+                "xing": "蓬",
+                "men": "开"
+              }
+            }
+          },
+          {
+            "deg": 349,
+            "deg_start": 345,
+            "deg_end": 349,
+            "sx_name": "午山子向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丙子",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丙子"
+            ],
+            "ju_label": "阴遁8局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "柱",
+            "zhi_shi": "惊",
+            "sx_hq": "亥3",
+            "palaces": {
+              "1": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丙",
+                "xing": "柱",
+                "men": "生",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "六",
+                "tian": "壬",
+                "di": "丁辛",
+                "xing": "辅",
+                "men": "惊",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "癸",
+                "xing": "蓬",
+                "men": "杜",
+                "an_gan": "丁辛",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "玄",
+                "tian": "戊",
+                "di": "壬",
+                "xing": "任",
+                "men": "景",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "蛇",
+                "tian": "丁辛",
+                "di": "庚",
+                "xing": "芮",
+                "men": "休",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "己",
+                "xing": "英",
+                "men": "开",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "天",
+                "tian": "庚",
+                "di": "戊",
+                "xing": "心",
+                "men": "伤",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "白",
+                "tian": "癸",
+                "di": "乙",
+                "xing": "冲",
+                "men": "死",
+                "an_gan": "庚",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丙",
+                "xing": "柱",
+                "men": "生"
+              },
+              "2": {
+                "shen": "六",
+                "tian": "壬",
+                "di": "丁辛",
+                "xing": "辅",
+                "men": "惊"
+              },
+              "3": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "癸",
+                "xing": "蓬",
+                "men": "杜"
+              },
+              "4": {
+                "shen": "玄",
+                "tian": "戊",
+                "di": "壬",
+                "xing": "任",
+                "men": "景"
+              },
+              "6": {
+                "shen": "蛇",
+                "tian": "丁辛",
+                "di": "庚",
+                "xing": "芮",
+                "men": "休"
+              },
+              "7": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "己",
+                "xing": "英",
+                "men": "开"
+              },
+              "8": {
+                "shen": "天",
+                "tian": "庚",
+                "di": "戊",
+                "xing": "心",
+                "men": "伤"
+              },
+              "9": {
+                "shen": "白",
+                "tian": "癸",
+                "di": "乙",
+                "xing": "冲",
+                "men": "死"
+              }
+            }
+          },
+          {
+            "deg": 354,
+            "deg_start": 350,
+            "deg_end": 354,
+            "sx_name": "午山子向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丙子",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丙子"
+            ],
+            "ju_label": "阴遁2局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "蓬",
+            "zhi_shi": "休",
+            "sx_hq": "亥3",
+            "palaces": {
+              "1": {
+                "shen": "六",
+                "tian": "戊丁",
+                "di": "己",
+                "xing": "芮",
+                "men": "开",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "戊丁",
+                "xing": "冲",
+                "men": "景",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "乙",
+                "xing": "心",
+                "men": "生",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "伤",
+                "an_gan": "戊丁",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "白",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "英",
+                "men": "惊",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "玄",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "辅",
+                "men": "死",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "阴",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "柱",
+                "men": "休",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "天",
+                "tian": "辛",
+                "di": "庚",
+                "xing": "任",
+                "men": "杜",
+                "an_gan": "壬",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "六",
+                "tian": "戊丁",
+                "di": "己",
+                "xing": "芮",
+                "men": "开"
+              },
+              "2": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "戊丁",
+                "xing": "冲",
+                "men": "景"
+              },
+              "3": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "乙",
+                "xing": "心",
+                "men": "生"
+              },
+              "4": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "伤"
+              },
+              "6": {
+                "shen": "白",
+                "tian": "庚",
+                "di": "癸",
+                "xing": "英",
+                "men": "惊"
+              },
+              "7": {
+                "shen": "玄",
+                "tian": "丙",
+                "di": "壬",
+                "xing": "辅",
+                "men": "死"
+              },
+              "8": {
+                "shen": "阴",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "柱",
+                "men": "休"
+              },
+              "9": {
+                "shen": "天",
+                "tian": "辛",
+                "di": "庚",
+                "xing": "任",
+                "men": "杜"
+              }
+            }
+          },
+          {
+            "deg": 359,
+            "deg_start": 355,
+            "deg_end": 359,
+            "sx_name": "午山子向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丙子",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丙子"
+            ],
+            "ju_label": "阴遁5局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "寅",
+            "ma_gong": 8,
+            "ma_pos_id": "ma3",
+            "zhi_fu": "辅",
+            "zhi_shi": "杜",
+            "sx_hq": "亥3",
+            "palaces": {
+              "1": {
+                "shen": "地",
+                "tian": "辛戊",
+                "di": "壬",
+                "xing": "芮",
+                "men": "惊",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "蛇",
+                "tian": "庚",
+                "di": "辛戊",
+                "xing": "冲",
+                "men": "杜",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "白",
+                "tian": "乙",
+                "di": "庚",
+                "xing": "心",
+                "men": "休",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "六",
+                "tian": "壬",
+                "di": "己",
+                "xing": "蓬",
+                "men": "生",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "乙",
+                "xing": "英",
+                "men": "死",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丙",
+                "xing": "辅",
+                "men": "景",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "玄",
+                "tian": "丙",
+                "di": "丁",
+                "xing": "柱",
+                "men": "开",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "阴",
+                "tian": "丁",
+                "di": "癸",
+                "xing": "任",
+                "men": "伤",
+                "an_gan": "辛戊",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "地",
+                "tian": "辛戊",
+                "di": "壬",
+                "xing": "芮",
+                "men": "惊"
+              },
+              "2": {
+                "shen": "蛇",
+                "tian": "庚",
+                "di": "辛戊",
+                "xing": "冲",
+                "men": "杜"
+              },
+              "3": {
+                "shen": "白",
+                "tian": "乙",
+                "di": "庚",
+                "xing": "心",
+                "men": "休"
+              },
+              "4": {
+                "shen": "六",
+                "tian": "壬",
+                "di": "己",
+                "xing": "蓬",
+                "men": "生"
+              },
+              "6": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "乙",
+                "xing": "英",
+                "men": "死"
+              },
+              "7": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丙",
+                "xing": "辅",
+                "men": "景"
+              },
+              "8": {
+                "shen": "玄",
+                "tian": "丙",
+                "di": "丁",
+                "xing": "柱",
+                "men": "开"
+              },
+              "9": {
+                "shen": "阴",
+                "tian": "丁",
+                "di": "癸",
+                "xing": "任",
+                "men": "伤"
+              }
+            }
+          },
+          {
+            "deg": 4,
+            "deg_start": 0,
+            "deg_end": 4,
+            "sx_name": "丁山癸向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丁丑",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丁丑"
+            ],
+            "ju_label": "阴遁7局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "心",
+            "zhi_shi": "开",
+            "sx_hq": "亥4",
+            "palaces": {
+              "1": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丁",
+                "xing": "心",
+                "men": "死",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "六",
+                "tian": "丙",
+                "di": "癸庚",
+                "xing": "英",
+                "men": "伤",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "壬",
+                "xing": "任",
+                "men": "开",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "玄",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "冲",
+                "men": "休",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "蛇",
+                "tian": "戊",
+                "di": "己",
+                "xing": "柱",
+                "men": "景",
+                "an_gan": "癸庚",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "阴",
+                "tian": "癸庚",
+                "di": "戊",
+                "xing": "芮",
+                "men": "杜",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "天",
+                "tian": "丁",
+                "di": "乙",
+                "xing": "蓬",
+                "men": "惊",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "丙",
+                "xing": "辅",
+                "men": "生",
+                "an_gan": "壬",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丁",
+                "xing": "心",
+                "men": "死"
+              },
+              "2": {
+                "shen": "六",
+                "tian": "丙",
+                "di": "癸庚",
+                "xing": "英",
+                "men": "伤"
+              },
+              "3": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "壬",
+                "xing": "任",
+                "men": "开"
+              },
+              "4": {
+                "shen": "玄",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "冲",
+                "men": "休"
+              },
+              "6": {
+                "shen": "蛇",
+                "tian": "戊",
+                "di": "己",
+                "xing": "柱",
+                "men": "景"
+              },
+              "7": {
+                "shen": "阴",
+                "tian": "癸庚",
+                "di": "戊",
+                "xing": "芮",
+                "men": "杜"
+              },
+              "8": {
+                "shen": "天",
+                "tian": "丁",
+                "di": "乙",
+                "xing": "蓬",
+                "men": "惊"
+              },
+              "9": {
+                "shen": "白",
+                "tian": "辛",
+                "di": "丙",
+                "xing": "辅",
+                "men": "生"
+              }
+            }
+          },
+          {
+            "deg": 9,
+            "deg_start": 5,
+            "deg_end": 9,
+            "sx_name": "丁山癸向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丁丑",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丁丑"
+            ],
+            "ju_label": "阴遁1局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "英",
+            "zhi_shi": "景",
+            "sx_hq": "亥4",
+            "palaces": {
+              "1": {
+                "shen": "六",
+                "tian": "庚",
+                "di": "戊",
+                "xing": "任",
+                "men": "死",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "地",
+                "tian": "辛",
+                "di": "乙癸",
+                "xing": "柱",
+                "men": "伤",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "丙",
+                "xing": "辅",
+                "men": "开",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丁",
+                "xing": "英",
+                "men": "休",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "白",
+                "tian": "戊",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "景",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "玄",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "心",
+                "men": "杜",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "阴",
+                "tian": "丙",
+                "di": "庚",
+                "xing": "冲",
+                "men": "惊",
+                "an_gan": "乙癸",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "天",
+                "tian": "乙癸",
+                "di": "己",
+                "xing": "芮",
+                "men": "生",
+                "an_gan": "戊",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "六",
+                "tian": "庚",
+                "di": "戊",
+                "xing": "任",
+                "men": "死"
+              },
+              "2": {
+                "shen": "地",
+                "tian": "辛",
+                "di": "乙癸",
+                "xing": "柱",
+                "men": "伤"
+              },
+              "3": {
+                "shen": "蛇",
+                "tian": "丁",
+                "di": "丙",
+                "xing": "辅",
+                "men": "开"
+              },
+              "4": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丁",
+                "xing": "英",
+                "men": "休"
+              },
+              "6": {
+                "shen": "白",
+                "tian": "戊",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "景"
+              },
+              "7": {
+                "shen": "玄",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "心",
+                "men": "杜"
+              },
+              "8": {
+                "shen": "阴",
+                "tian": "丙",
+                "di": "庚",
+                "xing": "冲",
+                "men": "惊"
+              },
+              "9": {
+                "shen": "天",
+                "tian": "乙癸",
+                "di": "己",
+                "xing": "芮",
+                "men": "生"
+              }
+            }
+          },
+          {
+            "deg": 14,
+            "deg_start": 10,
+            "deg_end": 14,
+            "sx_name": "丁山癸向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丁丑",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丁丑"
+            ],
+            "ju_label": "阴遁4局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "冲",
+            "zhi_shi": "伤",
+            "sx_hq": "亥4",
+            "palaces": {
+              "1": {
+                "shen": "地",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "英",
+                "men": "惊",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "庚乙",
+                "xing": "任",
+                "men": "杜",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "白",
+                "tian": "丁",
+                "di": "己",
+                "xing": "柱",
+                "men": "休",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "六",
+                "tian": "丙",
+                "di": "戊",
+                "xing": "心",
+                "men": "生",
+                "an_gan": "庚乙",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "天",
+                "tian": "戊",
+                "di": "丙",
+                "xing": "辅",
+                "men": "死",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丁",
+                "xing": "冲",
+                "men": "景",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "玄",
+                "tian": "庚乙",
+                "di": "癸",
+                "xing": "芮",
+                "men": "开",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "阴",
+                "tian": "辛",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "伤",
+                "an_gan": "丁",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "地",
+                "tian": "壬",
+                "di": "辛",
+                "xing": "英",
+                "men": "惊"
+              },
+              "2": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "庚乙",
+                "xing": "任",
+                "men": "杜"
+              },
+              "3": {
+                "shen": "白",
+                "tian": "丁",
+                "di": "己",
+                "xing": "柱",
+                "men": "休"
+              },
+              "4": {
+                "shen": "六",
+                "tian": "丙",
+                "di": "戊",
+                "xing": "心",
+                "men": "生"
+              },
+              "6": {
+                "shen": "天",
+                "tian": "戊",
+                "di": "丙",
+                "xing": "辅",
+                "men": "死"
+              },
+              "7": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丁",
+                "xing": "冲",
+                "men": "景"
+              },
+              "8": {
+                "shen": "玄",
+                "tian": "庚乙",
+                "di": "癸",
+                "xing": "芮",
+                "men": "开"
+              },
+              "9": {
+                "shen": "阴",
+                "tian": "辛",
+                "di": "壬",
+                "xing": "蓬",
+                "men": "伤"
+              }
+            }
+          },
+          {
+            "deg": 19,
+            "deg_start": 15,
+            "deg_end": 19,
+            "sx_name": "未山丑向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丁丑",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丁丑"
+            ],
+            "ju_label": "阴遁2局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "蓬",
+            "zhi_shi": "休",
+            "sx_hq": "卯2",
+            "palaces": {
+              "1": {
+                "shen": "玄",
+                "tian": "丙",
+                "di": "己",
+                "xing": "辅",
+                "men": "伤",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "符",
+                "tian": "己",
+                "di": "戊丁",
+                "xing": "蓬",
+                "men": "开",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "六",
+                "tian": "戊丁",
+                "di": "乙",
+                "xing": "芮",
+                "men": "景",
+                "an_gan": "辛",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "壬",
+                "di": "丙",
+                "xing": "柱",
+                "men": "死",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "癸",
+                "xing": "冲",
+                "men": "生",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "天",
+                "tian": "辛",
+                "di": "壬",
+                "xing": "任",
+                "men": "休",
+                "an_gan": "戊丁",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "白",
+                "tian": "庚",
+                "di": "辛",
+                "xing": "英",
+                "men": "杜",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "庚",
+                "xing": "心",
+                "men": "惊",
+                "an_gan": "丙",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "玄",
+                "tian": "丙",
+                "di": "己",
+                "xing": "辅",
+                "men": "伤"
+              },
+              "2": {
+                "shen": "符",
+                "tian": "己",
+                "di": "戊丁",
+                "xing": "蓬",
+                "men": "开"
+              },
+              "3": {
+                "shen": "六",
+                "tian": "戊丁",
+                "di": "乙",
+                "xing": "芮",
+                "men": "景"
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "壬",
+                "di": "丙",
+                "xing": "柱",
+                "men": "死"
+              },
+              "6": {
+                "shen": "地",
+                "tian": "乙",
+                "di": "癸",
+                "xing": "冲",
+                "men": "生"
+              },
+              "7": {
+                "shen": "天",
+                "tian": "辛",
+                "di": "壬",
+                "xing": "任",
+                "men": "休"
+              },
+              "8": {
+                "shen": "白",
+                "tian": "庚",
+                "di": "辛",
+                "xing": "英",
+                "men": "杜"
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "癸",
+                "di": "庚",
+                "xing": "心",
+                "men": "惊"
+              }
+            }
+          },
+          {
+            "deg": 24,
+            "deg_start": 20,
+            "deg_end": 24,
+            "sx_name": "未山丑向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丁丑",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丁丑"
+            ],
+            "ju_label": "阴遁5局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "辅",
+            "zhi_shi": "杜",
+            "sx_hq": "卯2",
+            "palaces": {
+              "1": {
+                "shen": "蛇",
+                "tian": "庚",
+                "di": "壬",
+                "xing": "冲",
+                "men": "杜",
+                "an_gan": "丁",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "白",
+                "tian": "乙",
+                "di": "辛戊",
+                "xing": "心",
+                "men": "休",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "庚",
+                "xing": "英",
+                "men": "死",
+                "an_gan": "己",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "地",
+                "tian": "辛戊",
+                "di": "己",
+                "xing": "芮",
+                "men": "惊",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "阴",
+                "tian": "丁",
+                "di": "乙",
+                "xing": "任",
+                "men": "伤",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "六",
+                "tian": "壬",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "生",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丁",
+                "xing": "辅",
+                "men": "景",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "丙",
+                "di": "癸",
+                "xing": "柱",
+                "men": "开",
+                "an_gan": "辛戊",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "蛇",
+                "tian": "庚",
+                "di": "壬",
+                "xing": "冲",
+                "men": "杜"
+              },
+              "2": {
+                "shen": "白",
+                "tian": "乙",
+                "di": "辛戊",
+                "xing": "心",
+                "men": "休"
+              },
+              "3": {
+                "shen": "天",
+                "tian": "癸",
+                "di": "庚",
+                "xing": "英",
+                "men": "死"
+              },
+              "4": {
+                "shen": "地",
+                "tian": "辛戊",
+                "di": "己",
+                "xing": "芮",
+                "men": "惊"
+              },
+              "6": {
+                "shen": "阴",
+                "tian": "丁",
+                "di": "乙",
+                "xing": "任",
+                "men": "伤"
+              },
+              "7": {
+                "shen": "六",
+                "tian": "壬",
+                "di": "丙",
+                "xing": "蓬",
+                "men": "生"
+              },
+              "8": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丁",
+                "xing": "辅",
+                "men": "景"
+              },
+              "9": {
+                "shen": "玄",
+                "tian": "丙",
+                "di": "癸",
+                "xing": "柱",
+                "men": "开"
+              }
+            }
+          },
+          {
+            "deg": 29,
+            "deg_start": 25,
+            "deg_end": 29,
+            "sx_name": "未山丑向",
+            "sx_year_gan": "乙",
+            "sx_year_zhi": "巳",
+            "sx_shi_zhu": "乙巳 丁丑",
+            "sx_shi_zhu_parts": [
+              "乙巳",
+              "丁丑"
+            ],
+            "ju_label": "阴遁8局",
+            "xun_shou_gz": "甲戌",
+            "kong_wang_str": "申酉",
+            "ma_str": "亥",
+            "ma_gong": 6,
+            "ma_pos_id": "ma4",
+            "zhi_fu": "柱",
+            "zhi_shi": "惊",
+            "sx_hq": "卯2",
+            "palaces": {
+              "1": {
+                "shen": "玄",
+                "tian": "戊",
+                "di": "丙",
+                "xing": "任",
+                "men": "杜",
+                "an_gan": "癸",
+                "is_men_po": false
+              },
+              "2": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丁辛",
+                "xing": "柱",
+                "men": "休",
+                "an_gan": "庚",
+                "is_men_po": false
+              },
+              "3": {
+                "shen": "六",
+                "tian": "壬",
+                "di": "癸",
+                "xing": "辅",
+                "men": "死",
+                "an_gan": "乙",
+                "is_men_po": false
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "壬",
+                "xing": "英",
+                "men": "惊",
+                "an_gan": "丁辛",
+                "is_men_po": false
+              },
+              "6": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "庚",
+                "xing": "蓬",
+                "men": "伤",
+                "an_gan": "戊",
+                "is_men_po": false
+              },
+              "7": {
+                "shen": "天",
+                "tian": "庚",
+                "di": "己",
+                "xing": "心",
+                "men": "生",
+                "an_gan": "丙",
+                "is_men_po": false
+              },
+              "8": {
+                "shen": "白",
+                "tian": "癸",
+                "di": "戊",
+                "xing": "冲",
+                "men": "景",
+                "an_gan": "壬",
+                "is_men_po": false
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "丁辛",
+                "di": "乙",
+                "xing": "芮",
+                "men": "开",
+                "an_gan": "己",
+                "is_men_po": false
+              }
+            },
+            "kong_palaces": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "6": false,
+              "7": true,
+              "8": false,
+              "9": false
+            },
+            "expectations": {
+              "1": {
+                "shen": "玄",
+                "tian": "戊",
+                "di": "丙",
+                "xing": "任",
+                "men": "杜"
+              },
+              "2": {
+                "shen": "符",
+                "tian": "己",
+                "di": "丁辛",
+                "xing": "柱",
+                "men": "休"
+              },
+              "3": {
+                "shen": "六",
+                "tian": "壬",
+                "di": "癸",
+                "xing": "辅",
+                "men": "死"
+              },
+              "4": {
+                "shen": "阴",
+                "tian": "乙",
+                "di": "壬",
+                "xing": "英",
+                "men": "惊"
+              },
+              "6": {
+                "shen": "地",
+                "tian": "丙",
+                "di": "庚",
+                "xing": "蓬",
+                "men": "伤"
+              },
+              "7": {
+                "shen": "天",
+                "tian": "庚",
+                "di": "己",
+                "xing": "心",
+                "men": "生"
+              },
+              "8": {
+                "shen": "白",
+                "tian": "癸",
+                "di": "戊",
+                "xing": "冲",
+                "men": "景"
+              },
+              "9": {
+                "shen": "蛇",
+                "tian": "丁辛",
+                "di": "乙",
+                "xing": "芮",
+                "men": "开"
+              }
+            }
+          }
+        ]
       }
     }
   ],

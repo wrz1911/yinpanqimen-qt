@@ -16,6 +16,7 @@
 #include "qimen/engine/chart_data_factory.h"
 #include "qimen/engine/chart_engine.h"
 #include "qimen/engine/jinkou.h"
+#include "qimen/engine/shanxiang.h"
 #include "qimen/engine/shensha.h"
 
 namespace {
@@ -88,8 +89,9 @@ QJsonObject loadOracle() {
     return root;
 }
 
-void testQimenShi(const QJsonObject& root) {
-    for (const QJsonValue& value : root.value(QStringLiteral("qimenShi")).toArray()) {
+void testQimenSection(const QJsonObject& root, const QString& section,
+                      qimen::PanType pan_type) {
+    for (const QJsonValue& value : root.value(section).toArray()) {
         const QJsonObject item = value.toObject();
         const QString id = item.value(QStringLiteral("id")).toString();
         qimen::ChartRequest request;
@@ -98,6 +100,7 @@ void testQimenShi(const QJsonObject& root) {
         request.day = item.value(QStringLiteral("day")).toInt();
         request.hour = item.value(QStringLiteral("hour")).toInt();
         request.minute = item.value(QStringLiteral("minute")).toInt();
+        request.pan_type = pan_type;
         const auto result = qimen::compute_chart(request);
         expect(result.has_value(), field(id, QStringLiteral("compute_chart")).toStdString());
         if (!result) continue;
@@ -119,6 +122,17 @@ void testQimenShi(const QJsonObject& root) {
             result->si_zhu.day.gan_zhi, result->si_zhu.hour.gan_zhi};
         checkStrings(si_zhu, expected.value(QStringLiteral("si_zhu")).toArray(),
                      field(id, QStringLiteral("si_zhu")));
+        const QJsonValue minute = expected.value(QStringLiteral("minute"));
+        if (minute.isNull() || minute.isUndefined()) {
+            expect(!result->si_zhu.minute.has_value(),
+                   field(id, QStringLiteral("minute/absent")).toStdString());
+        } else {
+            expect(result->si_zhu.minute.has_value(),
+                   field(id, QStringLiteral("minute/present")).toStdString());
+            if (result->si_zhu.minute) {
+                checkString(*result->si_zhu.minute, minute, field(id, QStringLiteral("minute")));
+            }
+        }
         checkString(result->xs.gz, expected.value(QStringLiteral("xs")),
                     field(id, QStringLiteral("xs")));
         checkString(result->kw.gz, expected.value(QStringLiteral("kw")),
@@ -333,13 +347,133 @@ void testJinkou(const QJsonObject& root) {
     }
 }
 
+void testShanxiang(const QJsonObject& root) {
+    for (const QJsonValue& value : root.value(QStringLiteral("shanxiang")).toArray()) {
+        const QJsonObject item = value.toObject();
+        const QString id = item.value(QStringLiteral("id")).toString();
+        const int degree = item.value(QStringLiteral("degree")).toInt();
+        const int year = item.value(QStringLiteral("year")).toInt();
+        const auto actual_items = qimen::compute_shanxiang(degree, year);
+        const QJsonArray expected_items =
+            item.value(QStringLiteral("expect")).toObject().value(QStringLiteral("items")).toArray();
+        expect(actual_items.size() == 13,
+               field(id, QStringLiteral("items/size")).toStdString());
+        expect(expected_items.size() == 13,
+               field(id, QStringLiteral("expect/items/size")).toStdString());
+        for (int i = 0; i < 13 && i < static_cast<int>(actual_items.size()) &&
+                        i < expected_items.size(); ++i) {
+            const QString path = QStringLiteral("items/%1").arg(i);
+            const QJsonObject expected_item = expected_items.at(i).toObject();
+            const qimen::ShanXiangItem& actual = actual_items[static_cast<std::size_t>(i)];
+            checkInt(actual.deg, expected_item.value(QStringLiteral("deg")),
+                     field(id, path + QStringLiteral("/deg")));
+            checkInt(actual.deg_start, expected_item.value(QStringLiteral("deg_start")),
+                     field(id, path + QStringLiteral("/deg_start")));
+            checkInt(actual.deg_end, expected_item.value(QStringLiteral("deg_end")),
+                     field(id, path + QStringLiteral("/deg_end")));
+            checkString(actual.sx_name, expected_item.value(QStringLiteral("sx_name")),
+                        field(id, path + QStringLiteral("/sx_name")));
+            checkString(actual.sx_year_gan, expected_item.value(QStringLiteral("sx_year_gan")),
+                        field(id, path + QStringLiteral("/sx_year_gan")));
+            checkString(actual.sx_year_zhi, expected_item.value(QStringLiteral("sx_year_zhi")),
+                        field(id, path + QStringLiteral("/sx_year_zhi")));
+            checkString(actual.sx_shi_zhu, expected_item.value(QStringLiteral("sx_shi_zhu")),
+                        field(id, path + QStringLiteral("/sx_shi_zhu")));
+            checkStrings(actual.sx_shi_zhu_parts,
+                         expected_item.value(QStringLiteral("sx_shi_zhu_parts")).toArray(),
+                         field(id, path + QStringLiteral("/sx_shi_zhu_parts")));
+            checkString(actual.ju_label, expected_item.value(QStringLiteral("ju_label")),
+                        field(id, path + QStringLiteral("/ju_label")));
+            checkString(actual.xun_shou_gz, expected_item.value(QStringLiteral("xun_shou_gz")),
+                        field(id, path + QStringLiteral("/xun_shou_gz")));
+            checkString(actual.kong_wang_str,
+                        expected_item.value(QStringLiteral("kong_wang_str")),
+                        field(id, path + QStringLiteral("/kong_wang_str")));
+            checkString(actual.ma_str, expected_item.value(QStringLiteral("ma_str")),
+                        field(id, path + QStringLiteral("/ma_str")));
+            checkInt(actual.ma_gong, expected_item.value(QStringLiteral("ma_gong")),
+                     field(id, path + QStringLiteral("/ma_gong")));
+            checkString(actual.ma_pos_id, expected_item.value(QStringLiteral("ma_pos_id")),
+                        field(id, path + QStringLiteral("/ma_pos_id")));
+            checkString(actual.zhi_fu, expected_item.value(QStringLiteral("zhi_fu")),
+                        field(id, path + QStringLiteral("/zhi_fu")));
+            checkString(actual.zhi_shi, expected_item.value(QStringLiteral("zhi_shi")),
+                        field(id, path + QStringLiteral("/zhi_shi")));
+            checkString(actual.sx_hq, expected_item.value(QStringLiteral("sx_hq")),
+                        field(id, path + QStringLiteral("/sx_hq")));
+
+            const QJsonObject palaces =
+                expected_item.value(QStringLiteral("palaces")).toObject();
+            const QJsonObject kong_palaces =
+                expected_item.value(QStringLiteral("kong_palaces")).toObject();
+            const QJsonObject expectations =
+                expected_item.value(QStringLiteral("expectations")).toObject();
+            for (int g = 1; g <= 9; ++g) {
+                if (g == 5) continue;
+                const QString palace_label =
+                    id + QStringLiteral("/") + path + QStringLiteral("/palaces/") +
+                    QString::number(g);
+                const QJsonObject expected_palace =
+                    palaces.value(QString::number(g)).toObject();
+                const qimen::ShanXiangPalace& actual_palace =
+                    actual.palaces[static_cast<std::size_t>(g)];
+                checkString(actual_palace.shen,
+                            expected_palace.value(QStringLiteral("shen")),
+                            palace_label + QStringLiteral("/shen"));
+                checkString(actual_palace.tian,
+                            expected_palace.value(QStringLiteral("tian")),
+                            palace_label + QStringLiteral("/tian"));
+                checkString(actual_palace.di,
+                            expected_palace.value(QStringLiteral("di")),
+                            palace_label + QStringLiteral("/di"));
+                checkString(actual_palace.xing,
+                            expected_palace.value(QStringLiteral("xing")),
+                            palace_label + QStringLiteral("/xing"));
+                checkString(actual_palace.men,
+                            expected_palace.value(QStringLiteral("men")),
+                            palace_label + QStringLiteral("/men"));
+                checkString(actual_palace.an_gan,
+                            expected_palace.value(QStringLiteral("an_gan")),
+                            palace_label + QStringLiteral("/an_gan"));
+                checkBool(actual_palace.is_men_po,
+                          expected_palace.value(QStringLiteral("is_men_po")),
+                          palace_label + QStringLiteral("/is_men_po"));
+                checkBool(actual.kong_palaces[static_cast<std::size_t>(g)],
+                          kong_palaces.value(QString::number(g)),
+                          palace_label + QStringLiteral("/kong"));
+                const QJsonObject expected_expectation =
+                    expectations.value(QString::number(g)).toObject();
+                const qimen::ShanXiangExpect& actual_expectation =
+                    actual.expectations[static_cast<std::size_t>(g)];
+                checkString(actual_expectation.shen,
+                            expected_expectation.value(QStringLiteral("shen")),
+                            palace_label + QStringLiteral("/expect/shen"));
+                checkString(actual_expectation.tian,
+                            expected_expectation.value(QStringLiteral("tian")),
+                            palace_label + QStringLiteral("/expect/tian"));
+                checkString(actual_expectation.di,
+                            expected_expectation.value(QStringLiteral("di")),
+                            palace_label + QStringLiteral("/expect/di"));
+                checkString(actual_expectation.xing,
+                            expected_expectation.value(QStringLiteral("xing")),
+                            palace_label + QStringLiteral("/expect/xing"));
+                checkString(actual_expectation.men,
+                            expected_expectation.value(QStringLiteral("men")),
+                            palace_label + QStringLiteral("/expect/men"));
+            }
+        }
+    }
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
     QCoreApplication app(argc, argv);
     const QJsonObject root = loadOracle();
     if (!root.isEmpty()) {
-        testQimenShi(root);
+        testQimenSection(root, QStringLiteral("qimenShi"), qimen::PanType::Shi);
+        testQimenSection(root, QStringLiteral("qimenKe"), qimen::PanType::Ke);
+        testShanxiang(root);
         testShensha(root);
         testJinkou(root);
     }

@@ -91,6 +91,9 @@ ctx.tyme4j = ctx.tyme;
 for (const file of engineFiles.slice(1)) load(file);
 
 const wxName = n => ['', '水', '木', '火', '土', '金'][n] || '';
+const plainText = value => value == null
+    ? null
+    : String(value).replace(/<[^>]*>/g, '').replace(/[\s\u3000]+/g, '');
 const sha256 = file => crypto.createHash('sha256')
     .update(fs.readFileSync(path.join(jsRoot, 'qimen_app/js', file))).digest('hex');
 const jsCommit = execFileSync('git', ['-C', jsRoot, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
@@ -107,8 +110,7 @@ const qimenInputs = [
     { id: 'leap-day', year: 2024, month: 2, day: 29, hour: 12, minute: 30 },
     { id: 'winter-solstice', year: 2026, month: 12, day: 22, hour: 0, minute: 0 },
 ];
-const qimenShi = qimenInputs.map(t => {
-    const r = ctx.qimenChart({ ...t, panType: 1 });
+function qimenExpect(r) {
     const palaces = {};
     for (const g of [1, 2, 3, 4, 6, 7, 8, 9]) {
         const p = r.pals[g];
@@ -119,18 +121,74 @@ const qimenShi = qimenInputs.map(t => {
         };
     }
     return {
-        id: t.id, year: t.year, month: t.month, day: t.day, hour: t.hour, minute: t.minute,
-        expect: {
-            ju_label: r.juLabel, ju_num: r.juNum, yin_yang: r.yinYang,
-            jieqi: r.jieqi, yue_jiang: r.yueJiang,
-            si_zhu: [r.sizhu.y.ganZhi, r.sizhu.m.ganZhi, r.sizhu.d.ganZhi, r.sizhu.h.ganZhi],
-            xs: r.xs.gz, kw: r.kw.gz,
-            ma: { zhi: r.ma.z, palace: r.ma.g, position_id: r.ma.p },
-            zf: { name: r.zf.n, short_name: r.zf.s, palace: r.zf.g },
-            zs: { name: r.zs.n, short_name: r.zs.s, palace: r.zs.g },
-            is_fu_all: !!r.isFuAll, is_y: !!r.isY, dgg: r.dgg, sgg: r.sgg, mg: r.mg,
-            palaces,
-        },
+        ju_label: r.juLabel, ju_num: r.juNum, yin_yang: r.yinYang,
+        jieqi: r.jieqi, yue_jiang: r.yueJiang,
+        si_zhu: [r.sizhu.y.ganZhi, r.sizhu.m.ganZhi, r.sizhu.d.ganZhi, r.sizhu.h.ganZhi],
+        minute: plainText(r.sizhu.minute),
+        xs: r.xs.gz, kw: r.kw.gz,
+        ma: { zhi: r.ma.z, palace: r.ma.g, position_id: r.ma.p },
+        zf: { name: r.zf.n, short_name: r.zf.s, palace: r.zf.g },
+        zs: { name: r.zs.n, short_name: r.zs.s, palace: r.zs.g },
+        is_fu_all: !!r.isFuAll, is_y: !!r.isY, dgg: r.dgg, sgg: r.sgg, mg: r.mg,
+        palaces,
+    };
+}
+
+function qimenCases(inputs, panType) {
+    return inputs.map(t => {
+        const r = ctx.qimenChart({ ...t, panType });
+        return {
+            id: t.id, year: t.year, month: t.month, day: t.day, hour: t.hour, minute: t.minute,
+            expect: qimenExpect(r),
+        };
+    });
+}
+
+const qimenShi = qimenCases(qimenInputs, 1);
+const qimenKeInputs = [
+    { id: 'ke-2026-05-23-1500', year: 2026, month: 5, day: 23, hour: 15, minute: 0 },
+    { id: 'ke-2026-07-23-1900', year: 2026, month: 7, day: 23, hour: 19, minute: 30 },
+    { id: 'ke-2025-01-01-2330', year: 2025, month: 1, day: 1, hour: 23, minute: 30 },
+];
+const qimenKe = qimenCases(qimenKeInputs, 2);
+
+const shanxiangInputs = [
+    { id: 'shanxiang-123-2026', degree: 123, year: 2026 },
+    { id: 'shanxiang-0-2024', degree: 0, year: 2024 },
+    { id: 'shanxiang-359-2025', degree: 359, year: 2025 },
+];
+const shanxiang = shanxiangInputs.map(t => {
+    const items = ctx.shanxiangChart(t.degree, t.year).map(it => {
+        const palaces = {};
+        const expectations = {};
+        const kong = {};
+        for (const g of [1, 2, 3, 4, 6, 7, 8, 9]) {
+            const p = it.palsT['gong' + g] || {};
+            palaces[String(g)] = {
+                shen: p.shen || '', tian: p.tian || '', di: p.di || '',
+                xing: p.xing || '', men: p.men || '', an_gan: p.anGan || '',
+                is_men_po: !!p.isMenPo,
+            };
+            const e = it._exp[g] || {};
+            expectations[String(g)] = {
+                shen: e.shen || '', tian: e.tian || '', di: e.di || '',
+                xing: e.xing || '', men: e.men || '',
+            };
+            kong[String(g)] = !!it.kongGongsT[g];
+        }
+        return {
+            deg: it.deg, deg_start: it.degStart, deg_end: it.degEnd,
+            sx_name: it.sxName, sx_year_gan: it.sxYearGan, sx_year_zhi: it.sxYearZhi,
+            sx_shi_zhu: it.sxShiZhu, sx_shi_zhu_parts: it.sxShiZhuParts,
+            ju_label: it.juLabel, xun_shou_gz: it.xunShouGZ,
+            kong_wang_str: it.kongWangStr, ma_str: it.maStr,
+            ma_gong: it.maGong, ma_pos_id: it.maPosId,
+            zhi_fu: it.zhiFu, zhi_shi: it.zhiShi, sx_hq: it.sxHq,
+            palaces, kong_palaces: kong, expectations,
+        };
+    });
+    return {
+        id: t.id, degree: t.degree, year: t.year, expect: { items },
     };
 });
 
@@ -207,10 +265,13 @@ const oracle = {
         files: Object.fromEntries(engineFiles.map(file => [file, sha256(file)])),
     },
     qimenShi,
+    qimenKe,
+    shanxiang,
     shensha,
     jinkou,
 };
 fs.writeFileSync(outputPath, JSON.stringify(oracle, null, 2) + '\n');
-console.log('wrote', outputPath, 'qimen', qimenShi.length, 'shensha', shensha.length,
-    'jinkou', jinkou.length);
+console.log('wrote', outputPath, 'qimenShi', qimenShi.length,
+    'qimenKe', qimenKe.length, 'shanxiang', shanxiang.length,
+    'shensha', shensha.length, 'jinkou', jinkou.length);
 console.log('js commit', jsCommit);

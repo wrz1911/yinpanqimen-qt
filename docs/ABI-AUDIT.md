@@ -10,12 +10,12 @@ struct/enum，并生成：
 
 - 7 个强类型枚举；
 - 69 个公共结构（当前自动发现结果）；
-- 104 个公共函数签名及声明上方 Doxygen 注释。
+- 122 个公共函数签名及声明上方 Doxygen 注释。
 
 内部 `src/time/bazi_bridge.h` 的 `Raw*` 适配类型已移出公共头，不进入此表；
 content/analysis/请求结构现在是公共类型的一部分。`names`、`content`、`utf8`、
-`format`、`constants` 等公共 utility 函数也进入函数表；模板反射与 inline
-constexpr 辅助接口由各自头文件说明。
+`format`、`constants` 等公共 utility 函数以及 inline constexpr 辅助函数也进入
+函数表；模板反射等无法按普通函数签名解析的接口由各自头文件说明。
 
 ## 2. 生成方式
 

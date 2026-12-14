@@ -1234,11 +1234,29 @@
 | `from_cp` | `std::string from_cp(char32_t cp);` | 码点编码为 UTF-8。 |
 | `append_cp` | `void append_cp(std::string& out, char32_t cp);` | 追加一个码点。 |
 | `is_valid` | `bool is_valid(std::string_view s) noexcept;` | 是否是合法的 UTF-8（严格校验）。 |
+| `prefix` | `inline std::string prefix(std::string_view s, std::size_t n);` | 截取前 n 个码点。 |
+| `palace_index` | `constexpr int palace_index(PalaceNumber palace) noexcept;` | 传统宫号 1–9 -> 0-based 下标。 |
+| `palace_number` | `constexpr int palace_number(PalaceNumber palace) noexcept;` | 强类型宫号 -> 传统宫号（1–9）。 |
+| `term_index_value` | `constexpr int term_index_value(SolarTermIndex term) noexcept;` | 强类型节气序号 -> 0–23 整数。 |
+| `term_index_from_value` | `constexpr SolarTermIndex term_index_from_value(int value) noexcept;` | 0–23 整数 -> 强类型节气序号（自动归一化）。 |
+| `pan_type_value` | `constexpr int pan_type_value(PanType t) noexcept;` | 盘型枚举 -> 稳定整数值。 |
+| `pan_type_from_value` | `constexpr PanType pan_type_from_value(int v) noexcept;` | 稳定整数 -> 盘型；未知值回退时盘。 |
+| `pan_type_display_name` | `constexpr std::string_view pan_type_display_name(PanType t) noexcept;` | 盘型短名称（时盘/刻盘/心盘/山向/穿壬/命理）。 |
+| `pan_type_full_name` | `constexpr std::string_view pan_type_full_name(PanType t) noexcept;` | 盘型完整名称（山向奇门/命理奇门等）。 |
+| `pan_type_save_mode` | `constexpr std::string_view pan_type_save_mode(PanType t) noexcept;` | 盘型持久化模式名。 |
+| `pan_type_from_save_mode` | `constexpr PanType pan_type_from_save_mode(std::string_view mode) noexcept;` | 持久化模式名 -> 盘型。 |
+| `pan_type_uses_real_time` | `constexpr bool pan_type_uses_real_time(PanType t) noexcept;` | 盘型是否需要真实时间输入。 |
+| `pan_type_supports_custom_ju` | `constexpr bool pan_type_supports_custom_ju(PanType t) noexcept;` | 盘型是否支持用户自选局。 |
+| `pan_type_allows_palace_interaction` | `constexpr bool pan_type_allows_palace_interaction(PanType t) noexcept;` | 盘型是否允许宫位交互。 |
+| `wuxing_resource_suffix` | `constexpr std::string_view wuxing_resource_suffix(WuXing wx) noexcept;` | 五行资源后缀（用于 Qt 主题键拼接；核心库不依赖 Qt）。 |
+| `wuxing_name` | `constexpr std::string_view wuxing_name(WuXing wx) noexcept;` | 五行枚举 -> 中文名称。 |
+| `pillar_slot_index` | `inline constexpr std::size_t pillar_slot_index(PillarSlot slot) noexcept;` | 强类型四柱槽位 -> 固定数组下标 0–3。 |
+| `is_vertical` | `constexpr bool is_vertical(int position);` | 该外圈位置是否竖排（左右列 3/4/5、9/10/11）。 |
 
 ## 范围
 
-本表覆盖全部公共 struct/enum 及公共函数；
-inline constexpr/模板反射等辅助接口由头文件注释单独说明。
+本表覆盖全部公共 struct/enum 及非模板公共函数（含 inline constexpr）；
+模板反射等无法按普通函数签名解析的接口由头文件注释单独说明。
 
 ## 校验
 

@@ -54,10 +54,12 @@ enum class PalaceNumber : int {
     Nine = 9,  ///< 九宫
 };
 
+/// 传统宫号 1–9 -> 0-based 下标。
 constexpr int palace_index(PalaceNumber palace) noexcept {
     return static_cast<int>(palace) - 1;
 }
 
+/// 强类型宫号 -> 传统宫号（1–9）。
 constexpr int palace_number(PalaceNumber palace) noexcept {
     return static_cast<int>(palace);
 }
@@ -90,10 +92,12 @@ enum class SolarTermIndex : int {
     MajorSnow = 23,  ///< 大雪
 };
 
+/// 强类型节气序号 -> 0–23 整数。
 constexpr int term_index_value(SolarTermIndex term) noexcept {
     return static_cast<int>(term);
 }
 
+/// 0–23 整数 -> 强类型节气序号（自动归一化）。
 constexpr SolarTermIndex term_index_from_value(int value) noexcept {
     return static_cast<SolarTermIndex>(((value % 24) + 24) % 24);
 }
@@ -114,8 +118,10 @@ struct CivilTime {
     int second = 0;     ///< 0–59
 };
 
+/// 盘型枚举 -> 稳定整数值。
 constexpr int pan_type_value(PanType t) noexcept { return std::to_underlying(t); }
 
+/// 稳定整数 -> 盘型；未知值回退时盘。
 constexpr PanType pan_type_from_value(int v) noexcept {
     switch (v) {
         case 1: return PanType::Shi;
@@ -128,6 +134,7 @@ constexpr PanType pan_type_from_value(int v) noexcept {
     }
 }
 
+/// 盘型短名称（时盘/刻盘/心盘/山向/穿壬/命理）。
 constexpr std::string_view pan_type_display_name(PanType t) noexcept {
     switch (t) {
         case PanType::Shi: return "时盘";
@@ -140,6 +147,7 @@ constexpr std::string_view pan_type_display_name(PanType t) noexcept {
     return "未知";
 }
 
+/// 盘型完整名称（山向奇门/命理奇门等）。
 constexpr std::string_view pan_type_full_name(PanType t) noexcept {
     switch (t) {
         case PanType::Shi: return "时盘";
@@ -152,6 +160,7 @@ constexpr std::string_view pan_type_full_name(PanType t) noexcept {
     return "未知盘型";
 }
 
+/// 盘型持久化模式名。
 constexpr std::string_view pan_type_save_mode(PanType t) noexcept {
     switch (t) {
         case PanType::Shi: return "shi";
@@ -164,6 +173,7 @@ constexpr std::string_view pan_type_save_mode(PanType t) noexcept {
     return "shi";
 }
 
+/// 持久化模式名 -> 盘型。
 constexpr PanType pan_type_from_save_mode(std::string_view mode) noexcept {
     if (mode == "ke") return PanType::Ke;
     if (mode == "xin") return PanType::Xin;
@@ -173,14 +183,17 @@ constexpr PanType pan_type_from_save_mode(std::string_view mode) noexcept {
     return PanType::Shi;
 }
 
+/// 盘型是否需要真实时间输入。
 constexpr bool pan_type_uses_real_time(PanType t) noexcept {
     return t == PanType::Shi || t == PanType::Ke || t == PanType::ChuanRen || t == PanType::MingLi;
 }
 
+/// 盘型是否支持用户自选局。
 constexpr bool pan_type_supports_custom_ju(PanType t) noexcept {
     return t == PanType::Shi || t == PanType::Ke;
 }
 
+/// 盘型是否允许宫位交互。
 constexpr bool pan_type_allows_palace_interaction(PanType t) noexcept {
     return t == PanType::Shi || t == PanType::Ke || t == PanType::Xin || t == PanType::MingLi;
 }
@@ -198,6 +211,7 @@ constexpr std::string_view wuxing_resource_suffix(WuXing wx) noexcept {
     return "Metal";
 }
 
+/// 五行枚举 -> 中文名称。
 constexpr std::string_view wuxing_name(WuXing wx) noexcept {
     switch (wx) {
         case WuXing::Wood: return "木";

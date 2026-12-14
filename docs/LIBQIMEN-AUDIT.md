@@ -11,7 +11,7 @@
 ```text
 7 个公共枚举
 69 个公共结构
-104 个公共函数
+122 个公共函数
 ```
 
 生成表：
@@ -25,7 +25,7 @@
 - 结果/模型：`ChartResult`、`ChartData`、`PalaceData`、`ShanXiangItem`、
   `MingLiResult`、`ChuanRenResult`、`JinKouPan`、`XinPanFillResult` 等；
 - 请求/选项/分析/content 的公共结构；
-- 104 个公共函数签名；
+- 122 个公共函数签名；
 - 所有字段/枚举值的注释。
 
 **内部头已移出公共 ABI**：
@@ -37,8 +37,8 @@ libqimen/include/qimen/time/bazi_bridge.h -> libqimen/src/time/bazi_bridge.h
 `RawBazi*` / `RawLiu*` 是适配实现，不再出现在公共头或 ABI-SURFACE。公共时间桥
 只保留 `qimen/time/tyme_bridge.h`。
 
-低层 utility（`utf8`、`format`、名称/内容查询、模板反射）不进入“公共入口函数”
-表，但仍由各自头文件和 `API-REFERENCE.md` 说明；这是明确的非 ABI 范围。
+低层 utility（`utf8`、`format`、名称/内容查询）和 inline constexpr 辅助函数也已
+进入函数表；模板反射等无法按普通函数签名解析的接口由头文件说明。
 
 ## 2. 错误契约
 

@@ -36,6 +36,7 @@ enum class PillarSlot : std::uint8_t {
     Hour = 3,  ///< 时柱
 };
 
+/// 强类型四柱槽位 -> 固定数组下标 0–3。
 inline constexpr std::size_t pillar_slot_index(PillarSlot slot) noexcept {
     return static_cast<std::size_t>(slot);
 }

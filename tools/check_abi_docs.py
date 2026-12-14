@@ -89,7 +89,15 @@ FUNCTION_TARGETS = [
     ("libqimen/include/qimen/format.h", ["join", "trim"]),
     ("libqimen/include/qimen/utf8.h",
      ["decode_at", "count", "at", "first_cp", "first", "at_str", "slice", "from_cp",
-      "append_cp", "is_valid"]),
+      "append_cp", "is_valid", "prefix"]),
+    ("libqimen/include/qimen/types.h",
+     ["palace_index", "palace_number", "term_index_value", "term_index_from_value",
+      "pan_type_value", "pan_type_from_value", "pan_type_display_name",
+      "pan_type_full_name", "pan_type_save_mode", "pan_type_from_save_mode",
+      "pan_type_uses_real_time", "pan_type_supports_custom_ju",
+      "pan_type_allows_palace_interaction", "wuxing_resource_suffix", "wuxing_name"]),
+    ("libqimen/include/qimen/engine/mingli.h", ["pillar_slot_index"]),
+    ("libqimen/include/qimen/constants/tianmendihu.h", ["is_vertical"]),
 ]
 
 
@@ -275,11 +283,22 @@ def parse_functions(header: str, rel: str, names: list[str]) -> tuple[list[dict]
         pattern = re.compile(rf"\b{re.escape(name)}\s*\([^;{{}}]*\)\s*"
                              r"(?:const\s*)?(?:noexcept\s*)?;", re.S)
         m = pattern.search(header)
-        if not m:
-            errors.append(f"{rel}: function {name} 声明未找到")
-            continue
-        line_start = header.rfind("\n", 0, m.start()) + 1
-        signature = re.sub(r"\s+", " ", header[line_start:m.end()]).strip()
+        if m:
+            line_start = header.rfind("\n", 0, m.start()) + 1
+            signature = re.sub(r"\s+", " ", header[line_start:m.end()]).strip()
+        else:
+            # inline/constexpr 定义：从返回类型到函数体左括号，生成等价声明。
+            inline_pattern = re.compile(
+                rf"((?:inline\s+)?(?:constexpr\s+)?[A-Za-z_][\w:<>,\s\*&]*?"
+                rf"\b{re.escape(name)}\s*\([^;{{}}]*\)\s*(?:const\s*)?"
+                rf"(?:noexcept\s*)?(?:->\s*[^{{;]+)?)\s*\{{", re.S)
+            m = inline_pattern.search(header)
+            if not m:
+                errors.append(f"{rel}: function {name} 声明未找到")
+                continue
+            line_start = header.rfind("\n", 0, m.start()) + 1
+            signature = re.sub(r"\s+", " ", header[line_start:m.start(1) + len(m.group(1))]).strip() + ";"
+            signature = signature.replace(" ;", ";")
         # 找上方连续的 /// 文档注释块（允许夹一行空行）。
         before = header[:line_start].splitlines()
         comments: list[str] = []
@@ -378,8 +397,8 @@ def render(structs: list[dict], enums: list[dict], functions: list[dict]) -> str
     lines += [
         "## 范围",
         "",
-        "本表覆盖全部公共 struct/enum 及公共函数；",
-        "inline constexpr/模板反射等辅助接口由头文件注释单独说明。",
+        "本表覆盖全部公共 struct/enum 及非模板公共函数（含 inline constexpr）；",
+        "模板反射等无法按普通函数签名解析的接口由头文件注释单独说明。",
         "",
         "## 校验",
         "",

@@ -144,6 +144,7 @@ varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
 Swiss Ephemeris 的精度、AGPL 边界与验收用法见 [`docs/SWISS-EPHEMERIS.md`](docs/SWISS-EPHEMERIS.md)。
 多来源并行交叉对拍见 [`docs/CROSS-VALIDATION.md`](docs/CROSS-VALIDATION.md)，运行 `python3 tools/cross_validate_astronomy.py`。
 精度/性能目标与验收门槛见 [`docs/OPTIMIZATION-GOALS.md`](docs/OPTIMIZATION-GOALS.md)。
+算法推导与数值误差分层见 [`docs/ALGORITHM-ACCURACY.md`](docs/ALGORITHM-ACCURACY.md)。
 
 可验证性边界：
 

@@ -21,6 +21,7 @@
 | [`SWISS-EPHEMERIS.md`](SWISS-EPHEMERIS.md) | Swiss Ephemeris 精度、数据、AGPL 与验收用法 |
 | [`CROSS-VALIDATION.md`](CROSS-VALIDATION.md) | 多来源并行对拍、冲突分类与 LLM 边界 |
 | [`OPTIMIZATION-GOALS.md`](OPTIMIZATION-GOALS.md) | 精度/性能目标、验收门槛与不可破坏约束 |
+| [`ALGORITHM-ACCURACY.md`](ALGORITHM-ACCURACY.md) | 节气/农历算法推导、误差分层与数值基准 |
 
 ## 项目外材料
 

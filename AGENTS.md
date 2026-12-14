@@ -178,6 +178,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - Swiss 星历：[`docs/SWISS-EPHEMERIS.md`](docs/SWISS-EPHEMERIS.md)
 - 交叉对拍：[`docs/CROSS-VALIDATION.md`](docs/CROSS-VALIDATION.md)
 - 优化目标：[`docs/OPTIMIZATION-GOALS.md`](docs/OPTIMIZATION-GOALS.md)
+- 算法精度：[`docs/ALGORITHM-ACCURACY.md`](docs/ALGORITHM-ACCURACY.md)
 - 架构：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - 环境：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - C++26：[`docs/CXX26.md`](docs/CXX26.md)

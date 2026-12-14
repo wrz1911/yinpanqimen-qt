@@ -23,6 +23,7 @@
 | [`OPTIMIZATION-GOALS.md`](OPTIMIZATION-GOALS.md) | 精度/性能目标、验收门槛与不可破坏约束 |
 | [`ALGORITHM-ACCURACY.md`](ALGORITHM-ACCURACY.md) | 节气/农历算法推导、误差分层与数值基准 |
 | [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md) | 向量化、PGO、浮点与多线程实测结论 |
+| [`FUNCTIONAL-AUDIT.md`](FUNCTIONAL-AUDIT.md) | 全功能矩阵、Sanitizer 结果与剩余提升点 |
 
 ## 项目外材料
 

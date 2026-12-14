@@ -3,7 +3,7 @@
 #include "theme.h"
 
 #include "qimen/analysis/mingli_view.h"
-#include "qimen/constants/wuxing.h"
+#include "theme/wuxing_lookup.h"
 #include "qimen/utf8.h"
 
 #include <QDate>
@@ -18,7 +18,7 @@ QString qs(const std::string& value) {
 }
 
 QColor wuxing_color(QChar ch) {
-    const auto wx = qimen::wuxing::of(ch.unicode());
+    const auto wx = app::wuxing_lookup::of(ch.unicode());
     return wx == qimen::WuXing::None ? Theme::instance().textPrimary()
                                      : Theme::instance().wuxingText(wx);
 }

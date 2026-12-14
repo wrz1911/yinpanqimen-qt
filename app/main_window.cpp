@@ -93,6 +93,7 @@
 #include "qimen/engine/bazi.h"
 #include "qimen/engine/shanxiang.h"
 #include "qimen/constants/wuxing.h"
+#include "theme/wuxing_lookup.h"
 #include "qimen/utf8.h"
 
 namespace {
@@ -1285,7 +1286,7 @@ void MainWindow::refreshInfoStrip() {
             const auto cp = qimen::utf8::at(value, k);
             const auto one = qimen::utf8::at_str(value, k);
             item.value += QString::fromUtf8(one.data(), static_cast<int>(one.size()));
-            const auto wx = qimen::wuxing::of(cp);
+            const auto wx = app::wuxing_lookup::of(cp);
             colors << (wx == qimen::WuXing::None ? Theme::instance().textPrimary()
                                                  : Theme::instance().wuxing(wx));
         }
@@ -1356,7 +1357,7 @@ void MainWindow::refreshPillars() {
         for (std::size_t k = 0; k < n; ++k) {
             const auto cp = qimen::utf8::at(gz, k);
             const auto one = qimen::utf8::at_str(gz, k);
-            const auto wx = qimen::wuxing::of(cp);
+            const auto wx = app::wuxing_lookup::of(cp);
             chars += QString::fromUtf8(one.data(), static_cast<int>(one.size()));
             colors << (wx == qimen::WuXing::None ? Theme::instance().textPrimary()
                                                  : Theme::instance().wuxing(wx));
@@ -1397,7 +1398,7 @@ UiDocument MainWindow::palaceDetail(int palace) const {
         for (std::size_t k = 0; k < qimen::utf8::count(value); ++k) {
             const auto cp = qimen::utf8::at(value, k);
             const auto one = qimen::utf8::at_str(value, k);
-            const auto wx = qimen::wuxing::of(cp);
+            const auto wx = app::wuxing_lookup::of(cp);
             UiRun run;
             run.text = QString::fromUtf8(one.data(), static_cast<int>(one.size()));
             run.color = wx == qimen::WuXing::None ? theme.textPrimary() : theme.wuxing(wx);

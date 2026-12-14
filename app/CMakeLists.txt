@@ -6,6 +6,7 @@ qt_add_executable(qimen_app
     arch/cpu_features.cpp
     arch/cpu_features.h
     theme/theme.cpp
+    theme/wuxing_lookup.cpp
     services/history_store.cpp
     theme/theme.h
     panels/time_selector.cpp

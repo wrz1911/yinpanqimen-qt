@@ -26,7 +26,7 @@
 #include "qimen/constants/names.h"
 #include "qimen/constants/sihai.h"
 #include "qimen/constants/tianmendihu.h"
-#include "qimen/constants/wuxing.h"
+#include "theme/wuxing_lookup.h"
 #include "qimen/utf8.h"
 
 #include "theme.h"
@@ -852,7 +852,7 @@ void BoardWidget::paintChuanRenRing(QPainter& painter, const Geometry& g) {
     const auto& data = *chart_.chuan_ren;
 
     auto color_for = [&](char32_t cp) {
-        const auto wx = qimen::wuxing::of(cp);
+        const auto wx = app::wuxing_lookup::of(cp);
         return wx == qimen::WuXing::None ? Theme::instance().textPrimary()
                                          : Theme::instance().wuxing(wx);
     };

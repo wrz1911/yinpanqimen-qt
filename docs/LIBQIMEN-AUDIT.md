@@ -11,7 +11,7 @@
 ```text
 7 个公共枚举
 69 个公共结构
-122 个公共函数
+121 个公共函数
 ```
 
 生成表：
@@ -25,7 +25,7 @@
 - 结果/模型：`ChartResult`、`ChartData`、`PalaceData`、`ShanXiangItem`、
   `MingLiResult`、`ChuanRenResult`、`JinKouPan`、`XinPanFillResult` 等；
 - 请求/选项/分析/content 的公共结构；
-- 122 个公共函数签名；
+- 121 个公共函数签名；
 - 所有字段/枚举值的注释。
 
 **内部头已移出公共 ABI**：
@@ -72,7 +72,7 @@ libqimen/include/qimen/time/bazi_bridge.h -> libqimen/src/time/bazi_bridge.h
 - 金口诀、穿壬、山向、命理组合；
 - 金口诀课体神煞；
 - content 术语释义；
-- 固定 UI 配色/五行显示映射。
+- UI 配色/文字五行显示分类由 app/theme 提供，libqimen 只提供 WuXing 枚举与四害语义。
 
 ## 4. 测试与门禁
 
@@ -94,7 +94,8 @@ check_pure_cpp            OK
 
 1. `names::kHeavenStems/kEarthBranches` 是 tyme 名称表的公共只读投影；不把 tyme
    暴露到 qimen 公共头；
-2. `wuxing::of(char32_t)` 包含八神/天将/建除等项目配色，留在 libqimen；
+2. `app::wuxing_lookup::of(char32_t)` 包含八神/天将/建除等显示配色，已移到 app/theme；
+   libqimen 只保留 `WuXing` 枚举与四害名称；
 3. 内容查表仍使用透明比较器的有序 map，前缀解析依赖稳定顺序；
 4. `compute_liu_*` 等产品入口继续保留，内部委托 tyme；
 5. 新增 API（bazi_shensha、强类型等）不被包装成上游 ABI 兼容承诺。

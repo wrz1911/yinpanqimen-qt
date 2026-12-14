@@ -80,7 +80,7 @@ FUNCTION_TARGETS = [
     ("libqimen/include/qimen/constants/sihai.h", ["for_hidden_stem"]),
     ("libqimen/include/qimen/constants/tianmendihu.h", ["compute"]),
     ("libqimen/include/qimen/constants/wuxing.h",
-     ["of_first", "si_hai_resource_suffix", "si_hai_display_name"]),
+     ["si_hai_resource_suffix", "si_hai_display_name"]),
     ("libqimen/include/qimen/content/data.h",
      ["gong_full", "shen_full", "xing_full", "men_full", "gan_full",
       "wu_cheng_shen", "wu_cheng_xing", "wu_cheng_men", "wu_cheng_gan_ke_ying",

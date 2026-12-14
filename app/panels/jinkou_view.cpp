@@ -2,7 +2,7 @@
 
 #include "theme.h"
 
-#include "qimen/constants/wuxing.h"
+#include "theme/wuxing_lookup.h"
 
 #include <QMouseEvent>
 #include <QPainter>
@@ -66,7 +66,7 @@ void JinKouView::drawMixedLine(QPainter& painter, const QRectF& rect, const QStr
     painter.setFont(value_font);
     for (QChar ch : value) {
         const auto cp = ch.unicode();
-        const auto wx = qimen::wuxing::of(cp);
+        const auto wx = app::wuxing_lookup::of(cp);
         painter.setPen(wx == qimen::WuXing::None ? Theme::instance().textPrimary()
                                                  : Theme::instance().wuxingText(wx));
         const QString glyph(ch);

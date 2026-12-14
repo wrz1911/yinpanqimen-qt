@@ -100,13 +100,13 @@ liu_yue / liu_ri / liu_shi
 `names::kHeavenStems/kEarthBranches` 是 tyme 名称的**公共只读投影**。
 若直接从 tyme 生成，会让 qimen 公共头反向暴露 tyme；保持投影，由测试保证内容一致。
 
-### wuxing::of
+### 文字五行动色
 
-保留在 libqimen：
+显示分类已移到 app/theme：
 
-- 它包含八神、天将、建除等项目固定配色；
-- 不只是通用五行分类；
-- app 只用它做颜色/显示，不参与算法。
+- `app::wuxing_lookup::of` 包含八神、天将、建除等项目固定配色；
+- 它只用于文字/符号颜色分类，不参与排盘算法；
+- libqimen 只保留 `WuXing` 枚举和四害名称。
 
 ### 神煞规则
 

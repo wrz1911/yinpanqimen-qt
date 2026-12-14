@@ -1204,7 +1204,6 @@
 | `kong_marker_id` | `int kong_marker_id(int palace);` | 空亡标记 id；0 表示无。 |
 | `for_hidden_stem` | `SiHai for_hidden_stem(int palace, std::string_view stem) noexcept;` | 暗干：只查 XING_G 与 MU_RULES，**不含 XM_G**（固定口径）。 |
 | `compute` | `std::array<Seat, 12> compute(std::string_view shi_zhi, std::string_view yue_jiang);` | 计算外圈 12 位；下标 0–11 对应外圈位置 1–12（子=1）。 |
-| `of_first` | `WuXing of_first(std::string_view text) noexcept;` | 字符串首字五行。 |
 | `si_hai_resource_suffix` | `std::string_view si_hai_resource_suffix(SiHai si_hai) noexcept;` | 四害资源后缀（Xing/Mu/XingMu/Po/Kong/Ma）。 |
 | `si_hai_display_name` | `std::string_view si_hai_display_name(SiHai si_hai) noexcept;` | 四害中文名。 |
 | `gong_full` | `const ContentMap<GongFull>& gong_full();` | 九宫术语表；只读。 |

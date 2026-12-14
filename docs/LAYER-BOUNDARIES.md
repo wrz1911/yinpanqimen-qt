@@ -60,12 +60,12 @@
 - 显示格式化；
 - 不实现历法、干支、节气、五行生克计算。
 
-已检查：app 中的 `wuxing::of` 调用仅做颜色/显示分类，实际五行映射仍由 libqimen
-提供；没有把历法算法写进 app。
+已检查：app 中的 `app::wuxing_lookup::of` 只做颜色/显示分类，排盘使用的 `WuXing`
+语义由 libqimen 提供；没有把历法/五行生克算法写进 app。
 
 ## 后续可迁项
 
 1. `names::kHeavenStems/kEarthBranches` 是 tyme 名称表的公共只读投影；
    保持现状，避免 qimen 公共头反向暴露 tyme；
-2. `wuxing::of(char32_t)` 是通用字 -> 五行映射，可评估迁入 tyme；
+2. `app::wuxing_lookup::of(char32_t)` 已从 libqimen 移到 app/theme，作为显示配色分类；
 3. 金口诀课体神煞保持 libqimen：它们与金口诀盘面位置强相关。

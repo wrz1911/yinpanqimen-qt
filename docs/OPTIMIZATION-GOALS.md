@@ -1,5 +1,7 @@
 # 优化目标与验收门槛
 
+> 完整回归测试（含 1900–2052 与 1900–2100 分段、上游 tyme 对照）见 [`libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)。
+
 > 原则：**先精度，后性能；不改变原有产品本意。**
 > 本项目的本意是阴盘奇门六盘工具，历法是底座，不是把项目改造成通用天文软件。
 

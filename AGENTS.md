@@ -180,6 +180,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - 交叉对拍：[`docs/CROSS-VALIDATION.md`](docs/CROSS-VALIDATION.md)
 - 优化目标：[`docs/OPTIMIZATION-GOALS.md`](docs/OPTIMIZATION-GOALS.md)
 - 算法精度：[`docs/ALGORITHM-ACCURACY.md`](docs/ALGORITHM-ACCURACY.md)
+- tyme 回归报告：[`libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md`](libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)
 - 性能实验：[`docs/PERFORMANCE-EXPERIMENTS.md`](docs/PERFORMANCE-EXPERIMENTS.md)
 - 功能审计：[`docs/FUNCTIONAL-AUDIT.md`](docs/FUNCTIONAL-AUDIT.md)
 - tyme 现代化：[`docs/TYME-MODERNIZATION.md`](docs/TYME-MODERNIZATION.md)

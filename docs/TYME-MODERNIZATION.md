@@ -80,8 +80,9 @@ ASan/UBSan 全日期/全功能矩阵 0 失败
 GCC 16 / Clang 23 构建通过
 ```
 
-历史性能/实验记录见 [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md)，
-本文件不重复数字。
+完整回归与上游/Swiss 对拍见
+[`REGRESSION-TEST-REPORT.md`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)；
+历史性能/实验记录见 [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md)。
 
 ## include 路径迁移
 

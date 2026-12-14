@@ -57,4 +57,5 @@ tyme/
 ## 相关文档
 
 - [`docs/TYME-MODERNIZATION.md`](../../../../docs/TYME-MODERNIZATION.md)
+- [`docs/REGRESSION-TEST-REPORT.md`](../docs/REGRESSION-TEST-REPORT.md)
 - [`docs/LAYER-BOUNDARIES.md`](../../../../docs/LAYER-BOUNDARIES.md)

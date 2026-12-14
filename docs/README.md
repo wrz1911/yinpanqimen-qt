@@ -25,6 +25,7 @@
 | [`FUNCTIONAL-AUDIT.md`](FUNCTIONAL-AUDIT.md) | 全功能矩阵、Sanitizer 结果与剩余提升点 |
 | [`TYME-MODERNIZATION.md`](TYME-MODERNIZATION.md) | tyme 模块拆分、span 名称表与现代化路线 |
 | [`../libqimen/third_party/tyme4cpp/tyme/README.md`](../libqimen/third_party/tyme4cpp/tyme/README.md) | tyme 目录、include 规则与模块边界 |
+| [`../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md) | tyme 回归/精度/性能/上游对拍报告 |
 | [`ABI-MODERNIZATION.md`](ABI-MODERNIZATION.md) | qimen 公共结果结构的破坏性 ABI 迁移说明 |
 | [`API-REFERENCE.md`](API-REFERENCE.md) | 公共 API 入口、错误语义和下标契约 |
 | [`ABI-SURFACE.md`](ABI-SURFACE.md) | 由公共头自动生成的 ABI 字段/枚举表 |

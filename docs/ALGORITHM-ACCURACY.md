@@ -1,5 +1,7 @@
 # 算法精度与数值误差
 
+> 完整回归测试（含 1900–2052 与 1900–2100 分段、上游 tyme 对照）见 [`libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)。
+
 > 本项目的精度基准应是**算法定义 + 数学/物理模型 + 数值求解误差**，不是某份
 > 历史记录表。记录表只用于日期级回归，不能反向校准算法。
 

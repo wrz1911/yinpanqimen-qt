@@ -1,0 +1,4 @@
+add_executable(qimen_unit_tests main.cpp)
+target_link_libraries(qimen_unit_tests PRIVATE qimen)
+qimen_enable_warnings(qimen_unit_tests)
+add_test(NAME qimen_unit_tests COMMAND qimen_unit_tests)

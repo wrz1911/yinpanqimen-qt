@@ -1,0 +1,50 @@
+// 阴盘奇门遁甲 · libqimen
+// 心盘「以此宫推算全盘」
+#pragma once
+
+#include <array>
+#include <utility>
+#include <string>
+#include <vector>
+
+namespace qimen {
+
+struct XinPanCell {
+    std::string deity;
+    std::string heaven_stem;
+    std::string heaven_stem2;
+    std::string earth_stem;
+    std::string earth_stem2;
+    std::string star;
+    std::string gate;
+
+    std::string heaven_text() const { return heaven_stem + heaven_stem2; }
+    std::string earth_text() const { return earth_stem + earth_stem2; }
+    bool can_anchor() const {
+        return !earth_stem.empty() && !heaven_stem.empty() && !deity.empty();
+    }
+};
+
+struct XinPanFillInput {
+    int anchor_palace = 5;
+    bool is_yin = true;
+    std::vector<std::string> si_zhu;
+    XinPanCell anchor;
+};
+
+struct XinPanFillResult {
+    int ju_gong = 0;
+    std::array<XinPanCell, 9> cells;
+    std::array<std::string, 9> an_gan;
+    std::string error;
+};
+
+XinPanFillResult compute_xinpan_fill(const XinPanFillInput& input);
+
+/// 坤 2 地盘「戊」的两种取局结果：{2局, 5局}。
+std::pair<std::string, std::string> xinpan_kun2_options(bool is_yin);
+
+/// 飞步序列（从局宫起，阴逆阳顺）。
+std::array<int, 9> xinpan_build_fly_order(int ju_gong, bool is_yin);
+
+}  // namespace qimen

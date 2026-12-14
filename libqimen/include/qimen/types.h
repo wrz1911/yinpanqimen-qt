@@ -1,0 +1,147 @@
+// 阴盘奇门遁甲 · libqimen
+// 基础类型：盘型、五行、四害、民用时间
+#pragma once
+
+#include <string>
+#include <string_view>
+
+namespace qimen {
+
+/// 六种盘型。数值属于稳定 ABI，不可更改。
+enum class PanType {
+    Shi = 1,        ///< 时盘
+    Ke = 2,         ///< 刻盘
+    Xin = 3,        ///< 心盘
+    ShanXiang = 4,  ///< 山向
+    ChuanRen = 5,   ///< 穿壬
+    MingLi = 6,     ///< 命理
+};
+
+/// 五行。数值属于稳定 ABI，不可更改。
+enum class WuXing {
+    None = 0,
+    Water = 1,
+    Wood = 2,
+    Fire = 3,
+    Earth = 4,
+    Metal = 5,
+};
+
+/// 四害与盘面标记。
+enum class SiHai {
+    None = 0,
+    Xing = 1,    ///< 击刑
+    Mu = 2,      ///< 入墓
+    XingMu = 3,  ///< 刑 + 墓
+    Po = 4,      ///< 门迫
+    Kong = 5,    ///< 空亡
+    Ma = 6,      ///< 驿马
+};
+
+/// 民用时间（本地时间，不带时区）。核心库不依赖 QDateTime/std::chrono 时区。
+struct CivilTime {
+    int year = 2000;
+    int month = 1;
+    int day = 1;
+    int hour = 0;
+    int minute = 0;
+    int second = 0;
+};
+
+constexpr int pan_type_value(PanType t) noexcept { return static_cast<int>(t); }
+
+constexpr PanType pan_type_from_value(int v) noexcept {
+    switch (v) {
+        case 1: return PanType::Shi;
+        case 2: return PanType::Ke;
+        case 3: return PanType::Xin;
+        case 4: return PanType::ShanXiang;
+        case 5: return PanType::ChuanRen;
+        case 6: return PanType::MingLi;
+        default: return PanType::Shi;
+    }
+}
+
+constexpr std::string_view pan_type_display_name(PanType t) noexcept {
+    switch (t) {
+        case PanType::Shi: return "时盘";
+        case PanType::Ke: return "刻盘";
+        case PanType::Xin: return "心盘";
+        case PanType::ShanXiang: return "山向";
+        case PanType::ChuanRen: return "穿壬";
+        case PanType::MingLi: return "命理";
+    }
+    return "未知";
+}
+
+constexpr std::string_view pan_type_full_name(PanType t) noexcept {
+    switch (t) {
+        case PanType::Shi: return "时盘";
+        case PanType::Ke: return "刻盘";
+        case PanType::Xin: return "心盘";
+        case PanType::ShanXiang: return "山向奇门";
+        case PanType::ChuanRen: return "穿壬";
+        case PanType::MingLi: return "命理奇门";
+    }
+    return "未知盘型";
+}
+
+constexpr std::string_view pan_type_save_mode(PanType t) noexcept {
+    switch (t) {
+        case PanType::Shi: return "shi";
+        case PanType::Ke: return "ke";
+        case PanType::Xin: return "xin";
+        case PanType::ShanXiang: return "shanxiang";
+        case PanType::ChuanRen: return "chuanren";
+        case PanType::MingLi: return "mingli";
+    }
+    return "shi";
+}
+
+constexpr PanType pan_type_from_save_mode(std::string_view mode) noexcept {
+    if (mode == "ke") return PanType::Ke;
+    if (mode == "xin") return PanType::Xin;
+    if (mode == "shanxiang") return PanType::ShanXiang;
+    if (mode == "chuanren") return PanType::ChuanRen;
+    if (mode == "mingli") return PanType::MingLi;
+    return PanType::Shi;
+}
+
+constexpr bool pan_type_uses_real_time(PanType t) noexcept {
+    return t == PanType::Shi || t == PanType::Ke || t == PanType::ChuanRen || t == PanType::MingLi;
+}
+
+constexpr bool pan_type_supports_custom_ju(PanType t) noexcept {
+    return t == PanType::Shi || t == PanType::Ke;
+}
+
+constexpr bool pan_type_allows_palace_interaction(PanType t) noexcept {
+    return t == PanType::Shi || t == PanType::Ke || t == PanType::Xin || t == PanType::MingLi;
+}
+
+/// 五行资源后缀（用于 Qt 主题键拼接；核心库不依赖 Qt）。
+constexpr std::string_view wuxing_resource_suffix(WuXing wx) noexcept {
+    switch (wx) {
+        case WuXing::Wood: return "Wood";
+        case WuXing::Fire: return "Fire";
+        case WuXing::Earth: return "Earth";
+        case WuXing::Metal: return "Metal";
+        case WuXing::Water: return "Water";
+        case WuXing::None: return "Metal";
+    }
+    return "Metal";
+}
+
+constexpr std::string_view wuxing_name(WuXing wx) noexcept {
+    switch (wx) {
+        case WuXing::Wood: return "木";
+        case WuXing::Fire: return "火";
+        case WuXing::Earth: return "土";
+        case WuXing::Metal: return "金";
+        case WuXing::Water: return "水";
+        case WuXing::None: return "";
+    }
+    return "";
+}
+
+}  // namespace qimen

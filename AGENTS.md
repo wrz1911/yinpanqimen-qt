@@ -1,0 +1,118 @@
+# 阴盘奇门遁甲 · Qt/C++ —— 项目记忆
+
+> **语言铁律（最高优先级）**
+> 本项目所有会话中的思考、分析、计划、判断、错误定位与最终回复一律使用简体中文。
+> 英文只允许出现在代码、命令、路径、API、标准名与第三方专有名词中。
+
+> **会话重载先读这里**
+> 1. [`docs/DOCS-INDEX.md`](docs/DOCS-INDEX.md)：读哪份文档；
+> 2. [`docs/CODE-MAP.md`](docs/CODE-MAP.md)：模块与数据流；
+> 3. [`docs/STATUS.md`](docs/STATUS.md)：现在做到哪；
+> 4. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)：架构。
+
+> 当前阶段：六盘型、纯 C++ UI、C++26、领域解耦审核均完成；进入维护与小步改进。
+> 项目完全独立，运行时不依赖任何外部实现或开发期数据。
+
+---
+
+## 1. 项目定位
+
+`/home/wrz/Src/yinpanqimen-qt`：Linux 原生优先的阴盘奇门 Qt/C++ 项目。
+
+- `libqimen`：纯 C++ 领域核心，零 Qt，可被 CLI/WASM/其他 GUI 复用；
+- `app`：Qt 6 Widgets 参考前端，纯 C++ 自绘；
+- 六盘型：时盘 / 刻盘 / 心盘 / 山向 / 穿壬 / 命理；
+- 私有仓库：`github.com/wrz1911/yinpanqimen-qt`；
+- 许可：MIT，作者地天泰。
+
+## 2. 硬约束
+
+- **UI 纯 C++**：不使用 HTML、QSS/CSS、QML、WebEngine、`.ui`、`.html`；
+- **禁止新增** `setStyleSheet`、`setHtml`、HTML 字符串生成；
+- **libqimen 无 Qt/UI 类型**：不 include Qt，不使用 `QString/QColor/UiDocument`；
+- **领域规则在 libqimen**：年份/大运/流年/流月/流日/流时选择、十神/神煞分类等
+  不写在 UI；
+- **验证脚本**：
+  - `tools/check_pure_cpp.sh`：app 无 HTML/QSS/富文本控件；
+  - `tools/check_core_no_qt.sh`：libqimen 无 Qt/UI 类型。
+
+## 3. 结构
+
+```
+libqimen/                    纯 C++ 核心
+├── include/qimen/           types/utf8/format/constants/model/time/
+│                            engine/analysis/content/features.h
+├── src/                     实现
+├── third_party/tyme4cpp/    内置历法库（运行时依赖，保留 LICENSE）
+└── README.md
+
+app/                         Qt 6 Widgets
+├── main.cpp / win_main.cpp
+├── main_window.{h,cpp}
+├── assets/                  app.qrc、帮助文本、图标、shader
+├── dialogs/                 术语/详解/帮助/心盘/穿壬
+├── panels/                  导航/信息栏/四柱/工具按钮/金口诀
+├── render/                  盘面/文本视图/命理表/排版
+├── services/                历史/会话/单实例/路径
+└── theme/                   主题/NativeStyle/标签调色板
+
+tests/unit/                  核心单测
+data/linux/                  桌面/AppStream/MIME 元数据
+docs/                        当前文档
+licenses/                    运行时第三方许可
+```
+
+## 4. 构建与验证
+
+```bash
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build -j8
+ctest --test-dir build --output-on-failure      # 单测 + UI smoke
+./tools/check_pure_cpp.sh
+./tools/check_core_no_qt.sh
+```
+
+运行/截图：
+
+```bash
+./build/app/qimen_app
+QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --pan 1 --screenshot .tmp/ui.png
+QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/ui-dark.png
+```
+
+- Linux 一级平台；Windows/macOS 只在发布或用户明确要求时验证；
+- 日常不构建 Windows/macOS；
+- GCC 16 / Clang 23；C++26；Qt 跟随系统最新 Qt 6（本机 6.12.1）。
+
+## 5. 环境与偏好
+
+- Arch Linux；Qt 6.12；CMake + Ninja；GCC 16.2.1 / Clang 23.1.7；
+- 主题：象牙白 / 暗夜黑 / 跟随系统；五行与四害语义色不变；
+- UI 风格：低饱和、圆角卡片、少硬线、自然动画；
+- 配置：`~/.config/DiTianTai/YinPanQiMen/settings.ini`；
+- 历史：`~/.local/share/DiTianTai/YinPanQiMen/history.json`；
+- 导出默认 `<文档>/奇门`；
+- 提交信息用中文；一次提交一类改动。
+
+## 6. 核心坑
+
+1. **UTF-8 索引**：C++ `std::string` 按字节，汉字 3 字节；必须用 `qimen::utf8::`。
+2. **农历十二月 bug**：`LunarMonthNames[lunarMonth % 12]` 可能为空；
+   核心保留历史行为，UI 的 `LunarText` 另算。
+3. **四害/门迫**：引擎字段与 UI 标记语义不同；盘面门迫用“门克宫”。
+4. **值符/值使落宫**：按固定公式，不要“顺手修正”。
+5. **刻盘局数**：独立公式，不是时盘结果加固定项。
+6. **伏吟暗干**：只查宫 1；不要化简。
+7. **tyme 头文件**：先 `#include <sstream>`；仅在 `libqimen/src/time/tyme_bridge.cpp`
+   包含 `tyme/tyme.h`，避免全局 `using namespace std` 污染公开头。
+8. **主题切换**：面板背景、导航图标、副盘、命理/详情都要刷新；
+   `NativeStyle`/自绘控件实时读 Theme，面板调色板需显式重刷。
+9. **命理表宽度**：`MingLiView` 必须扣布局边距；整格链接与 run 链接都要处理。
+10. **QTextCharFormat**：`setFont` 会覆盖 weight，先字体后 bold/underline。
+
+## 7. 许可
+
+- 项目 MIT；
+- 内置历法库许可保留在 `libqimen/third_party/tyme4cpp/LICENSE`；
+- 其他运行时许可保留在 `licenses/`；
+- 不把开发期外部数据或第三方私有代码提交到仓库。

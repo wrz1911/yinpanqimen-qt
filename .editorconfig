@@ -1,0 +1,27 @@
+# 阴盘奇门遁甲 · Qt/C++ 版 —— 编辑器约定
+#
+# 统一 UTF-8 无 BOM + LF，避免跨平台假 diff。
+# 只固定会制造无意义 diff 的项，格式细节交给 clang-format/IDE。
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml}]
+indent_size = 2
+
+[*.md]
+# 中文段落常用“行尾两空格 = 硬换行”，不要裁
+trim_trailing_whitespace = false
+
+[CMakeLists.txt]
+indent_size = 4
+
+[*.{cmake,cmake.in}]
+indent_size = 4

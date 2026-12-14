@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=阴盘奇门遁甲
+Name[en]=YinPanQiMen
+GenericName=奇门排盘
+Comment=阴盘奇门遁甲排盘与命理工具
+Exec=qimen_app %f
+Icon=com.wrz1911.yinpanqimen
+Terminal=false
+Categories=Utility;
+Keywords=奇门;遁甲;排盘;qimen;
+MimeType=application/x-yinpanqimen;
+StartupNotify=true
+StartupWMClass=qimen_app

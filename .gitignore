@@ -1,0 +1,50 @@
+# 构建产物
+/build/
+/build-*/
+/cmake-build-*/
+/out/
+/dist/
+/install/
+/AppDir/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.user
+*.user.*
+*.sln
+*.vcxproj*
+*.autosave
+*.swp
+*~
+
+# 平台文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 运行时产物
+*.log
+*.qimen
+*.qm
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.app
+
+# 本地配置
+CMakeUserPresets.json
+.env
+
+# 本地临时文件（日志/截图/试跑产物，不提交）
+/.tmp/

@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/help">
+        <file alias="jinkou.txt">help/jinkou.txt</file>
+        <file alias="xuannv.txt">help/xuannv.txt</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file alias="app.png">icons/app.png</file>
+        <file alias="combo-arrow-light.png">icons/combo-arrow-light.png</file>
+        <file alias="combo-arrow-dark.png">icons/combo-arrow-dark.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,135 @@
+qt_standard_project_setup()
+set(CMAKE_AUTORCC ON)
+
+qt_add_executable(qimen_app
+    main.cpp
+    theme/theme.cpp
+    services/history_store.cpp
+    theme/theme.h
+    panels/time_selector.cpp
+    dialogs/xinpan_dialog.cpp
+    dialogs/chuanren_dialog.cpp
+    dialogs/detail_dialog.cpp
+    dialogs/help_dialog.cpp
+    dialogs/help_dialog.h
+    assets/app.qrc
+    dialogs/term_dialog.cpp
+    panels/time_selector.h
+    services/session_controller.cpp
+    services/session_controller.h
+    render/board_widget.cpp
+    render/board_widget.h
+    main_window.cpp
+    main_window.h
+    services/app_paths.cpp
+    services/app_paths.h
+    panels/tool_button.cpp
+    panels/tool_button.h
+    render/mingli_view.cpp
+    render/mingli_view.h
+    render/mingli_tables.cpp
+    render/mingli_tables.h
+    panels/nav_item_delegate.cpp
+    panels/nav_item_delegate.h
+    panels/pillar_strip.cpp
+    panels/pillar_strip.h
+    panels/info_rows.cpp
+    panels/info_rows.h
+    render/native_text_view.cpp
+    render/native_text_view.h
+    theme/native_style.cpp
+    theme/native_style.h
+    theme/label_role_filter.cpp
+    theme/label_role_filter.h
+    panels/jinkou_view.cpp
+    panels/jinkou_view.h
+    render/native_document.h
+    render/typography.h
+    render/text_shadow.h
+    render/motion.h
+    panels/nav_indicator.cpp
+    panels/nav_indicator.h
+)
+
+target_link_libraries(qimen_app PRIVATE
+    Qt6::Widgets
+    qimen)
+
+target_include_directories(qimen_app PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/dialogs
+    ${CMAKE_CURRENT_SOURCE_DIR}/panels
+    ${CMAKE_CURRENT_SOURCE_DIR}/render
+    ${CMAKE_CURRENT_SOURCE_DIR}/services
+    ${CMAKE_CURRENT_SOURCE_DIR}/theme)
+qimen_enable_warnings(qimen_app)
+
+set_target_properties(qimen_app PROPERTIES
+    WIN32_EXECUTABLE TRUE
+    MACOSX_BUNDLE TRUE
+    MACOSX_BUNDLE_BUNDLE_NAME "YinPanQiMen"
+    MACOSX_BUNDLE_GUI_IDENTIFIER "com.wrz1911.yinpanqimen"
+    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+    MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION})
+
+# Windows：把 .ico 嵌入 exe 资源（文件/任务栏图标）。
+if(WIN32)
+    configure_file(${CMAKE_CURRENT_SOURCE_DIR}/app.rc.in
+                   ${CMAKE_CURRENT_BINARY_DIR}/app.rc @ONLY)
+    target_sources(qimen_app PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/app.rc)
+endif()
+
+# macOS：把 .icns 放进 .app/Contents/Resources 并写入 Info.plist。
+if(APPLE)
+    set(APP_ICON ${CMAKE_CURRENT_SOURCE_DIR}/assets/icons/app.icns)
+    set_source_files_properties(${APP_ICON} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    target_sources(qimen_app PRIVATE ${APP_ICON})
+    # Qt/CMake 自动生成的 Info.plist 在重建目录时会退化成 phony 目标，
+    # 导致 .app 缺 Info.plist（Finder 无图标）。显式生成并 POST_BUILD 放入 bundle。
+    set(BUNDLE_INFO_PLIST "${CMAKE_CURRENT_BINARY_DIR}/Info.plist")
+    configure_file("${CMAKE_CURRENT_SOURCE_DIR}/Info.plist.in" "${BUNDLE_INFO_PLIST}" @ONLY)
+    set_target_properties(qimen_app PROPERTIES
+        MACOSX_BUNDLE_ICON_FILE app.icns
+        MACOSX_BUNDLE_INFO_PLIST "${BUNDLE_INFO_PLIST}")
+    add_custom_command(TARGET qimen_app POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${BUNDLE_INFO_PLIST}"
+                "$<TARGET_BUNDLE_DIR:qimen_app>/Contents/Info.plist"
+        VERBATIM)
+endif()
+
+if(QIMEN_CONSOLE_EXECUTABLE)
+    set_target_properties(qimen_app PROPERTIES WIN32_EXECUTABLE FALSE)
+endif()
+
+# Windows GUI 入口：不链接 Qt6EntryPoint（Qt 的 CMake 在
+# WIN32_EXECUTABLE 为真时会自动链接它，而它引用的 __imp___argc 在
+# mingw-w64 CRT 14 中已不存在）。改用 app/win_main.cpp 里的 WinMain。
+if(WIN32 AND NOT QIMEN_CONSOLE_EXECUTABLE)
+    target_sources(qimen_app PRIVATE win_main.cpp)
+    target_link_libraries(qimen_app PRIVATE shell32)
+    set_target_properties(qimen_app PROPERTIES QT_NO_ENTRYPOINT TRUE)
+endif()
+
+# Linux 专属：用 Qt RHI（Vulkan 后端）给盘面画柔和渐变背景。
+# 只影响 Linux；其它平台保持原来的 QWidget 平涂背景。
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    option(QIMEN_VULKAN_BACKDROP "Use Qt RHI/Vulkan backdrop on Linux" ON)
+    if(QIMEN_VULKAN_BACKDROP)
+        find_package(Qt6 REQUIRED COMPONENTS ShaderTools ShaderToolsTools GuiPrivate)
+        target_sources(qimen_app PRIVATE render/backdrop_widget.cpp render/backdrop_widget.h)
+        target_link_libraries(qimen_app PRIVATE Qt6::GuiPrivate)
+        target_compile_definitions(qimen_app PRIVATE QIMEN_VULKAN_BACKDROP=1)
+        qt6_add_shaders(qimen_app "qimen_backdrop_shaders"
+            PREFIX "/"
+            FILES assets/shaders/backdrop.vert assets/shaders/backdrop.frag)
+    endif()
+
+    # Linux 单实例：会话 D-Bus，第二个实例激活已有窗口。
+    find_package(Qt6 REQUIRED COMPONENTS DBus)
+    target_sources(qimen_app PRIVATE services/instance_server.cpp services/instance_server.h)
+    target_link_libraries(qimen_app PRIVATE Qt6::DBus)
+    target_compile_definitions(qimen_app PRIVATE QIMEN_HAS_DBUS=1)
+endif()
+
+# Linux 安装：可执行文件（desktop/metainfo/MIME/图标在顶层 CMakeLists 安装）。
+install(TARGETS qimen_app RUNTIME DESTINATION bin BUNDLE DESTINATION .)

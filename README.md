@@ -1,0 +1,138 @@
+<div align="center">
+
+# 阴盘奇门遁甲 · Qt/C++
+
+**道家阴盘 · 六盘同参 · 纯 C++ 自绘的桌面应用**
+
+时盘、刻盘、心盘、山向、穿壬、命理——六种盘型各臻其用；<br>
+Linux 原生优先，Windows / macOS 共用同一套 C++ 核心与排版语言。
+
+![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D4?style=flat-square)
+![framework](https://img.shields.io/badge/Qt-6%20Widgets-41CD52?style=flat-square)
+![language](https://img.shields.io/badge/C%2B%2B-26-00599C?style=flat-square)
+![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
+
+</div>
+
+---
+
+## 项目定位
+
+一个**完全独立**的 C++ 项目：
+
+- `libqimen` 是不依赖 Qt 的纯 C++ 领域核心，可被 CLI、WebAssembly、其他 GUI 复用；
+- `app` 是 Qt Widgets 前端，界面不使用 HTML、QSS、QML 或 WebEngine；
+- 盘面、文本、表格、按钮、信息栏全部由 C++ 数据模型 + `QPainter`/`QTextLayout` 绘制；
+- 算法、数据与 UI 均在本仓库内维护，不再依赖任何外部参考实现。
+
+## 当前状态
+
+- `libqimen`：六盘型、八字、大运、神煞、心盘、金口诀全部打通；
+- Qt Widgets 六盘型界面完成，纯 C++ UI 迁移与 C++26 审核已完成；
+- 自带单测与六盘型 UI smoke；Linux 为一级平台；
+- Windows / macOS 共用同一套代码，发布前需各自验证。
+
+## 六盘
+
+| 盘型 | 取义 |
+|---|---|
+| **时盘** | 按时辰起局。阴阳遁、局数、旬首、值符值使、驿马空亡，一眼俱全 |
+| **刻盘** | 一刻一盘，以刻柱干支起局。择时而动，细入毫芒 |
+| **心盘** | 以心意起局：亲手布置宫位符号，自动推演全盘 |
+| **山向** | 24 山 360°，按向角度逐度排盘，13 副盘同屏纵览 |
+| **穿壬** | 奇门穿大六壬，两式合参 |
+| **命理** | 以出生时间起盘，四柱十神、大运流年一应俱全 |
+
+## 界面
+
+![当前界面（浅色）](docs/screenshots/widgets-light.png)
+
+> 截图由离屏渲染生成；深色版见
+> [`docs/screenshots/widgets-dark.png`](docs/screenshots/widgets-dark.png)。
+
+设计约束：
+
+- **四区布局**：左导航 · 顶部时间/盘型输入 · 中央九宫盘面 · 右侧信息面板；
+- **纯 C++ 外观**：无 QSS/HTML；主题由 `Theme` + `NativeStyle` + `QPalette` 驱动；
+- **盘面语言**：五行着色、四害标记（击刑/入墓/门迫/空亡）、三宫通气；
+- **键盘优先**：`1`–`6` 切换盘型，`←`/`→` 时间步进，`Esc` 取消选中；
+- **不打断阅读**：宫位详情常驻右侧；双击才打开完整详解。
+
+## 结构
+
+```
+libqimen/         纯 C++ 领域核心（零 Qt）
+  include/qimen/  engine / model / content / analysis
+  src/            实现与内部单测
+app/              Qt Widgets 前端
+  assets/         qrc / 图标 / shader / 帮助文本
+  dialogs/        术语、宫位详解、帮助、心盘、穿壬弹窗
+  panels/         导航、信息栏、四柱、工具按钮、金口诀
+  render/         盘面、文本视图、命理表、排版
+  services/       历史、会话、单实例、路径
+  theme/          主题、NativeStyle、标签调色板
+  main_window.*   窗口组装
+tests/            自带单测与 UI smoke
+docs/             需求、架构、代码地图、审核记录
+```
+
+详细模块职责与数据流见 [`docs/CODE-MAP.md`](docs/CODE-MAP.md)。
+
+## 技术栈
+
+| 项 | 选择 |
+|---|---|
+| 语言 | **C++26**；GCC 16 / Clang 23 / MSVC `/std:c++latest` |
+| UI | Qt 6 Widgets；`QPainter` / `QTextLayout` 自绘，不使用 HTML/QSS/QML |
+| 构建 | CMake ≥ 3.25，Ninja |
+| Qt | 跟随系统最新 Qt 6（本机验证 6.12.1） |
+| 历法 | [tyme4cpp](https://github.com/6tail/tyme4cpp)（MIT，内置） |
+| 测试 | CTest、单测、六盘型 UI smoke、截图回归 |
+| 平台 | Linux 一级；Windows / macOS 二级 |
+
+C++26 实践与编译器矩阵见
+[`docs/CXX26-AUDIT.md`](docs/CXX26-AUDIT.md)：真正的 C++26 特性只在编译器支持且可回退时使用；
+`std::expected`/`std::format` 等不冒充 C++26。
+
+## 构建与运行
+
+```bash
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+./build/app/qimen_app
+```
+
+回归：
+
+```bash
+ctest --test-dir build --output-on-failure
+# 单测 + 六盘型 UI smoke
+```
+
+纯 C++/解耦检查：
+
+```bash
+./tools/check_pure_cpp.sh      # app 无 HTML/QSS/WebKit/Qt 富文本依赖
+./tools/check_core_no_qt.sh    # libqimen 无 Qt/UI 类型
+```
+
+## 文档
+
+- 代码地图：[`docs/CODE-MAP.md`](docs/CODE-MAP.md)
+- 架构：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- 当前状态：[`docs/STATUS.md`](docs/STATUS.md)
+- 纯 C++ UI：[`docs/PURE_CPP_UI.md`](docs/PURE_CPP_UI.md)
+- C++26 审核：[`docs/CXX26-AUDIT.md`](docs/CXX26-AUDIT.md)
+- 领域层解耦：[`docs/LIBQIMEN-AUDIT.md`](docs/LIBQIMEN-AUDIT.md)
+- 文档索引：[`docs/DOCS-INDEX.md`](docs/DOCS-INDEX.md)
+
+## 许可
+
+项目以 MIT 发布，作者地天泰。
+
+运行所需第三方组件的许可文件保留在 `licenses/` 与
+`libqimen/third_party/tyme4cpp/LICENSE`；这些文件不参与构建逻辑，只用于合规。
+
+---
+
+MIT License · 作者：地天泰

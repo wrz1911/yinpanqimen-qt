@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.wrz1911.yinpanqimen</id>
+  <name>阴盘奇门遁甲</name>
+  <summary>阴盘奇门遁甲排盘与命理工具</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>阴盘奇门遁甲 Qt/C++ 版，支持时盘、刻盘、心盘、山向、穿壬、命理六盘型。</p>
+    <p>核心算法以 517 例 / 142,048 字段基准对拍，心盘 1,396,224 例零差异。</p>
+  </description>
+  <launchable type="desktop-id">com.wrz1911.yinpanqimen.desktop</launchable>
+  <url type="homepage">https://github.com/wrz1911/yinpanqimen-qt</url>
+  <categories>
+    <category>Utility</category>
+    <category>Education</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <developer id="github.com.wrz1911">
+    <name>地天泰</name>
+  </developer>
+</component>

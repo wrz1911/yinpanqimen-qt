@@ -1,0 +1,50 @@
+# tyme4cpp（内置）
+
+本目录是 [tyme4cpp](https://github.com/6tail/tyme4cpp) 的源码快照，
+由 libqimen 静态编译使用。
+
+| 项 | 值 |
+|---|---|
+| 版本 | v1.2.1 |
+| 提交 | `a95c11d21c7f82ae1aa5aef2698bad3080757002` |
+| 日期 | 2025-11-05 |
+| 作者 / 版权 | Copyright (c) 6tail |
+| 许可证 | MIT，全文见本目录 `LICENSE` |
+| 上游 README | 本目录 `README.md` |
+| 上游 CHANGELOG | 本目录 `CHANGELOG.md` |
+
+## 用途
+
+libqimen 的 `src/time/tyme_bridge.cpp` 使用它计算：
+
+- 公历 → 农历（年/月/日/闰月）
+- 节气与节气时刻
+- 干支年/月/日/时（四柱）
+- 八字、童限、大运、流年
+- 节气文本、农历文本
+
+## 构建方式
+
+本仓库**不**把本目录作为 CMake 子项目，而是：
+
+```cmake
+add_library(tyme STATIC
+    libqimen/third_party/tyme4cpp/tyme/tyme.cpp
+    libqimen/third_party/tyme4cpp/tyme/util.cpp)
+target_include_directories(tyme PUBLIC libqimen/third_party/tyme4cpp)
+```
+
+原因：上游 CMake 构建 SHARED，并会连带编译 `tests/`（依赖 Catch2）。
+
+## 已知适配
+
+1. `tyme/tyme.h` 使用 `istringstream` 但没有 `#include <sstream>`；
+   包含前先 `#include <sstream>`。
+2. 头文件在全局作用域有 `using namespace std;` 与 `using namespace tyme::util;`；
+   只在 libqimen 的 `tyme_bridge.cpp` 中包含，不进入公开头文件。
+3. 未修改上游算法源码；只按静态库方式编译。
+
+## 版权
+
+tyme4cpp 版权归 6tail，MIT 许可。libqimen 仅作为依赖内置，
+不改变其版权与许可证；分发本仓库时请保留本目录的 `LICENSE` 与 `README.md`。

@@ -1,0 +1,18 @@
+# C++ 代码风格（Qt/C++ 项目）
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++26
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
+PointerAlignment: Left
+ReferenceAlignment: Left
+SpaceAfterCStyleCast: false
+SpacesBeforeTrailingComments: 2

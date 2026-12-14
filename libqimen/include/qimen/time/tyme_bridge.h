@@ -1,0 +1,80 @@
+// 阴盘奇门遁甲 · libqimen
+// tyme4cpp 桥：时间口径解析（唯一包含 tyme.h 的模块）
+#pragma once
+
+#include <expected>
+#include <string>
+
+#include "qimen/model/chart_request.h"
+#include "qimen/types.h"
+
+namespace qimen::time {
+
+/// 时间解析结果。
+struct SolarContext {
+    CivilTime effective;  // 晚子时进位后的时间
+    std::string gongli;   // 「2026年9月23日0时06分」
+    std::string nongli;   // 「2026年八月十二日」（保留参考 bug）
+
+    std::string year_gz;
+    std::string month_gz;
+    std::string day_gz;
+    std::string hour_gz;
+
+    int year_index = 0;
+    int hour_index = 0;
+    int hour_branch_index = 0;
+
+    int lunar_year = 0;
+    int lunar_month = 0;
+    int lunar_day = 0;
+    bool is_leap = false;
+
+    int term_index = 0;  // 0 = 冬至
+    bool is_yin = false;
+
+    std::string yue_jiang;
+    int yue_jiang_index = 0;
+};
+
+/// 解析排盘时间。非法日期返回 nullopt。
+std::expected<SolarContext, std::string> resolve_time(const ChartRequest& request);
+
+/// 穿壬时间上下文：**不做晚子时进位**，与主引擎刻意不同。
+struct ChuanRenContext {
+    CivilTime effective;
+    std::string gongli;   // 「2026年10月19日 19:47」
+    std::string nongli;
+    std::string year_gz;
+    std::string month_gz;
+    std::string day_gz;
+    std::string hour_gz;
+    std::string day_stem;
+    std::string day_branch;
+    std::string jieqi_short;  // 「小雪~大雪」
+    int year_index = 0;
+    int hour_index = 0;
+    int day_stem_index = 0;
+    int day_branch_index = 0;
+    int hour_branch_index = 0;
+    int lunar_year = 0;
+    int lunar_month = 0;
+    int lunar_day = 0;
+    bool is_leap = false;
+    int term_index = 0;
+};
+
+/// 穿壬专用时间解析；不推晚子时。
+std::expected<ChuanRenContext, std::string> resolve_chuanren_time(const ChartRequest& request);
+
+/// 节气区间文本：「白露 9.7 22:41 ～ 秋分 9.23 08:05」。
+std::string jie_qi_text(const CivilTime& time);
+
+/// 农历简式：「八月十三」。
+std::string lunar_short(const CivilTime& time);
+
+/// 农历全式：「农历丙午年八月十三日」。
+std::string lunar_full(const CivilTime& time);
+
+
+}  // namespace qimen::time

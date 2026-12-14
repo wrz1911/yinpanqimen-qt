@@ -1,0 +1,59 @@
+cmake_minimum_required(VERSION 3.25)
+
+project(YinPanQiMen
+    VERSION 0.1.0
+    DESCRIPTION "阴盘奇门遁甲 · Qt Widgets 跨平台排盘"
+    LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+include(cmake/Warnings.cmake)
+set(CMAKE_AUTORCC ON)
+
+# MSVC 没有 /std:c++26，C++26 通过 /std:c++latest 启用。
+if(MSVC)
+    add_compile_options(/std:c++latest)
+endif()
+
+option(QIMEN_BUILD_APP   "Build the Qt Widgets application" ON)
+option(QIMEN_BUILD_TESTS "Build unit/UI tests"        ON)
+option(QIMEN_WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
+# 交叉编译到较新 mingw-w64（CRT 不再导出 __imp___argc）时，Qt6EntryPoint
+# 无法链接；打开此项改用控制台入口（Windows 上会附带控制台窗口）。
+option(QIMEN_CONSOLE_EXECUTABLE "Build qimen_app as a console executable" OFF)
+
+if(QIMEN_WARNINGS_AS_ERRORS)
+    if(MSVC)
+        add_compile_options(/WX)
+    else()
+        add_compile_options(-Werror)
+    endif()
+endif()
+
+add_subdirectory(libqimen)
+
+if(QIMEN_BUILD_APP)
+    find_package(Qt6 REQUIRED COMPONENTS Widgets)
+    add_subdirectory(app)
+endif()
+
+if(QIMEN_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
+# Linux 桌面集成（desktop / AppStream / MIME / hicolor 图标）。
+if(UNIX AND NOT APPLE)
+    install(FILES data/linux/com.wrz1911.yinpanqimen.desktop
+            DESTINATION share/applications)
+    install(FILES data/linux/com.wrz1911.yinpanqimen.metainfo.xml
+            DESTINATION share/metainfo)
+    install(FILES data/linux/application-x-yinpanqimen.xml
+            DESTINATION share/mime/packages)
+    install(FILES
+            data/linux/icons/hicolor/256x256/apps/com.wrz1911.yinpanqimen.png
+            DESTINATION share/icons/hicolor/256x256/apps)
+endif()

@@ -118,18 +118,20 @@ varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
 `libqimen/third_party/tyme4cpp` 是
 [tyme4cpp](https://github.com/6tail/tyme4cpp) 的 **fork**，不是未修改的上游副本。
 
-- 原作者：6tail；许可证：MIT；上游基线：`v1.2.1`；
-- 上游基线为 `a95c11d21c7f82ae1aa5aef2698bad3080757002`；本项目**不再跟随上游更新**，
-  该 fork 随 libqimen 一起自行演化、一起发布；
-- fork 已升级到 **C++26+**，与主项目标准一致；
-- 移除全局 `using namespace`，显式限定 `std::`；
-- 使用 `#pragma once`、`std::numbers`、`std::format`；
-- 保留上游算法与公开 API 行为，重写性能关键路径并做等价的缓存/融合优化；
-- 演化前后 API 输出快照一致，`ctest` 通过；1900–2200 表内时间桥+农历文本约 120×、八字约 163× 加速；表外自动回退天文算法。
+- 原作者：6tail；许可证：MIT；上游基线：`v1.2.1`（commit
+  `a95c11d21c7f82ae1aa5aef2698bad3080757002`）；
+- 本项目**不再跟随上游更新**，fork 随 libqimen 一起演化、一起发布；
+- fork 已升级到 C++26+，拆分 core/calendar/bazi/culture/internal，移除全局
+  `using namespace`，修复 `DT_AT` 表长度等历法边界，并加入表驱动/缓存优化；
+- 通用八字神煞与节令/流月日时下沉到 `tyme::bazi`，强类型与
+  `string_view` 进入公共契约；新增 API 不冒充上游兼容接口；
+- 与上游共同 API 对比、HKO/Zenodo/Swiss 精度和性能数据见
+  [`回归测试报告`](libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)。
 
-变更明细与设计说明见
-[`libqimen/third_party/tyme4cpp/FORK.md`](libqimen/third_party/tyme4cpp/FORK.md)
-与 [`BUNDLED.md`](libqimen/third_party/tyme4cpp/BUNDLED.md)。
+为什么 fork、具体改了什么、维护方式和限制见
+[`tyme4cpp/README.md`](libqimen/third_party/tyme4cpp/README.md)；
+变更明细见 [`FORK.md`](libqimen/third_party/tyme4cpp/FORK.md) 与
+[`BUNDLED.md`](libqimen/third_party/tyme4cpp/BUNDLED.md)。
 
 ## 精度验收
 
@@ -149,9 +151,11 @@ Swiss Ephemeris 的精度、AGPL 边界与验收用法见 [`docs/SWISS-EPHEMERIS
 可验证性边界：
 
 - 日期级：HKO 全量一致；
-- 修正 ΔT 表长度后，对 Swiss/DE441 独立计算最大 5.91 秒、平均 −0.62 秒；
+- 修正 ΔT 表长度后，1900–2052 对 Swiss/DE441 整秒最大 6 秒（连续值约 5.91），
+  平均 +0.62 秒；1900–2100 因未来 ΔT 模型差异最大 95 秒；上游对应最大 39/119 秒，
+  详见回归报告；
 - 对 Zenodo/DE421 旧记录最大 46 秒（早期 DE421 记录与 DE441 不一致）；
-- 5 秒独立目标接近但尚未完全达到；日期级 HKO 仍全零差异。
+- 5 秒独立目标接近但尚未完全达到（1900–2052 范围）；日期级 HKO 仍全零差异。
 - 多源一致不等于绝对权威；HKO/Zenodo 可能共享 JPL/ΔT/规则假设；
 - 紫金山/GB/T 是最终历法权威，本项目只证明“多方对拍可复现”。
 

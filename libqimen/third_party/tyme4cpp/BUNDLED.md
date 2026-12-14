@@ -12,9 +12,10 @@
 | 关系 | 2026-12-14 后停止跟随上游；fork 与 libqimen 同版发布 |
 | 作者 / 版权 | Copyright (c) 6tail |
 | 许可证 | MIT，全文见本目录 `LICENSE` |
-| 上游 README | 本目录 `README.md` |
+| 上游 README | 本目录 `UPSTREAM-README.md` |
 | 上游 CHANGELOG | 本目录 `CHANGELOG.md` |
-| fork 说明 | 本目录 `FORK.md` |
+| fork README | 本目录 `README.md` |
+| fork 设计说明 | 本目录 `FORK.md` |
 
 ## 用途
 
@@ -57,7 +58,7 @@ target_include_directories(tyme PUBLIC libqimen/third_party/tyme4cpp)
 - 标准库类型显式 `std::`，头文件改用 `#pragma once`；
 - `M_PI` 宏改为 `std::numbers::pi`；
 - 旧 `snprintf` 拼串改为 `std::format`；
-- 保留 API 签名（仅类型拼写），算法与输出行为不变。
+- 共同 API 的历法/节气/童限结果与上游对拍，差异和范围见 `docs/REGRESSION-TEST-REPORT.md`。
 
 ## 版权
 

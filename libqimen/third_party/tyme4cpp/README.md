@@ -1,35 +1,175 @@
-# Tyme [![License](https://img.shields.io/badge/license-MIT-4EB1BA.svg?style=flat-square)](https://github.com/6tail/tyme4cpp/blob/master/LICENSE)
+# tyme4cpp（libqimen 内置 fork）
 
-Tyme是一个非常强大的日历工具库，可以看作 [Lunar](https://6tail.cn/calendar/api.html "https://6tail.cn/calendar/api.html") 的升级版，拥有更优的设计和扩展性，支持公历、农历、藏历、回历、星座、干支、生肖、节气、月相、法定假日等。
+> 本目录是 [6tail/tyme4cpp](https://github.com/6tail/tyme4cpp) 的 **fork**，
+> 由 libqimen 静态编译使用。原作者署名、MIT 许可和上游 v1.2.1 基线保持不变。
+>
+> - 上游源码：<https://github.com/6tail/tyme4cpp>
+> - 上游基线：`v1.2.1`，commit `a95c11d21c7f82ae1aa5aef2698bad3080757002`（2026-11-05）
+> - 上游原始 README：[`UPSTREAM-README.md`](UPSTREAM-README.md)
+> - 许可证：[`LICENSE`](LICENSE)（MIT）
+> - 回归实测：[`docs/REGRESSION-TEST-REPORT.md`](docs/REGRESSION-TEST-REPORT.md)
 
-## 示例
+## 为什么 fork
 
-    #include "tyme.h"
-    using namespace tyme;
-     
-    // 公历
-    const SolarDay solar_day = SolarDay::from_ymd(1986, 5, 29);
-     
-    // 1986年5月29日
-    std::cout << solar_day.to_string() << std::endl;
-     
-    // 农历丙寅年四月廿一
-    std::cout << solar_day.get_lunar_day().to_string() << std::endl;
+这个 fork 只服务于 libqimen 和阴盘奇门项目，不试图成为上游的替代发行版。
 
-    // 第十七饶迥火虎年四月廿一
-    std::cout << solar_day.get_rab_byung_day().to_string() << std::endl;
-     
-    // 1406年赖买丹月20日
-    std::cout << solar_day.get_hijri_day().to_string() << std::endl;
+选择 fork 而不是只做一个薄补丁，原因有四类：
 
-## 文档
+1. **历法可靠性**：上游 v1.2.1 在 `DT_AT` 表长度、`LunarYear::get_months()`、
+   `LunarMonth::validate()` 等边界存在可复现缺陷；本项目需要 HKO 全量日期回归和
+   独立星历对比，不能只依赖点样本。
+2. **性能**：历法/节气/八字是排盘和命理页面的基础路径。我们需要表驱动节气、
+   线程本地缓存和更适合当前数据结构的实现，同时保持结果可对拍。
+3. **工程边界**：主项目是 C++26，要求 tyme 与 qimen/app 分层、公共头不泄漏实现、
+   测试和文档可追溯；上游的单文件/逐步更新节奏无法承载这些本地约束。
+4. **维护性**：fork 需要有清晰的目录边界、可复现的回归报告、可审计的 ABI 变化和
+   稳定的许可归属。新增功能与 bug 修复应在同一套测试门禁下演进。
 
-请移步至 [https://6tail.cn/tyme.html](https://6tail.cn/tyme.html "https://6tail.cn/tyme.html")
+这不是对上游作者能力的否定。原作者在没有本项目大规模数据对拍和自动化验收的
+条件下手写历法库，出现边界遗漏是正常的；本 fork 的价值是补上数据、对拍和工程
+基础设施。上游署名和 MIT 许可始终保留。
 
-## Star History
+## 到底改了哪些
 
-[![Star History Chart](https://api.star-history.com/svg?repos=6tail/tyme4cpp&type=Date)](https://star-history.com/#6tail/tyme4cpp&Date)
+### 1. 历法正确性修复
 
-## 致谢
-1. 感谢许剑伟老师分享的寿星天文历，本项目节气算法引自 [https://github.com/sxwnl/sxwnl](https://github.com/sxwnl/sxwnl "https://github.com/sxwnl/sxwnl")
-2. 感谢[stonelf](https://github.com/stonelf "https://github.com/stonelf")，本项目藏历数据引自 [https://github.com/stonelf/zangli](https://github.com/stonelf/zangli "https://github.com/stonelf/zangli")
+- `DT_AT` 表长度由硬编码改为真实表长，修正 2050 前后的 ΔT 外推；
+- `LunarYear::get_months()` 不再从农历 0 月构造；
+- `LunarMonth::validate()` 不再使用危险的字面量下标；
+- 精确节气与日期/农历表分开：日期级保持 HKO 兼容口径，秒级按修正算法生成；
+- 加入 1890–2210 的节气/农历表驱动快路径，表外仍回退天文算法。
+
+这些修复不改变奇门产品语义，但会改变 2028 年后的一部分节气瞬时，从而影响
+依赖节气边界的月柱/童限时刻；完整差异见回归报告。
+
+### 2. 结构现代化
+
+旧版本主要是扁平的单体头/源文件。本 fork 按领域归档：
+
+```text
+tyme/
+  tyme.h                 聚合头
+  core/                  基础枚举、LoopTyme、工具、前向声明
+  calendar/              太阳历、农历、节气、历法表、辅助实现
+  bazi/                  童限、大运、小运、通用八字神煞
+  culture/               节日、藏历、回历、事件
+  internal/              缓存和内部表索引（不对外）
+```
+
+外部仍可统一：
+
+```cpp
+#include "tyme/tyme.h"
+```
+
+需要单模块时使用 `tyme/core/...`、`tyme/calendar/...` 等路径。旧扁平路径
+已删除，不提供兼容 shim；这是有意的破坏性 include 调整。
+
+### 3. API 与类型演进
+
+- 循环类型名称输入改为 `std::string_view`，名称表使用只读
+  `std::array<std::string_view, N>`，对象不再复制名称向量；
+- `SolarTermIndex`、`PalaceNumber` 等强类型进入公共契约；
+- 通用八字神煞规则与判定迁入 `tyme::bazi::shensha`；
+- 通用八字节令、人元司令、王相、流月/流日/流时迁入 `tyme::bazi`；
+- 移除临时 `std::regex` 解析，改为固定记录/显式扫描；
+- 新增内容不参与“与上游 ABI 对比”；本报告只比较共同历法/八字 API 的
+  返回结果与性能。
+
+### 4. 性能和实现
+
+- 节气/农历表快路径与线程本地缓存；
+- 名称表视图化，避免每次构造复制整张表；
+- 太阳/农历比较和天文级数路径减少重复计算；
+- 表外仍保留天文计算回退，不做“只查表”的捷径。
+
+### 5. 测试、文档与可维护性
+
+- HKO/Zenodo/Swiss 外部对拍脚本与数据边界清晰；
+- 全日期扫描、上游功能对拍、性能 probe 和复现命令写入回归报告；
+- ABI 文档审计覆盖公共 ABI 类型和入口函数，防止注释/代码/文档漂移；
+- `tyme` 不依赖 qimen、app 或 Qt；公共头不把内部缓存暴露出去；
+- 回归报告记录了 1900–2052 与 1900–2100 的差异，不把局部结论写成全局结论。
+
+## 验证结果摘要
+
+完整数据、命令、限制见
+[`docs/REGRESSION-TEST-REPORT.md`](docs/REGRESSION-TEST-REPORT.md)。
+
+### 天文/历法精度
+
+```text
+HKO 1901–2100：
+  73,049 天 / 2,474 月首 / 4,800 节气日期，0 差异
+
+Zenodo 23097011 / DE421：
+  3,672 节气，最大 46 秒；55,883 干支日，0 差异
+
+Swiss/DE441：
+  1900–2052：fork 最大 6 秒（连续约 5.91），平均 +0.62 秒；
+            上游最大 39 秒
+  1900–2100：fork 最大 95 秒，上游最大 119 秒
+            主要来自 2053 年后的 ΔT 预测差异
+```
+
+### 与上游 v1.2.1 的功能对比（共同 API）
+
+```text
+1901–2100 日期扫描：73,049 天，仅 1 个月柱边界字段不同
+1900–2100 节气：4,824 条，1,746 条秒级差异，日期 0 差异，最大 38 秒
+1901–2100 童限：73,049 个样本，起运时刻 26,599 条不同
+```
+
+唯一月柱差异发生在 2076-07-06 正午附近：上游小暑为 `11:59:53`，fork 为
+`12:00:23`，这是节气秒级修正跨过月柱切换点，不是日期/农历算法错误。
+
+### 性能（同一 probe、同一编译器参数）
+
+| 工作负载 | 上游 median | fork median | 加速 |
+|---|---:|---:|---:|
+| 1900–2100 每日农历 | 3,585,570 µs | 47,803.8 µs | 75.0× |
+| 1900–2100 节气 | 52,937.5 µs | 321.252 µs | 164.8× |
+| 1900–2100 八字（1,206 样本） | 277,296 µs | 1,022.33 µs | 271.2× |
+| 1900–2100 童限（1,206 样本） | 306,421 µs | 1,398.25 µs | 219.1× |
+
+性能收益主要来自表驱动节气/农历、缓存和名称表/数据结构优化；它不是
+跨 CPU 常数，也不能替代结果对拍。表路径覆盖 1890–2210，表外回退天文算法。
+
+## 适合怎样的维护方式
+
+- **不是上游镜像**：本 fork 不再自动同步上游；需要追溯来源时看本 README、
+  `FORK.md` 和上游 commit。
+- **先结果、后优化**：任何性能改动都要通过 HKO/Zenodo 日期/秒级对拍和回归报告
+  中的共同 API 对比。
+- **日期级与秒级分开**：HKO 是日期级权威；秒级只能与 Zenodo/DE441/Swiss 等
+  oracle 分层比较。
+- **ABI 变化显式记录**：本 fork 允许破坏旧 include/ABI；新增 API 与共同 API
+  对比分开，避免把“新增功能”和“上游行为回归”混在一起。
+- **数据不入库**：上游数据、Swiss 星历和第三方数据不进入 MIT 仓库；按验证脚本
+  自行拉取。
+
+## 构建
+
+主项目内置构建（推荐）：
+
+```cmake
+add_library(tyme STATIC
+    third_party/tyme4cpp/tyme/core/core.cpp
+    third_party/tyme4cpp/tyme/calendar/solar.cpp
+    # ... 见 libqimen/CMakeLists.txt
+)
+target_include_directories(tyme PUBLIC third_party/tyme4cpp)
+```
+
+目录自身也保留了独立 `tyme/CMakeLists.txt`，可用于单独验证源码；主项目不依赖
+上游根 CMake 的共享库/测试配置。
+
+## 许可与致谢
+
+本项目 fork 遵循上游 **MIT** 许可，原版权归 **6tail**。原始 README 保存在
+[`UPSTREAM-README.md`](UPSTREAM-README.md)，LICENSE 与 CHANGELOG 原样保留。
+本 fork 的修改随 libqimen 一起发布；引用或分发时请同时保留上游署名、许可证与
+本目录的修改说明。
+
+上游 README 中的原项目介绍、示例和致谢仍适用于本 fork 的历史基础；本文件只
+补充 fork 动机、演进内容、验证方式和边界。

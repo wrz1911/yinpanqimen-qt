@@ -21,6 +21,7 @@
 #if defined(QIMEN_VULKAN_BACKDROP)
 #include "backdrop_widget.h"
 #endif
+#include "software_backdrop.h"
 
 #include "text_shadow.h"
 
@@ -368,10 +369,10 @@ void MainWindow::buildUi() {
     QWidget* board_host = nullptr;
 #if defined(QIMEN_VULKAN_BACKDROP)
     const bool vulkan_backdrop = BackdropWidget::available();
-    board_host = vulkan_backdrop ? new BackdropWidget(center) : new QWidget(center);
+    board_host = vulkan_backdrop ? static_cast<QWidget*>(new BackdropWidget(center))
+                                 : static_cast<QWidget*>(new SoftwareBackdrop(center));
 #else
-    const bool vulkan_backdrop = false;
-    board_host = new QWidget(center);
+    board_host = new SoftwareBackdrop(center);
 #endif
     board_host->setObjectName(QStringLiteral("boardHost"));
     board_host_ = board_host;
@@ -381,7 +382,9 @@ void MainWindow::buildUi() {
     board_host_layout->setSpacing(0);
     board_ = new BoardWidget(board_host);
     board_->setRingMode(BoardWidget::RingMode::None);
-    if (vulkan_backdrop) board_->setOpaqueBackground(false);
+    // 背景由 BackdropWidget（RHI）或 SoftwareBackdrop（QPainter）承担，
+    // 盘面必须透明叠在上面。
+    board_->setOpaqueBackground(false);
     auto* board_row = new QHBoxLayout;
     board_row->setContentsMargins(0, 0, 0, 0);
     board_row->setSpacing(6);

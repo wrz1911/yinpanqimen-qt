@@ -127,8 +127,9 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
 15. **Mini 顶栏**：时间选择器最小宽度取 `sizeHint`，窗口宽度按顶栏内容自适应；
     否则小窗会把年/月/日/时/分压到互相重叠。
 16. **Wayland QRhiWidget**：Qt 6.12 Wayland 下 `QRhiWidget` 与 QWidget 合成会把整窗
-    颜色反相（浅色主题显示成黑底白字）。Wayland 默认回退 QPainter 平涂，
-    xcb 保留 Vulkan 背景；`QIMEN_VULKAN=1` 可强制启用做实验。
+    颜色反相（浅色主题显示成黑底白字）。Wayland 默认改用 `SoftwareBackdrop`
+    （QPainter 渐变+轻暗角，缓存 QPixmap），xcb 保留 Vulkan 背景；
+    `QIMEN_VULKAN=1` 可强制启用 Vulkan 做实验。
 
 ## 7. 许可
 

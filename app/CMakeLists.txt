@@ -43,6 +43,8 @@ qt_add_executable(qimen_app
     panels/tool_button.h
     render/mingli_view.cpp
     render/mingli_view.h
+    render/software_backdrop.cpp
+    render/software_backdrop.h
     render/mingli_tables.cpp
     render/mingli_tables.h
     panels/pillar_strip.cpp

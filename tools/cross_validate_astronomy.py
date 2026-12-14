@@ -124,6 +124,8 @@ def main() -> int:
             "missing": len(term_missing),
             "max_abs_seconds": max((abs(x) for x in term_deltas), default=None),
             "mean_seconds": (sum(term_deltas) / len(term_deltas)) if term_deltas else None,
+            "tolerance_seconds": 5,
+            "over_5_seconds": sum(abs(x) > 5 for x in term_deltas),
             "over_60_seconds": sum(abs(x) > 60 for x in term_deltas),
             "cross_source": "Zenodo/DE421 vs project/tyme",
         },
@@ -150,7 +152,7 @@ def main() -> int:
             for k, n, d, sec in boundary_terms[:8]
         ],
         "source_conflicts": {
-            "solar_term_seconds": len(term_missing) + sum(abs(x) > 60 for x in term_deltas),
+            "solar_term_seconds": len(term_missing) + sum(abs(x) > 5 for x in term_deltas),
             "lunar_dates": len(lunar_day_mismatch) + len(month_start_mismatch),
             "term_dates": len(hko_term_date_mismatch) + len(zenodo_date_vs_hko) - len(boundary_terms),
             "ganzhi": len(ganzhi_mismatch),

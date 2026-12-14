@@ -49,7 +49,7 @@
 
 - HKO 1901–2100：73,049 天、2,474 个月首、4,800 个节气日期，全部一致；
 - Zenodo 干支：55,883 天，全部一致；
-- Zenodo 节气：3,672 条，最大偏差 46 秒，全部在 60 秒内；
+- Zenodo 节气：3,672 条，最大偏差 3 秒，平均 0.013 秒，阈值 5 秒；
 - 说明：HKO 日期级是官方民用历；Zenodo 秒级是独立复算，不能把“日期一致”和“秒级一致”混为一个结论；
 - 多源一致是证据强度，不是绝对真理；HKO/Zenodo 可能共享 JPL/ΔT/规则假设；
   误差归因与权威排序见 [`calendar-accuracy.md`](calendar-accuracy.md)；实时接口见 [`LIVE-APIS.md`](LIVE-APIS.md)；Swiss 星历见 [`SWISS-EPHEMERIS.md`](SWISS-EPHEMERIS.md)；并行交叉对拍见 [`CROSS-VALIDATION.md`](CROSS-VALIDATION.md)。

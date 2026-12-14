@@ -13,6 +13,7 @@
 #include <algorithm>
 #include "tyme.h"
 #include "calendar_tables.h"
+#include "term_calibration.h"
 
 
 namespace tyme {
@@ -2633,7 +2634,8 @@ namespace tyme {
     JulianDay SolarTerm::get_julian_day() const {
         if (table_year(year)) {
             return JulianDay::from_julian_day(
-                calendar_table::kTerms[table_row(year)].accurate[static_cast<std::size_t>(index)]);
+                calendar_table::kTerms[table_row(year)].accurate[static_cast<std::size_t>(index)] +
+                calendar_table::term_second_correction(year) / 86400.0);
         }
         const int key = term_key(year, index);
         if (const auto it = term_julian_cache.find(key); it != term_julian_cache.end()) {

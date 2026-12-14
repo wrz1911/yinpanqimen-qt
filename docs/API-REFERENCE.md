@@ -148,3 +148,14 @@ qimen::palace_number(qimen::PalaceNumber::One) // 1
 
 `ChartData::operator[](PalaceNumber)` 和 `ChartResult::palace(PalaceNumber)`
 提供强类型访问；旧 int 版本仍保留以支持现有调用。
+
+## 9. 节气索引
+
+时间桥返回 `SolarTermIndex`，不要假设它是 `int`：
+
+```cpp
+const int index = qimen::term_index_value(ctx.term_index);
+const auto term = qimen::term_index_from_value(index);
+```
+
+数组/名称表仍按 0=冬至 … 23=大雪 使用。

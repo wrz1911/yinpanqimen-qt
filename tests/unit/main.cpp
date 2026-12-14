@@ -172,7 +172,7 @@ void test_public_api_golden() {
             golden_mix(context->lunar_month);
             golden_mix(context->lunar_day);
             golden_mix(context->is_leap);
-            golden_mix(context->term_index);
+            golden_mix(qimen::term_index_value(context->term_index));
             golden_mix(context->yue_jiang);
         }
         for (const auto type : {qimen::PanType::Shi, qimen::PanType::Ke,
@@ -242,7 +242,7 @@ void test_tyme_regression() {
         expect(y2000->lunar_year == 2000 && y2000->lunar_month == 1 &&
                    y2000->lunar_day == 26 && !y2000->is_leap,
                "tyme 2000 lunar");
-        expect(y2000->term_index == 4, "tyme 2000 term");
+        expect(qimen::term_index_value(y2000->term_index) == 4, "tyme 2000 term");
         expect(y2000->gongli == "2000年3月1日0时59分", "tyme 2000 gongli");
         expect(y2000->nongli == "2000年正月廿六日", "tyme 2000 nongli");
     }
@@ -252,7 +252,7 @@ void test_tyme_regression() {
     if (y2023) {
         expect(y2023->is_leap && y2023->lunar_month == 2 && y2023->lunar_day == 1,
                "tyme 2023 leap month");
-        expect(y2023->term_index == 6, "tyme 2023 term");
+        expect(qimen::term_index_value(y2023->term_index) == 6, "tyme 2023 term");
         expect(y2023->nongli == "2023年闰二月初一日", "tyme 2023 nongli");
         expect(qimen::time::lunar_short(y2023->effective).find("闰二月") != std::string::npos,
                "tyme lunar short");
@@ -274,7 +274,7 @@ void test_tyme_regression() {
         expect(y2030->lunar_year == 2030 && y2030->lunar_month == 12 &&
                    y2030->lunar_day == 8,
                "tyme 2030 lunar");
-        expect(y2030->term_index == 0, "tyme 2030 term");
+        expect(qimen::term_index_value(y2030->term_index) == 0, "tyme 2030 term");
         expect(y2030->hour_gz == "戊子", "tyme 2030 hour");
     }
 
@@ -285,7 +285,7 @@ void test_tyme_regression() {
     if (chuanren) {
         expect(chuanren->day_stem == "戊" && chuanren->day_branch == "午",
                "chuanren day pillar");
-        expect(chuanren->lunar_day == 25 && chuanren->term_index == 4,
+        expect(chuanren->lunar_day == 25 && qimen::term_index_value(chuanren->term_index) == 4,
                "chuanren no late-zi rollover");
         expect(chuanren->jieqi_short == "雨水~惊蛰", "chuanren jieqi");
     }

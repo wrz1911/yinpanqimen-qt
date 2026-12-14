@@ -79,7 +79,7 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
     const bool has_custom = parse_zi_ju(request.zi_ju, custom);
 
     // 1. 月将
-    const int ti = (t->term_index % 24 + 24) % 24;
+    const int ti = (term_index_value(t->term_index) % 24 + 24) % 24;
     const int yj_idx = names::kTermToMoonGeneral[static_cast<std::size_t>(ti)];
     const std::string yj_name{names::kMoonGeneralFull[static_cast<std::size_t>(yj_idx)]};
     const std::string yj_zhi{names::kEarthBranches[static_cast<std::size_t>(yj_idx)]};

@@ -34,7 +34,7 @@ struct SolarContext {
     int lunar_day = 0;
     bool is_leap = false;
 
-    int term_index = 0;  // 0 = 冬至
+    SolarTermIndex term_index = SolarTermIndex::WinterSolstice;
     bool is_yin = false;
 
     std::string yue_jiang;
@@ -70,7 +70,7 @@ struct ChuanRenContext {
     int lunar_month = 0;
     int lunar_day = 0;
     bool is_leap = false;
-    int term_index = 0;
+    SolarTermIndex term_index = SolarTermIndex::WinterSolstice;
 };
 
 /// 穿壬专用时间解析；不推晚子时。

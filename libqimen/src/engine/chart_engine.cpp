@@ -135,8 +135,8 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
     result.yin_yang = is_yin ? "阴" : "阳";
     result.ju_num = ju;
     result.ju_label = std::string(is_yin ? "阴遁" : "阳遁") + std::to_string(ju) + "局";
-    result.jieqi = std::string(names::kTerms[static_cast<std::size_t>(t.term_index)]) + "～" +
-                   std::string(names::kTerms[static_cast<std::size_t>((t.term_index + 1) % 24)]);
+    result.jieqi = std::string(names::kTerms[static_cast<std::size_t>(term_index_value(t.term_index))]) + "～" +
+                   std::string(names::kTerms[static_cast<std::size_t>((term_index_value(t.term_index) + 1) % 24)]);
     result.yue_jiang = t.yue_jiang;
     result.is_y = is_yin;
     result.si_zhu.year.gan_zhi = t.year_gz;

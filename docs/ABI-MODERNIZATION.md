@@ -112,3 +112,9 @@ std::array<std::string, 12> duty_by_branch;
 
 新增强类型宫号 `PalaceNumber`，并提供 `palace_index()` / `palace_number()`
 以及 `ChartData` / `ChartResult` 的重载访问器。旧的 int 访问器保留。
+
+## SolarTermIndex
+
+`SolarContext::term_index` / `ChuanRenContext::term_index` 由裸 int 改为
+`SolarTermIndex`（0=冬至 … 23=大雪）。需要数组下标时显式调用
+`term_index_value()`；需要从整数恢复时用 `term_index_from_value()`。

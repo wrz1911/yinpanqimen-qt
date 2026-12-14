@@ -105,7 +105,7 @@ std::expected<SolarContext, std::string> resolve_time(const ChartRequest& reques
         ctx.lunar_month = std::abs(month_with_leap);
         ctx.lunar_day = lunar_day.get_day();
         ctx.is_leap = is_leap;
-        ctx.term_index = term_index;
+        ctx.term_index = term_index_from_value(term_index);
         ctx.is_yin = is_yin;
         ctx.yue_jiang = std::string(names::kEarthBranches[static_cast<std::size_t>(jiang)]);
         ctx.yue_jiang_index = jiang;
@@ -170,7 +170,7 @@ std::expected<ChuanRenContext, std::string> resolve_chuanren_time(const ChartReq
         ctx.lunar_month = std::abs(month_with_leap);
         ctx.lunar_day = lunar_day.get_day();
         ctx.is_leap = is_leap;
-        ctx.term_index = term_index;
+        ctx.term_index = term_index_from_value(term_index);
         return ctx;
     } catch (const std::exception& e) {
         return std::unexpected(std::string("时间解析失败: ") + e.what());

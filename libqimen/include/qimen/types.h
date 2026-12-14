@@ -62,6 +62,42 @@ constexpr int palace_number(PalaceNumber palace) noexcept {
     return static_cast<int>(palace);
 }
 
+/// 二十四节气序号，0=冬至，23=大雪。
+enum class SolarTermIndex : int {
+    WinterSolstice = 0,
+    MinorCold = 1,
+    MajorCold = 2,
+    StartOfSpring = 3,
+    RainWater = 4,
+    AwakeningOfInsects = 5,
+    SpringEquinox = 6,
+    ClearAndBright = 7,
+    GrainRain = 8,
+    StartOfSummer = 9,
+    GrainFull = 10,
+    GrainInEar = 11,
+    SummerSolstice = 12,
+    MinorHeat = 13,
+    MajorHeat = 14,
+    StartOfAutumn = 15,
+    EndOfHeat = 16,
+    WhiteDew = 17,
+    AutumnEquinox = 18,
+    ColdDew = 19,
+    FrostDescent = 20,
+    StartOfWinter = 21,
+    MinorSnow = 22,
+    MajorSnow = 23,
+};
+
+constexpr int term_index_value(SolarTermIndex term) noexcept {
+    return static_cast<int>(term);
+}
+
+constexpr SolarTermIndex term_index_from_value(int value) noexcept {
+    return static_cast<SolarTermIndex>(((value % 24) + 24) % 24);
+}
+
 /// 民用时间（本地时间，不带时区）。
 ///
 /// 约定：

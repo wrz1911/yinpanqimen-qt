@@ -68,19 +68,19 @@ struct GzResult {
 ///
 /// 这是值对象；`std::array` 保证固定大小，调用方可直接按宫号索引。
 struct ChartResult {
-    std::string gongli;
-    std::string nongli;
-    std::string yin_yang;  // "阴"/"阳"
-    int ju_num = 0;
-    std::string ju_label;
-    std::string jieqi;
-    std::string yue_jiang;
-    SiZhuResult si_zhu;
-    GzResult xs;
-    GzResult kw;
-    MaResult ma;
-    LocatedResult zf;
-    LocatedResult zs;
+    std::string gongli;     ///< 公历显示文本
+    std::string nongli;     ///< 农历显示文本
+    std::string yin_yang;   ///< "阴"/"阳"
+    int ju_num = 0;         ///< 局数 1–9
+    std::string ju_label;   ///< 例如「阳遁三局」
+    std::string jieqi;      ///< 节气区间
+    std::string yue_jiang;  ///< 月将
+    SiZhuResult si_zhu;     ///< 年/月/日/时四柱
+    GzResult xs;            ///< 旬首干支
+    GzResult kw;            ///< 空亡干支
+    MaResult ma;            ///< 驿马
+    LocatedResult zf;       ///< 值符
+    LocatedResult zs;       ///< 值使
     /// 九宫暗干，下标 1–9；0 未用。
     std::array<std::string, 10> hidden_stems{};
     int dgg = 0;

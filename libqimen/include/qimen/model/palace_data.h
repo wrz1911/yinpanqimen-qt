@@ -13,14 +13,14 @@
 namespace qimen {
 
 struct PalaceData {
-    int palace_number = 0;
+    int palace_number = 0;  ///< 传统宫号 1–9
 
-    std::optional<std::string> deity;        // 八神简称
-    std::optional<std::string> heaven_stem;  // 天盘干（1–2 字）
-    std::optional<std::string> earth_stem;   // 地盘干（1–2 字）
-    std::optional<std::string> star;         // 九星简称
-    std::optional<std::string> gate;         // 八门简称
-    std::optional<std::string> hidden_stem;  // 暗干
+    std::optional<std::string> deity;        ///< 八神简称
+    std::optional<std::string> heaven_stem;  ///< 天盘干（1–2 字）
+    std::optional<std::string> earth_stem;   ///< 地盘干（1–2 字）
+    std::optional<std::string> star;         ///< 九星简称
+    std::optional<std::string> gate;         ///< 八门简称
+    std::optional<std::string> hidden_stem;  ///< 暗干
 
     std::optional<std::string> four_corner_word;  // 四维字（玄女）
     std::optional<std::string> human_deity;       // 人八神

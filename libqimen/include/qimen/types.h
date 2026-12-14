@@ -70,12 +70,12 @@ constexpr int palace_number(PalaceNumber palace) noexcept {
 /// - 不携带时区，所有历法计算按项目既定的北京时间口径；
 /// - 非法输入由 `resolve_time`/`expected` 入口返回错误。
 struct CivilTime {
-    int year = 2000;
-    int month = 1;
-    int day = 1;
-    int hour = 0;
-    int minute = 0;
-    int second = 0;
+    int year = 2000;    ///< 公历年
+    int month = 1;      ///< 1–12
+    int day = 1;        ///< 1–31，按公历实际月份
+    int hour = 0;       ///< 0–23
+    int minute = 0;     ///< 0–59
+    int second = 0;     ///< 0–59
 };
 
 constexpr int pan_type_value(PanType t) noexcept { return std::to_underlying(t); }

@@ -44,11 +44,21 @@ struct MingLiResult {
     std::optional<BaziChart> bz_full;
     /// 四柱，顺序固定：[0]=年、[1]=月、[2]=日、[3]=时。
     std::array<std::string, 4> si_zhu{};
+    /// 按强类型槽位读取四柱；数组长度固定 4，不会越界。
+    const std::string& pillar(PillarSlot slot) const noexcept {
+        return si_zhu[pillar_slot_index(slot)];
+    }
+    std::string& pillar(PillarSlot slot) noexcept {
+        return si_zhu[pillar_slot_index(slot)];
+    }
     std::string gender;
     std::string sheng_xiao;
     std::string name;
     /// 四柱旬空，顺序与 si_zhu 一致。
     std::array<std::string, 4> kong{};
+    const std::string& kong_of(PillarSlot slot) const noexcept {
+        return kong[pillar_slot_index(slot)];
+    }
     std::string yue_jiang;
     std::string ju_label;
     std::string ring_kind = "none";

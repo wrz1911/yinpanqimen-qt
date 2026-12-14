@@ -12,7 +12,8 @@
 > 5. [`docs/ADR-UI-PURITY.md`](docs/ADR-UI-PURITY.md)：UI 纯化路线与边界。
 > 6. [`docs/NATIVE-TEXT-POC.md`](docs/NATIVE-TEXT-POC.md)：文本栈原型数据与结论。
 
-> 当前阶段：六盘型、纯 C++ UI、C++26、领域解耦审核均完成；进入维护与小步改进。
+> 当前阶段：最新技术实验项目；六盘型、纯 C++ UI、C++26、领域解耦均完成；
+> 持续跟进 Wayland/Vulkan/Qt/C++ 新特性，不以旧平台兼容为目标。
 > 已清除早期 Web 实现遗留：刻柱/起运描述纯文本化，注释与命名收敛。
 > 原生消息框与多行输入已由纯 C++ 对话框替换。
 > L1 自绘控件替换完成；L2 文本栈 POC 结论为保留 QTextLayout。
@@ -22,7 +23,8 @@
 
 ## 1. 项目定位
 
-`/home/wrz/Src/yinpanqimen-qt`：Linux 原生优先的阴盘奇门 Qt/C++ 项目。
+`/home/wrz/Src/yinpanqimen-qt`：Linux Wayland 原生优先的阴盘奇门 Qt/C++ 项目，
+定位为最新技术实验项目（C++26 / Wayland / Vulkan）。
 
 - `libqimen`：纯 C++ 领域核心，零 Qt，可被 CLI/WASM/其他 GUI 复用；
 - `app`：Qt 6 Widgets 参考前端，纯 C++ 自绘；
@@ -31,6 +33,26 @@
 - 许可：MIT，作者地天泰。
 
 ## 2. 硬约束
+
+### 2.1 强制技术基线（本项目是新技术实验项目）
+
+> 以下要求是强制的，不因旧发行版、旧编译器、旧 Qt 或 X11 兼容性而降低。
+
+- **C++26 强制**：CMake 固定 `CXX_STANDARD 26`、`CXX_STANDARD_REQUIRED ON`；
+  编译器必须支持 C++26。禁止降级到 C++23/20，禁止为兼容旧编译器删除新标准用法。
+  reflection/contracts/pack indexing 等实验特性按能力宏使用，但代码、构建选项与
+  能力探测必须保留；新标准特性可用即用。
+- **Wayland 强制一级平台**：Linux 桌面设计、主题、字体、DPI、输入法与截图验收
+  以原生 Wayland 为准；X11/XWayland 仅兼容，不作为回退基线。
+- **Vulkan/RHI 强制实验路径**：Linux 默认构建 `QIMEN_VULKAN_BACKDROP=ON`；
+  `BackdropWidget`、shader、ShaderTools/GuiPrivate 依赖必须保留，不得删除；
+  Wayland 下必须能通过 `QIMEN_VULKAN=1` 强制启用 Vulkan 做验证。
+- **已知临时例外**：Qt 6.12 Wayland 下 `QRhiWidget` 与 QWidget 合成会把整窗颜色
+  反相，因此 Wayland 默认使用 `SoftwareBackdrop`；这是等待 Qt 修复的临时路径，
+  恢复 Vulkan 默认是待办，不是可选项。
+- **不为兼容性降级**：不因旧发行版、旧 Qt、旧编译器或 X11 而移除上述基线。
+
+### 2.2 UI 与领域约束
 
 - **UI 纯 C++**：不使用 HTML、QSS/CSS、QML、WebEngine、`.ui`、`.html`；
 - **禁止新增** `setStyleSheet`、`setHtml`、HTML 字符串生成；

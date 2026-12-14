@@ -45,7 +45,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-要求 **C++26** 与 CMake ≥ 3.25；Qt 仅应用层需要。
+要求 **C++26（强制基线，不降级）** 与 CMake ≥ 3.25；Qt 仅应用层需要。
 
 ## 内置历法库
 

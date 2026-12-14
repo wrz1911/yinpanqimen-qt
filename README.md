@@ -29,6 +29,7 @@ Linux 原生优先，Windows / macOS 共用同一套 C++ 核心与排版语言�
 
 - `libqimen`：六盘型、八字、大运、神煞、心盘、金口诀全部打通；
 - Qt Widgets 六盘型界面完成，纯 C++ UI 迁移与 C++26 审核已完成；
+- 强制基线：C++26、Wayland 一级、Vulkan/RHI 实验路径；
 - 自带单测与六盘型 UI smoke；Linux 为一级平台；
 - Windows / macOS 共用同一套代码，发布前需各自验证。
 
@@ -80,19 +81,27 @@ docs/             架构与 C++26
 
 ## 技术栈
 
+**强制技术基线**：本项目是最新技术实验项目，不面向旧发行版/旧编译器做兼容。
+
+- **C++26 强制**：CMake 固定 C++26，禁止降级到 C++23/20；
+- **Wayland 强制一级**：主题、DPI、输入法与截图验收以原生 Wayland 为准；
+- **Vulkan/RHI 强制实验路径**：`QIMEN_VULKAN_BACKDROP`、shader 与 `BackdropWidget`
+  必须保留；Wayland 下可用 `QIMEN_VULKAN=1` 强制启用验证。
+
 | 项 | 选择 |
 |---|---|
-| 语言 | **C++26**；GCC 16 / Clang 23 / MSVC `/std:c++latest` |
+| 语言 | **C++26（强制基线，不降级）**；GCC 16 / Clang 23 / MSVC `/std:c++latest` |
 | UI | Qt 6 Widgets；`QPainter` / `QTextLayout` 自绘，不使用 HTML/QSS/QML |
 | 构建 | CMake ≥ 3.25，Ninja |
 | Qt | 跟随系统最新 Qt 6（本机验证 6.12.1） |
 | 历法 | [tyme4cpp](https://github.com/6tail/tyme4cpp)（MIT，内置） |
 | 测试 | CTest、单测、六盘型 UI smoke、截图回归 |
-| 平台 | Linux 一级；Windows / macOS 二级 |
+| 平台 | **Wayland 强制一级**；X11/XWayland 兼容；Windows / macOS 二级 |
+| 渲染 | Vulkan/RHI 背景为强制实验路径；Wayland 下 Qt 6.12 合成问题期间用 SoftwareBackdrop |
 
 C++26 实践与编译器矩阵见
-[`docs/CXX26.md`](docs/CXX26.md)：真正的 C++26 特性只在编译器支持且可回退时使用；
-`std::expected`/`std::format` 等不冒充 C++26。
+[`docs/CXX26.md`](docs/CXX26.md)：C++26 是强制基线，不维护 C++23/20 回退；
+实验特性按能力宏启用但代码与探测保留；`std::expected`/`std::format` 等按实际标准标注。
 
 ## 构建与运行
 

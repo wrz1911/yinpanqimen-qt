@@ -8,7 +8,8 @@
 - `libqimen`：纯 C++ 领域核心，零 Qt，可被 CLI/WASM/其他 GUI 复用；
 - `app`：Qt 6 Widgets 前端，纯 C++ 自绘，不使用 HTML/QSS/QML/WebEngine；
 - 六盘型：时盘 / 刻盘 / 心盘 / 山向 / 穿壬 / 命理；
-- Linux 一级平台；Windows/macOS 共用同一套代码，发布前单独验证。
+- **强制技术基线**：C++26（不降级）、Wayland 一级、Vulkan/RHI 实验路径；
+- Linux 一级平台（Wayland 为准）；Windows/macOS 共用同一套代码，发布前单独验证。
 
 ## 2. 分层
 
@@ -113,6 +114,9 @@ ChartData.ming_li
 
 - 六盘型、八字/大运/神煞、心盘、金口诀、内容数据完成；
 - 纯 C++ UI、C++26、领域解耦审核完成；
+- 强制基线：C++26、Wayland 一级、Vulkan/RHI 实验路径；
+- 临时例外：Qt 6.12 Wayland 下 `QRhiWidget` 合成会把整窗颜色反相，
+  Wayland 默认使用 `SoftwareBackdrop`；恢复 Vulkan 默认是待办；
 - 自带核心单测 + 六盘型 UI smoke；
 - 已知例外：Qt 输入控件/平台文件对话框、`NativeTextView` 只读、Windows/macOS 未在本机验证。
 - 原生消息框与多行输入已替换为纯 C++ 对话框。
@@ -129,6 +133,7 @@ ctest --test-dir build --output-on-failure
 
 - `ctest`：核心单测 + 6 个 UI smoke；
 - GCC 16 / Clang 23；
+- Wayland 验收：原生 Wayland 运行主程序，并额外验证 `QIMEN_VULKAN=1` 路径；
 - C++26 详见 [`CXX26.md`](CXX26.md)。
 
 ## 9. 文档

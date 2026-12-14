@@ -3,12 +3,17 @@
 > 更新：2026-12-14
 > 原 CXX26-LEARNING/AUDIT 合并为此文。
 
-## 1. 结论
+## 1. 强制基线
 
-- 项目以 C++26 为基线，但只在编译器真正支持且可回退处使用新特性；
-- `std::expected`、`std::format`、`std::mdspan`、deducing this 等不是 C++26；
-- 当前真正的 C++26 使用：GCC 实验性 reflection/contracts，以及 pack indexing 的单测探测；
-- 业务逻辑不依赖 reflection/contracts。
+**本项目把 C++26 作为强制最低标准，不维护 C++23/20 回退分支。**
+
+- CMake 固定 `CXX_STANDARD 26`、`CXX_STANDARD_REQUIRED ON`；
+- 编译器必须支持 C++26（GCC 16+ / Clang 23+）；不支持 C++26 的工具链不在支持范围；
+- C++26 及更新特性可用即用，优先使用新标准写法；
+- 实验特性（reflection/contracts/pack indexing）按能力宏启用，但代码、构建选项与
+  能力探测必须保留，不得为兼容旧编译器删除；
+- `std::expected`、`std::format`、`std::mdspan`、deducing this 等不是 C++26，
+  文档与注释按实际标准标注，不冒充 C++26。
 
 ## 2. 编译器矩阵
 
@@ -36,10 +41,11 @@ MSVC 本机无工具链，未做实测，不声称支持。
 
 | 项 | 决定 |
 |---|---|
-| reflection/contracts | 仅 GCC 实验；宏门控；业务逻辑不依赖 |
-| pack indexing | 仅单测探测；需要时按宏门控 |
+| C++26 基线 | **强制**；不降级；新特性可用即用 |
+| reflection/contracts | GCC 实验；宏门控；代码与探测保留，业务逻辑不依赖 |
+| pack indexing | 单测探测；需要时按宏门控 |
 | MSVC | 未验证；发布前实测 |
-| C++20/23 特性 | 文档与注释按实际标准标注 |
+| C++20/23 特性 | 只按实际标准标注；不因其缺失而降低 C++26 基线 |
 
 ## 5. 验证
 
@@ -50,7 +56,8 @@ ctest --test-dir build --output-on-failure
 
 - GCC 16：构建通过、ctest 通过；
 - Clang 23：`qimen_unit_tests` 构建通过；
-- clang 无 contracts/reflection 时自动回退。
+- clang 无 contracts/reflection 时只是能力宏关闭，不代表支持旧标准或降低基线；
+- 任何“回退”都只允许出现在能力探测层，不允许出现在 CMake 标准版本或业务代码。
 
 ## 6. 文档
 

@@ -249,7 +249,10 @@ void testJinkou(const QJsonObject& root) {
             item.value(QStringLiteral("minute")).toInt(), 0};
         options.pan_type = qimen::PanType::Shi;
         const int mode = item.value(QStringLiteral("yue_jiang_mode")).toInt();
-        const auto chart = qimen::create_jinkou_panel(options, mode);
+        std::optional<int> difen;
+        const QJsonValue difen_value = item.value(QStringLiteral("difen"));
+        if (difen_value.isDouble()) difen = difen_value.toInt();
+        const auto chart = qimen::create_jinkou_panel(options, mode, difen);
         expect(chart.has_value() && chart->jin_kou.has_value(),
                field(id, QStringLiteral("create_jinkou_panel")).toStdString());
         if (!chart || !chart->jin_kou) continue;
@@ -298,6 +301,9 @@ void testJinkou(const QJsonObject& root) {
                         field(id, path + QStringLiteral("/ren_yuan")));
             checkString(actual_house.ren_wu_xing, house.value(QStringLiteral("ren_wu_xing")),
                         field(id, path + QStringLiteral("/ren_wu_xing")));
+            checkString(actual_house.ren_wang_shuai,
+                        house.value(QStringLiteral("ren_wang_shuai")),
+                        field(id, path + QStringLiteral("/ren_wang_shuai")));
             checkString(actual_house.gui_shen, house.value(QStringLiteral("gui_shen")),
                         field(id, path + QStringLiteral("/gui_shen")));
             checkString(actual_house.gui_gan_zhi, house.value(QStringLiteral("gui_gan_zhi")),
@@ -306,12 +312,21 @@ void testJinkou(const QJsonObject& root) {
                         field(id, path + QStringLiteral("/gui_cheng_zhi")));
             checkString(actual_house.gui_wu_xing, house.value(QStringLiteral("gui_wu_xing")),
                         field(id, path + QStringLiteral("/gui_wu_xing")));
+            checkString(actual_house.gui_wang_shuai,
+                        house.value(QStringLiteral("gui_wang_shuai")),
+                        field(id, path + QStringLiteral("/gui_wang_shuai")));
             checkString(actual_house.jiang_shen, house.value(QStringLiteral("jiang_shen")),
                         field(id, path + QStringLiteral("/jiang_shen")));
             checkString(actual_house.jiang_gan_zhi, house.value(QStringLiteral("jiang_gan_zhi")),
                         field(id, path + QStringLiteral("/jiang_gan_zhi")));
             checkString(actual_house.jiang_wu_xing, house.value(QStringLiteral("jiang_wu_xing")),
                         field(id, path + QStringLiteral("/jiang_wu_xing")));
+            checkString(actual_house.jiang_wang_shuai,
+                        house.value(QStringLiteral("jiang_wang_shuai")),
+                        field(id, path + QStringLiteral("/jiang_wang_shuai")));
+            checkString(actual_house.di_fen_wang_shuai,
+                        house.value(QStringLiteral("difen_wang_shuai")),
+                        field(id, path + QStringLiteral("/difen_wang_shuai")));
             checkInt(actual_house.yong_wei, house.value(QStringLiteral("yong_wei")),
                      field(id, path + QStringLiteral("/yong_wei")));
         }

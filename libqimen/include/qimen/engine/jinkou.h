@@ -31,17 +31,17 @@ struct JinKouCourse {
     int jiang_zhi_index = 0;  ///< 将神地支索引
     std::string ren_yuan;  ///< 人元
     std::string ren_wu_xing;  ///< 人元五行
-    std::string ren_wang_shuai;  ///< 人元旺衰
+    std::string ren_wang_shuai;  ///< 人元旺衰（按当前课四位五行统一判定）
     std::string gui_shen;  ///< 贵神
     std::string gui_gan_zhi;  ///< 贵神干支
     std::string gui_cheng_zhi;  ///< 贵神乘支
     std::string gui_wu_xing;  ///< 贵神五行
-    std::string gui_wang_shuai;  ///< 贵神旺衰
+    std::string gui_wang_shuai;  ///< 贵神旺衰（按当前课四位五行统一判定）
     std::string jiang_shen;  ///< 将神
     std::string jiang_gan_zhi;  ///< 将神干支
     std::string jiang_wu_xing;  ///< 将神五行
-    std::string jiang_wang_shuai;  ///< 将神旺衰
-    std::string di_fen_wang_shuai;  ///< 地分旺衰
+    std::string jiang_wang_shuai;  ///< 将神旺衰（按当前课四位五行统一判定）
+    std::string di_fen_wang_shuai;  ///< 地分旺衰（按当前课四位五行统一判定）
     int yong_wei = 0;  ///< 用位
 };
 
@@ -55,7 +55,7 @@ struct JinKouPan {
     std::string gui_ren_dir;  ///< 贵人方向
     std::array<JinKouCourse, 12> houses;  ///< 十二课
     int current_index = 0;  ///< 当前课索引
-    std::string wang_wu_xing;  ///< 旺五行
+    std::string wang_wu_xing;  ///< 旺五行（按当前课四位）
     std::vector<std::string> wu_dong;  ///< 五动
     std::vector<std::string> san_dong;  ///< 三动
     JinKouShenShaResult shen_sha;  ///< 神煞

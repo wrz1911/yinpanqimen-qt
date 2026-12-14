@@ -586,17 +586,17 @@
 | `jiang_zhi_index` | `int` | `0` | 将神地支索引 |
 | `ren_yuan` | `std::string` | — | 人元 |
 | `ren_wu_xing` | `std::string` | — | 人元五行 |
-| `ren_wang_shuai` | `std::string` | — | 人元旺衰 |
+| `ren_wang_shuai` | `std::string` | — | 人元旺衰（按当前课四位五行统一判定） |
 | `gui_shen` | `std::string` | — | 贵神 |
 | `gui_gan_zhi` | `std::string` | — | 贵神干支 |
 | `gui_cheng_zhi` | `std::string` | — | 贵神乘支 |
 | `gui_wu_xing` | `std::string` | — | 贵神五行 |
-| `gui_wang_shuai` | `std::string` | — | 贵神旺衰 |
+| `gui_wang_shuai` | `std::string` | — | 贵神旺衰（按当前课四位五行统一判定） |
 | `jiang_shen` | `std::string` | — | 将神 |
 | `jiang_gan_zhi` | `std::string` | — | 将神干支 |
 | `jiang_wu_xing` | `std::string` | — | 将神五行 |
-| `jiang_wang_shuai` | `std::string` | — | 将神旺衰 |
-| `di_fen_wang_shuai` | `std::string` | — | 地分旺衰 |
+| `jiang_wang_shuai` | `std::string` | — | 将神旺衰（按当前课四位五行统一判定） |
+| `di_fen_wang_shuai` | `std::string` | — | 地分旺衰（按当前课四位五行统一判定） |
 | `yong_wei` | `int` | `0` | 用位 |
 
 ### `JinKouPan`
@@ -614,7 +614,7 @@
 | `gui_ren_dir` | `std::string` | — | 贵人方向 |
 | `houses` | `std::array<JinKouCourse, 12>` | — | 十二课 |
 | `current_index` | `int` | `0` | 当前课索引 |
-| `wang_wu_xing` | `std::string` | — | 旺五行 |
+| `wang_wu_xing` | `std::string` | — | 旺五行（按当前课四位） |
 | `wu_dong` | `std::vector<std::string>` | — | 五动 |
 | `san_dong` | `std::vector<std::string>` | — | 三动 |
 | `shen_sha` | `JinKouShenShaResult` | — | 神煞 |

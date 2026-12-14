@@ -1,0 +1,216 @@
+#!/usr/bin/env node
+'use strict';
+
+// 用旧 JS 独立实现生成 tests/data/rule_oracle.json。
+// 用法：
+//   DAOJIAYINPAN_ROOT=/path/to/daojiayinpan node tools/gen_rule_oracle.cjs [输出路径]
+//
+// JS 仓库不进入本项目，生成结果冻结为 JSON，测试不依赖 Node 或网络。
+
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const crypto = require('node:crypto');
+const { execFileSync } = require('node:child_process');
+
+function usage() {
+    return '用法: DAOJIAYINPAN_ROOT=/path/to/daojiayinpan ' +
+        'node tools/gen_rule_oracle.cjs [输出路径]';
+}
+
+const jsRoot = process.env.DAOJIAYINPAN_ROOT;
+if (!jsRoot) {
+    console.error(usage());
+    process.exit(2);
+}
+const outputPath = process.argv[2]
+    ? path.resolve(process.argv[2])
+    : path.join(__dirname, '..', 'tests', 'data', 'rule_oracle.json');
+
+const chain = new Proxy(function () {}, {
+    get: () => chain,
+    set: () => true,
+    apply: () => chain,
+    construct: () => chain,
+});
+const el = new Proxy({
+    style: {},
+    classList: { add() {}, remove() {}, toggle() {} },
+    addEventListener() {},
+    appendChild() {},
+    setAttribute() {},
+    getAttribute() { return ''; },
+    querySelector() { return el; },
+    querySelectorAll() { return []; },
+    getContext() { return chain; },
+}, { get: (target, key) => (key in target ? target[key] : chain) });
+
+const ctx = {
+    console, setTimeout, clearTimeout, setInterval, clearInterval,
+    Date, Math, JSON, parseInt, parseFloat, isNaN, isFinite,
+    String, Number, Boolean, Array, Object, RegExp, Error, Promise, Map, Set,
+};
+ctx.window = ctx;
+ctx.globalThis = ctx;
+ctx.self = ctx;
+ctx.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+ctx.sessionStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+ctx.navigator = {
+    userAgent: 'node', platform: 'linux',
+    clipboard: { writeText: async () => {} },
+};
+ctx.location = { href: 'http://localhost/' };
+ctx.document = {
+    getElementById: () => el, createElement: () => el, querySelector: () => el,
+    querySelectorAll: () => [], addEventListener() {}, body: el, head: el,
+    documentElement: el, execCommand() { return true; }, createTextRange() { return {}; },
+};
+ctx.addEventListener = () => {};
+ctx.matchMedia = () => ({ matches: false, addEventListener() {} });
+for (const name of ['Option', 'Image', 'Audio', 'HTMLElement', 'HTMLCanvasElement',
+    'Event', 'CustomEvent', 'MouseEvent', 'KeyboardEvent', 'Blob', 'File',
+    'FileReader', 'FormData', 'URL', 'Worker', 'ResizeObserver',
+    'IntersectionObserver', 'MutationObserver', 'getComputedStyle', 'btoa', 'atob']) {
+    ctx[name] = ctx[name] || function () { return el; };
+}
+ctx.requestAnimationFrame = cb => setTimeout(() => cb(0), 0);
+vm.createContext(ctx);
+
+const engineFiles = [
+    'tyme4j-browser.js',
+    'qimen_constants.js',
+    'qimen_engine_min.js',
+    'qimen_bazi.js',
+    'qimen_chuanren.js',
+    'yinpan_app.js',
+];
+const load = file => vm.runInContext(
+    fs.readFileSync(path.join(jsRoot, 'qimen_app/js', file), 'utf8'), ctx, { filename: file });
+load('tyme4j-browser.js');
+ctx.tyme4j = ctx.tyme;
+for (const file of engineFiles.slice(1)) load(file);
+
+const wxName = n => ['', '水', '木', '火', '土', '金'][n] || '';
+const sha256 = file => crypto.createHash('sha256')
+    .update(fs.readFileSync(path.join(jsRoot, 'qimen_app/js', file))).digest('hex');
+const jsCommit = execFileSync('git', ['-C', jsRoot, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const jsStatus = execFileSync('git', ['-C', jsRoot, 'status', '--porcelain'], { encoding: 'utf8' }).trim();
+if (jsStatus) {
+    console.error('警告：旧 JS 仓库有未提交改动；fixture 以 source.files 的 SHA-256 为准。');
+}
+
+const qimenInputs = [
+    { id: 'manual-a', year: 2026, month: 5, day: 23, hour: 15, minute: 0 },
+    { id: 'manual-b', year: 2026, month: 7, day: 23, hour: 19, minute: 0 },
+    { id: 'manual-c', year: 2026, month: 5, day: 23, hour: 7, minute: 30 },
+    { id: 'late-zi', year: 2025, month: 1, day: 1, hour: 23, minute: 30 },
+    { id: 'leap-day', year: 2024, month: 2, day: 29, hour: 12, minute: 30 },
+    { id: 'winter-solstice', year: 2026, month: 12, day: 22, hour: 0, minute: 0 },
+];
+const qimenShi = qimenInputs.map(t => {
+    const r = ctx.qimenChart({ ...t, panType: 1 });
+    const palaces = {};
+    for (const g of [1, 2, 3, 4, 6, 7, 8, 9]) {
+        const p = r.pals[g];
+        palaces[String(g)] = {
+            shen: p.shen, tian: p.tian, di: p.di, xing: p.xing, men: p.men,
+            an_gan: p.anGan, kong: !!p.kong, ma: !!p.ma, tx: !!p.tx,
+            tm: !!p.tm, dx: !!p.dx, dm: !!p.dm, mp: !!p.mp,
+        };
+    }
+    return {
+        id: t.id, year: t.year, month: t.month, day: t.day, hour: t.hour, minute: t.minute,
+        expect: {
+            ju_label: r.juLabel, ju_num: r.juNum, yin_yang: r.yinYang,
+            jieqi: r.jieqi, yue_jiang: r.yueJiang,
+            si_zhu: [r.sizhu.y.ganZhi, r.sizhu.m.ganZhi, r.sizhu.d.ganZhi, r.sizhu.h.ganZhi],
+            xs: r.xs.gz, kw: r.kw.gz,
+            ma: { zhi: r.ma.z, palace: r.ma.g, position_id: r.ma.p },
+            zf: { name: r.zf.n, short_name: r.zf.s, palace: r.zf.g },
+            zs: { name: r.zs.n, short_name: r.zs.s, palace: r.zs.g },
+            is_fu_all: !!r.isFuAll, is_y: !!r.isY, dgg: r.dgg, sgg: r.sgg, mg: r.mg,
+            palaces,
+        },
+    };
+});
+
+const shenshaInputs = [
+    { id: '1990-male', year: 1990, month: 5, day: 12, hour: 8, minute: 0, gender: '男', yun_gz: '甲子', ln_gz: '乙丑' },
+    { id: '1985-female', year: 1985, month: 3, day: 15, hour: 14, minute: 20, gender: '女', yun_gz: '丙寅', ln_gz: '丁卯' },
+    { id: '2000-late-zi', year: 2000, month: 1, day: 1, hour: 23, minute: 30, gender: '男', yun_gz: '戊辰', ln_gz: '己巳' },
+    { id: '2024-leap-day', year: 2024, month: 2, day: 29, hour: 6, minute: 0, gender: '女', yun_gz: '庚午', ln_gz: '辛未' },
+];
+const shensha = shenshaInputs.map(t => {
+    const bz = ctx.baziChart(t);
+    const extra = ctx.baziYunShenSha(bz.pillars, t.gender, t.yun_gz, t.ln_gz);
+    return {
+        id: t.id, year: t.year, month: t.month, day: t.day, hour: t.hour, minute: t.minute,
+        gender: t.gender, yun_gz: t.yun_gz, ln_gz: t.ln_gz,
+        expect: {
+            pillars: bz.pillars.map(p => p.gz),
+            pillar_sha: bz.pillars.map(p => p.sha),
+            yun_sha: extra.yun,
+            ln_sha: extra.ln,
+        },
+    };
+});
+
+const jinkouInputs = [
+    { id: '2026-05-23-1500', year: 2026, month: 5, day: 23, hour: 15, minute: 0, yue_jiang_mode: 1 },
+    { id: '2026-10-19-2000', year: 2026, month: 10, day: 19, hour: 20, minute: 0, yue_jiang_mode: 1 },
+    { id: '2024-02-29-1030', year: 2024, month: 2, day: 29, hour: 10, minute: 30, yue_jiang_mode: 1 },
+    { id: '2026-05-23-1500-zhongqi', year: 2026, month: 5, day: 23, hour: 15, minute: 0, yue_jiang_mode: 0 },
+    { id: '2026-05-23-1500-difen-zi', year: 2026, month: 5, day: 23, hour: 15, minute: 0, yue_jiang_mode: 1, difen: 0 },
+    { id: '2026-10-19-2000-difen-si', year: 2026, month: 10, day: 19, hour: 20, minute: 0, yue_jiang_mode: 1, difen: 5 },
+];
+const jinkou = jinkouInputs.map(t => {
+    const options = {
+        year: t.year, month: t.month, day: t.day, hour: t.hour, minute: t.minute,
+        jiang: t.yue_jiang_mode,
+    };
+    if (t.difen !== undefined) options.difen = t.difen;
+    const r = ctx.jinkoujueChart(options);
+    const houses = r.houses.map(h => ({
+        di_fen_index: h.difenIdx, di_fen_zhi: h.difenZhi, di_fen_gan: h.difenGan,
+        jiang_zhi_index: h.jiangZhiIdx, ren_yuan: h.renYuan, ren_wu_xing: wxName(h.renWx),
+        ren_wang_shuai: h.renWs,
+        gui_shen: h.guiShen, gui_gan_zhi: h.guiGanZhi, gui_cheng_zhi: h.guiChengZhi,
+        gui_wu_xing: wxName(h.guiWx), gui_wang_shuai: h.guiWs,
+        jiang_shen: h.jiangShen, jiang_gan_zhi: h.jiangGanZhi,
+        jiang_wu_xing: wxName(h.jiangWx), jiang_wang_shuai: h.jiangWs,
+        difen_wang_shuai: h.difenWs,
+        yong_wei: h.yongwei,
+    }));
+    return {
+        id: t.id, year: t.year, month: t.month, day: t.day, hour: t.hour, minute: t.minute,
+        yue_jiang_mode: t.yue_jiang_mode,
+        difen: t.difen === undefined ? null : t.difen,
+        expect: {
+            si_zhu: r.siZhu, yue_jiang: r.yueJiang, yue_jiang_name: r.yueJiangName,
+            day_night: r.dayNight, gui_ren_zhi: r.guiRenZhi, gui_ren_dir: r.guiRenDir,
+            current_index: r.cur.difenIdx, wang_wu_xing: wxName(r.wangWx),
+            kong4: r.kong4, wu_dong: r.wudong, san_dong: r.sandong, houses,
+        },
+    };
+});
+
+const oracle = {
+    formatVersion: 1,
+    generatedAt: new Date().toISOString().slice(0, 10),
+    source: {
+        project: 'daojiayinpan',
+        repository: 'https://github.com/wrz1911/daojiayinpan',
+        commit: jsCommit,
+        license: 'MIT',
+        generator: 'tools/gen_rule_oracle.cjs',
+        note: 'Expected values come from the independent JS predecessor implementation; see rule_oracle.md.',
+        files: Object.fromEntries(engineFiles.map(file => [file, sha256(file)])),
+    },
+    qimenShi,
+    shensha,
+    jinkou,
+};
+fs.writeFileSync(outputPath, JSON.stringify(oracle, null, 2) + '\n');
+console.log('wrote', outputPath, 'qimen', qimenShi.length, 'shensha', shensha.length,
+    'jinkou', jinkou.length);
+console.log('js commit', jsCommit);

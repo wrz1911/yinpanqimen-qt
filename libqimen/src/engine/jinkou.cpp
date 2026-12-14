@@ -256,30 +256,26 @@ std::expected<JinKouPan, std::string> compute_jinkou(const ChartResult& chart,
 
     const int current_idx = mod12(difen.value_or(hour_branch));
     out.current_index = current_idx;
-    const JinKouCourse& wang_base = out.houses[static_cast<std::size_t>(hour_branch)];
-    std::array<int, 6> wx_count{};
-    const std::array<int, 5> wxs = {
-        0, wu_xing_of_gan(wang_base.ren_yuan),
-        kBranchWuXing[static_cast<std::size_t>(names::zhi_index(second(wang_base.gui_gan_zhi)))],
-        kBranchWuXing[static_cast<std::size_t>(wang_base.jiang_zhi_index)],
-        kBranchWuXing[static_cast<std::size_t>(wang_base.di_fen_index)]};
-    for (int i = 1; i < 5; ++i) ++wx_count[static_cast<std::size_t>(wxs[static_cast<std::size_t>(i)])];
-    const int wang = wang_wu_xing(wx_count);
-    out.wang_wu_xing = std::string(kWuXingNames[static_cast<std::size_t>(wang)]);
-    const auto ws = build_wang_shuai(wang);
-    for (auto& house : out.houses) {
-        house.ren_wang_shuai = ws[static_cast<std::size_t>(wu_xing_of_gan(house.ren_yuan))];
-        house.gui_wang_shuai = ws[static_cast<std::size_t>(kBranchWuXing[static_cast<std::size_t>(
-            names::zhi_index(second(house.gui_gan_zhi)))])];
-        house.jiang_wang_shuai = ws[static_cast<std::size_t>(kBranchWuXing[static_cast<std::size_t>(house.jiang_zhi_index)])];
-        house.di_fen_wang_shuai = ws[static_cast<std::size_t>(kBranchWuXing[static_cast<std::size_t>(house.di_fen_index)])];
-    }
-
-    const auto& cur = out.current();
+    const JinKouCourse& cur = out.current();
     const int ren_wx = wu_xing_of_gan(cur.ren_yuan);
     const int gui_wx = kBranchWuXing[static_cast<std::size_t>(names::zhi_index(second(cur.gui_gan_zhi)))];
     const int jiang_wx = kBranchWuXing[static_cast<std::size_t>(cur.jiang_zhi_index)];
     const int di_wx = kBranchWuXing[static_cast<std::size_t>(cur.di_fen_index)];
+    std::array<int, 6> wx_count{};
+    const std::array<int, 5> wxs = {0, ren_wx, gui_wx, jiang_wx, di_wx};
+    for (int i = 1; i < 5; ++i) ++wx_count[static_cast<std::size_t>(wxs[static_cast<std::size_t>(i)])];
+    const int wang = wang_wu_xing(wx_count);
+    out.wang_wu_xing = std::string(kWuXingNames[static_cast<std::size_t>(wang)]);
+    const auto ws = build_wang_shuai(wang);
+    // 旧 JS 版口径：以当前课四位定旺，并把当前课四位的旺衰标签复制到十二宫，
+    // 不按各宫自身五行重算。
+    for (auto& house : out.houses) {
+        house.ren_wang_shuai = ws[static_cast<std::size_t>(ren_wx)];
+        house.gui_wang_shuai = ws[static_cast<std::size_t>(gui_wx)];
+        house.jiang_wang_shuai = ws[static_cast<std::size_t>(jiang_wx)];
+        house.di_fen_wang_shuai = ws[static_cast<std::size_t>(di_wx)];
+    }
+
     if (ke(ren_wx, di_wx)) out.wu_dong.push_back("妻动");
     if (ke(gui_wx, ren_wx)) out.wu_dong.push_back("官动");
     if (ke(gui_wx, jiang_wx)) out.wu_dong.push_back("贼动");

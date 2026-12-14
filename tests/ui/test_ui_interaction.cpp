@@ -1,11 +1,17 @@
 #include <QApplication>
 #include <QDialog>
+#include <QDir>
+#include <QFile>
+#include <QFileDialog>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPalette>
 #include <QPushButton>
 #include <QSpinBox>
 #include <QStringList>
+#include <QTemporaryDir>
 #include <QTimer>
 #include <QtTest>
 
@@ -293,6 +299,111 @@ private slots:
         QTRY_VERIFY(controller->shanXiangDegree() == 123);
         QVERIFY(controller->panType() == qimen::PanType::ShanXiang);
         QTRY_VERIFY(degree->value() == 123);
+    }
+
+    void archiveFileDialogRoundTrip() {
+        auto window = makeWindow();
+        auto* controller = window->findChild<SessionController*>();
+        QVERIFY(controller);
+        QVERIFY(clickNavRow(*window, 3));
+        QTRY_VERIFY(controller->panType() == qimen::PanType::ShanXiang);
+        QSpinBox* degree = findByAccessibleName<QSpinBox>(*window, QStringLiteral("山向角度"));
+        QVERIFY(degree);
+        degree->setValue(123);
+        QCoreApplication::processEvents();
+
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        const QString path = temp.filePath(QStringLiteral("archive-roundtrip.qimen"));
+        QPushButton* export_button =
+            findByAccessibleName<QPushButton>(*window, QStringLiteral("导出当前盘"));
+        QVERIFY(export_button);
+        whenNextModal([&](QWidget* modal) {
+            auto* file_dialog = qobject_cast<QFileDialog*>(modal);
+            if (!file_dialog) return;
+            file_dialog->selectFile(path);
+            static_cast<QDialog*>(file_dialog)->accept();
+        });
+        QTest::mouseClick(export_button, Qt::LeftButton);
+
+        QFile archive(path);
+        QVERIFY(archive.open(QIODevice::ReadOnly));
+        const QJsonDocument archive_doc = QJsonDocument::fromJson(archive.readAll());
+        QVERIFY(archive_doc.isObject());
+        QCOMPARE(archive_doc.object().value(QStringLiteral("version")).toInt(), 1);
+
+        degree->setValue(321);
+        QCoreApplication::processEvents();
+        QCOMPARE(controller->shanXiangDegree(), 321);
+        QPushButton* import_button =
+            findByAccessibleName<QPushButton>(*window, QStringLiteral("导入盘"));
+        QVERIFY(import_button);
+        whenNextModal([&](QWidget* modal) {
+            auto* file_dialog = qobject_cast<QFileDialog*>(modal);
+            if (!file_dialog) return;
+            file_dialog->selectFile(path);
+            static_cast<QDialog*>(file_dialog)->accept();
+        });
+        QTest::mouseClick(import_button, Qt::LeftButton);
+        QTRY_VERIFY(controller->shanXiangDegree() == 123);
+        QTRY_VERIFY(degree->value() == 123);
+    }
+
+    void historyDialogExportImportRoundTrip() {
+        HistoryEntry entry;
+        entry.title = QStringLiteral("历史对话框导出导入");
+        entry.options.pan_type = qimen::PanType::ShanXiang;
+        entry.options.time = {2026, 5, 23, 15, 0, 0};
+        entry.options.degree = 123;
+        HistoryStore::save({entry});
+
+        auto window = makeWindow();
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        const QString path = temp.filePath(QStringLiteral("history-export.json"));
+        QPushButton* history =
+            findByAccessibleName<QPushButton>(*window, QStringLiteral("历史记录"));
+        QVERIFY(history);
+        whenNextModal([&](QWidget* modal) {
+            QPushButton* export_button =
+                findButtonByText(*modal, QStringLiteral("导出历史"));
+            if (!export_button) {
+                if (auto* dialog = qobject_cast<QDialog*>(modal)) dialog->reject();
+                return;
+            }
+            whenNextModal([&](QWidget* file_modal) {
+                auto* file_dialog = qobject_cast<QFileDialog*>(file_modal);
+                if (!file_dialog) return;
+                file_dialog->selectFile(path);
+                static_cast<QDialog*>(file_dialog)->accept();
+            });
+            QTest::mouseClick(export_button, Qt::LeftButton);
+
+            NativeList* list =
+                findByAccessibleName<NativeList>(*modal, QStringLiteral("历史记录列表"));
+            if (list) list->setCurrentRow(0);
+            QPushButton* remove = findButtonByText(*modal, QStringLiteral("删除"));
+            if (remove) QTest::mouseClick(remove, Qt::LeftButton);
+
+            QPushButton* import_button =
+                findButtonByText(*modal, QStringLiteral("导入历史"));
+            if (import_button) {
+                whenNextModal([&](QWidget* file_modal) {
+                    auto* file_dialog = qobject_cast<QFileDialog*>(file_modal);
+                    if (!file_dialog) return;
+                    file_dialog->selectFile(path);
+                    static_cast<QDialog*>(file_dialog)->accept();
+                });
+                QTest::mouseClick(import_button, Qt::LeftButton);
+            }
+            if (auto* dialog = qobject_cast<QDialog*>(modal)) dialog->reject();
+        });
+        QTest::mouseClick(history, Qt::LeftButton);
+
+        const QList<HistoryEntry> loaded = HistoryStore::load();
+        QCOMPARE(loaded.size(), 1);
+        QCOMPARE(loaded.first().title, entry.title);
+        QCOMPARE(loaded.first().options.degree, 123);
     }
 };
 

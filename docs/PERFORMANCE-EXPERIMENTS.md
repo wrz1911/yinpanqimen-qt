@@ -71,14 +71,14 @@ mingli：顺序约 244 µs，双线程约 1695 µs
 ## 3. 当前基线
 
 ```text
-compute_chart      约 19 µs
-create_chart_data  约 15 µs
-compute_shanxiang  约 33 µs
-compute_chuanren   约 28 µs
-compute_shensha    约 30 µs
-compute_bazi       约 207 µs
-compute_mingli     约 238 µs
+compute_chart      约 13.6 µs
+create_chart_data  约 9.0 µs
+compute_shanxiang  约 33.0 µs
+compute_chuanren   约 15.8 µs
+compute_shensha    约 20–30 µs（随日期）
+compute_bazi       约 33.4 µs
+compute_mingli     约 57.6 µs
 compute_jinkou     约 42 µs
 ```
 
-结论：**当前收益来自数据结构/重复计算，而不是 SIMD、PGO 或线程。**
+结论：**当前最大收益来自名称表视图化与数据结构/重复计算，而不是 SIMD、PGO 或线程。**

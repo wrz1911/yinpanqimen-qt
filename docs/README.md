@@ -24,6 +24,7 @@
 | [`ALGORITHM-ACCURACY.md`](ALGORITHM-ACCURACY.md) | 节气/农历算法推导、误差分层与数值基准 |
 | [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md) | 向量化、PGO、浮点与多线程实测结论 |
 | [`FUNCTIONAL-AUDIT.md`](FUNCTIONAL-AUDIT.md) | 全功能矩阵、Sanitizer 结果与剩余提升点 |
+| [`TYME-MODERNIZATION.md`](TYME-MODERNIZATION.md) | tyme 模块拆分、span 名称表与现代化路线 |
 
 ## 项目外材料
 

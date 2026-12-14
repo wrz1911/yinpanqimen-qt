@@ -183,6 +183,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - 算法精度：[`docs/ALGORITHM-ACCURACY.md`](docs/ALGORITHM-ACCURACY.md)
 - 性能实验：[`docs/PERFORMANCE-EXPERIMENTS.md`](docs/PERFORMANCE-EXPERIMENTS.md)
 - 功能审计：[`docs/FUNCTIONAL-AUDIT.md`](docs/FUNCTIONAL-AUDIT.md)
+- tyme 现代化：[`docs/TYME-MODERNIZATION.md`](docs/TYME-MODERNIZATION.md)
 - 架构：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - 环境：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - C++26：[`docs/CXX26.md`](docs/CXX26.md)

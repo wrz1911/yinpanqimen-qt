@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(tyme CXX)
 
-add_library(tyme STATIC util.cpp tyme.cpp)
+add_library(tyme STATIC util.cpp core.cpp tyme.cpp)
 target_include_directories(tyme PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(tyme PRIVATE BUILDING_TYME_DLL)
 

@@ -125,7 +125,7 @@ varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
 - 移除全局 `using namespace`，显式限定 `std::`；
 - 使用 `#pragma once`、`std::numbers`、`std::format`；
 - 保留上游算法与公开 API 行为，重写性能关键路径并做等价的缓存/融合优化；
-- 演化前后 API 输出快照一致，`ctest` 通过；1900–2200 表内时间桥+农历文本约 72×、八字约 26× 加速；表外自动回退天文算法。
+- 演化前后 API 输出快照一致，`ctest` 通过；1900–2200 表内时间桥+农历文本约 120×、八字约 163× 加速；表外自动回退天文算法。
 
 变更明细与设计说明见
 [`libqimen/third_party/tyme4cpp/FORK.md`](libqimen/third_party/tyme4cpp/FORK.md)

@@ -123,7 +123,8 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 
 - Linux 一级平台；Windows/macOS 不制作发布包；
 - 日常不构建 Windows/macOS；GCC 16 / Clang 23；Qt 跟随系统最新 Qt 6。
-- 发布默认物为 Linux zip（`packaging/zip/README.md`）；不维护 Mac/Windows 发布包。
+- Linux 发布物为 Arch Pacman 包（`packaging/arch/PKGBUILD`）；Mac/Windows 暂不
+  制作发布包，zip 仅作为其将来候选发布格式。
 
 ## 5. 环境与偏好
 

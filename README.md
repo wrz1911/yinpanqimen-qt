@@ -162,16 +162,16 @@ varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
 
 ## 发布
 
-默认发布物是 Linux 可执行 zip（不制作 Mac/Windows 发布包）：
+Linux 暂定发布格式为 Arch Pacman 包，使用
+[`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD) 在本机构建：
 
 ```bash
-./packaging/zip/make-release-zip.sh
+cd packaging/arch
+makepkg -f
 ```
 
-产物在 `dist/`，包含 Release 二进制、桌面/systemd/Varlink 资源、许可证、README
-和完整文档，同时生成 `.sha256` 校验文件。Arch 本机也可以使用
-[`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD) 生成 `.pkg.tar.zst`。
-细节见 [`packaging/zip/README.md`](packaging/zip/README.md)。
+产物为 `.pkg.tar.zst`。Mac/Windows 当前不制作发布包；zip 仅作为这两个平台
+将来发布时的候选方式，不是 Linux 发布格式。
 
 ## 技术栈
 

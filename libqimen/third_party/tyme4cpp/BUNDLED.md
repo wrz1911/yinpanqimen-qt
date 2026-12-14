@@ -7,7 +7,8 @@
 |---|---|
 | 版本 | v1.2.1 |
 | 提交 | `a95c11d21c7f82ae1aa5aef2698bad3080757002` |
-| 日期 | 2025-11-05 |
+| 日期 | 2026-11-05 |
+| 核对 | 2026-12-14：上游 `master` 与 tag `v1.2.1` 同为 `a95c11d` |
 | 作者 / 版权 | Copyright (c) 6tail |
 | 许可证 | MIT，全文见本目录 `LICENSE` |
 | 上游 README | 本目录 `README.md` |
@@ -42,7 +43,10 @@ target_include_directories(tyme PUBLIC libqimen/third_party/tyme4cpp)
    包含前先 `#include <sstream>`。
 2. 头文件在全局作用域有 `using namespace std;` 与 `using namespace tyme::util;`；
    只在 libqimen 的 `tyme_bridge.cpp` 中包含，不进入公开头文件。
-3. 未修改上游算法源码；只按静态库方式编译。
+3. 上游 `long` 型比较索引/时间常量在 32 位/Windows 上宽度不一致；
+   本地将 `get_compare_index()` 改为 `int64_t`，相关常量改用 `LL`，
+   并补充 `<cstdint>`；不改变算法。
+4. 除上述类型适配外，未修改上游算法源码；只按静态库方式编译。
 
 ## 版权
 

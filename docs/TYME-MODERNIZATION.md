@@ -174,3 +174,8 @@ optional/
 - `util.cpp` 的 `decode()` 已从 30+ 次 `std::regex_replace` 改为单次字符映射；
 - 天文级数解码不再构造 regex，输出与旧实现一致；
 - `optional.cpp` / `loop_types.cpp` 的 regex 解析仍待继续迁移。
+
+## 可选模块解析
+
+- `LegalHoliday` 的固定 13 字符假期记录改为直接扫描，不再构造 regex；
+- `EventManager` 的持久化事件解析仍保留 regex，下一轮继续迁移。

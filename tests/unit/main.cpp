@@ -297,6 +297,12 @@ int main() {
     const auto& jk_chart = *jk_result;
     expect(jk_chart.jin_kou.has_value(), "jinkou panel");
 
+    {
+        const auto holiday = tyme::LegalHoliday::from_ymd(2026, 1, 1);
+        expect(holiday.has_value(), "legal holiday 2026-01-01");
+        if (holiday) expect(holiday->get_name() == "元旦", "legal holiday name");
+    }
+
     test_tyme_lunar_year_months();
     test_tyme_regression();
 

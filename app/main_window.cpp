@@ -67,6 +67,7 @@
 #include <QStandardPaths>
 #include <QSpinBox>
 #include <QSplitter>
+#include <QSplitterHandle>
 #include <QStringList>
 #include <QPlainTextEdit>
 #include <QToolButton>
@@ -115,6 +116,41 @@ protected:
         painter.setPen(Qt::NoPen);
         painter.setBrush(Theme::instance().card());
         painter.drawRoundedRect(QRectF(rect()).adjusted(0, 0, -1, -1), 12, 12);
+    }
+};
+
+// QSplitter 默认 handle 在透明/原生背景窗口里可能完全不绘制，
+// 露出黑色底；这里用主题 Window 色填充，并画 1px 分隔线。
+class ThemedSplitterHandle : public QSplitterHandle {
+public:
+    ThemedSplitterHandle(Qt::Orientation orientation, QSplitter* parent)
+        : QSplitterHandle(orientation, parent) {
+        connect(&Theme::instance(), &Theme::changed, this, [this] { update(); });
+    }
+
+protected:
+    void paintEvent(QPaintEvent*) override {
+        QPainter painter(this);
+        painter.fillRect(rect(), Theme::instance().window());
+        painter.setPen(Theme::instance().border());
+        if (orientation() == Qt::Horizontal) {
+            const int x = width() / 2;
+            painter.drawLine(x, 0, x, qMax(0, height() - 1));
+        } else {
+            const int y = height() / 2;
+            painter.drawLine(0, y, qMax(0, width() - 1), y);
+        }
+    }
+};
+
+class ThemedSplitter : public QSplitter {
+public:
+    explicit ThemedSplitter(Qt::Orientation orientation, QWidget* parent = nullptr)
+        : QSplitter(orientation, parent) {}
+
+protected:
+    QSplitterHandle* createHandle() override {
+        return new ThemedSplitterHandle(orientation(), this);
     }
 };
 
@@ -352,7 +388,7 @@ void MainWindow::buildUi() {
 
     outer->addWidget(buildTopBar());
 
-    splitter_ = new QSplitter(Qt::Horizontal, central);
+    splitter_ = new ThemedSplitter(Qt::Horizontal, central);
     splitter_->setChildrenCollapsible(false);
     splitter_->setHandleWidth(6);
     splitter_->addWidget(buildNav());

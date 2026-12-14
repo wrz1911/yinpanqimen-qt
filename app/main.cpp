@@ -125,6 +125,7 @@ int main(int argc, char** argv) {
     int selected_palace = 0;
     int tab_index = -1;
     int ring_index = -1;
+    bool toggle_full = false;
     bool show_life = false;
     int deities_mask = -1;
     QString birth_text;
@@ -149,6 +150,8 @@ int main(int argc, char** argv) {
             birth_text = QString::fromLocal8Bit(argv[i + 1]);
         } else if (arg == QStringLiteral("--yun")) {
             yun_index = QString::fromLocal8Bit(argv[i + 1]).toInt();
+        } else if (arg == QStringLiteral("--toggle-full")) {
+            toggle_full = true;
         } else if (arg == QStringLiteral("--size")) {
             const QStringList parts = QString::fromLocal8Bit(argv[i + 1]).split(QLatin1Char('x'));
             if (parts.size() == 2) window_size = QSize(parts[0].toInt(), parts[1].toInt());
@@ -161,8 +164,10 @@ int main(int argc, char** argv) {
         if (birth.isValid()) window.selectMingLiTime(birth);
     }
     if (yun_index >= 0) window.selectMingLiDayun(yun_index);
-    for (int i = 1; i + 1 < argc; ++i) {
-        if (QString::fromLocal8Bit(argv[i]) == QStringLiteral("--mini")) window.setMiniMode(true);
+    for (int i = 1; i < argc; ++i) {
+        const QString arg = QString::fromLocal8Bit(argv[i]);
+        if (arg == QStringLiteral("--mini")) window.setMiniMode(true);
+        if (arg == QStringLiteral("--toggle-full")) toggle_full = true;
     }
     // 默认启动即 Mini；--screenshot 开发截图保持完整窗口，便于回归比对。
     if (screenshot.isEmpty() && !force_full) window.setMiniMode(true);
@@ -171,8 +176,11 @@ int main(int argc, char** argv) {
     if (show_life) window.selectLifeStage(true);
     if (deities_mask >= 0) window.selectDeities(deities_mask);
     if (tab_index >= 0) window.selectTab(tab_index);
+    if (toggle_full) {
+        QTimer::singleShot(100, &window, [&window] { window.setMiniMode(false); });
+    }
     if (!screenshot.isEmpty()) {
-        QTimer::singleShot(600, &window, [&window, screenshot] {
+        QTimer::singleShot(toggle_full ? 1200 : 600, &window, [&window, screenshot] {
             window.grab().save(screenshot);
             QCoreApplication::quit();
         });

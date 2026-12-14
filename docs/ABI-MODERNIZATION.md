@@ -126,3 +126,10 @@ std::array<std::string, 12> duty_by_branch;
 内部适配类型。已移动到 `libqimen/src/time/bazi_bridge.h`，公共头只保留
 `qimen/time/tyme_bridge.h`。外部不应再 include 或依赖这些 Raw 类型；公共入口
 继续使用 `BaziChart` / `BaZiDaYunResult` / `LiuYueItem` 等稳定结构。
+
+## UI 五行动色移出核心库
+
+`qimen::wuxing::of(char32_t)` / `of_first` 只用于 app 的文字/符号颜色分类，且包含
+八神、天将、建除的固定配色；已移到 `app/theme/wuxing_lookup.*`。libqimen 只保留
+`WuXing` 枚举、四害名称等语义数据，不再持有 UI 配色规则。外部若直接调用旧函数，
+需要在 UI 层实现同样的显示分类。

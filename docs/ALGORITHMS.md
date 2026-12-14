@@ -45,7 +45,7 @@
 | A 数值 | 香港天文台 1901–2100 公历农历对照表 | 农历日序、月首、节气日期 |
 | A 原始 | NASA/JPL DE440s、NASA 日月食目录 | 星历/天象原始参考 |
 | A 外部 | Swiss Ephemeris（DE441 压缩） | 独立高精度星历 oracle；AGPL/商业许可，不并入运行时 |
-| B 时间 | NADC 时间频率公报、IERS Leap_Second.dat | UTC/闰秒参考 |
+| B 时间 | NADC 时间频率公报、IERS Leap_Second.dat、IERS EOP 20 C04 | UTC/闰秒/UT1 参考 |
 | C 规则 | 紫金山天文台历法资料、GB/T 33661-2017 | 农历编算规则来源 |
 | D 文献 | 奇门/八字/六壬经典文本 | 规则来源，不作数值真值 |
 
@@ -58,6 +58,8 @@
   1900–2052 与 1900–2100 最大均为 3.34 秒、平均 +0.25 秒（project−Swiss）；
 - 5 秒独立目标（两个范围）已达成；剩余差异主因是截断太阳视黄经/章动模型；
   日期级 HKO 仍全零差异。
+- IERS EOP 20 C04 核查（1972–2026）：ΔT 模型相对观测 TT−UT1 最大 0.67 秒、
+  平均 +0.04 秒；DUT1 范围约 ±0.81 秒，见 [`ALGORITHM-ACCURACY.md`](ALGORITHM-ACCURACY.md)；
 - 说明：HKO 日期级是官方民用历；Zenodo 秒级是独立复算，不能把“日期一致”和“秒级一致”混为一个结论；
 - 多源一致是证据强度，不是绝对真理；HKO/Zenodo 可能共享 JPL/ΔT/规则假设；
   算法推导、误差分层、权威排序见 [`ALGORITHM-ACCURACY.md`](ALGORITHM-ACCURACY.md)；实时接口见 [`LIVE-APIS.md`](LIVE-APIS.md)；Swiss 星历见 [`SWISS-EPHEMERIS.md`](SWISS-EPHEMERIS.md)；并行交叉对拍见 [`CROSS-VALIDATION.md`](CROSS-VALIDATION.md)。

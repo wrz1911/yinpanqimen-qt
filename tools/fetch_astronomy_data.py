@@ -26,6 +26,7 @@ NASA = RAW / "nasa" / "eclipse"
 JPL = RAW / "jpl"
 ZENODO = RAW / "zenodo"
 NADC = RAW / "nadc"
+IERS = RAW / "iers"
 
 UA = "libqimen-astronomy-acceptance/1.0 (+https://github.com/)"
 
@@ -39,6 +40,7 @@ SOURCES = {
     "nasa": "https://eclipse.gsfc.nasa.gov/{path}",
     "nadc": "https://nadc.china-vo.org/timedb/TimeFrequency_Bulletin_download?id=148",
     "iers": "https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat",
+    "eop": "https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.1962-now",
 }
 
 
@@ -68,7 +70,7 @@ def hko_year(year: int) -> None:
 
 
 def main() -> int:
-    for path in (HKO, NASA, JPL, ZENODO, NADC):
+    for path in (HKO, NASA, JPL, ZENODO, NADC, IERS):
         path.mkdir(parents=True, exist_ok=True)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -78,6 +80,7 @@ def main() -> int:
     fetch(SOURCES["jpl"], JPL / "de440s.bsp")
     fetch(SOURCES["nadc"], NADC / "time-frequency-bulletin-148.pdf")
     fetch(SOURCES["iers"], NADC / "Leap_Second.dat")
+    fetch(SOURCES["eop"], IERS / "eopc04.1962-now")
 
     for path in (
         "SEcat5/SE1901-2000.html",

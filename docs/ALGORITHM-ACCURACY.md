@@ -110,6 +110,26 @@ Zenodo/DE421 旧记录 vs Swiss：最大 44.9 秒，平均 −8.56 秒
 - DE421 记录表与 DE441 直接计算也有系统性差异；
 - 任何“按历史记录逐年校准”的做法都会把误差从一个来源转移到另一个来源。
 
+### 3.3 EOP/DUT1 核查
+
+用 IERS EOP 20 C04 与 `Leap_Second.dat`，对 1972-01-01 至 2026-11-14 逐日核对
+项目 `dt_calc`（TT−UT1 = TAI−UTC + 32.184 − (UT1−UTC)）：
+
+```text
+样本                         20,042 天
+project−IERS（秒）           最大 0.670（2000-01-01）、平均 +0.044、
+                             最小 −0.348、最大 +0.670；2012 年后最大 0.478
+DUT1（UT1−UTC）              −0.676 … +0.811 秒
+```
+
+EOP/DUT1 的量级小于当前星历模型最大约 2.79 秒的残差，因此当前 5 秒目标不需要
+把实时 EOP 引入运行时；运行时继续使用冻结的 ΔT 表模型。若追求 0.05″ 目标，
+下一步是升级太阳视黄经/章动星历，并同时记录 IERS EOP 版本。
+
+复现：`python3 tools/fetch_astronomy_data.py` 获取 EOP 与闰秒表后运行
+`python3 tools/eop_astronomy_check.py`；报告写入
+`data/astronomy/reference/eop-report.json`（Git 忽略）。
+
 ## 4. 正确的精度基准
 
 ### 4.1 数学/物理基准
@@ -142,7 +162,7 @@ Zenodo/DE421 旧记录 vs Swiss：最大 44.9 秒，平均 −8.56 秒
    - 方案 B：VSOP87/ELP2000 完整级数 + SOFA/ERFA；
    - 方案 C：Swiss Ephemeris 仅作外部验证（AGPL，不并入）；
 3. **统一时间尺度**：历史表 + PCHIP + SHM 2016，记录版本；
-   实时 IERS EOP 仍待接入；
+   EOP/DUT1 已按 §3.3 做可复现核查，不把实时 EOP 引入当前运行时；
 4. **求根**：bracket + Brent/Newton，严格收敛；
 5. **性能**：C++26、LTO、FMA、`std::span`/`std::array`、表/缓存；
 6. **验收**：直接模型对拍 + HKO 日期回归，禁止用记录值做训练目标。

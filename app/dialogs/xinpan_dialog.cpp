@@ -63,8 +63,7 @@ void XinPanDialog::buildUi(const qimen::ChartData& chart) {
     palace_label->setFont(Theme::instance().uiFont(13));
     outer->addWidget(palace_label);
 
-    // 空宫不预选任何符号：与 JS 版心盘编辑器一致。
-    // 已有符号的宫位仍回显当前值。
+    // 空宫不预选任何符号；已有符号的宫位仍回显当前值。
     deity_ = p.deity.value_or(std::string());
     heaven_ = p.heaven_stem.value_or(std::string());
     earth_ = p.earth_stem.value_or(std::string());
@@ -95,7 +94,7 @@ void XinPanDialog::buildUi(const qimen::ChartData& chart) {
             connect(chip, &QPushButton::clicked, this, [this, value, captured, label] {
                 *value = captured.toStdString();
                 refreshChips();
-                // JS 版：坤2 地盘干点「戊」后弹出 2/5 局选择，编辑器本身不关闭。
+                // 坤2 地盘干点「戊」后弹出 2/5 局选择，编辑器本身不关闭。
                 if (palace_ == 2 && label == QStringLiteral("地盘干") && captured == QStringLiteral("戊")) {
                     showKun2JuSelect();
                 }

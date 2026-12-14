@@ -133,7 +133,7 @@ protected:
     }
 };
 
-// 四柱干支自绘：QLabel 富文本无法加阴影（Qt 富文本不支持 text-shadow），
+// 四柱干支自绘：QLabel 无法加文字阴影（Qt 不提供 text-shadow），
 // 改为自绘双遍——先画正下方偏移的半透明墨色，再画原色。
 class PillarChars : public QWidget {
 public:
@@ -298,7 +298,7 @@ void MainWindow::selectPalace(int palace) {
     if (palace < 1 || palace > 9 || palace == 5) return;
     controller_->setSelectedPalace(palace);
     board_->setSelectedPalace(palace);
-    updateDetailHtml();
+    refreshDetail();
 }
 
 void MainWindow::selectMingLiTime(const QDateTime& time) {
@@ -419,8 +419,8 @@ void MainWindow::buildUi() {
         theme_refresh_pending_ = true;
         QTimer::singleShot(0, this, [this] {
             theme_refresh_pending_ = false;
-            // 样式表删除后，面板背景由 QPalette 承担；切换主题必须重新写入
-            // Window 色，否则 topBar/navPanel/sidePanel 会保留旧主题颜色。
+            // 面板背景由 QPalette 承担；切换主题必须重新写入 Window 色，
+            // 否则 topBar/navPanel/sidePanel 会保留旧主题颜色。
             if (top_bar_) set_panel_color(top_bar_, Theme::instance().window());
             if (info_strip_) set_panel_color(info_strip_, Theme::instance().window());
             if (nav_panel_) set_panel_color(nav_panel_, Theme::instance().window());
@@ -440,7 +440,7 @@ void MainWindow::buildUi() {
             }
             refreshInfoStrip();
             refreshPanPanel();
-            updateDetailHtml();
+            refreshDetail();
         });
     });
 
@@ -1056,7 +1056,7 @@ QWidget* MainWindow::buildSidePanel() {
     tabs_->setTabText(3, QStringLiteral("盘型"));
     layout->addWidget(tabs_, 1);
 
-    updateDetailHtml();
+    refreshDetail();
     return panel;
 }
 
@@ -1068,7 +1068,7 @@ void MainWindow::refreshChart() {
     refreshPanPanel();
     refreshChuanRenDetail();
     refreshJinKouPanel();
-    updateDetailHtml();
+    refreshDetail();
     if (board_) board_->animateContentIn();
 }
 
@@ -1505,14 +1505,12 @@ UiDocument MainWindow::legendDocument() const {
     return document;
 }
 
-void MainWindow::updateDetailHtml() {
+void MainWindow::refreshDetail() {
     if (!detail_view_) return;
     const int selected = controller_->selectedPalace();
     detail_view_->setDocument(palaceDetail(selected));
     if (legend_view_) legend_view_->setDocument(legendDocument());
 }
-
-void MainWindow::refreshDetail() { updateDetailHtml(); }
 
 HistoryEntry MainWindow::makeCurrentEntry() const {
     HistoryEntry entry;
@@ -2292,7 +2290,7 @@ void MainWindow::openXinPanDialog() {
     if (result == QDialog::Accepted && dialog.result()) {
         controller_->setXinPanFill(*dialog.result());
     } else {
-        // JS 版点「关闭」也保留已选的符号；这里落成单宫手动编辑。
+        // 点「关闭」也保留已选的符号；这里落成单宫手动编辑。
         const auto cell = dialog.cell();
         const bool has_any = !cell.deity.empty() || !cell.heaven_text().empty() ||
                              !cell.earth_text().empty() || !cell.star.empty() ||
@@ -2342,12 +2340,12 @@ void MainWindow::onPanViewAnchor(const QUrl& url) {
 
 void MainWindow::onPalaceFocused(int palace) {
     controller_->setSelectedPalace(palace);
-    updateDetailHtml();
+    refreshDetail();
 }
 
 void MainWindow::onSelectionCleared() {
     controller_->setSelectedPalace(0);
-    updateDetailHtml();
+    refreshDetail();
 }
 
 void MainWindow::onPalaceClicked(int palace) {
@@ -2361,12 +2359,12 @@ void MainWindow::onPalaceClicked(int palace) {
     const int next = controller_->selectedPalace() == palace ? 0 : palace;
     controller_->setSelectedPalace(next);
     board_->setSelectedPalace(next);
-    updateDetailHtml();
+    refreshDetail();
 }
 
 void MainWindow::onSelectionChanged(int palace) {
     board_->setSelectedPalace(palace);
-    updateDetailHtml();
+    refreshDetail();
 }
 
 void MainWindow::onPalaceDoubleClicked(int palace) {
@@ -2576,7 +2574,7 @@ void MainWindow::onPalaceRightClicked(int palace, const QPoint& pos) {
         controller_->setSelectedPalace(palace);
         board_->setSelectedPalace(palace);
         board_->setShowThreePalaces(true);
-        updateDetailHtml();
+        refreshDetail();
         onNotice(QStringLiteral("三宫标记：宫内本/先/后"));
         return;
     }
@@ -2585,7 +2583,7 @@ void MainWindow::onPalaceRightClicked(int palace, const QPoint& pos) {
     (void)pos;
     controller_->setSelectedPalace(palace);
     board_->setSelectedPalace(palace);
-    updateDetailHtml();
+    refreshDetail();
     DetailDialog dialog(controller_->chart(), palace, this);
     dialog.exec();
 }

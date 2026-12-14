@@ -11,6 +11,7 @@
 > 4. [`CONTRIBUTING.md`](CONTRIBUTING.md)：开发与验证。
 
 > 当前阶段：六盘型、纯 C++ UI、C++26、领域解耦审核均完成；进入维护与小步改进。
+> 已清除早期 Web 实现遗留：刻柱/起运描述纯文本化，注释与命名收敛。
 > 项目完全独立，运行时不依赖任何外部实现或开发期数据。
 
 ---
@@ -109,6 +110,8 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
    `NativeStyle`/自绘控件实时读 Theme，面板调色板需显式重刷。
 9. **命理表宽度**：`MingLiView` 必须扣布局边距；整格链接与 run 链接都要处理。
 10. **QTextCharFormat**：`setFont` 会覆盖 weight，先字体后 bold/underline。
+11. **领域层纯文本**：刻柱、起运描述直接输出纯文本，不要先生成标记再剥离；
+    单测已锁定不含 `<`。
 
 ## 7. 许可
 

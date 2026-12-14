@@ -11,7 +11,7 @@ class QTableView;
 //
 // 结构：QScrollArea -> content_（QWidget + QVBoxLayout）-> 每张表一个 QTableView。
 // - model 只暴露行列/跨度，单元格内容由 delegate 直接用 QTextLayout 绘制；
-// - delegate 不依赖富文本文档/标记语言，颜色/字号来自 MingLiTable 与 Theme；
+// - 颜色/字号来自 MingLiTable 与 Theme；
 // - 链接分两种：run 内链接，或整格 MingLiCell::link（流月/大运等）。
 class MingLiView : public QScrollArea {
     Q_OBJECT

@@ -115,7 +115,6 @@ private:
     void refreshChuanRenDetail();
     void refreshJinKouPanel();
     void refreshDetail();
-    void updateDetailHtml();
     UiDocument palaceDetail(int palace) const;
     UiDocument legendDocument() const;
     void fitToScreen();

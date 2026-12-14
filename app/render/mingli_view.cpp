@@ -149,7 +149,7 @@ private:
     MingLiTable table_;
 };
 
-// QTextLayout 单元格绘制：五行色/加粗/链接/选中顶线，不经过富文本文档。
+// QTextLayout 单元格绘制：五行色/加粗/链接/选中顶线，均由 delegate 直接绘制。
 class MingLiDelegate : public QStyledItemDelegate {
 public:
     explicit MingLiDelegate(const MingLiTable& table, QObject* parent = nullptr)

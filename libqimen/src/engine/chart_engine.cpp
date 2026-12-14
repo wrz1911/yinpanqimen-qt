@@ -126,8 +126,7 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
     if (is_ke_pan) {
         const auto gan = names::kHeavenStems[static_cast<std::size_t>(ke_index % 10)];
         const auto zhi = names::kEarthBranches[static_cast<std::size_t>(ke_index % 12)];
-        ke_pillar = std::string("\u3000<font style=\"color:var(--c-po)\">") + std::string(gan) +
-                    std::string(zhi) + "</font>";
+        ke_pillar = std::string(gan) + std::string(zhi);
     }
 
     ChartResult result;

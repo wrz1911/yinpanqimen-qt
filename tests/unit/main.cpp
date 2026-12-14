@@ -91,6 +91,18 @@ int main() {
     expect(sx_chart.shan_xiang.has_value(), "shanxiang factory");
     expect(sx_chart.pillars.size() == 2, "shanxiang pillars");
 
+    qimen::ChartDataOptions ke;
+    ke.time = {2026, 10, 18, 14, 58, 0};
+    ke.pan_type = qimen::PanType::Ke;
+    const auto ke_chart = qimen::create_chart_data(ke);
+    expect(ke_chart.pillar_count() == 5, "ke pillar count");
+    if (ke_chart.pillars.size() == 5) {
+        const std::string& ke_pillar = ke_chart.pillars.back();
+        expect(qimen::utf8::count(ke_pillar) == 2, "ke pillar two chars");
+        expect(ke_pillar.find('<') == std::string::npos, "ke pillar plain text");
+        expect(ke_chart.pillar_labels.back() == "刻柱", "ke pillar label");
+    }
+
     qimen::ChartDataOptions cr;
     cr.time = {2026, 10, 18, 14, 58, 0};
     cr.pan_type = qimen::PanType::ChuanRen;
@@ -114,6 +126,7 @@ int main() {
         expect(!view.dayun.years.empty(), "mingli view years");
         expect(view.month.has_value(), "mingli view month");
         expect(view.qi_yun_note.find('<') == std::string::npos, "mingli view note plain");
+        expect(view.qi_yun_note.find("span") == std::string::npos, "mingli view note no markup");
     }
 
     qimen::ChartDataOptions jk;

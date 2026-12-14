@@ -1,8 +1,7 @@
 // 文字模糊阴影（共享实现，header-only）。
 //
-// 为什么需要它：KOS/NextKDE 用 QML MultiEffect 做「虚浮感」阴影，Qt Widgets
-// 没有等价物。实测结论：
-//   - Qt 富文本视图不支持 text-shadow（完全无效）；
+// 为什么需要它：Qt Widgets 没有现成的「虚浮感」阴影。实测结论：
+//   - QLabel 无法加 text-shadow（Qt 不提供该样式，完全无效）；
 //   - QGraphicsDropShadowEffect 是像素制模糊，34px 文字上几乎看不见，
 //     且高 DPI 下慢 10–16 倍；
 //   - 逐像素 box blur 14.6 ms/字，不可用。

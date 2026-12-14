@@ -544,7 +544,7 @@ void BoardWidget::paintCell(QPainter& painter, int palace, const QRectF& rect,
     const QString an_gan =
         chuanren ? qs(chart_.hidden_stems[static_cast<std::size_t>(palace - 1)]) : QString();
     if (data.is_kong || !an_gan.isEmpty()) {
-        // 穿壬按 JS 版把暗干放在宫位内右上角；空亡圈也放在同一侧，
+        // 穿壬把暗干放在宫位内右上角；空亡圈也放在同一侧，
         // 顺序仍是「圈在左、阴干在右」。
         // 空亡圈不再用字体字符 ○：Windows 系统字体的 ○ 只有字号的四成左右，
         // 同一字号比 Linux/macOS 小一圈。这里按符号字号比例画几何圆环，

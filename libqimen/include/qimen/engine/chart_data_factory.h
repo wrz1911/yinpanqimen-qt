@@ -39,7 +39,7 @@ struct ChartDataOptions {
     int now_year = 2026;
 };
 
-/// 排一盘并转成界面数据。尚未移植的盘型返回带 PanType 的空盘。
+/// 排一盘并转成界面数据。
 ChartData create_chart_data(const ChartDataOptions& options);
 
 /// 算法结果 → 界面数据（时/刻/心路径；也可供穿壬/命理复用九宫）。
@@ -52,8 +52,5 @@ ChartData create_jinkou_panel(const ChartDataOptions& options, int yue_jiang_mod
 
 /// 解析算法层公历文本「2026年9月23日0时06分」→「2026-09-23 00:06:00」。
 std::optional<std::string> parse_gongli(std::string_view gongli);
-
-/// 去 标记 标签并只保留干支字（刻柱用）。
-std::string strip_markup(std::string_view html);
 
 }  // namespace qimen

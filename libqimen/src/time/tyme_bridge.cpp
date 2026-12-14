@@ -23,9 +23,8 @@ std::string make_nongli(int lunar_year, int lunar_month, int lunar_day, bool is_
                        bool with_day_suffix = true) {
     std::string out = std::format("{}年", lunar_year);
     if (is_leap) out += "闰";
-    // ⚠️ 参考实现用 LunarMonthNames[lunarMonth % 12]：
-    //     农历十二月（12）取到下标 0 的空串，输出「2025年十七日」。
-    //     历史行为予以保留；界面另有 lunar_text。
+    // ⚠️ 农历十二月（12）取下标 0，得到空串，输出「2025年十七日」；
+    //     历史行为予以保留，界面另有 lunar_text。
     out += names::kLunarMonthNames[static_cast<std::size_t>(lunar_month % 12)];
     out += names::kLunarDayNames[static_cast<std::size_t>(lunar_day)];
     if (with_day_suffix) out += "日";

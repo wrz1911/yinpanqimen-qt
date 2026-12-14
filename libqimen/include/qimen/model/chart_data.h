@@ -14,7 +14,7 @@
 
 namespace qimen {
 
-// 以下扩展数据先定义最小结构；对应引擎移植后逐步填充。
+// 命理扩展数据。
 struct DaYunItem {
     int start_year = 0;
     std::string gan_zhi;

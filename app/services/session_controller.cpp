@@ -262,7 +262,7 @@ void SessionController::rebuild() {
     } else {
         chart_ = qimen::create_chart_data(options_);
         if (options_.pan_type == qimen::PanType::Xin) {
-            // JS 版心盘也能起金口诀：只借用它的 jin_kou 数据，九宫保留心盘背景。
+            // 心盘也能起金口诀：只借用它的 jin_kou 数据，九宫保留心盘背景。
             auto jk = qimen::create_jinkou_panel(
                 options_, options_.jinkou_jiang_mode,
                 jin_kou_di_fen_ >= 0 ? std::optional<int>(jin_kou_di_fen_) : std::nullopt);

@@ -17,7 +17,4 @@ std::string join(const std::vector<std::string>& parts, std::string_view sep);
 /// 去掉首尾空白。
 std::string trim(std::string_view s);
 
-/// 去掉 标记 标签与空白，只保留可见字符（用于刻柱片段）。
-std::string strip_markup(std::string_view html);
-
 }  // namespace qimen::format

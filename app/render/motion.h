@@ -6,7 +6,7 @@
 // 通用缓动/弹簧动画数学。实现只依赖标准库，不包含任何第三方源码。
 namespace qimen::motion {
 
-// CSS 风格 cubic-bezier 曲线：控制点 (x1,y1)、(x2,y2)，端点 (0,0)/(1,1)。
+// cubic-bezier 缓动曲线：控制点 (x1,y1)、(x2,y2)，端点 (0,0)/(1,1)。
 struct Bezier {
     float x1, y1, x2, y2;
 

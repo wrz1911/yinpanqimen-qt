@@ -19,7 +19,6 @@
 #include "qimen/engine/mingli.h"
 #include "qimen/engine/shensha.h"
 #include "qimen/engine/shanxiang.h"
-#include "qimen/format.h"
 #include "qimen/time/tyme_bridge.h"
 #include "qimen/utf8.h"
 
@@ -46,11 +45,8 @@ void build_pillars(ChartData& chart, const ChartResult& r, bool is_ke) {
     std::vector<std::string> labels = {"年柱", "月柱", "日柱", "时柱"};
 
     if (is_ke && r.si_zhu.minute && !r.si_zhu.minute->empty()) {
-        const std::string ke = strip_markup(*r.si_zhu.minute);
-        if (!ke.empty()) {
-            pillars.push_back(ke);
-            labels.push_back("刻柱");
-        }
+        pillars.push_back(*r.si_zhu.minute);
+        labels.push_back("刻柱");
     }
 
     chart.pillars = std::move(pillars);
@@ -407,8 +403,6 @@ std::optional<std::string> parse_gongli(std::string_view gongli) {
     return std::format("{:04}-{:02}-{:02} {:02}:{:02}:00", y, m, d, h, mi);
 }
 
-std::string strip_markup(std::string_view html) { return format::strip_markup(html); }
-
 ChartData create_chart_data_from_result(const ChartResult& r, const ChartDataOptions& options) {
     const bool is_ke = options.pan_type == PanType::Ke;
 
@@ -471,7 +465,7 @@ ChartData create_chart_data(const ChartDataOptions& options) {
         case PanType::MingLi:
             return create_mingli(options);
         default: {
-            // 穿壬 / 命理：引擎移植后接入；先返回带盘型/时间的空盘。
+            // 未知盘型：返回带盘型/时间的空盘。
             ChartData chart;
             chart.pan_type = options.pan_type;
             chart.solar_text = solar_text(options.time);

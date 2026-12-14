@@ -3,9 +3,7 @@
 #include "qimen/constants/names.h"
 
 #include <algorithm>
-#include <cctype>
 #include <cstdio>
-#include <string_view>
 
 namespace qimen::analysis {
 namespace {
@@ -14,22 +12,6 @@ std::string year_gz(int year) {
     const int index = ((year - 4) % 60 + 60) % 60;
     const auto gz = names::sixty_jia_zi()[static_cast<std::size_t>(index)];
     return std::string(gz);
-}
-
-std::string strip_tags(std::string_view text) {
-    std::string out;
-    out.reserve(text.size());
-    bool in_tag = false;
-    for (char ch : text) {
-        if (ch == '<') {
-            in_tag = true;
-        } else if (ch == '>') {
-            in_tag = false;
-        } else if (!in_tag) {
-            out.push_back(ch);
-        }
-    }
-    return out;
 }
 
 void parse_birth_date(const ChartData& chart, int& month, int& day) {
@@ -181,7 +163,7 @@ MingLiViewData build_mingli_view(const ChartData& chart, int dayun, int year, in
         }
     }
 
-    view.qi_yun_note = strip_tags(data.qi_yun_desc);
+    view.qi_yun_note = data.qi_yun_desc;
     return view;
 }
 

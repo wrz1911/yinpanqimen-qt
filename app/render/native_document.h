@@ -4,7 +4,7 @@
 #include <QString>
 #include <QVector>
 
-// 纯 C++ 文档模型：NativeTextView 与 MingLiView 共用的最小富文本单元。
+// 纯 C++ 文档模型：NativeTextView 与 MingLiView 共用的最小样式文本单元。
 // 只描述“显示什么”，不描述布局位置；颜色/字体来自 Theme 或调用方。
 struct UiRun {
     QString text;

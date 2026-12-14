@@ -9,7 +9,6 @@
 #include <vector>
 
 #include "qimen/constants/names.h"
-#include "qimen/constants/wuxing.h"
 #include "qimen/engine/shensha.h"
 #include "qimen/time/bazi_bridge.h"
 #include "qimen/utf8.h"
@@ -42,33 +41,6 @@ std::string next_gz(std::string_view gz, int step) {
     const int zi = (names::zhi_index(z) + step + 12) % 12;
     return std::string(names::kHeavenStems[static_cast<std::size_t>(gi)]) +
            std::string(names::kEarthBranches[static_cast<std::size_t>(zi)]);
-}
-
-std::string wx_span(std::string_view text) {
-    std::string out;
-    for (std::size_t i = 0; i < utf8::count(text); ++i) {
-        const std::string ch = utf8::at_str(text, i);
-        const auto wx = wuxing::of_first(ch);
-        const char* key = nullptr;
-        switch (wx) {
-            case WuXing::Wood: key = "mu"; break;
-            case WuXing::Fire: key = "huo"; break;
-            case WuXing::Earth: key = "tu"; break;
-            case WuXing::Metal: key = "jin"; break;
-            case WuXing::Water: key = "shui"; break;
-            default: break;
-        }
-        if (key == nullptr) {
-            out += ch;
-        } else {
-            out += "<span class=\"wx-";
-            out += key;
-            out += "\">";
-            out += ch;
-            out += "</span>";
-        }
-    }
-    return out;
 }
 
 // 日干 → 目标天干的十神简称（与 tyme 的 TenStar 同口径）。
@@ -211,7 +183,7 @@ std::expected<BaZiDaYunResult, std::string> compute_dayun(const BaZiRequest& req
     out.qi_yun_desc = "出生后" + std::to_string(out.qi_yun_sui) + "年" +
                       (out.qi_yun_month > 0 ? std::to_string(out.qi_yun_month) + "个月" : "") +
                       (chart->jiao_yun.d > 0 ? std::to_string(chart->jiao_yun.d) + "日" : "") +
-                      "起大运，每逢" + wx_span(chart->jiao_yun.gan) + "年" +
+                      "起大运，每逢" + chart->jiao_yun.gan + "年" +
                       std::to_string(chart->jiao_yun.month) + "月" +
                       std::to_string(chart->jiao_yun.day) + "日前后交运";
     return out;

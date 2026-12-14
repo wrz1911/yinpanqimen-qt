@@ -16,6 +16,12 @@
 #include "theme.h"
 
 int main(int argc, char** argv) {
+    // X11/xcb 支持已移除；在 QApplication 初始化前直接拒绝强制 xcb。
+    if (qEnvironmentVariable("QT_QPA_PLATFORM") == QLatin1String("xcb")) {
+        std::fprintf(stderr,
+                     "YinPanQiMen 仅支持原生 Wayland；X11/xcb 支持已移除。\n");
+        return 1;
+    }
     QApplication app(argc, argv);
     QApplication::setApplicationName(QStringLiteral("YinPanQiMen"));
     QApplication::setApplicationDisplayName(QStringLiteral("阴盘奇门遁甲"));
@@ -48,6 +54,11 @@ int main(int argc, char** argv) {
     // 保持离屏/UI smoke 截图完整且与主题 token 一致。
     if (screenshot_mode && !qEnvironmentVariableIsSet("QIMEN_VULKAN")) {
         qputenv("QIMEN_VULKAN", "0");
+    }
+    if (QGuiApplication::platformName() == QLatin1String("xcb")) {
+        std::fprintf(stderr,
+                     "YinPanQiMen 仅支持原生 Wayland；X11/xcb 支持已移除。\n");
+        return 1;
     }
 #if defined(QIMEN_HAS_VARLINK)
     if (!screenshot_mode && !theme_dump && !InstanceServer::isSocketActivated() &&

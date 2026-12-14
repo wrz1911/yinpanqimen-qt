@@ -16,7 +16,7 @@ QImage render_backdrop_image(const QSize& logical_size, const QSize& pixel_size)
     const auto& theme = Theme::instance();
     painter.fillRect(rect, theme.surface());
 
-    // 与 backdrop.frag 等价的轻暗角：中心与边缘接近原色，中环略暗。
+    // 轻暗角：中心与边缘接近原色，中环略暗。
     const qreal vignette = theme.isDark() ? 0.04 : 0.02;
     QRadialGradient gradient(rect.center(), qMax(rect.width(), rect.height()) * 0.62);
     gradient.setColorAt(0.0, QColor(0, 0, 0, 0));

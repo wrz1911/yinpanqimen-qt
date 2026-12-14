@@ -105,7 +105,6 @@ check_pkgconfig libsystemd 262
 check_cmd varlinkctl 262
 check_pkg qt6-base 6.12
 check_pkg qt6-wayland 6.12
-check_pkg qt6-shadertools 6.12
 check_pkg kwin 6.8
 check_pkg plasma-desktop 6.8
 check_pkg wayland 1.26
@@ -143,7 +142,6 @@ if [ "$online" -eq 1 ]; then
         [systemd-libs]="core/x86_64"
         [qt6-base]="extra/x86_64"
         [qt6-wayland]="extra/x86_64"
-        [qt6-shadertools]="extra/x86_64"
         [kwin]="extra/x86_64"
         [plasma-desktop]="extra/x86_64"
         [wayland]="extra/x86_64"

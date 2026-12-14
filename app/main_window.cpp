@@ -18,8 +18,7 @@
 
 #include "nav_indicator.h"
 
-#if defined(QIMEN_VULKAN_BACKDROP)
-#include "backdrop_widget.h"
+#if defined(QIMEN_WAYLAND_VULKAN)
 #include "wayland_vulkan_backdrop.h"
 #endif
 #include "software_backdrop.h"
@@ -368,19 +367,12 @@ void MainWindow::buildUi() {
     center_layout->addWidget(notice_);
 
     QWidget* board_host = nullptr;
-#if defined(QIMEN_VULKAN_BACKDROP)
+#if defined(QIMEN_WAYLAND_VULKAN)
     const bool native_wayland = WaylandVulkanBackdrop::available();
-    if (native_wayland) {
-        board_host = new SoftwareBackdrop(center);
-    } else {
-        const bool vulkan_backdrop = BackdropWidget::available();
-        board_host = vulkan_backdrop ? static_cast<QWidget*>(new BackdropWidget(center))
-                                     : static_cast<QWidget*>(new SoftwareBackdrop(center));
-    }
 #else
     const bool native_wayland = false;
-    board_host = new SoftwareBackdrop(center);
 #endif
+    board_host = new SoftwareBackdrop(center);
     board_host->setObjectName(QStringLiteral("boardHost"));
     board_host_ = board_host;
     if (!native_wayland) set_panel_color(board_host, Theme::instance().surface());
@@ -389,8 +381,7 @@ void MainWindow::buildUi() {
     board_host_layout->setSpacing(0);
     board_ = new BoardWidget(board_host);
     board_->setRingMode(BoardWidget::RingMode::None);
-    // 背景由 BackdropWidget（RHI）或 SoftwareBackdrop（QPainter）承担，
-    // 盘面必须透明叠在上面。
+    // 背景由 WaylandVulkanBackdrop 或 SoftwareBackdrop 承担，盘面透明叠在上面。
     board_->setOpaqueBackground(false);
     auto* board_row = new QHBoxLayout;
     board_row->setContentsMargins(0, 0, 0, 0);
@@ -400,8 +391,8 @@ void MainWindow::buildUi() {
     board_host_layout->addLayout(board_row, 1);
     center_layout->addWidget(board_host, 1);
 
+#if defined(QIMEN_WAYLAND_VULKAN)
     if (native_wayland) {
-#if defined(QIMEN_VULKAN_BACKDROP)
         setAttribute(Qt::WA_TranslucentBackground);
         central->setAttribute(Qt::WA_TranslucentBackground);
         central->setAutoFillBackground(false);
@@ -422,8 +413,8 @@ void MainWindow::buildUi() {
                 qWarning("Wayland Vulkan 背景初始化失败，回退为软件背景");
             }
         });
-#endif
     }
+#endif
 
     connect(board_, &BoardWidget::palaceClicked, this, &MainWindow::onPalaceClicked);
     connect(board_, &BoardWidget::palaceDoubleClicked, this, &MainWindow::onPalaceDoubleClicked);
@@ -2015,7 +2006,7 @@ void MainWindow::keyPressEvent(QKeyEvent* event) {
 }
 
 MainWindow::~MainWindow() {
-#if defined(QIMEN_VULKAN_BACKDROP)
+#if defined(QIMEN_WAYLAND_VULKAN)
     delete wayland_backdrop_;
     wayland_backdrop_ = nullptr;
 #endif

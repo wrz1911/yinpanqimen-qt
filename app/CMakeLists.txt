@@ -136,74 +136,61 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(SYSTEMD REQUIRED IMPORTED_TARGET libsystemd>=262)
 
-    # 强制实验路径：Linux 构建必须包含 Vulkan/RHI 背景与依赖，
-    # 不允许用 -DQIMEN_VULKAN_BACKDROP=OFF 排除。运行时仍可用
-    # QIMEN_VULKAN=0 临时回退 SoftwareBackdrop（仅诊断）。
-    set(QIMEN_VULKAN_BACKDROP ON CACHE BOOL
-        "Use Qt RHI/Vulkan backdrop on Linux (forced ON)" FORCE)
-    if(QIMEN_VULKAN_BACKDROP)
-        find_package(Qt6 REQUIRED COMPONENTS ShaderTools ShaderToolsTools GuiPrivate)
-        find_package(PkgConfig REQUIRED)
-        pkg_check_modules(WAYLAND REQUIRED IMPORTED_TARGET wayland-client)
-        pkg_check_modules(VULKAN REQUIRED IMPORTED_TARGET vulkan)
-        pkg_check_modules(WAYLAND_PROTOCOLS REQUIRED wayland-protocols)
-        pkg_get_variable(WAYLAND_PROTOCOLS_DIR wayland-protocols pkgdatadir)
-        find_program(WAYLAND_SCANNER wayland-scanner REQUIRED)
-        enable_language(C)
+    # Linux 仅支持原生 Wayland；xcb/X11/RHI fallback 已整体移除。
+    pkg_check_modules(WAYLAND REQUIRED IMPORTED_TARGET wayland-client)
+    pkg_check_modules(VULKAN REQUIRED IMPORTED_TARGET vulkan)
+    pkg_check_modules(WAYLAND_PROTOCOLS REQUIRED wayland-protocols)
+    pkg_get_variable(WAYLAND_PROTOCOLS_DIR wayland-protocols pkgdatadir)
+    find_program(WAYLAND_SCANNER wayland-scanner REQUIRED)
+    enable_language(C)
 
-        set(QIMEN_PROTOCOL_DIR "${CMAKE_CURRENT_BINARY_DIR}/wayland-protocols")
-        set(QIMEN_VIEWPORTER_XML
-            "${WAYLAND_PROTOCOLS_DIR}/stable/viewporter/viewporter.xml")
-        set(QIMEN_FRACTIONAL_XML
-            "${WAYLAND_PROTOCOLS_DIR}/staging/fractional-scale/fractional-scale-v1.xml")
-        if(NOT EXISTS "${QIMEN_VIEWPORTER_XML}" OR NOT EXISTS "${QIMEN_FRACTIONAL_XML}")
-            message(FATAL_ERROR
-                "缺少 viewporter/fractional-scale 协议：${WAYLAND_PROTOCOLS_DIR}")
-        endif()
-        add_custom_command(
-            OUTPUT
-                "${QIMEN_PROTOCOL_DIR}/viewporter-client-protocol.h"
-                "${QIMEN_PROTOCOL_DIR}/viewporter-protocol.c"
-            COMMAND ${CMAKE_COMMAND} -E make_directory "${QIMEN_PROTOCOL_DIR}"
-            COMMAND ${WAYLAND_SCANNER} client-header
-                "${QIMEN_VIEWPORTER_XML}"
-                "${QIMEN_PROTOCOL_DIR}/viewporter-client-protocol.h"
-            COMMAND ${WAYLAND_SCANNER} private-code
-                "${QIMEN_VIEWPORTER_XML}"
-                "${QIMEN_PROTOCOL_DIR}/viewporter-protocol.c"
-            DEPENDS "${QIMEN_VIEWPORTER_XML}"
-            VERBATIM)
-        add_custom_command(
-            OUTPUT
-                "${QIMEN_PROTOCOL_DIR}/fractional-scale-v1-client-protocol.h"
-                "${QIMEN_PROTOCOL_DIR}/fractional-scale-v1-protocol.c"
-            COMMAND ${CMAKE_COMMAND} -E make_directory "${QIMEN_PROTOCOL_DIR}"
-            COMMAND ${WAYLAND_SCANNER} client-header
-                "${QIMEN_FRACTIONAL_XML}"
-                "${QIMEN_PROTOCOL_DIR}/fractional-scale-v1-client-protocol.h"
-            COMMAND ${WAYLAND_SCANNER} private-code
-                "${QIMEN_FRACTIONAL_XML}"
-                "${QIMEN_PROTOCOL_DIR}/fractional-scale-v1-protocol.c"
-            DEPENDS "${QIMEN_FRACTIONAL_XML}"
-            VERBATIM)
-        target_sources(qimen_app PRIVATE render/backdrop_widget.cpp render/backdrop_widget.h)
-        target_sources(qimen_app PRIVATE
-            render/wayland_vulkan_backdrop.cpp
-            render/wayland_vulkan_backdrop.h
+    set(QIMEN_PROTOCOL_DIR "${CMAKE_CURRENT_BINARY_DIR}/wayland-protocols")
+    set(QIMEN_VIEWPORTER_XML
+        "${WAYLAND_PROTOCOLS_DIR}/stable/viewporter/viewporter.xml")
+    set(QIMEN_FRACTIONAL_XML
+        "${WAYLAND_PROTOCOLS_DIR}/staging/fractional-scale/fractional-scale-v1.xml")
+    if(NOT EXISTS "${QIMEN_VIEWPORTER_XML}" OR NOT EXISTS "${QIMEN_FRACTIONAL_XML}")
+        message(FATAL_ERROR
+            "缺少 viewporter/fractional-scale 协议：${WAYLAND_PROTOCOLS_DIR}")
+    endif()
+    add_custom_command(
+        OUTPUT
             "${QIMEN_PROTOCOL_DIR}/viewporter-client-protocol.h"
             "${QIMEN_PROTOCOL_DIR}/viewporter-protocol.c"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${QIMEN_PROTOCOL_DIR}"
+        COMMAND ${WAYLAND_SCANNER} client-header
+            "${QIMEN_VIEWPORTER_XML}"
+            "${QIMEN_PROTOCOL_DIR}/viewporter-client-protocol.h"
+        COMMAND ${WAYLAND_SCANNER} private-code
+            "${QIMEN_VIEWPORTER_XML}"
+            "${QIMEN_PROTOCOL_DIR}/viewporter-protocol.c"
+        DEPENDS "${QIMEN_VIEWPORTER_XML}"
+        VERBATIM)
+    add_custom_command(
+        OUTPUT
             "${QIMEN_PROTOCOL_DIR}/fractional-scale-v1-client-protocol.h"
-            "${QIMEN_PROTOCOL_DIR}/fractional-scale-v1-protocol.c")
-        target_include_directories(qimen_app PRIVATE "${QIMEN_PROTOCOL_DIR}")
-        target_link_libraries(qimen_app PRIVATE
-            Qt6::GuiPrivate
-            PkgConfig::WAYLAND
-            PkgConfig::VULKAN)
-        target_compile_definitions(qimen_app PRIVATE QIMEN_VULKAN_BACKDROP=1)
-        qt6_add_shaders(qimen_app "qimen_backdrop_shaders"
-            PREFIX "/"
-            FILES assets/shaders/backdrop.vert assets/shaders/backdrop.frag)
-    endif()
+            "${QIMEN_PROTOCOL_DIR}/fractional-scale-v1-protocol.c"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${QIMEN_PROTOCOL_DIR}"
+        COMMAND ${WAYLAND_SCANNER} client-header
+            "${QIMEN_FRACTIONAL_XML}"
+            "${QIMEN_PROTOCOL_DIR}/fractional-scale-v1-client-protocol.h"
+        COMMAND ${WAYLAND_SCANNER} private-code
+            "${QIMEN_FRACTIONAL_XML}"
+            "${QIMEN_PROTOCOL_DIR}/fractional-scale-v1-protocol.c"
+        DEPENDS "${QIMEN_FRACTIONAL_XML}"
+        VERBATIM)
+    target_sources(qimen_app PRIVATE
+        render/wayland_vulkan_backdrop.cpp
+        render/wayland_vulkan_backdrop.h
+        "${QIMEN_PROTOCOL_DIR}/viewporter-client-protocol.h"
+        "${QIMEN_PROTOCOL_DIR}/viewporter-protocol.c"
+        "${QIMEN_PROTOCOL_DIR}/fractional-scale-v1-client-protocol.h"
+        "${QIMEN_PROTOCOL_DIR}/fractional-scale-v1-protocol.c")
+    target_include_directories(qimen_app PRIVATE "${QIMEN_PROTOCOL_DIR}")
+    target_link_libraries(qimen_app PRIVATE
+        PkgConfig::WAYLAND
+        PkgConfig::VULKAN)
+    target_compile_definitions(qimen_app PRIVATE QIMEN_WAYLAND_VULKAN=1)
 
     # Linux 单实例：sd-varlink + sd-event，第二个实例激活已有窗口。
     target_sources(qimen_app PRIVATE services/instance_server.cpp services/instance_server.h)

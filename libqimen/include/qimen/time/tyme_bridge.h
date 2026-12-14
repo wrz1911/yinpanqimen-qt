@@ -41,7 +41,12 @@ struct SolarContext {
     int yue_jiang_index = 0;
 };
 
-/// 解析排盘时间。非法日期返回 nullopt。
+/// 解析排盘时间。
+///
+/// @param request 民用时间（本地北京时间口径）。
+/// @return 历法/四柱/节气上下文；非法日期或范围返回错误文本。
+/// @note 这是 libqimen 唯一使用 tyme 的时间边界。
+/// @note 默认按晚子时进位；穿壬请用 `resolve_chuanren_time`。
 std::expected<SolarContext, std::string> resolve_time(const ChartRequest& request);
 
 /// 穿壬时间上下文：**不做晚子时进位**，与主引擎刻意不同。
@@ -69,6 +74,7 @@ struct ChuanRenContext {
 };
 
 /// 穿壬专用时间解析；不推晚子时。
+/// @return 失败返回 expected 错误，不返回空盘/空上下文。
 std::expected<ChuanRenContext, std::string> resolve_chuanren_time(const ChartRequest& request);
 
 /// 节气区间文本：「白露 9.7 22:41 ～ 秋分 9.23 08:05」。

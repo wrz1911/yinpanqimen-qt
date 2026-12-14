@@ -43,6 +43,10 @@ struct XinPanFillResult {
     std::string error;
 };
 
+/// 按锚点宫推演心盘。
+///
+/// @param input 锚点宫、阴/阳、四柱和锚点内容。
+/// @return 结果对象；输入不足时 `error` 非空，不抛业务异常。
 XinPanFillResult compute_xinpan_fill(const XinPanFillInput& input);
 
 /// 坤 2 地盘「戊」的两种取局结果：{2局, 5局}。

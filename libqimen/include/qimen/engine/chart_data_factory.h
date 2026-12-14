@@ -45,19 +45,32 @@ struct ChartDataOptions {
     int now_year = 2026;
 };
 
-/// 排一盘并转成界面数据。
+/// 排一盘并转成界面/外部数据。
+///
+/// @param options 时间、盘型、视角/命理等选项。
+/// @return 成功返回 ChartData；算法或时间失败返回错误文本。
+/// @note 结果中的宫位数组是 0-based 存储，宫号访问请用 `operator[](int)`。
 std::expected<ChartData, std::string> create_chart_data(const ChartDataOptions& options);
 
 /// 算法结果 → 界面数据（时/刻/心路径；也可供穿壬/命理复用九宫）。
+///
+/// @param result 已成功计算的 ChartResult。
+/// @param options 只影响展示/附加数据，不重新计算主盘。
 ChartData create_chart_data_from_result(const ChartResult& result,
                                         const ChartDataOptions& options);
 
 /// 起一盘金口诀，并挂到 ChartData.jin_kou（UI 面板用）。
+///
+/// @param options 时间与金口诀选项。
+/// @param yue_jiang_mode 1=交节，0=中气。
+/// @param difen 可选地分索引；`nullopt` 自动取。
+/// @return 成功返回包含 `jin_kou` 的数据；主盘/时间失败返回错误。
 std::expected<ChartData, std::string> create_jinkou_panel(
     const ChartDataOptions& options, int yue_jiang_mode = 1,
     std::optional<int> difen = std::nullopt);
 
 /// 解析算法层公历文本「2026年9月23日0时06分」→「2026-09-23 00:06:00」。
+/// @return 格式不符合时返回 nullopt；不抛异常。
 std::optional<std::string> parse_gongli(std::string_view gongli);
 
 }  // namespace qimen

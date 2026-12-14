@@ -82,6 +82,11 @@ struct ChuanRenResult {
     std::optional<ChuanRenCustomJu> custom_ju;
 };
 
+/// 计算穿壬盘。
+///
+/// @param request 民用时间、时家/刻家、贵神/用神等选项。
+/// @return 成功返回 ChuanRenResult；时间或参数失败返回错误。
+/// @note 穿壬刻意不做晚子时进位，使用专用时间桥。
 std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenRequest& request);
 
 }  // namespace qimen

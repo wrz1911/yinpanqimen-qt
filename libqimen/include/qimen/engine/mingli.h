@@ -67,6 +67,11 @@ struct MingLiResult {
     int yun_idx = 0;
 };
 
+/// 计算命理组合盘（奇门九宫 + 八字 + 大运）。
+///
+/// @param request 出生时间、性别、当前年份。
+/// @return 成功返回 MingLiResult；时间/八字失败返回错误。
+/// @note `si_zhu`/`kong` 的槽位固定为年/月/日/时。
 std::expected<MingLiResult, std::string> compute_mingli(const MingLiRequest& request);
 
 /// 六十甲子某一柱的旬空（两位地支）。

@@ -14,7 +14,11 @@
 
 namespace qimen {
 
-/// 排盘。输入非法/时间解析失败返回 nullopt。
+/// 计算一盘奇门。
+///
+/// @param request 民用时间、盘型、自定义局等输入。
+/// @return 成功返回算法结果；非法输入或时间解析失败返回错误文本。
+/// @note 不抛业务异常；即使输入错误也通过 expected 返回。
 std::expected<ChartResult, std::string> compute_chart(const ChartRequest& request);
 
 }  // namespace qimen

@@ -135,6 +135,10 @@ struct BaZiDaYunResult {
     std::string qi_yun_desc;
 };
 
+/// 计算大运/流年。
+/// @param request 出生时间、性别、当前年份。
+/// @return 成功返回大运结果；非法时间/参数返回错误。
+/// @note 与 `compute_bazi` 使用同一套时间桥规则。
 std::expected<BaZiDaYunResult, std::string> compute_dayun(const BaZiRequest& request);
 
 /// 已算出 BaziChart 时复用，避免命理层重复排八字。
@@ -163,7 +167,9 @@ struct LiuShiItem {
     int hour = 0;
 };
 
+/// 流月列表；失败返回 expected 错误。
 std::expected<std::vector<LiuYueItem>, std::string> compute_liu_yue(int year);
+/// 流日列表；`month_gz` 非空且不匹配时返回错误，不静默返回空列表。
 std::expected<std::vector<LiuRiItem>, std::string> compute_liu_ri(int year, int month,
                                                                   const std::string& month_gz);
 std::expected<std::vector<LiuShiItem>, std::string> compute_liu_shi(int year, int month, int day);

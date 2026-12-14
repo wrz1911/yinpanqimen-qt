@@ -63,6 +63,12 @@ struct JinKouPan {
     const JinKouCourse& current() const;
 };
 
+/// 计算金口诀课体。
+///
+/// @param chart 已成功计算的奇门结果，提供四柱/节气上下文。
+/// @param params 月将、贵人、昼夜等起课参数。
+/// @param difen 可选地分索引；`nullopt` 自动取。
+/// @return 成功返回 JinKouPan；输入或起课失败返回错误。
 std::expected<JinKouPan, std::string> compute_jinkou(const ChartResult& chart,
                                                       const JinKouParams& params,
                                                       std::optional<int> difen = std::nullopt);

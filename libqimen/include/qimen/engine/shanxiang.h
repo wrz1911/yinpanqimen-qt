@@ -66,6 +66,10 @@ struct ShanXiangItem {
 };
 
 /// 按向角度计算 13 张副盘（偏移 −30°…+30°，步长 5°）。
+///
+/// @param degree 向角度；函数内部按 0–359 归一化。
+/// @param year 山向年份。
+/// @return 13 张副盘；每张的 palaces/kong_palaces/expectations 用 1–9 下标。
 std::vector<ShanXiangItem> compute_shanxiang(int degree, int year);
 
 }  // namespace qimen

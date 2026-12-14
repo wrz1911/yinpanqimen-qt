@@ -30,6 +30,7 @@ qimen/constants/ 名称、神煞、五行、长生等表
 | `create_jinkou_panel` | `std::expected<ChartData, std::string>` |
 | `create_chart_data` | `std::expected<ChartData, std::string>` |
 | `compute_xinpan_fill` | 返回结果对象内的 `error` 字段，不抛异常 |
+| `apply_xinpan_fill` / `apply_xinpan_cell` | 返回 `bool`；错误字段/非法宫号不修改 `ChartData` |
 | `compute_liu_ri` | 月份干支不匹配时返回 `unexpected` |
 
 纯查询/构造器仍可能对非法索引抛出 `std::invalid_argument`；公共入口应先用

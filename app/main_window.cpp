@@ -1589,14 +1589,8 @@ void MainWindow::applyHistoryEntry(const HistoryEntry& entry) {
         ml_time_selector_->setDateTime(controller_->mingLiTime());
     }
     if (custom_ju_) {
-        int ju_index = 0;
-        if (entry.options.custom_ju > 0) {
-            ju_index = entry.options.custom_ju_yinyang == "阴"
-                           ? 10 - entry.options.custom_ju
-                           : 9 + entry.options.custom_ju;
-        }
         const QSignalBlocker blocker(custom_ju_);
-        custom_ju_->setCurrentIndex(qBound(0, ju_index, 18));
+        custom_ju_->setCurrentIndex(controller_->customJuIndex());
     }
     if (degree_spin_) {
         const QSignalBlocker blocker(degree_spin_);

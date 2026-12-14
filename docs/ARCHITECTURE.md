@@ -87,6 +87,22 @@ ChartData.ming_li
        └─ MingLiView（QTableView + delegate）
 ```
 
+心盘：
+
+```
+XinPanFillResult / XinPanCell
+  ├─ compute_xinpan_fill（libqimen）
+  └─ apply_xinpan_fill / apply_xinpan_cell（libqimen）
+       └─ ChartData（app 只渲染，不再手写宫位/四害）
+```
+
+会话错误：
+
+```
+create_chart_data / create_jinkou_panel
+  └─ SessionController::chartError -> notice -> 窗口状态栏
+```
+
 单实例：
 
 ```

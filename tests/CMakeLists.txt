@@ -9,6 +9,7 @@ if(Python3_Interpreter_FOUND)
 endif()
 
 if(TARGET qimen_app)
+    add_subdirectory(app)
     foreach(pan RANGE 1 6)
         add_test(NAME qimen_ui_smoke_${pan}
                  COMMAND qimen_app --pan ${pan}

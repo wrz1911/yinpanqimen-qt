@@ -19,6 +19,7 @@ public:
 
     const qimen::ChartData& chart() const { return chart_; }
     const qimen::ChartDataOptions& options() const { return options_; }
+    const QString& chartError() const { return chart_error_; }
     qimen::PanType panType() const { return options_.pan_type; }
     QDateTime time() const { return time_; }
     QDateTime mingLiTime() const { return mingli_time_.isValid() ? mingli_time_ : time_; }
@@ -68,6 +69,7 @@ private:
     QDateTime time_;
     QDateTime mingli_time_;
     qimen::ChartData chart_;
+    QString chart_error_;
     int selected_palace_ = 0;
     int jin_kou_di_fen_ = -1;
     int custom_ju_index_ = 0;

@@ -11,6 +11,8 @@
 #include <string>
 #include <vector>
 
+#include "qimen/model/chart_data.h"
+
 namespace qimen {
 
 struct XinPanCell {
@@ -54,5 +56,17 @@ std::pair<std::string, std::string> xinpan_kun2_options(bool is_yin);
 
 /// 飞步序列（从局宫起，阴逆阳顺）。
 std::array<int, 9> xinpan_build_fly_order(int ju_gong, bool is_yin);
+
+/// 把「以此宫推算全盘」结果叠加到已生成的 ChartData。
+///
+/// 负责写入九宫符号、暗干与天/地盘四害状态；fill.error 非空时不修改 chart。
+/// @return 是否成功应用。
+bool apply_xinpan_fill(ChartData& chart, const XinPanFillResult& fill);
+
+/// 把单宫手动编辑叠加到已生成的 ChartData（含四害重算）。
+///
+/// 宫号 1–9；中宫 5 不接受编辑。无效宫号不修改 chart。
+/// @return 是否成功应用。
+bool apply_xinpan_cell(ChartData& chart, int palace_number, const XinPanCell& cell);
 
 }  // namespace qimen

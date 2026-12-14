@@ -7,6 +7,8 @@
 #include <utility>
 #include <vector>
 
+#include "qimen/constants/sihai.h"
+#include "qimen/model/chart_data.h"
 #include "qimen/utf8.h"
 
 namespace qimen {
@@ -301,6 +303,51 @@ XinPanFillResult compute_xinpan_fill(const XinPanFillInput& input) {
 
     result.an_gan = build_an_gan(input, is_yin, di_map, men_map, fu_gong);
     return result;
+}
+
+namespace {
+
+void apply_cell_fields(PalaceData& palace, int palace_number, const XinPanCell& cell) {
+    palace.palace_number = palace_number;
+    palace.deity = cell.deity.empty() ? std::nullopt
+                                      : std::optional<std::string>(cell.deity);
+    palace.heaven_stem = cell.heaven_text().empty()
+                              ? std::nullopt
+                              : std::optional<std::string>(cell.heaven_text());
+    palace.earth_stem = cell.earth_text().empty()
+                             ? std::nullopt
+                             : std::optional<std::string>(cell.earth_text());
+    palace.star = cell.star.empty() ? std::nullopt : std::optional<std::string>(cell.star);
+    palace.gate = cell.gate.empty() ? std::nullopt : std::optional<std::string>(cell.gate);
+    palace.heaven_state = sihai::for_palace_stem(palace_number, cell.heaven_text());
+    palace.heaven_state2 =
+        sihai::for_palace_stem(palace_number, utf8::at_str(cell.heaven_text(), 1));
+    palace.earth_state = sihai::for_palace_stem(palace_number, cell.earth_text());
+    palace.earth_state2 =
+        sihai::for_palace_stem(palace_number, utf8::at_str(cell.earth_text(), 1));
+}
+
+}  // namespace
+
+bool apply_xinpan_fill(ChartData& chart, const XinPanFillResult& fill) {
+    if (!fill.error.empty()) return false;
+    for (int g = 1; g <= 9; ++g) {
+        PalaceData& palace = chart[g];
+        apply_cell_fields(palace, g, fill.cells[static_cast<std::size_t>(g - 1)]);
+        palace.hidden_stem = fill.an_gan[static_cast<std::size_t>(g - 1)].empty()
+                                 ? std::nullopt
+                                 : std::optional<std::string>(
+                                       fill.an_gan[static_cast<std::size_t>(g - 1)]);
+        chart.hidden_stems[static_cast<std::size_t>(g - 1)] =
+            fill.an_gan[static_cast<std::size_t>(g - 1)];
+    }
+    return true;
+}
+
+bool apply_xinpan_cell(ChartData& chart, int palace_number, const XinPanCell& cell) {
+    if (palace_number < 1 || palace_number > 9 || palace_number == 5) return false;
+    apply_cell_fields(chart[palace_number], palace_number, cell);
+    return true;
 }
 
 }  // namespace qimen

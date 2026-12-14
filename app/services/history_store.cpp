@@ -2,6 +2,7 @@
 
 #include "app_paths.h"
 
+#include <QDate>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -10,6 +11,7 @@
 #include <QSaveFile>
 #include <QStandardPaths>
 #include <QStringList>
+#include <QTime>
 
 #include <algorithm>
 #include <utility>
@@ -78,7 +80,9 @@ std::optional<HistoryEntry> HistoryEntry::fromJson(const QJsonObject& object) {
     e.created_at = object.value("createdAt").toString();
     e.favorite = object.value("favorite").toBool();
     e.note = object.value("note").toString();
-    e.options.pan_type = qimen::pan_type_from_value(object.value("panType").toInt(1));
+    const int pan_value = object.value("panType").toInt(1);
+    if (pan_value < 1 || pan_value > 6) return std::nullopt;
+    e.options.pan_type = qimen::pan_type_from_value(pan_value);
     e.options.time.year = object.value("year").toInt(2000);
     e.options.time.month = object.value("month").toInt(1);
     e.options.time.day = object.value("day").toInt(1);
@@ -108,6 +112,24 @@ std::optional<HistoryEntry> HistoryEntry::fromJson(const QJsonObject& object) {
             t.value("hour").toInt(e.options.time.hour),
             t.value("minute").toInt(e.options.time.minute), 0};
     }
+    const auto valid_time = [](const qimen::CivilTime& t) {
+        return QDate(t.year, t.month, t.day).isValid() &&
+               QTime(t.hour, t.minute, t.second).isValid();
+    };
+    if (!valid_time(e.options.time) ||
+        (e.options.mingli_time && !valid_time(*e.options.mingli_time))) {
+        return std::nullopt;
+    }
+    if (e.options.custom_ju < 0 || e.options.custom_ju > 9 ||
+        e.options.degree < 0 || e.options.degree > 359 ||
+        e.options.shanxiang_variant < 0 || e.options.shanxiang_variant > 12 ||
+        (e.options.shanxiang_year != 0 &&
+         (e.options.shanxiang_year < 1900 || e.options.shanxiang_year > 2200)) ||
+        (e.options.jinkou_jiang_mode != 0 && e.options.jinkou_jiang_mode != 1) ||
+        (e.options.custom_ju_yinyang && !e.options.custom_ju_yinyang->empty() &&
+         *e.options.custom_ju_yinyang != "阴" && *e.options.custom_ju_yinyang != "阳")) {
+        return std::nullopt;
+    }
     return e;
 }
 
@@ -123,8 +145,10 @@ QString HistoryStore::filePath() {
     if (!docs.isEmpty()) {
         const QString misplaced = QDir(docs).filePath(QStringLiteral("奇门/history.json"));
         if (QFile::exists(misplaced)) {
-            if (!QFile::exists(target)) {
-                QFile::copy(misplaced, target);
+            if (!QFile::exists(target) && !QFile::copy(misplaced, target)) {
+                // 目标目录不可写或复制失败时保留旧文件，下次启动重试；
+                // 不能在复制失败后删除唯一副本。
+                return target;
             }
             QFile::remove(misplaced);
         }

@@ -1162,6 +1162,8 @@
 | `compute_xinpan_fill` | `XinPanFillResult compute_xinpan_fill(const XinPanFillInput& input);` | 按锚点宫推演心盘。  input 锚点宫、阴/阳、四柱和锚点内容。 结果对象；输入不足时 `error` 非空，不抛业务异常。 |
 | `xinpan_kun2_options` | `std::pair<std::string, std::string> xinpan_kun2_options(bool is_yin);` | 坤 2 地盘「戊」的两种取局结果：{2局, 5局}。 |
 | `xinpan_build_fly_order` | `std::array<int, 9> xinpan_build_fly_order(int ju_gong, bool is_yin);` | 飞步序列（从局宫起，阴逆阳顺）。 |
+| `apply_xinpan_fill` | `bool apply_xinpan_fill(ChartData& chart, const XinPanFillResult& fill);` | 把「以此宫推算全盘」结果叠加到已生成的 ChartData。  负责写入九宫符号、暗干与天/地盘四害状态；fill.error 非空时不修改 chart。 是否成功应用。 |
+| `apply_xinpan_cell` | `bool apply_xinpan_cell(ChartData& chart, int palace_number, const XinPanCell& cell);` | 把单宫手动编辑叠加到已生成的 ChartData（含四害重算）。  宫号 1–9；中宫 5 不接受编辑。无效宫号不修改 chart。 是否成功应用。 |
 | `compute_shensha` | `std::array<std::vector<std::string>, 6> compute_shensha( const std::vector<BaziPillar>& pillars, const std::string& gender, const std::optional<std::string>& yun_gz = std::nullopt, const std::optional<std::string>& ln_gz = std::nullopt);` | 六个槽位：0–3 四柱，4 大运，5 流年。 |
 | `earth_deities` | `std::array<std::string, 9> earth_deities(const ChartData& chart);` | 按值符宫与阴/阳遁推演地八神（9 宫数组，0-based 存储）。 |
 | `human_deities` | `std::array<std::string, 9> human_deities(const ChartData& chart);` | 按值使门与阴/阳遁推演人八神（9 宫数组）。 |

@@ -5,9 +5,7 @@
 
 #include <algorithm>
 
-#include "qimen/constants/names.h"
-#include "qimen/constants/sihai.h"
-#include "qimen/utf8.h"
+#include "qimen/engine/xinpan.h"
 
 SessionController::SessionController(QObject* parent)
     : QObject(parent), time_(QDateTime::currentDateTime()) {
@@ -224,6 +222,13 @@ void SessionController::clearXinPan() {
 
 void SessionController::applyOptions(const qimen::ChartDataOptions& options) {
     options_ = options;
+    custom_ju_index_ = 0;
+    if (options_.custom_ju > 0) {
+        custom_ju_index_ = options_.custom_ju_yinyang == "阴"
+                               ? 10 - options_.custom_ju
+                               : 9 + options_.custom_ju;
+        custom_ju_index_ = qBound(0, custom_ju_index_, 18);
+    }
     time_ = QDateTime(QDate(options.time.year, options.time.month, options.time.day),
                       QTime(options.time.hour, options.time.minute, options.time.second));
     if (options.mingli_time) {
@@ -257,79 +262,49 @@ void SessionController::rebuild() {
     } else {
         options_.mingli_time.reset();
     }
+    chart_error_.clear();
     if (options_.pan_type == qimen::PanType::Shi) {
         const auto panel = qimen::create_jinkou_panel(
             options_, options_.jinkou_jiang_mode,
             jin_kou_di_fen_ >= 0 ? std::optional<int>(jin_kou_di_fen_) : std::nullopt);
-        chart_ = panel ? *panel : qimen::ChartData{};
+        if (panel) {
+            chart_ = *panel;
+        } else {
+            chart_ = qimen::ChartData{};
+            chart_error_ = QString::fromStdString(panel.error());
+        }
     } else {
         const auto chart = qimen::create_chart_data(options_);
-        chart_ = chart ? *chart : qimen::ChartData{};
+        if (chart) {
+            chart_ = *chart;
+        } else {
+            chart_ = qimen::ChartData{};
+            chart_error_ = QString::fromStdString(chart.error());
+        }
         if (options_.pan_type == qimen::PanType::Xin) {
             // 心盘也能起金口诀：只借用它的 jin_kou 数据，九宫保留心盘背景。
             const auto jk = qimen::create_jinkou_panel(
                 options_, options_.jinkou_jiang_mode,
                 jin_kou_di_fen_ >= 0 ? std::optional<int>(jin_kou_di_fen_) : std::nullopt);
-            if (jk && jk->jin_kou) chart_.jin_kou = jk->jin_kou;
+            if (jk && jk->jin_kou) {
+                chart_.jin_kou = jk->jin_kou;
+            } else if (!jk && chart_error_.isEmpty()) {
+                chart_error_ = QString::fromStdString(jk.error());
+            }
         }
     }
 
     if (options_.pan_type == qimen::PanType::Xin && xinpan_fill_) {
-        for (int g = 1; g <= 9; ++g) {
-            auto& palace = chart_.palaces[static_cast<std::size_t>(g - 1)];
-            const auto& cell = xinpan_fill_->cells[static_cast<std::size_t>(g - 1)];
-            palace.palace_number = g;
-            palace.deity = cell.deity.empty() ? std::nullopt : std::optional<std::string>(cell.deity);
-            palace.heaven_stem = cell.heaven_text().empty()
-                                     ? std::nullopt
-                                     : std::optional<std::string>(cell.heaven_text());
-            palace.earth_stem = cell.earth_text().empty()
-                                    ? std::nullopt
-                                    : std::optional<std::string>(cell.earth_text());
-            palace.star = cell.star.empty() ? std::nullopt : std::optional<std::string>(cell.star);
-            palace.gate = cell.gate.empty() ? std::nullopt : std::optional<std::string>(cell.gate);
-            palace.hidden_stem = xinpan_fill_->an_gan[static_cast<std::size_t>(g - 1)].empty()
-                                     ? std::nullopt
-                                     : std::optional<std::string>(
-                                           xinpan_fill_->an_gan[static_cast<std::size_t>(g - 1)]);
-            palace.heaven_state = qimen::sihai::for_palace_stem(g, qimen::utf8::first(cell.heaven_text()));
-            palace.heaven_state2 = qimen::sihai::for_palace_stem(g, qimen::utf8::at_str(cell.heaven_text(), 1));
-            palace.earth_state = qimen::sihai::for_palace_stem(g, qimen::utf8::first(cell.earth_text()));
-            palace.earth_state2 = qimen::sihai::for_palace_stem(g, qimen::utf8::at_str(cell.earth_text(), 1));
-            chart_.hidden_stems[static_cast<std::size_t>(g - 1)] =
-                xinpan_fill_->an_gan[static_cast<std::size_t>(g - 1)];
-        }
+        qimen::apply_xinpan_fill(chart_, *xinpan_fill_);
     }
 
     if (options_.pan_type == qimen::PanType::Xin) {
         for (int g = 1; g <= 9; ++g) {
             const auto& manual = xinpan_cells_[static_cast<std::size_t>(g - 1)];
-            if (!manual) continue;
-            auto& palace = chart_.palaces[static_cast<std::size_t>(g - 1)];
-            palace.palace_number = g;
-            palace.deity = manual->deity.empty() ? std::nullopt
-                                                  : std::optional<std::string>(manual->deity);
-            palace.heaven_stem = manual->heaven_text().empty()
-                                     ? std::nullopt
-                                     : std::optional<std::string>(manual->heaven_text());
-            palace.earth_stem = manual->earth_text().empty()
-                                    ? std::nullopt
-                                    : std::optional<std::string>(manual->earth_text());
-            palace.star = manual->star.empty() ? std::nullopt
-                                               : std::optional<std::string>(manual->star);
-            palace.gate = manual->gate.empty() ? std::nullopt
-                                               : std::optional<std::string>(manual->gate);
-            palace.heaven_state = qimen::sihai::for_palace_stem(
-                g, qimen::utf8::first(manual->heaven_text()));
-            palace.heaven_state2 = qimen::sihai::for_palace_stem(
-                g, qimen::utf8::at_str(manual->heaven_text(), 1));
-            palace.earth_state = qimen::sihai::for_palace_stem(
-                g, qimen::utf8::first(manual->earth_text()));
-            palace.earth_state2 = qimen::sihai::for_palace_stem(
-                g, qimen::utf8::at_str(manual->earth_text(), 1));
+            if (manual) qimen::apply_xinpan_cell(chart_, g, *manual);
         }
     }
 
-    emit notice(QString());
+    emit notice(chart_error_);
     emit chartChanged();
 }

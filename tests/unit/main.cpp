@@ -32,6 +32,7 @@
 #include "qimen/content/detail_formatter.h"
 #include "qimen/engine/bazi.h"
 #include "qimen/engine/chart_data_factory.h"
+#include "qimen/engine/xinpan.h"
 #include "qimen/time/tyme_bridge.h"
 #include "qimen/reflect.h"
 #include "qimen/utf8.h"
@@ -452,6 +453,32 @@ int main() {
         expect(xiaoyun.size() == 3 && xiaoyun[0] == "丁丑" &&
                    xiaoyun[1] == "戊寅" && xiaoyun[2] == "己卯",
                "compute_xiaoyun tyme result");
+    }
+    {
+        qimen::ChartData chart;
+        qimen::XinPanCell cell;
+        cell.deity = "符";
+        cell.heaven_stem = "戊";
+        cell.earth_stem = "己";
+        cell.star = "蓬";
+        cell.gate = "休";
+        expect(qimen::apply_xinpan_cell(chart, 2, cell), "apply_xinpan_cell");
+        expect(chart[2].heaven_stem && *chart[2].heaven_stem == "戊", "xinpan cell heaven");
+        expect(chart[2].heaven_state ==
+                   qimen::sihai::for_palace_stem(2, cell.heaven_text()),
+               "xinpan cell sihai");
+        expect(!qimen::apply_xinpan_cell(chart, 5, cell), "xinpan center rejected");
+    }
+    {
+        qimen::ChartData chart;
+        qimen::XinPanFillResult fill;
+        fill.cells[0].heaven_stem = "戊";
+        fill.cells[0].earth_stem = "己";
+        fill.an_gan[0] = "庚";
+        expect(qimen::apply_xinpan_fill(chart, fill), "apply_xinpan_fill");
+        expect(chart.hidden_stems[0] == "庚", "xinpan fill hidden stem");
+        fill.error = "bad";
+        expect(!qimen::apply_xinpan_fill(chart, fill), "xinpan fill rejects error");
     }
     {
         qimen::BaZiRequest req;

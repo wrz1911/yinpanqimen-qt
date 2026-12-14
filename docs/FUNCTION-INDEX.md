@@ -46,6 +46,8 @@
 | `compute_jinkou(chart, params, difen)` | `expected<JinKouPan,string>` | 金口诀 |
 | `compute_jinkou_dun/liu_qin/yin_ke/xianqi_*` | optional/vector | 子法 |
 | `compute_xinpan_fill(XinPanFillInput)` | `XinPanFillResult` | 结果内 `error` 字段 |
+| `apply_xinpan_fill(ChartData&, XinPanFillResult)` | `bool` | `fill.error` 非空不修改 |
+| `apply_xinpan_cell(ChartData&, int, XinPanCell)` | `bool` | 宫号 1–9，中宫 5 拒绝 |
 | `xinpan_kun2_options` / `xinpan_build_fly_order` | pair / array | 心盘辅助 |
 
 ## 约定

@@ -27,17 +27,20 @@ ctest --test-dir build --output-on-failure
 ./tools/check_pure_cpp.sh
 ./tools/check_core_no_qt.sh
 ./tools/check_versions.sh --strict
+./tools/run_sanitizers.sh tsan          # TSan；默认 8 线程 × 200 轮
+./tools/run_sanitizers.sh asan-ubsan    # ASan+UBSan；--full 可跑全部 ctest
 ```
 
 测试范围：
 
 - `tests/unit`：核心单测、C++26 库特性、`parse_gongli` 随机/变异性质测试与
-  六线程公共 API 并发一致性回归；
+  公共 API 并发一致性回归（`QIMEN_STRESS_THREADS`/`QIMEN_STRESS_ITERS` 可加压）；
 - `tests/app`：历史/存档、会话状态与 `HistoryEntry::fromJson` 模糊性质测试；
-- `tests/ui`：离屏 QtTest 交互回归（主题、山向角度、心盘弹窗、金口诀、历史保存/加载，
-  以及 `help_text::parse` 性质测试）；
+- `tests/ui`：离屏 QtTest 交互回归（主题、山向角度、心盘弹窗、金口诀、历史保存/加载、
+  文件对话框存档与历史导入导出，以及 `help_text::parse` 性质测试）；
 - `tests/python`：ABI 生成器字段解析回归（`qimen_abi_docs_selftest`）；
-- `tests/oracle`：由旧 JS 独立实现冻结的规则样例对拍（时盘、神煞、金口诀）；
+- `tests/oracle`：由旧 JS 独立实现冻结的规则样例对拍（时盘、刻盘、山向、穿壬、
+  命理、神煞、金口诀）；
 - `qimen_ui_smoke_*`：六盘型离屏截图；
 - `qimen_ui_smoke_mini_full`：mini → 完整模式切换回归；
 - 原生 Wayland 验收：真实会话运行主程序；xcb 启动必须失败；

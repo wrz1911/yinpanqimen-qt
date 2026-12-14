@@ -111,13 +111,23 @@ ASan/UBSan：0 错误
 7. **线程安全**
    - tyme 热路径使用 `thread_local` 缓存；
    - 已加入多线程确定性回归：6 线程并行调用 `resolve_time` 与六盘型
-     `create_chart_data`，每轮与单线程输出指纹比对；
-   - 尚未做 ThreadSanitizer 与长时间压力测试。
+     `create_chart_data`，每轮与单线程输出指纹比对；可用
+     `QIMEN_STRESS_THREADS` / `QIMEN_STRESS_ITERS` 加压；
+   - 已补 ThreadSanitizer：`tools/run_sanitizers.sh tsan` 在当前代码上以
+     8 线程 × 200 轮运行 `qimen_unit_tests`、`qimen_app_tests`、
+     `qimen_rule_oracle_tests`，全部通过。
 
 8. **解析器/序列化 fuzz**
    - `parse_gongli`、`HistoryEntry::fromJson`（随机字段变异与变异 JSON 文本）、
      帮助文本 `help_text::parse` 已加入固定种子的随机/变异性质测试；
-   - 长期 libFuzzer 目标与通过文件对话框导入历史/存档的路径仍未覆盖。
+   - 通过文件对话框导入历史/存档的路径已有 UI 往返测试，但长期 libFuzzer
+     目标及该路径的随机输入 fuzz 仍未覆盖。
+
+### 当前补充验证
+
+`tools/run_sanitizers.sh asan-ubsan` 在当前代码上运行 `qimen_unit_tests`、
+`qimen_app_tests`、`qimen_rule_oracle_tests` 全部通过；脚本支持 `--full`
+跑全部 ctest。历史全日期/全功能矩阵的检查数记录仍是上一快照。
 
 ## 5. 结论
 
@@ -126,6 +136,6 @@ ASan/UBSan：0 错误
 - 有效路径覆盖；
 - 剩余 UI 交互路径；
 - 规则语义 oracle；
-- ThreadSanitizer/长时间并发压力与长期 fuzz。
+- 长期 libFuzzer 覆盖与剩余可选 UI 路径。
 
 这些属于下一阶段工程化，不是继续调数字。

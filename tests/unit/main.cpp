@@ -54,6 +54,15 @@ namespace {
 int failures = 0;
 void expect(bool condition, const char* message);
 
+int stress_value(const char* name, int fallback, long maximum) {
+    const char* raw = std::getenv(name);
+    if (!raw || !*raw) return fallback;
+    char* end = nullptr;
+    const long value = std::strtol(raw, &end, 10);
+    if (end == raw || *end != '\0' || value < 1 || value > maximum) return fallback;
+    return static_cast<int>(value);
+}
+
 thread_local std::uint64_t golden_hash = 1469598103934665603ULL;
 
 void golden_mix(std::string_view text) {
@@ -496,10 +505,10 @@ void test_concurrency_consistency() {
     const std::uint64_t baseline = digest();
     expect(digest() == baseline, "concurrency baseline is deterministic");
 
-    constexpr int kThreads = 6;
-    constexpr int kIterations = 20;
-    std::vector<int> mismatches(kThreads, 0);
-    std::vector<int> exceptions(kThreads, 0);
+    const int kThreads = stress_value("QIMEN_STRESS_THREADS", 6, 64);
+    const int kIterations = stress_value("QIMEN_STRESS_ITERS", 20, 100000);
+    std::vector<int> mismatches(static_cast<std::size_t>(kThreads), 0);
+    std::vector<int> exceptions(static_cast<std::size_t>(kThreads), 0);
     std::atomic<int> ready{0};
     std::atomic<bool> start{false};
     std::vector<std::thread> threads;

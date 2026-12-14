@@ -1173,11 +1173,72 @@
 | `shen_sha_nature` | `std::string_view shen_sha_nature(std::string_view name);` | 神煞吉凶：吉 / 凶 / 中（查不到返回「中」）。 |
 | `format_detail` | `std::vector<DetailBlock> format_detail(std::string_view text);` | 把详解正文排版为结构化块（段落/编号/间隔）。 |
 | `detail_to_plain` | `std::string detail_to_plain(const std::vector<DetailBlock>& blocks);` | 把结构化块还原为纯文本，用于复制/导出。 |
+| `for_stem` | `std::string for_stem(int palace, std::string_view stem);` | Rebu `state()` 口径：对（可能寄宫的）两字天干逐字查表，以「、」连接。 例如天盘「壬己」在巽4 → 「墓绝、旺衰」。 |
+| `sixty_jia_zi` | `const std::array<std::string_view, 60>& sixty_jia_zi();` | 六十甲子（甲子…癸亥）。 |
+| `heaven_stem` | `std::string_view heaven_stem(int index);` | ── 查询函数 ────────────────────────────────────────────────────────────── 天干名称；索引 0–9，越界返回空。 |
+| `earth_branch` | `std::string_view earth_branch(int index);` | 地支名称；索引 0–11，越界返回空。 |
+| `term_name` | `std::string_view term_name(int index);` | 节气名称；索引 0=冬至…23=大雪，越界返回空。 |
+| `lunar_month_name` | `std::string_view lunar_month_name(int month);` | 农历月名；1–12，12 为「腊月」。 |
+| `lunar_day_name` | `std::string_view lunar_day_name(int day);` | 农历日名；1–30。 |
+| `gan_index` | `int gan_index(std::string_view gan);` | 天干姓名 -> 索引；未知返回 -1。 |
+| `zhi_index` | `int zhi_index(std::string_view zhi);` | 地支姓名 -> 索引；未知返回 -1。 |
+| `palace_of_branch` | `int palace_of_branch(std::string_view zhi);` | 地支所在九宫（1–9）。 |
+| `noble_branch_index` | `int noble_branch_index(std::string_view day_stem, bool is_yang_noble);` | 天乙/玉堂贵人起支索引。 |
+| `lodge_branch_index` | `int lodge_branch_index(std::string_view stem);` | 天乙贵人起支索引（按天干查 lodge）。 |
+| `fu_yin_xing_of` | `std::string_view fu_yin_xing_of(std::string_view zhi);` | 伏吟击刑对应的天干。 |
+| `xing_palace_of` | `int xing_palace_of(std::string_view gan);` | 天干击刑宫（1–9）；无则 0。 |
+| `mu_palace_of` | `int mu_palace_of(std::string_view gan);` | 天干入墓宫（1–9）；无则 0。 |
+| `palace_trigram` | `std::string_view palace_trigram(int palace);` | 宫号 -> 八卦名。 |
+| `palace_element` | `std::string_view palace_element(int palace);` | 宫号 -> 五行名。 |
+| `palace_grid_position` | `std::pair<int, int> palace_grid_position(int palace);` | 宫号 -> 九宫网格坐标（行, 列）。 |
+| `xian_tian_palace` | `int xian_tian_palace(int palace);` | 先天宫 -> 后天宫。 |
+| `hou_tian_palace` | `int hou_tian_palace(int palace);` | 后天宫 -> 先天宫。 |
+| `deity_full_name` | `std::string_view deity_full_name(std::string_view abbr);` | 八神简称 -> 全名。 |
+| `gate_full_name` | `std::string_view gate_full_name(std::string_view abbr);` | 八门简称 -> 全名。 |
+| `star_full_name` | `std::string_view star_full_name(std::string_view abbr);` | 九星简称 -> 全名。 |
+| `ten_god_abbr` | `std::string_view ten_god_abbr(std::string_view full);` | 十神全名 -> 简称。 |
+| `ten_god_full` | `std::string ten_god_full(std::string_view abbr);` | 由简称/全称解析为规范全称；找不到时原样返回。 |
+| `is_gate_po` | `bool is_gate_po(std::string_view gate, int palace);` | 八门是否落门迫宫。 |
+| `is_gate_conflict` | `bool is_gate_conflict(std::string_view gate, int palace);` | 八门是否与该宫相冲（引擎口径）。 |
+| `ma_marker_id` | `std::string ma_marker_id(int palace);` | 驿马标记 id；空串表示无。 |
+| `kong_marker_id` | `int kong_marker_id(int palace);` | 空亡标记 id；0 表示无。 |
+| `for_hidden_stem` | `SiHai for_hidden_stem(int palace, std::string_view stem) noexcept;` | 暗干：只查 XING_G 与 MU_RULES，**不含 XM_G**（固定口径）。 |
+| `compute` | `std::array<Seat, 12> compute(std::string_view shi_zhi, std::string_view yue_jiang);` | 计算外圈 12 位；下标 0–11 对应外圈位置 1–12（子=1）。 |
+| `of_first` | `WuXing of_first(std::string_view text) noexcept;` | 字符串首字五行。 |
+| `si_hai_resource_suffix` | `std::string_view si_hai_resource_suffix(SiHai si_hai) noexcept;` | 四害资源后缀（Xing/Mu/XingMu/Po/Kong/Ma）。 |
+| `si_hai_display_name` | `std::string_view si_hai_display_name(SiHai si_hai) noexcept;` | 四害中文名。 |
+| `gong_full` | `const ContentMap<GongFull>& gong_full();` | 九宫术语表；只读。 |
+| `shen_full` | `const ContentMap<std::string>& shen_full();` | 八神术语表；只读。 |
+| `xing_full` | `const ContentMap<std::string>& xing_full();` | 九星术语表；只读。 |
+| `men_full` | `const ContentMap<std::string>& men_full();` | 八门术语表；只读。 |
+| `gan_full` | `const ContentMap<std::string>& gan_full();` | 天干术语表；只读。 |
+| `wu_cheng_shen` | `const ContentMap<std::string>& wu_cheng_shen();` | 五行成象：八神部分；只读。 |
+| `wu_cheng_xing` | `const ContentMap<std::string>& wu_cheng_xing();` | 五行成象：九星部分；只读。 |
+| `wu_cheng_men` | `const ContentMap<std::string>& wu_cheng_men();` | 五行成象：八门部分；只读。 |
+| `wu_cheng_gan_ke_ying` | `const ContentMap<std::string>& wu_cheng_gan_ke_ying();` | 五行成象：天干克应部分；只读。 |
+| `wu_cheng_san_qi` | `const ContentMap<std::string>& wu_cheng_san_qi();` | 五行成象：三奇部分；只读。 |
+| `ge_ju81` | `const ContentMap<std::string>& ge_ju81();` | 八十一格局释义；只读。 |
+| `shi_shen_tips` | `const ContentMap<TermTip>& shi_shen_tips();` | 十神释义；只读。 |
+| `zhang_sheng_tips` | `const ContentMap<TermTip>& zhang_sheng_tips();` | 十二长生释义；只读。 |
+| `na_yin_tips` | `const ContentMap<TermTip>& na_yin_tips();` | 纳音释义；只读。 |
+| `shen_sha_tips` | `const ContentMap<TermTip>& shen_sha_tips();` | 神煞释义；只读，唯一前缀解析依赖稳定顺序。 |
+| `join` | `std::string join(const std::vector<std::string>& parts, std::string_view sep);` | 拼接字符串；empty 表示无值时的占位符。 |
+| `trim` | `std::string trim(std::string_view s);` | 去掉首尾空白。 |
+| `decode_at` | `Decoded decode_at(std::string_view s, std::size_t pos) noexcept;` | 从 s[pos] 开始解码一个码点。非法字节返回 U+FFFD、length=1、valid=false。 |
+| `count` | `std::size_t count(std::string_view s) noexcept;` | 码点数量。 |
+| `at` | `char32_t at(std::string_view s, std::size_t index) noexcept;` | 第 index 个码点；越界返回 U'\0'。 |
+| `first_cp` | `char32_t first_cp(std::string_view s) noexcept;` | 首个码点；空串返回 U'\0'。 |
+| `first` | `std::string first(std::string_view s);` | 首个码点的 UTF-8 子串；空串返回空串。 |
+| `at_str` | `std::string at_str(std::string_view s, std::size_t index);` | 第 index 个码点的 UTF-8 子串；越界返回空串。 |
+| `slice` | `std::string slice(std::string_view s, std::size_t pos, std::size_t n = 1);` | 从第 pos 个码点起取 n 个码点（默认 1 个）；越界部分自动截断。 |
+| `from_cp` | `std::string from_cp(char32_t cp);` | 码点编码为 UTF-8。 |
+| `append_cp` | `void append_cp(std::string& out, char32_t cp);` | 追加一个码点。 |
+| `is_valid` | `bool is_valid(std::string_view s) noexcept;` | 是否是合法的 UTF-8（严格校验）。 |
 
 ## 范围
 
-本表覆盖全部公共 struct/enum 及公共入口函数；
-低层 utility 函数由 `API-REFERENCE.md` / 头文件注释单独说明。
+本表覆盖全部公共 struct/enum 及公共函数；
+inline constexpr/模板反射等辅助接口由头文件注释单独说明。
 
 ## 校验
 

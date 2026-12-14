@@ -36,20 +36,33 @@ struct TermTip {
 
 /// 九宫术语表；只读。
 const ContentMap<GongFull>& gong_full();
+/// 八神术语表；只读。
 const ContentMap<std::string>& shen_full();
+/// 九星术语表；只读。
 const ContentMap<std::string>& xing_full();
+/// 八门术语表；只读。
 const ContentMap<std::string>& men_full();
+/// 天干术语表；只读。
 const ContentMap<std::string>& gan_full();
+/// 五行成象：八神部分；只读。
 const ContentMap<std::string>& wu_cheng_shen();
+/// 五行成象：九星部分；只读。
 const ContentMap<std::string>& wu_cheng_xing();
+/// 五行成象：八门部分；只读。
 const ContentMap<std::string>& wu_cheng_men();
+/// 五行成象：天干克应部分；只读。
 const ContentMap<std::string>& wu_cheng_gan_ke_ying();
+/// 五行成象：三奇部分；只读。
 const ContentMap<std::string>& wu_cheng_san_qi();
+/// 八十一格局释义；只读。
 const ContentMap<std::string>& ge_ju81();
-
+/// 十神释义；只读。
 const ContentMap<TermTip>& shi_shen_tips();
+/// 十二长生释义；只读。
 const ContentMap<TermTip>& zhang_sheng_tips();
+/// 纳音释义；只读。
 const ContentMap<TermTip>& na_yin_tips();
+/// 神煞释义；只读，唯一前缀解析依赖稳定顺序。
 const ContentMap<TermTip>& shen_sha_tips();
 
 /// 神煞简称 → 释义键（精确，或唯一前缀）。

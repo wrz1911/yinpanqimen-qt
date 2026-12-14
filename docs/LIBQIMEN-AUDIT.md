@@ -11,7 +11,7 @@
 ```text
 7 个公共枚举
 69 个公共结构
-43 个公共入口函数
+104 个公共函数
 ```
 
 生成表：
@@ -25,7 +25,7 @@
 - 结果/模型：`ChartResult`、`ChartData`、`PalaceData`、`ShanXiangItem`、
   `MingLiResult`、`ChuanRenResult`、`JinKouPan`、`XinPanFillResult` 等；
 - 请求/选项/分析/content 的公共结构；
-- 43 个公共入口函数签名；
+- 104 个公共函数签名；
 - 所有字段/枚举值的注释。
 
 **内部头已移出公共 ABI**：

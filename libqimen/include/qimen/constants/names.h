@@ -124,38 +124,64 @@ inline constexpr std::array<std::string_view, 19> kCustomJuOptions = {
     "阳1", "阳2", "阳3", "阳4", "阳5", "阳6", "阳7", "阳8", "阳9"};
 
 // ── 查询函数 ──────────────────────────────────────────────────────────────
+/// 天干名称；索引 0–9，越界返回空。
 std::string_view heaven_stem(int index);
+/// 地支名称；索引 0–11，越界返回空。
 std::string_view earth_branch(int index);
+/// 节气名称；索引 0=冬至…23=大雪，越界返回空。
 std::string_view term_name(int index);
+/// 农历月名；1–12，12 为「腊月」。
 std::string_view lunar_month_name(int month);  ///< 1–12；12 为「腊月」
+/// 农历日名；1–30。
 std::string_view lunar_day_name(int day);      ///< 1–30
 
+/// 天干姓名 -> 索引；未知返回 -1。
 int gan_index(std::string_view gan);  ///< 0–9；未知 -1
+/// 地支姓名 -> 索引；未知返回 -1。
 int zhi_index(std::string_view zhi);  ///< 0–11；未知 -1
+/// 地支所在九宫（1–9）。
 int palace_of_branch(std::string_view zhi);
+/// 天乙/玉堂贵人起支索引。
 int noble_branch_index(std::string_view day_stem, bool is_yang_noble);
+/// 天乙贵人起支索引（按天干查 lodge）。
 int lodge_branch_index(std::string_view stem);
+/// 伏吟击刑对应的天干。
 std::string_view fu_yin_xing_of(std::string_view zhi);
+/// 天干击刑宫（1–9）；无则 0。
 int xing_palace_of(std::string_view gan);
+/// 天干入墓宫（1–9）；无则 0。
 int mu_palace_of(std::string_view gan);
 
+/// 宫号 -> 八卦名。
 std::string_view palace_trigram(int palace);
+/// 宫号 -> 五行名。
 std::string_view palace_element(int palace);
+/// 宫号 -> 九宫网格坐标（行, 列）。
 std::pair<int, int> palace_grid_position(int palace);
+/// 先天宫 -> 后天宫。
 int xian_tian_palace(int palace);
+/// 后天宫 -> 先天宫。
 int hou_tian_palace(int palace);
 
+/// 八神简称 -> 全名。
 std::string_view deity_full_name(std::string_view abbr);
+/// 八门简称 -> 全名。
 std::string_view gate_full_name(std::string_view abbr);
+/// 九星简称 -> 全名。
 std::string_view star_full_name(std::string_view abbr);
+/// 十神全名 -> 简称。
 std::string_view ten_god_abbr(std::string_view full);
 // 由简称/全称解析为规范全称；找不到时原样返回。
 std::string ten_god_full(std::string_view abbr);
 
+/// 八门是否落门迫宫。
 bool is_gate_po(std::string_view gate, int palace);
+/// 八门是否与该宫相冲（引擎口径）。
 bool is_gate_conflict(std::string_view gate, int palace);  ///< 引擎口径
 
+/// 驿马标记 id；空串表示无。
 std::string ma_marker_id(int palace);  ///< 空串表示无
+/// 空亡标记 id；0 表示无。
 int kong_marker_id(int palace);        ///< 0 表示无
 
 }  // namespace qimen::names

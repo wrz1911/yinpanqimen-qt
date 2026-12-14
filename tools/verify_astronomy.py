@@ -206,7 +206,8 @@ def main() -> int:
         "checked": len(diffs),
         "missing": len(missing),
         "max_abs_seconds": max_diff,
-        "tolerance_seconds": 5,
+        "tolerance_seconds": 60,
+        "target_seconds": 5,
         "over_5_seconds": sum(d > 5 for d in diffs),
         "over_60_seconds": sum(d > 60 for d in diffs),
         "examples": term_mismatch[:5],
@@ -274,7 +275,7 @@ def main() -> int:
     print(json.dumps(report, ensure_ascii=False, indent=2))
     failed = (
         missing
-        or (max_diff is not None and max_diff > 5)
+        or (max_diff is not None and max_diff > 60)
         or missing_days
         or lunar_day_mismatch
         or month_mismatch

@@ -105,7 +105,30 @@ Swiss Ephemeris 提供太阳/月亮的地心视黄经，但不直接实现中国
 Swiss Ephemeris 的 0.2–0.74 mas 星历精度高于当前 tyme 所需，但它不能替代
 紫金山官方历法；它只是一个非常强的**数值星历 oracle**。
 
-## 7. 建议
+## 7. 本机独立对拍结果
+
+为了验证“3 秒校准”不是只对 DE421 成立，本机临时编译 Swiss Ephemeris 2.10.04，
+使用 `sepl_18.se1`、`semo_18.se1`（1800–2399）复算节气太阳视黄经根：
+
+```text
+原始项目 vs Swiss/DE441：最大 38.8 秒，平均 −2.79 秒
+Zenodo/DE421 vs Swiss：最大 44.9 秒，平均 −8.56 秒
+（曾尝试按 DE421 校准：项目 vs Swiss 最大 45.6 秒，已回滚）
+```
+
+结论：
+
+- Swiss 的 DE441 星历精度极高，但它自带 ΔT 模型，和 Zenodo/DE421 的时间尺度
+  不完全一致；
+- 对 DE421 的 3 秒校准把 Swiss/DE441 偏差推到 45.6 秒，属于单源过拟合，已回滚；
+- 原始实现在 1900–2000 与 Swiss 更接近，但 2050 附近仍偏晚约 35 秒；
+- 日期级 HKO 仍全量一致；
+- 这正是为什么需要多来源 + 官方秒级数据，而不是单源校准。
+
+Swiss 源码/数据只存在于本机临时目录与 `data/astronomy/raw/swisseph/`（Git 忽略），
+没有进入 MIT 项目。
+
+## 8. 建议
 
 1. **不并入运行时**，保持 MIT；
 2. 如需要，作为独立 `swetest`/外部进程验收，数据放 `data/astronomy/raw/swisseph/`；
@@ -114,7 +137,7 @@ Swiss Ephemeris 的 0.2–0.74 mas 星历精度高于当前 tyme 所需，但它
 5. 若目标是“中国农历权威”，优先级仍是紫金山/GB/T > HKO > JPL/Swiss 复算；
 6. 若目标是“秒级星历复算”，Swiss + DE441 + 统一 ΔT 是当前最实用的独立方案。
 
-## 8. 引用
+## 9. 引用
 
 - [Swiss Ephemeris 官方文档](https://www.astro.com/swisseph/swisseph.htm)
 - [Swiss Ephemeris GitHub](https://github.com/aloistr/swisseph)

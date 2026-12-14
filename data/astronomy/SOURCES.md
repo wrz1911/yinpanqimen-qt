@@ -11,7 +11,6 @@
 | 时间频率公报 | 国家天文科学数据中心 NADC | 公开数据 | 闰秒/UTC 参考 |
 | IERS Leap_Second.dat | IERS | 公开数据 | 闰秒参考 |
 | Swiss Ephemeris（可选） | Astrodienst | AGPL/商业，双许可 | 外部高精度星历 oracle，不随项目分发；见 docs/SWISS-EPHEMERIS.md |
-| `term_calibration.h` | 由 Zenodo 23097011 参考表生成 | CC BY 4.0 派生 | 逐年秒校准，只修正精确节气瞬时 |
 | GB/T 33661-2017《农历的编算和颁行》 | 国家标准全文公开/全国标准信息平台 | 推荐性国家标准 | 农历编算规则 |
 | 传统术数经典 | 维基文库公版四库本 | 公版文本 | 奇门/八字/六壬规则来源，不作数值真值 |
 

@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 界面契约：一局盘
+/// @file chart_data.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 // 界面/外部数据契约。palaces 等数组为 0-based 存储；宫号与存储下标见 docs/API-REFERENCE.md。

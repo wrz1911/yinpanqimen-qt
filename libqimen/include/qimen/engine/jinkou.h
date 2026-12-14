@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 金口诀：四位课体 + 起法（遁法 / 六亲课 / 隐课法 / 报数先起）
+/// @file jinkou.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 // 金口诀入口。houses 固定 12 宫；可选字段表示该课法不适用，不是错误。

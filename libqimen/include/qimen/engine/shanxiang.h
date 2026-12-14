@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 山向排盘（按向角度；一次 13 张副盘）
+/// @file shanxiang.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 // 山向入口。palaces/kong_palaces/expectations 均以 1–9 宫号索引，0 未用。

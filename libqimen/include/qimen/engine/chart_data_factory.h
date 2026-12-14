@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 算法结果 → 界面契约（ChartDataFactory）
+/// @file chart_data_factory.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 // 算法结果 -> 界面/外部数据契约。create_chart_data 失败返回 std::unexpected(error)；

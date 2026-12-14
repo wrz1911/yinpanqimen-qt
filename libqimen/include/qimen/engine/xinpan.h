@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 心盘「以此宫推算全盘」
+/// @file xinpan.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 // 心盘推演入口。输入不足时返回带 error 的结果，不抛异常。

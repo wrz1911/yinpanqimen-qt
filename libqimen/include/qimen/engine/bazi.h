@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 八字 / 大运 / 流月日时
+/// @file bazi.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 // 八字/大运入口。compute_bazi 和 compute_dayun 返回 std::expected，失败不抛异常。

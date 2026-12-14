@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 宫内附加符号：地八神 / 人八神 / 玄女十六字诀
+/// @file auxiliary.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 #include <array>

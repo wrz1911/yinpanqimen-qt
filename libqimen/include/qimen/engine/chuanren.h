@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 穿壬：奇门九宫 + 大六壬十二天盘/天将/三传四课
+/// @file chuanren.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 // 穿壬入口。tian_pan/tian_gans/tian_jiangs 为 1–12 下标；duty_by_branch 为 0–11 地支下标。

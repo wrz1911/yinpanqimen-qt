@@ -30,6 +30,7 @@
 #include "qimen/constants/sihai.h"
 #include "qimen/content/data.h"
 #include "qimen/content/detail_formatter.h"
+#include "qimen/engine/bazi.h"
 #include "qimen/engine/chart_data_factory.h"
 #include "qimen/time/tyme_bridge.h"
 #include "qimen/reflect.h"
@@ -352,6 +353,11 @@ int main() {
         qimen::ChartDataOptions bad;
         bad.time = {2026, 13, 1, 0, 0, 0};
         expect(!qimen::create_chart_data(bad).has_value(), "invalid time returns error");
+    }
+
+    {
+        const auto ri = qimen::compute_liu_ri(2026, 9, "丙午");
+        expect(!ri.has_value(), "invalid liu-ri month returns error");
     }
 
     qimen::ChartDataOptions sx;

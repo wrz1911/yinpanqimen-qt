@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 命理奇门（九宫 + 八字 + 大运组合层）
+/// @file mingli.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 // 命理组合入口。PillarSlot 固定年/月/日/时顺序；失败返回 std::expected。

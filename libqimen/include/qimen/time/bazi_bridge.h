@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 八字/大运/流月日时的 tyme 适配层（唯一允许接触 tyme 的新增模块）
+/// @file bazi_bridge.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 #include <expected>

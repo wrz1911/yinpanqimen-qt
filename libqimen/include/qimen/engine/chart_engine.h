@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 主盘引擎（时/刻/心）
+/// @file chart_engine.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 // 排盘入口：输入无效或时间解析失败时返回 std::unexpected(error)。

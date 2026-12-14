@@ -362,6 +362,9 @@ std::expected<std::vector<RawLiuRiItem>, std::string> compute_liu_ri(int year, i
             }
             cur = cur.next(1);
         }
+        if (!month_gz.empty() && out.empty()) {
+            return std::unexpected("流日月份干支不匹配: " + month_gz);
+        }
         return out;
     } catch (const std::exception& e) {
         return std::unexpected(std::string("流日解析失败: ") + e.what());

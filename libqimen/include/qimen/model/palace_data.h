@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 界面契约：单个宫位
+/// @file palace_data.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 #include <optional>

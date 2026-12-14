@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 算法层结果：字段命名稳定，供 UI/测试使用。
+/// @file chart_result.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 #include <array>

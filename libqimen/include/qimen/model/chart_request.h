@@ -1,5 +1,7 @@
 // 阴盘奇门遁甲 · libqimen
 // 排盘请求
+/// @file chart_request.h
+/// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
 
 #include <optional>

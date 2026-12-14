@@ -307,6 +307,17 @@ void test_other_pan_examples() {
                    "chuanren branch-only yong shen");
         }
     }
+    // 建除必须按时支起建：19:00 戌时，月支未、月将午；只有时支能令戌位为建。
+    {
+        qimen::ChuanRenRequest r;
+        r.year = 2026; r.month = 7; r.day = 23; r.hour = 19; r.minute = 0;
+        const auto c = qimen::compute_chuanren(r);
+        expect(c.has_value(), "chuanren duty example computes");
+        if (c) {
+            expect(c->shi_zhi == 10 && c->duty_by_branch[10] == "建",
+                   "chuanren duty starts at hour branch");
+        }
+    }
 }
 
 void test_public_api_golden() {

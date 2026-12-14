@@ -150,7 +150,7 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
         tgs[static_cast<std::size_t>(i)] = value;
     }
 
-    // 7. 建除：按地支索引存十二神。
+    // 7. 建除：时支（刻家为刻支）起建，按地支索引存十二神。
     std::array<std::string, 12> duty_by_branch{};
     for (int i = 0; i < 12; ++i) {
         const int dp = (shi_z + i) % 12;

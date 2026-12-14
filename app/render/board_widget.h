@@ -10,7 +10,7 @@
 #include <QSize>
 #include <QString>
 #include <QTimer>
-#include <QVector>
+#include <QList>
 #include <QWidget>
 
 #include "motion.h"
@@ -108,7 +108,7 @@ private:
     int animationIntervalMs() const;
 
     void drawSymbols(QPainter& painter, const QRectF& rect, Qt::Alignment align,
-                     const QString& text, const QVector<QColor>& colors, const QFont& font);
+                     const QString& text, const QList<QColor>& colors, const QFont& font);
 
     // 带阴影绘字：按当前字体字号先画一遍偏移的半透明墨色，再画原色。
     // 偏移 = 字号 × 3%（正下方），字号 < 14 时跳过（缩略图/小字不糊）。

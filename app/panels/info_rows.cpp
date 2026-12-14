@@ -10,7 +10,7 @@ InfoRows::InfoRows(QWidget* parent) : QWidget(parent) {
     connect(&Theme::instance(), &Theme::changed, this, [this] { update(); });
 }
 
-void InfoRows::setItems(const QVector<InfoItem>& items) {
+void InfoRows::setItems(const QList<InfoItem>& items) {
     items_ = items;
     updateGeometry();
     update();

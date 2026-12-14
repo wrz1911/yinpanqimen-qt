@@ -2,13 +2,13 @@
 
 #include <QColor>
 #include <QString>
-#include <QVector>
+#include <QList>
 #include <QWidget>
 
 struct InfoItem {
     QString name;
     QString value;
-    QVector<QColor> colors; // 逐字五行色；空则用主文字色
+    QList<QColor> colors; // 逐字五行色；空则用主文字色
     QColor valueColor;      // 整值强调色（如局数）
 };
 
@@ -17,7 +17,7 @@ class InfoRows : public QWidget {
 public:
     explicit InfoRows(QWidget* parent = nullptr);
 
-    void setItems(const QVector<InfoItem>& items);
+    void setItems(const QList<InfoItem>& items);
     void setCompact(bool compact);
 
     QSize sizeHint() const override;
@@ -26,6 +26,6 @@ protected:
     void paintEvent(QPaintEvent* event) override;
 
 private:
-    QVector<InfoItem> items_;
+    QList<InfoItem> items_;
     bool compact_ = false;
 };

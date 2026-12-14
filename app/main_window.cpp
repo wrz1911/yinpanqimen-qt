@@ -121,7 +121,7 @@ protected:
 // 改为自绘双遍——先画正下方偏移的半透明墨色，再画原色。
 class PillarChars : public QWidget {
 public:
-    PillarChars(const QStringList& chars, const QVector<QColor>& colors, QWidget* parent,
+    PillarChars(const QStringList& chars, const QList<QColor>& colors, QWidget* parent,
                 int pixel_size = 28)
         : QWidget(parent), chars_(chars), colors_(colors) {
         font_ = Theme::instance().uiFont(pixel_size, QFont::DemiBold);
@@ -154,7 +154,7 @@ protected:
 
 private:
     QStringList chars_;
-    QVector<QColor> colors_;
+    QList<QColor> colors_;
     QFont font_;
 };
 
@@ -1242,7 +1242,7 @@ void MainWindow::refreshInfoStrip() {
     const auto wuxing_value = [](const QString& name, const std::string& value) {
         InfoItem item;
         item.name = name;
-        QVector<QColor> colors;
+        QList<QColor> colors;
         for (std::size_t k = 0; k < qimen::utf8::count(value); ++k) {
             const auto cp = qimen::utf8::at(value, k);
             const auto one = qimen::utf8::at_str(value, k);
@@ -1267,7 +1267,7 @@ void MainWindow::refreshInfoStrip() {
         ju += QStringLiteral("（自选）");
     }
 
-    QVector<InfoItem> left;
+    QList<InfoItem> left;
     left << plain(QStringLiteral("公历"), solar);
     left << plain(QStringLiteral("农历"), QString::fromStdString(chart.lunar_text));
     left << plain(QStringLiteral("节气"), jieqi);
@@ -1276,7 +1276,7 @@ void MainWindow::refreshInfoStrip() {
     left[3].valueColor = Theme::instance().theme();
     info_left_rows_->setItems(left);
 
-    QVector<InfoItem> right;
+    QList<InfoItem> right;
     right << wuxing_value(QStringLiteral("旬首"), chart.xun_shou);
     right << plain(QStringLiteral("值符"), QString::fromStdString(chart.zhi_fu));
     right << plain(QStringLiteral("值使"), QString::fromStdString(chart.zhi_shi));
@@ -1306,14 +1306,14 @@ void MainWindow::refreshPillars() {
     if (!pillar_strip_) return;
 
     const auto& chart = controller_->chart();
-    QVector<PillarData> pillars;
+    QList<PillarData> pillars;
     for (int i = 0; i < chart.pillar_count(); ++i) {
         const QString label = i < static_cast<int>(chart.pillar_labels.size())
                                   ? QString::fromStdString(chart.pillar_labels[static_cast<std::size_t>(i)])
                                   : QStringLiteral("第%1柱").arg(i + 1);
         const std::string& gz = chart.pillars[static_cast<std::size_t>(i)];
         QString chars;
-        QVector<QColor> colors;
+        QList<QColor> colors;
         const auto n = qimen::utf8::count(gz);
         for (std::size_t k = 0; k < n; ++k) {
             const auto cp = qimen::utf8::at(gz, k);
@@ -1678,7 +1678,7 @@ void MainWindow::openHistory() {
     list->setRowHeight(36);
     list->setAccessibleName(QStringLiteral("历史记录列表"));
     layout->addWidget(list, 1);
-    QVector<int> visible_indices;
+    QList<int> visible_indices;
 
     auto rebuild = [&] {
         list->clear();
@@ -1806,7 +1806,7 @@ bool MainWindow::importHistory() {
         MessageDialog::warning(this, QStringLiteral("导入失败"), QStringLiteral("文件里没有历史记录。"));
         return false;
     }
-    QVector<HistoryEntry> imported;
+    QList<HistoryEntry> imported;
     for (const auto& value : arr) {
         if (!value.isObject()) continue;
         if (auto entry = HistoryEntry::fromJson(value.toObject())) imported.push_back(*entry);
@@ -2424,7 +2424,7 @@ void MainWindow::setMiniMode(bool on) {
         central->setGraphicsEffect(nullptr);
 
         // 分层错峰：顶栏/信息栏先出现，盘面随后，工具列最后。
-        QVector<QPair<QWidget*, int>> sections = {
+        QList<QPair<QWidget*, int>> sections = {
             {top_bar_, 0}, {info_strip_, 0}, {board_, 40}, {tool_column_, 80}};
         if (nav_panel_ && nav_panel_->isVisible()) sections.append({nav_panel_, 20});
         if (side_panel_ && side_panel_->isVisible()) sections.append({side_panel_, 60});

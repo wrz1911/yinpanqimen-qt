@@ -9,7 +9,7 @@
 #include <QSize>
 #include <QString>
 #include <QVariant>
-#include <QVector>
+#include <QList>
 
 class QKeyEvent;
 class QMouseEvent;
@@ -81,7 +81,7 @@ private:
     void moveCurrent(int delta);
     void paintItem(QPainter& painter, int index, const QRect& rect) const;
 
-    QVector<Item> items_;
+    QList<Item> items_;
     Mode mode_ = Mode::List;
     int row_height_ = 40;
     QSize icon_size_{20, 20};

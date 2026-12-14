@@ -6,7 +6,7 @@
 #include <QPoint>
 #include <QRect>
 #include <QString>
-#include <QVector>
+#include <QList>
 #include <QWidget>
 
 #include <functional>
@@ -51,7 +51,7 @@ private:
     void resizeToContent(int min_width);
     void ensureVisible(int index);
 
-    QVector<Item> items_;
+    QList<Item> items_;
     int hover_ = -1;
     int scroll_ = 0;
     int content_height_ = 0;

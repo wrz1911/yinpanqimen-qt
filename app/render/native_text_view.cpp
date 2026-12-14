@@ -37,8 +37,8 @@ void NativeTextView::rebuild() {
         cursor_y += block.spacing_before;
 
         QString text;
-        QVector<QTextLayout::FormatRange> formats;
-        QVector<LinkRange> links;
+        QList<QTextLayout::FormatRange> formats;
+        QList<LinkRange> links;
         int position = 0;
         for (const auto& run : block.runs) {
             if (run.text.isEmpty()) continue;

@@ -8,7 +8,7 @@
 #include <QPoint>
 #include <QString>
 #include <QStringList>
-#include <QVector>
+#include <QList>
 
 #include "history_store.h"
 
@@ -188,7 +188,7 @@ private:
     ToolButton* life_button_ = nullptr;
     NativeList* nav_ = nullptr;
     QSplitter* splitter_ = nullptr;
-    QVector<HistoryEntry> history_;
+    QList<HistoryEntry> history_;
     bool nav_collapsed_ = false;
     NativeTabView* tabs_ = nullptr;
     QWidget* detail_scroll_ = nullptr;

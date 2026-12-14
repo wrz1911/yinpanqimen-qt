@@ -110,7 +110,7 @@ void NativeTabView::setCurrentWidget(QWidget* page) {
 }
 
 void NativeTabView::refreshBar() {
-    QVector<NativeTabBar::Item> items;
+    QList<NativeTabBar::Item> items;
     items.reserve(order_.size());
     for (const int page : order_) {
         items.append(NativeTabBar::Item{page, pages_[page].title, pages_[page].visible});

@@ -33,7 +33,7 @@ struct LayoutBlock {
     qreal y = 0;
     qreal height = 0;
     int indent = 0;
-    QVector<LinkRange> links;
+    QList<LinkRange> links;
 };
 
 struct CellLayout {
@@ -53,8 +53,8 @@ CellLayout layout_cell(const MingLiCell& cell, qreal width, int base_px, qreal p
     for (const auto& block : cell.content.blocks) {
         cursor_y += block.spacing_before;
         QString text;
-        QVector<QTextLayout::FormatRange> formats;
-        QVector<LinkRange> links;
+        QList<QTextLayout::FormatRange> formats;
+        QList<LinkRange> links;
         int position = 0;
         for (const auto& run : block.runs) {
             if (run.text.isEmpty()) continue;

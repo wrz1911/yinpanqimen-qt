@@ -5,7 +5,7 @@
 #include <QString>
 #include <QStringList>
 #include <QVariant>
-#include <QVector>
+#include <QList>
 #include <QWidget>
 
 class NativeMenu;
@@ -48,7 +48,7 @@ private:
     void openPopup();
 
     QStringList items_;
-    QVector<QVariant> data_;
+    QList<QVariant> data_;
     int current_ = -1;
     bool hover_ = false;
     bool has_focus_ = false;

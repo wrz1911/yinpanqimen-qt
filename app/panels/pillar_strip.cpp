@@ -9,7 +9,7 @@ PillarStrip::PillarStrip(QWidget* parent) : QWidget(parent) {
     connect(&Theme::instance(), &Theme::changed, this, [this] { update(); });
 }
 
-void PillarStrip::setPillars(const QVector<PillarData>& pillars) {
+void PillarStrip::setPillars(const QList<PillarData>& pillars) {
     pillars_ = pillars;
     updateGeometry();
     update();

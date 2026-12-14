@@ -4,7 +4,7 @@
 #include <QDialog>
 #include <QString>
 #include <QStringList>
-#include <QVector>
+#include <QList>
 
 #include <optional>
 #include <string>
@@ -31,7 +31,7 @@ private:
         QString label;
         QStringList values;
         std::string* value = nullptr;
-        QVector<QPushButton*> buttons;
+        QList<QPushButton*> buttons;
     };
 
     void buildUi(const qimen::ChartData& chart);
@@ -48,7 +48,7 @@ private:
     std::string gate_;
     std::string heaven_;
     std::string earth_;
-    QVector<ChipRow> rows_;
+    QList<ChipRow> rows_;
 
     class QLabel* status_ = nullptr;
     std::optional<qimen::XinPanFillResult> result_;

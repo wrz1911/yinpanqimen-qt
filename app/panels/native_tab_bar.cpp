@@ -22,7 +22,7 @@ NativeTabBar::NativeTabBar(QWidget* parent) : QWidget(parent) {
     connect(&Theme::instance(), &Theme::changed, this, [this] { update(); });
 }
 
-void NativeTabBar::setItems(const QVector<Item>& items) {
+void NativeTabBar::setItems(const QList<Item>& items) {
     items_ = items;
     if (hover_page_ >= 0) {
         bool exists = false;
@@ -48,17 +48,17 @@ QSize NativeTabBar::sizeHint() const {
     return {0, kBarHeight};
 }
 
-QVector<QRect> NativeTabBar::itemRects() const {
-    QVector<int> visible;
+QList<QRect> NativeTabBar::itemRects() const {
+    QList<int> visible;
     for (int i = 0; i < items_.size(); ++i) {
         if (items_[i].visible) visible.append(i);
     }
-    QVector<QRect> rects;
+    QList<QRect> rects;
     if (visible.isEmpty()) return rects;
 
     const QFont font = Theme::instance().uiFont(13);
     const QFontMetricsF fm(font);
-    QVector<int> natural;
+    QList<int> natural;
     int total = 0;
     for (int index : visible) {
         const int width = qMax(kMinItemWidth, int(fm.horizontalAdvance(items_[index].title)) +
@@ -81,7 +81,7 @@ QVector<QRect> NativeTabBar::itemRects() const {
 }
 
 int NativeTabBar::pageAt(const QPoint& pos) const {
-    const QVector<QRect> rects = itemRects();
+    const QList<QRect> rects = itemRects();
     int visible_index = 0;
     for (const auto& item : items_) {
         if (!item.visible) continue;
@@ -101,7 +101,7 @@ void NativeTabBar::paintEvent(QPaintEvent*) {
     painter.setPen(QPen(line, 1.0));
     painter.drawLine(0, height() - 1, width(), height() - 1);
 
-    const QVector<QRect> rects = itemRects();
+    const QList<QRect> rects = itemRects();
     const QFont font = Theme::instance().uiFont(13);
     const QFontMetricsF fm(font);
     int visible_index = 0;
@@ -164,7 +164,7 @@ void NativeTabBar::leaveEvent(QEvent* event) {
 }
 
 void NativeTabBar::moveSelection(int delta) {
-    QVector<int> visible;
+    QList<int> visible;
     for (const auto& item : items_) {
         if (item.visible) visible.append(item.page);
     }

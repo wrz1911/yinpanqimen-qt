@@ -33,5 +33,5 @@ private:
 
     QWidget* content_ = nullptr;
     QVBoxLayout* layout_ = nullptr;
-    QVector<QTableView*> tables_;
+    QList<QTableView*> tables_;
 };

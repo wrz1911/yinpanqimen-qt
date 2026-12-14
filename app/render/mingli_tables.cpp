@@ -94,7 +94,7 @@ UiDocument wuxing_document(const std::string& value, int px = 0, bool bold = fal
 }
 
 
-void add_row(MingLiTable& table, QVector<MingLiCell> cells) {
+void add_row(MingLiTable& table, QList<MingLiCell> cells) {
     while (cells.size() < table.columns) cells.append(empty_cell());
     table.rows.append(std::move(cells));
 }
@@ -115,7 +115,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
     main.font_px = 13;
     const auto add_main_row = [&](const QString& label,
                                   const std::array<UiDocument, 4>& values) {
-        QVector<MingLiCell> row;
+        QList<MingLiCell> row;
         row.append(label_cell(label));
         for (const auto& value : values) row.append(cell(value));
         add_row(main, row);
@@ -199,7 +199,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
     add_main_row(QStringLiteral("神煞"), values);
 
     {
-        QVector<MingLiCell> row;
+        QList<MingLiCell> row;
         for (const QString& label : {QStringLiteral("胎元"), QStringLiteral("命宫"),
                                      QStringLiteral("身宫"), QStringLiteral("旺相休囚死"),
                                      QStringLiteral("司令")}) {
@@ -208,7 +208,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         add_row(main, row);
     }
     {
-        QVector<MingLiCell> row;
+        QList<MingLiCell> row;
         const auto two_line = [&](const std::string& a, const std::string& b) {
             UiDocument d;
             UiBlock first;
@@ -251,7 +251,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         yun.pad_y = 2;
         yun.caption = QStringLiteral("大运 · 流年");
 
-        QVector<MingLiCell> header;
+        QList<MingLiCell> header;
         header.append(label_cell(QStringLiteral("大运")));
         header.append(cell(plain(QStringLiteral("小运"), is_small ? theme.theme() : theme.gold(),
                                  0, is_small, QStringLiteral("dy:0")),
@@ -270,7 +270,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         }
         add_row(yun, header);
 
-        QVector<MingLiCell> ages;
+        QList<MingLiCell> ages;
         ages.append(label_cell(QStringLiteral("年龄")));
         const int first_age = std::max(1, small_years);
         ages.append(cell(plain(QStringLiteral("1~%1岁").arg(first_age), theme.textTertiary(), 0,
@@ -279,7 +279,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         for (int i = 0; i < 9; ++i) ages.append(empty_cell());
         add_row(yun, ages);
 
-        QVector<MingLiCell> gz_row;
+        QList<MingLiCell> gz_row;
         gz_row.append(label_cell(QStringLiteral("干支")));
         gz_row.append(empty_cell());
         for (int i = 0; i < 9; ++i) {
@@ -301,7 +301,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         }
         add_row(yun, gz_row);
 
-        QVector<MingLiCell> year_row;
+        QList<MingLiCell> year_row;
         year_row.append(label_cell(QStringLiteral("流年")));
         for (int i = 0; i < 10; ++i) {
             if (i < static_cast<int>(years.size())) {
@@ -317,7 +317,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         }
         add_row(yun, year_row);
 
-        QVector<MingLiCell> age_row;
+        QList<MingLiCell> age_row;
         age_row.append(label_cell(QStringLiteral("年龄")));
         for (int i = 0; i < 10; ++i) {
             if (i < static_cast<int>(years.size())) {
@@ -333,7 +333,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         }
         add_row(yun, age_row);
 
-        QVector<MingLiCell> ln_gz;
+        QList<MingLiCell> ln_gz;
         ln_gz.append(label_cell(QStringLiteral("干支")));
         for (int i = 0; i < 10; ++i) {
             if (i < static_cast<int>(years.size())) {
@@ -346,7 +346,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         }
         add_row(yun, ln_gz);
 
-        QVector<MingLiCell> ln_sha;
+        QList<MingLiCell> ln_sha;
         ln_sha.append(label_cell(QStringLiteral("神煞")));
         for (int i = 0; i < 10; ++i) {
             if (i < static_cast<int>(years.size())) {
@@ -383,7 +383,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         month.pad_y = 2;
         month.caption = QStringLiteral("流月 %1").arg(month_view.show_year);
 
-        QVector<MingLiCell> m1;
+        QList<MingLiCell> m1;
         m1.append(label_cell(QStringLiteral("流月")));
         for (int i = 0; i < 12; ++i) {
             if (i < static_cast<int>(month_view.months.size())) {
@@ -397,7 +397,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         }
         add_row(month, m1);
 
-        QVector<MingLiCell> m2;
+        QList<MingLiCell> m2;
         m2.append(label_cell(QStringLiteral("节气")));
         for (int i = 0; i < 12; ++i) {
             if (i < static_cast<int>(month_view.months.size())) {
@@ -430,7 +430,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         day.pad_x = 1;
         day.pad_y = 2;
         day.caption = QStringLiteral("流日");
-        QVector<MingLiCell> row;
+        QList<MingLiCell> row;
         for (const auto& d : view.day->days) {
             const bool on = ml_day > 0 && d.d == ml_day;
             UiDocument content;
@@ -462,7 +462,7 @@ MingLiTableSet build_mingli_tables(const qimen::ChartData& chart, int ml_dayun, 
         hour.pad_x = 1;
         hour.pad_y = 2;
         hour.caption = QStringLiteral("流时");
-        QVector<MingLiCell> row;
+        QList<MingLiCell> row;
         for (const auto& h : view.hour->hours) {
             UiDocument content;
             UiBlock first;

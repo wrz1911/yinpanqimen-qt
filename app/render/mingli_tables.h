@@ -1,7 +1,7 @@
 #pragma once
 
 #include <QString>
-#include <QVector>
+#include <QList>
 
 #include "native_document.h"
 #include "qimen/model/chart_data.h"
@@ -23,12 +23,12 @@ struct MingLiTable {
     int font_px = 13;          // 基础字号；run.font_px 可覆盖
     qreal pad_x = 3.0;
     qreal pad_y = 2.0;
-    QVector<QVector<MingLiCell>> rows;
+    QList<QList<MingLiCell>> rows;
 };
 
 struct MingLiTableSet {
-    QVector<MingLiTable> tables;
-    QVector<QString> notes;    // 表间说明文字，由 MingLiView 以次要色显示
+    QList<MingLiTable> tables;
+    QList<QString> notes;    // 表间说明文字，由 MingLiView 以次要色显示
 };
 
 // 从 ChartData 构建命理五张表；ml_* 为当前下钻选中状态（-1 表示默认）。

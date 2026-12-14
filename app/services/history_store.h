@@ -3,7 +3,7 @@
 
 #include <QJsonObject>
 #include <QString>
-#include <QVector>
+#include <QList>
 
 #include <optional>
 
@@ -25,6 +25,6 @@ struct HistoryEntry {
 class HistoryStore {
 public:
     static QString filePath();
-    static QVector<HistoryEntry> load();
-    static bool save(const QVector<HistoryEntry>& entries);
+    static QList<HistoryEntry> load();
+    static bool save(const QList<HistoryEntry>& entries);
 };

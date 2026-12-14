@@ -3,7 +3,7 @@
 #pragma once
 
 #include <QString>
-#include <QVector>
+#include <QList>
 #include <QWidget>
 
 class QKeyEvent;
@@ -20,7 +20,7 @@ public:
 
     explicit NativeTabBar(QWidget* parent = nullptr);
 
-    void setItems(const QVector<Item>& items);
+    void setItems(const QList<Item>& items);
     void setCurrentPage(int page);
     int currentPage() const;
 
@@ -37,11 +37,11 @@ protected:
     void keyPressEvent(QKeyEvent* event) override;
 
 private:
-    QVector<QRect> itemRects() const;
+    QList<QRect> itemRects() const;
     int pageAt(const QPoint& pos) const;
     void moveSelection(int delta);
 
-    QVector<Item> items_;
+    QList<Item> items_;
     int current_page_ = -1;
     int hover_page_ = -1;
 };

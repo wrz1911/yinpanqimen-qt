@@ -458,7 +458,7 @@ void BoardWidget::drawTextShadowed(QPainter& painter, const QPointF& pos, const 
 }
 
 void BoardWidget::drawSymbols(QPainter& painter, const QRectF& rect, Qt::Alignment align,
-                              const QString& text, const QVector<QColor>& colors,
+                              const QString& text, const QList<QColor>& colors,
                               const QFont& font) {
     if (text.isEmpty()) return;
 
@@ -574,7 +574,7 @@ void BoardWidget::paintCell(QPainter& painter, int palace, const QRectF& rect,
     // 行 2：天盘干 / 人八神 / 九星
     if (data.heaven_stem) {
         const QString text = qs(data.heaven_stem);
-        QVector<QColor> colors;
+        QList<QColor> colors;
         for (int i = 0; i < text.size(); ++i) {
             colors.push_back(state_color(i == 0 ? data.heaven_state : data.heaven_state2));
         }
@@ -600,7 +600,7 @@ void BoardWidget::paintCell(QPainter& painter, int palace, const QRectF& rect,
     // 行 3：地盘干 / 地八神 / 八门
     if (data.earth_stem) {
         const QString text = qs(data.earth_stem);
-        QVector<QColor> colors;
+        QList<QColor> colors;
         for (int i = 0; i < text.size(); ++i) {
             colors.push_back(state_color(i == 0 ? data.earth_state : data.earth_state2));
         }

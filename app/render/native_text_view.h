@@ -4,7 +4,7 @@
 #include <QPair>
 #include <QString>
 #include <QTextLayout>
-#include <QVector>
+#include <QList>
 
 #include <memory>
 #include <vector>
@@ -43,7 +43,7 @@ private:
         qreal y = 0;
         qreal height = 0;
         int indent = 0;
-        QVector<LinkRange> links;
+        QList<LinkRange> links;
     };
 
     void rebuild();

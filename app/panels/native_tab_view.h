@@ -4,7 +4,7 @@
 #pragma once
 
 #include <QString>
-#include <QVector>
+#include <QList>
 #include <QWidget>
 
 class NativeTabBar;
@@ -44,7 +44,7 @@ private:
     NativeTabBar* bar_ = nullptr;
     QWidget* host_ = nullptr;
     QStackedLayout* stack_ = nullptr;
-    QVector<Page> pages_;
-    QVector<int> order_;
+    QList<Page> pages_;
+    QList<int> order_;
     int current_ = -1;
 };

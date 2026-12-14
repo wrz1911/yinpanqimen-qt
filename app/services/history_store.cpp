@@ -131,14 +131,14 @@ QString HistoryStore::filePath() {
     return target;
 }
 
-QVector<HistoryEntry> HistoryStore::load() {
+QList<HistoryEntry> HistoryStore::load() {
     QFile file(filePath());
     if (!file.open(QIODevice::ReadOnly)) return {};
     QJsonParseError error;
     const auto doc = QJsonDocument::fromJson(file.readAll(), &error);
     if (error.error != QJsonParseError::NoError || !doc.isObject()) return {};
     const auto arr = doc.object().value("entries").toArray();
-    QVector<HistoryEntry> entries;
+    QList<HistoryEntry> entries;
     for (const auto& value : arr) {
         if (!value.isObject()) continue;
         if (auto entry = HistoryEntry::fromJson(value.toObject())) entries.push_back(*entry);
@@ -147,7 +147,7 @@ QVector<HistoryEntry> HistoryStore::load() {
     return entries;
 }
 
-bool HistoryStore::save(const QVector<HistoryEntry>& entries) {
+bool HistoryStore::save(const QList<HistoryEntry>& entries) {
     const QString path = filePath();
     QDir().mkpath(QFileInfo(path).absolutePath());
     QJsonArray arr;

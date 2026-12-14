@@ -32,6 +32,7 @@
 | [`MODULES.md`](MODULES.md) | 模块依赖方向、阅读顺序和职责边界 |
 | [`LAYER-BOUNDARIES.md`](LAYER-BOUNDARIES.md) | tyme/libqimen/app 三层职责与迁移记录 |
 | [`FUNCTION-INDEX.md`](FUNCTION-INDEX.md) | 公共函数、返回值、错误和下标速查 |
+| [`FINAL-AUDIT.md`](FINAL-AUDIT.md) | 收尾边界、保留设计与验证证据 |
 
 ## 项目外材料
 

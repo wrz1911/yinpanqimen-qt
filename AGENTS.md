@@ -191,6 +191,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - 模块地图：[`docs/MODULES.md`](docs/MODULES.md)
 - 三层边界：[`docs/LAYER-BOUNDARIES.md`](docs/LAYER-BOUNDARIES.md)
 - 函数索引：[`docs/FUNCTION-INDEX.md`](docs/FUNCTION-INDEX.md)
+- 收尾审计：[`docs/FINAL-AUDIT.md`](docs/FINAL-AUDIT.md)
 - 架构：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - 环境：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - C++26：[`docs/CXX26.md`](docs/CXX26.md)

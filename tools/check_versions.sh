@@ -58,6 +58,35 @@ check_pkg() {
     fi
 }
 
+check_pkgconfig() {
+    local pkg="$1"
+    local min="$2"
+    local ver
+    ver="$(pkg-config --modversion "$pkg" 2>/dev/null)"
+    if [ -z "$ver" ]; then
+        printf '  %-20s %-26s 未找到（pkg-config，要求 >= %s）\n' "$pkg" "-" "$min"
+        fail=1
+        return
+    fi
+    if version_ge "$ver" "$min"; then
+        printf '  %-20s %-26s >= %s\n' "$pkg" "$ver" "$min"
+    else
+        printf '  %-20s %-26s < %s  FAIL\n' "$pkg" "$ver" "$min"
+        fail=1
+    fi
+}
+
+check_cmd() {
+    local cmd="$1"
+    local min="$2"
+    if command -v "$cmd" >/dev/null 2>&1; then
+        printf '  %-20s %-26s 存在（>= %s）\n' "$cmd" "$(command -v "$cmd")" "$min"
+    else
+        printf '  %-20s %-26s 未找到（要求 >= %s）\n' "$cmd" "-" "$min"
+        fail=1
+    fi
+}
+
 echo "== 系统 =="
 if [ -r /etc/os-release ]; then
     # shellcheck disable=SC1091
@@ -68,6 +97,10 @@ echo "  内核：$(uname -r)"
 echo
 
 echo "== 关键包（滚动最新基线） =="
+check_pkg systemd 262
+check_pkg systemd-libs 262
+check_pkgconfig libsystemd 262
+check_cmd varlinkctl 262
 check_pkg qt6-base 6.12
 check_pkg qt6-wayland 6.12
 check_pkg qt6-shadertools 6.12
@@ -104,6 +137,8 @@ echo
 if [ "$online" -eq 1 ]; then
     echo "== Arch 官方最新（在线） =="
     declare -A repos=(
+        [systemd]="core/x86_64"
+        [systemd-libs]="core/x86_64"
         [qt6-base]="extra/x86_64"
         [qt6-wayland]="extra/x86_64"
         [qt6-shadertools]="extra/x86_64"

@@ -131,6 +131,11 @@ endif()
 # Linux 专属：用 Qt RHI（Vulkan 后端）给盘面画柔和渐变背景。
 # 只影响 Linux；其它平台保持原来的 QWidget 平涂背景。
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    # 强制系统集成基线：单实例将从 D-Bus 迁移到 sd-varlink，
+    # 构建阶段即要求 systemd 262 / libsystemd 262。
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(SYSTEMD REQUIRED libsystemd>=262)
+
     # 强制实验路径：Linux 构建必须包含 Vulkan/RHI 背景与依赖，
     # 不允许用 -DQIMEN_VULKAN_BACKDROP=OFF 排除。运行时仍可用
     # QIMEN_VULKAN=0 临时回退 SoftwareBackdrop（仅诊断）。

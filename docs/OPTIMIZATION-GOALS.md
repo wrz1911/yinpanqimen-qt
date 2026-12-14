@@ -94,3 +94,5 @@ P2 旧 DE421 记录：不作为目标（早期记录与 DE441 不一致）
 
 **结论：日期级全量可对拍；算法修正后对 DE441 最大 5.91 秒，接近 5 秒目标；
 仍不能声明绝对权威。下一步应优化未来 ΔT/EOP，而不是拟合旧记录。**
+
+性能技术验证记录见 [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md)。

@@ -22,6 +22,7 @@
 | [`CROSS-VALIDATION.md`](CROSS-VALIDATION.md) | 多来源并行对拍、冲突分类与 LLM 边界 |
 | [`OPTIMIZATION-GOALS.md`](OPTIMIZATION-GOALS.md) | 精度/性能目标、验收门槛与不可破坏约束 |
 | [`ALGORITHM-ACCURACY.md`](ALGORITHM-ACCURACY.md) | 节气/农历算法推导、误差分层与数值基准 |
+| [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md) | 向量化、PGO、浮点与多线程实测结论 |
 
 ## 项目外材料
 

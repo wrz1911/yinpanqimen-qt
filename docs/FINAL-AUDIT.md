@@ -76,7 +76,7 @@ liu_yue / liu_ri / liu_shi
 
 ### 验证门禁
 
-- 全 API golden：`golden_hash = 3832906893600006389`；
+- 全 API golden：`golden_hash = 4273053412533221789`；
 - 24 线程快速循环：`QIMEN_JOBS=24 ./tools/fast_cycle.sh`；
 - HKO 日期级对拍；
 - Zenodo 干支对拍；

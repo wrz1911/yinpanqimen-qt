@@ -22,7 +22,7 @@ struct ChuanRenRequest {
     std::string shi_ke = "时家";   // 时家 / 刻家
     std::string zi_ju = "自动";    // 自动 / 阴3 / 阳5…
     std::optional<std::string> yong_shen;  ///< 用神：空 / 单天干 / 单地支 / 干支组合
-    std::string gui_ren = "阳贵";  // 阳贵 / 阴贵
+    std::string gui_ren = "自动";  // 自动（按昼夜）/ 阳贵 / 阴贵；后两者为手动覆盖
     std::optional<std::string> nian_ming;  ///< 年命
 };
 

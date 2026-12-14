@@ -253,8 +253,10 @@ std::expected<ChartData, std::string> create_chuanren(const ChartDataOptions& op
         data.san_chuan_branches[static_cast<std::size_t>(i)] =
             cr->dzsz[static_cast<std::size_t>(i)];
     }
+    const bool auto_gui = options.gui_ren.empty() || options.gui_ren == "自动";
+    const bool gui_yang = auto_gui ? cr->gui_ren.sun : options.gui_ren != "阴贵";
     data.gui_ren = cr->gui_ren.zhi + "（" + (cr->gui_ren.sun ? "昼" : "夜") + "贵·" +
-                   (options.gui_ren == "阴贵" ? "阴" : "阳") + "）";
+                   (gui_yang ? "阳" : "阴") + "）";
     data.yong_shen = options.yong_shen.value_or("");
     data.nian_ming = cr->shi_yun_ming.ming;
     chart.chuan_ren = data;

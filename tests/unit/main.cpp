@@ -307,6 +307,24 @@ void test_other_pan_examples() {
                    "chuanren branch-only yong shen");
         }
     }
+    // 贵人默认按昼夜：23:30 子时属夜，自动应取阴贵；显式阳/阴贵仍可覆盖。
+    {
+        qimen::ChuanRenRequest r;
+        r.year = 2026; r.month = 5; r.day = 23; r.hour = 23; r.minute = 30;
+        const auto auto_gui = qimen::compute_chuanren(r);
+        r.gui_ren = "阴贵";
+        const auto yin_gui = qimen::compute_chuanren(r);
+        r.gui_ren = "阳贵";
+        const auto yang_gui = qimen::compute_chuanren(r);
+        expect(auto_gui && yin_gui && yang_gui, "chuanren auto gui computes");
+        if (auto_gui && yin_gui && yang_gui) {
+            expect(!auto_gui->gui_ren.sun, "chuanren auto night flag");
+            expect(auto_gui->gui_ren.zhi == yin_gui->gui_ren.zhi,
+                   "chuanren auto night uses yin noble");
+            expect(auto_gui->gui_ren.zhi != yang_gui->gui_ren.zhi,
+                   "chuanren auto night differs from yang noble");
+        }
+    }
     // 建除必须按时支起建：19:00 戌时，月支未、月将午；只有时支能令戌位为建。
     {
         qimen::ChuanRenRequest r;
@@ -399,10 +417,10 @@ void test_public_api_golden() {
             }
         }
     }
-    if (golden_hash != 3832906893600006389ULL) {
+    if (golden_hash != 4273053412533221789ULL) {
         std::cerr << "golden hash: " << golden_hash << "\n";
     }
-    expect(golden_hash == 3832906893600006389ULL, "public API golden hash");
+    expect(golden_hash == 4273053412533221789ULL, "public API golden hash");
 }
 void expect(bool condition, const char* message) {
     if (!condition) {

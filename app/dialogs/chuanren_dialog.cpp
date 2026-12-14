@@ -40,7 +40,7 @@ ChuanRenDialog::ChuanRenDialog(const qimen::ChartDataOptions& options, QWidget* 
     form->addRow(QStringLiteral("用神"), yong_);
 
     gui_ = new NativeComboBox(this);
-    gui_->addItems({QStringLiteral("阳贵"), QStringLiteral("阴贵")});
+    gui_->addItems({QStringLiteral("自动"), QStringLiteral("阳贵"), QStringLiteral("阴贵")});
     selectText(gui_, options.gui_ren);
     form->addRow(QStringLiteral("贵人取法"), gui_);
 

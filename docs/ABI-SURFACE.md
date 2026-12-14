@@ -466,7 +466,7 @@
 | `shanxiang_variant` | `int` | `6` | 山向副盘索引 |
 | `shanxiang_year` | `int` | `0` | 山向年份 |
 | `yong_shen` | `std::optional<std::string>` | — | 用神 |
-| `gui_ren` | `std::string` | `"阳贵"` | 贵人 |
+| `gui_ren` | `std::string` | `"自动"` | 贵人：自动（按昼夜）/ 阳贵 / 阴贵 |
 | `shi_ke` | `std::string` | `"时家"` | 时/刻家 |
 | `zi_ju` | `std::string` | `"自动"` | 自选局 |
 | `jinkou_jiang_mode` | `int` | `1` | 1=交节，0=中气 |
@@ -488,7 +488,7 @@
 | `shi_ke` | `std::string` | `"时家"` | 时家 / 刻家 |
 | `zi_ju` | `std::string` | `"自动"` | 自动 / 阴3 / 阳5… |
 | `yong_shen` | `std::optional<std::string>` | — | 用神：空 / 单天干 / 单地支 / 干支组合 |
-| `gui_ren` | `std::string` | `"阳贵"` | 阳贵 / 阴贵 |
+| `gui_ren` | `std::string` | `"自动"` | 自动（按昼夜）/ 阳贵 / 阴贵；后两者为手动覆盖 |
 | `nian_ming` | `std::optional<std::string>` | — | 年命 |
 
 ### `MoonGeneralInfo`

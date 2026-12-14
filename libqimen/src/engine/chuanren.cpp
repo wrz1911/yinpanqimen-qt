@@ -107,10 +107,13 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
             std::string(names::kEarthBranches[static_cast<std::size_t>(pos - 1)]);
     }
 
-    // 3. 贵人
+    // 3. 贵人：默认按占时昼夜取，昼用阳贵、夜用阴贵；显式阳贵/阴贵仅作覆盖。
+    const bool is_day = shi_z >= 3 && shi_z <= 8;  // 卯至申为昼，酉至寅为夜
+    const bool auto_gui = request.gui_ren.empty() || request.gui_ren == "自动";
+    const bool is_yang_noble = auto_gui ? is_day : request.gui_ren != "阴贵";
     const YongShenPair yong = resolve_yong_shen(request.yong_shen, *t);
     const std::string& ys_gan = yong.gan;
-    const int gr_zhi_idx = names::noble_branch_index(ys_gan, request.gui_ren != "阴贵");
+    const int gr_zhi_idx = names::noble_branch_index(ys_gan, is_yang_noble);
     const std::string gr_zhi{names::kEarthBranches[static_cast<std::size_t>(gr_zhi_idx)]};
     int gr_tp_pos = -1;
     for (int i = 1; i <= 12; ++i) {
@@ -121,8 +124,7 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
     }
 
     // 4. 十二天将
-    // 昼贵/夜贵由占时决定，贵人顺逆由贵人落在地盘的位置决定，两者不能混用。
-    const bool is_day = shi_z >= 3 && shi_z <= 8;  // 卯至申为昼，酉至寅为夜
+    // 昼贵/夜贵与天将顺逆已分开：顺逆由贵人落在地盘的位置决定。
     const bool forward = (gr_tp_pos >= 1 && gr_tp_pos <= 5) || gr_tp_pos == 12;
     std::array<std::optional<std::string>, 13> tjs;
     for (int i = 1; i <= 12; ++i) {

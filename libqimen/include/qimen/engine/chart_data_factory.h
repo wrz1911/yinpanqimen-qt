@@ -32,7 +32,7 @@ struct ChartDataOptions {
     int shanxiang_year = 0;  ///< 山向年份
 
     std::optional<std::string> yong_shen;  ///< 用神
-    std::string gui_ren = "阳贵";  ///< 贵人
+    std::string gui_ren = "自动";  ///< 贵人：自动（按昼夜）/ 阳贵 / 阴贵
     std::string shi_ke = "时家";  ///< 时/刻家
     std::string zi_ju = "自动";  ///< 自选局
     int jinkou_jiang_mode = 1;  // 1=交节，0=中气

@@ -1,8 +1,8 @@
 #include "tyme.h"
 
 #include <format>
-#include <regex>
 #include <optional>
+#include <string_view>
 #include <string>
 #include <vector>
 
@@ -188,12 +188,15 @@ namespace tyme {
     std::vector<God> God::get_day_gods(const SixtyCycle &month, const SixtyCycle &day) {
         auto l = std::vector<God>();
         const std::string s = DAY_GODS[month.get_earth_branch().next(-2).get_index()];
-        const std::string buffer = std::format("{:02X}", day.get_index());
-        const std::regex re(";" + buffer + "(.[^;]*)");
-        if (std::smatch match; std::regex_search(s, match, re)) {
-            const std::string data= match[1];
-            for (unsigned long i = 0, j = data.size(); i < j; i += 2) {
-                l.push_back(from_index(std::stoi(data.substr(i, 2), nullptr, 16)));
+        const std::string key = ";" + std::format("{:02X}", day.get_index());
+        const auto pos = s.find(key);
+        if (pos != std::string::npos) {
+            const std::size_t start = pos + key.size();
+            const std::size_t end = s.find(';', start);
+            const std::string_view data(s.data() + start,
+                                        (end == std::string::npos ? s.size() : end) - start);
+            for (std::size_t i = 0, j = data.size(); i < j; i += 2) {
+                l.push_back(from_index(std::stoi(std::string(data.substr(i, 2)), nullptr, 16)));
             }
         }
         return l;

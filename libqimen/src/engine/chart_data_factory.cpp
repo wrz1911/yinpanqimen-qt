@@ -56,13 +56,12 @@ void build_pillars(ChartData& chart, const ChartResult& r, bool is_ke) {
 void build_palaces(ChartData& chart, const ChartResult& r) {
     for (int g = 1; g <= 9; ++g) {
         PalaceData& palace = chart.palaces[static_cast<std::size_t>(g - 1)];
-        const auto it = r.pals.find(g);
-        if (it == r.pals.end() || !it->second) {
+        if (!r.pals[static_cast<std::size_t>(g)]) {
             palace = PalaceData::empty(g);
             continue;
         }
 
-        const PalaceResult& src = *it->second;
+        const PalaceResult& src = *r.pals[static_cast<std::size_t>(g)];
         palace.palace_number = g;
         palace.deity = null_if_empty(src.shen);
         palace.heaven_stem = null_if_empty(src.tian);
@@ -79,9 +78,8 @@ void build_palaces(ChartData& chart, const ChartResult& r) {
     }
 
     for (int g = 1; g <= 9; ++g) {
-        const auto it = r.ag_m.find(g);
         chart.hidden_stems[static_cast<std::size_t>(g - 1)] =
-            it == r.ag_m.end() ? std::string() : it->second;
+            r.ag_m[static_cast<std::size_t>(g)];
     }
 
     std::array<std::string, 4> markers{};
@@ -95,13 +93,13 @@ void build_palaces(ChartData& chart, const ChartResult& r) {
 }
 
 void build_outer_ring(ChartData& chart, const ChartResult& r) {
-    if (r.tian_men.empty() && r.di_hu.empty()) return;
+    const bool has_tian_men = std::ranges::any_of(r.tian_men, [](const std::string& s) { return !s.empty(); });
+    const bool has_di_hu = std::ranges::any_of(r.di_hu, [](const std::string& s) { return !s.empty(); });
+    if (!has_tian_men && !has_di_hu) return;
 
     for (int i = 0; i < 12; ++i) {
-        const auto jt = r.tian_men.find(i);
-        const auto dt = r.di_hu.find(i);
-        const std::string jiang = jt == r.tian_men.end() ? std::string() : jt->second;
-        const std::string duty = dt == r.di_hu.end() ? std::string() : dt->second;
+        const std::string& jiang = r.tian_men[static_cast<std::size_t>(i)];
+        const std::string& duty = r.di_hu[static_cast<std::size_t>(i)];
         chart.outer_ring[static_cast<std::size_t>(i)] =
             jiang.empty() || duty.empty() ? (jiang + duty) : (jiang + "·" + duty);
     }

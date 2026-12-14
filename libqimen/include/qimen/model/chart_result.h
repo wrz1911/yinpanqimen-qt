@@ -2,7 +2,7 @@
 // 算法层结果：字段命名稳定，供 UI/测试使用。
 #pragma once
 
-#include <map>
+#include <array>
 #include <optional>
 #include <string>
 
@@ -70,15 +70,15 @@ struct ChartResult {
     MaResult ma;
     LocatedResult zf;
     LocatedResult zs;
-    std::map<int, std::string> ag_m;
+    std::array<std::string, 10> ag_m{};  // 1–9 宫；0 未用
     int dgg = 0;
     int sgg = 0;
     int mg = 0;
-    std::map<int, std::string> tian_men;
-    std::map<int, std::string> di_hu;
+    std::array<std::string, 12> tian_men{};  // 0–11 位
+    std::array<std::string, 12> di_hu{};
 
     /// 九宫；键 1–9，中宫 5 为 nullopt（约定显式 null）。
-    std::map<int, std::optional<PalaceResult>> pals;
+    std::array<std::optional<PalaceResult>, 10> pals{};  // 1–9 宫；0 未用
 
     bool is_fu_all = false;
     bool is_y = false;

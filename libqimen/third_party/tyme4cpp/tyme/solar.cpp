@@ -693,7 +693,6 @@ namespace tyme {
         minute = other.minute;
         second = other.second;
         term_cache.reset();
-        lunar_hour_cache.reset();
         return *this;
     }
 
@@ -775,12 +774,8 @@ namespace tyme {
     }
 
     LunarHour SolarTime::get_lunar_hour() const {
-        if (lunar_hour_cache) {
-            return *lunar_hour_cache;
-        }
         const LunarDay d = get_solar_day().get_lunar_day();
-        lunar_hour_cache = LunarHour::from_ymd_hms(d.get_year(), d.get_month(), d.get_day(), hour, minute, second);
-        return *lunar_hour_cache;
+        return LunarHour::from_ymd_hms(d.get_year(), d.get_month(), d.get_day(), hour, minute, second);
     }
 
     Phase SolarTime::get_phase() const {

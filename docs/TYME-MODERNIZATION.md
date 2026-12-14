@@ -9,7 +9,11 @@
 tyme/
   core.h / core.cpp             基础枚举、Culture、单位、LoopTyme
   loop_types.h / loop_types.cpp 干支/五行/星宿/神煞/民俗循环类型
-  calendar.h                    儒略日、太阳历、农历、节气、EightChar
+  calendar.h                    历法兼容聚合头（5 行）
+  solar.h                       儒略日、太阳历、节气、SolarTime
+  lunar.h                       农历年/月/日/时
+  calendar_extra.h              同时依赖太阳历与完整农历的辅助类型
+  forward.h                     全模块前向声明
   bazi.h / bazi.cpp             童限、大运、小运
   optional.h / optional.cpp     节日、RabByung、Hijri、Event
   tyme.h                        9 行兼容 umbrella
@@ -76,18 +80,22 @@ compute_mingli    238.0 → 57.6 µs
 - `bazi.h/.cpp` 承载童限/大运/小运；
 - `optional.h/.cpp` 承载节日/RabByung/Hijri/Event；
 - `tyme.h` 从 5,647 行缩到 9 行兼容 umbrella；
+- `calendar.h` 进一步拆为 `solar.h` / `lunar.h` / `calendar_extra.h`；
+- `forward.h` 集中前向声明，避免模块头互相包含；
 - 历法缓存移到 `internal/cache.h/.cpp`，不再藏在 `tyme.cpp` 匿名命名空间；
 - `LunarYear` 依赖历法表，保留在历法单元。
 
 当前规模：
 
 ```text
-calendar.h   2,227 行
-loop_types.h 1,631 行
-optional.h     993 行
-bazi.h         423 行
-core.h         420 行
+calendar.h       5 行
 tyme.h           9 行
+forward.h       ~40 行
+core.h         420 行
+bazi.h         423 行
+optional.h     993 行
+lunar.h        ~700 行
+loop_types.h  1,631 行
 ```
 
 ## 下一阶段

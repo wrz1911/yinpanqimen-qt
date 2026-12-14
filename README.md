@@ -32,6 +32,8 @@ Linux 原生优先，Windows / macOS 共用同一套 C++ 核心与排版语言�
 - 强制基线：C++26、Wayland 一级、Vulkan/RHI；
 - Wayland 默认启用原生 Vulkan 背景（`wl_subsurface` + swapchain），不再受
   QRhiWidget 合成问题影响；
+- 原生背景支持 `fractional-scale-v1`/`viewporter` 分数缩放与
+  `QPlatformSurfaceEvent` 生命周期重建；
 - 自带单测与六盘型 UI smoke；Linux 为一级平台；
 - Windows / macOS 共用同一套代码，发布前需各自验证。
 
@@ -103,7 +105,7 @@ docs/             架构与 C++26
 | 历法 | [tyme4cpp](https://github.com/6tail/tyme4cpp)（MIT，内置） |
 | 测试 | CTest、单测、六盘型 UI smoke、截图回归 |
 | 平台 | **Arch Linux 滚动最新 + Wayland 强制一级**；X11/XWayland 兼容；Windows / macOS 二级 |
-| 渲染 | Wayland 原生 Vulkan 子表面；`SoftwareBackdrop` 仅回退/截图；xcb 用 QRhiWidget |
+| 渲染 | Wayland 原生 Vulkan 子表面（分数缩放/生命周期）；`SoftwareBackdrop` 仅回退/截图；xcb 用 QRhiWidget |
 
 C++26 实践与编译器矩阵见
 [`docs/CXX26.md`](docs/CXX26.md)：C++26 是强制基线，不维护 C++23/20 回退；

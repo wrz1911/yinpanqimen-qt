@@ -164,7 +164,9 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
 16. **Wayland 背景**：Wayland 默认走原生 `WaylandVulkanBackdrop`（`wl_subsurface`
     + Vulkan swapchain），绕过 QRhiWidget 合成；主窗口需透明，`board_host` 用
     `SoftwareBackdrop` 并在原生 attach 成功后关闭绘制。`--screenshot` 固定软件背景
-    （`QWidget::grab` 抓不到原生子表面）；`QIMEN_VULKAN=0` 回退软件背景。
+    （`QWidget::grab` 抓不到原生子表面）；`QIMEN_VULKAN=0` 回退软件背景。分数缩放
+    走 `wp_viewporter` + `fractional-scale-v1`（buffer scale 1、viewport destination），
+    父 surface 重建必须处理 `QPlatformSurfaceEvent`，不能只比较 `winId` 指针。
 
 ## 7. 许可
 

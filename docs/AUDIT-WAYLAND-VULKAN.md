@@ -103,6 +103,11 @@
 - 更新 `backdrop_widget.cpp`、`board_widget.*` 注释：软件背景是回退路径，不再写“回退平涂”；
 - 新增 `WaylandVulkanBackdrop`：Wayland 默认原生 Vulkan 子表面背景，绕过 QRhiWidget；
 - 主窗口透明 + `SoftwareBackdrop` attach 成功后停绘，失败保留软件回退；
+- 接入 `wp_viewporter`/`fractional-scale-v1`：buffer scale 1、viewport destination、
+  `preferred_scale` 驱动重建；本机 1.5× 实测；
+- 处理 `QPlatformSurfaceEvent`（AboutToBeDestroyed/SurfaceCreated），并加入
+  frame callback、空输入区域/不透明区域、`oldSwapchain`/OUT_OF_DATE 重试；
+- 生命周期路径已用合成 surface 事件验证：销毁/重建后背景保持、无崩溃；
 - `--screenshot` 固定软件背景，UI smoke 仍可抓完整窗口；
 - 文档补充：构建强制 ON、`QIMEN_VULKAN=0` 仅诊断、`--full` 完整窗口。
 
@@ -110,7 +115,8 @@
 
 1. **P1**：Wayland 冒烟脚本、CI、Clang 构建守门；
 2. **P2**：颜色补偿统一、平台名判断、无障碍/输入法回归清单；
-3. 跟踪 Qt 6.12.2（2027-01-14），回归 QRhiWidget 路径，但原生 Vulkan 路径不依赖它。
+3. **P2**：多显示器输出迁移、其他合成器/GPU 的 fractional 子表面矩阵；
+4. 跟踪 Qt 6.12.2（2027-01-14），回归 QRhiWidget 路径，但原生 Vulkan 路径不依赖它。
 
 ## 7. 证据命令
 

@@ -83,5 +83,6 @@ Qt 6.12.2 发布后仍应回归验证。
 ## 6. 已知例外
 
 - `--screenshot` 走软件背景；原生 Vulkan 验收需用桌面截图（如 spectacle）；
-- 分数缩放、多合成器、多 GPU 的 Vulkan 子表面矩阵尚未验证；
+- 分数缩放已在本机 1.5×（`preferred_scale=180`）验证；其他比例、
+  多合成器、多 GPU 的输出迁移矩阵尚未验证；
 - 无障碍/输入法例外仍需人工回归，见 [`ADR-UI-PURITY.md`](ADR-UI-PURITY.md)。

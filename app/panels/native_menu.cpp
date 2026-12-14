@@ -9,6 +9,7 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QScreen>
+#include <QWheelEvent>
 
 #include "theme.h"
 
@@ -50,6 +51,7 @@ void NativeMenu::resizeToContent(int min_width) {
             text_width = qMax(text_width, qCeil(fm.horizontalAdvance(item.text)));
         }
     }
+    content_height_ = height;
     resize(qMax(qMax(160, min_width), text_width + 40), height);
 }
 
@@ -66,9 +68,16 @@ void NativeMenu::popupAt(const QPoint& global_pos, int min_width) {
     int y = global_pos.y();
     if (QScreen* screen = QGuiApplication::screenAt(global_pos)) {
         const QRect available = screen->availableGeometry();
-        x = qBound(available.left(), x, available.right() - width());
-        y = qBound(available.top(), y, available.bottom() - height());
+        // 长列表（例如年份 101 项）限制在屏幕 3/4 高度内，内部滚动；
+        // 同时防御 qBound 的 min > max：菜单比屏幕还高时贴顶显示。
+        const int max_view = qMax(120, available.height() * 3 / 4);
+        if (content_height_ > max_view) resize(width(), max_view);
+        const int max_x = qMax(available.left(), available.right() - width());
+        x = qBound(available.left(), x, max_x);
+        const int max_y = qMax(available.top(), available.bottom() - height());
+        y = qBound(available.top(), y, max_y);
     }
+    if (hover_ >= 0) ensureVisible(hover_);
     move(x, y);
     show();
     setFocus();
@@ -76,7 +85,7 @@ void NativeMenu::popupAt(const QPoint& global_pos, int min_width) {
 }
 
 QRect NativeMenu::itemRect(int index) const {
-    int y = kMenuPadding;
+    int y = kMenuPadding - scroll_;
     for (int i = 0; i < index && i < items_.size(); ++i) {
         y += items_[i].separator ? kSeparatorHeight : kItemHeight;
     }
@@ -84,6 +93,22 @@ QRect NativeMenu::itemRect(int index) const {
                            ? kSeparatorHeight
                            : kItemHeight;
     return {kMenuPadding, y, width() - kMenuPadding * 2, height};
+}
+
+void NativeMenu::ensureVisible(int index) {
+    if (index < 0 || index >= items_.size()) return;
+    int top = kMenuPadding;
+    for (int i = 0; i < index; ++i) {
+        top += items_[i].separator ? kSeparatorHeight : kItemHeight;
+    }
+    const int item_height = items_[index].separator ? kSeparatorHeight : kItemHeight;
+    const int bottom = top + item_height;
+    if (top - scroll_ < 0) {
+        scroll_ = top;
+    } else if (bottom - scroll_ > height()) {
+        scroll_ = bottom - height();
+    }
+    scroll_ = qBound(0, scroll_, qMax(0, content_height_ - height()));
 }
 
 int NativeMenu::itemAt(const QPoint& pos) const {
@@ -100,10 +125,23 @@ void NativeMenu::moveHover(int delta) {
         index = (index + delta + items_.size()) % items_.size();
         if (!items_[index].separator && !items_[index].text.isEmpty()) {
             hover_ = index;
+            ensureVisible(index);
             update();
             return;
         }
     }
+}
+
+void NativeMenu::wheelEvent(QWheelEvent* event) {
+    const int delta = event->angleDelta().y();
+    if (delta == 0) {
+        event->ignore();
+        return;
+    }
+    const int max_scroll = qMax(0, content_height_ - height());
+    scroll_ = qBound(0, scroll_ - delta, max_scroll);
+    update();
+    event->accept();
 }
 
 void NativeMenu::activate(int index) {
@@ -127,6 +165,7 @@ void NativeMenu::paintEvent(QPaintEvent*) {
     painter.setFont(font_);
     for (int i = 0; i < items_.size(); ++i) {
         const QRect r = itemRect(i);
+        if (r.bottom() < 0 || r.top() > height()) continue;
         if (items_[i].separator) {
             QColor line = Theme::instance().border();
             line.setAlphaF(0.6);
@@ -146,6 +185,22 @@ void NativeMenu::paintEvent(QPaintEvent*) {
                                          : Theme::instance().textPrimary());
         painter.drawText(r.adjusted(10, 0, -10, 0), Qt::AlignVCenter | Qt::AlignLeft,
                          items_[i].text);
+    }
+
+    if (content_height_ > height() && height() > 0) {
+        const int track_top = kMenuPadding;
+        const int track_height = height() - kMenuPadding * 2;
+        const int thumb_height = qMax(24, track_height * height() / content_height_);
+        const int max_scroll = content_height_ - height();
+        const int thumb_y = max_scroll > 0
+                                ? track_top + (track_height - thumb_height) * scroll_ /
+                                                  max_scroll
+                                : track_top;
+        QColor bar = Theme::instance().textTertiary();
+        bar.setAlphaF(0.5);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(bar);
+        painter.drawRoundedRect(QRectF(width() - 7.0, thumb_y, 3.0, thumb_height), 1.5, 1.5);
     }
 }
 

@@ -122,6 +122,10 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
     不要新增 Qt 原生消息框，正文一律走 `NativeTextView`。
 13. **文本栈**：主线保留 `QTextLayout`；自研 HarfBuzz/FreeType 只在 `tools/` 原型，
     数据与结论见 `docs/NATIVE-TEXT-POC.md`。
+14. **长下拉菜单**：`NativeMenu` 必须限高并支持滚动；`qBound` 的 min > max 会触发
+    Qt 断言 abort（年份 101 项曾复现）。菜单高度上限取屏幕可用高度的 3/4。
+15. **Mini 顶栏**：时间选择器最小宽度取 `sizeHint`，窗口宽度按顶栏内容自适应；
+    否则小窗会把年/月/日/时/分压到互相重叠。
 
 ## 7. 许可
 

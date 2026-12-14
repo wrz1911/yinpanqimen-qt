@@ -16,6 +16,7 @@ class QHideEvent;
 class QKeyEvent;
 class QMouseEvent;
 class QPaintEvent;
+class QWheelEvent;
 
 class NativeMenu : public QWidget {
 public:
@@ -31,6 +32,7 @@ protected:
     void mouseReleaseEvent(QMouseEvent* event) override;
     void leaveEvent(QEvent* event) override;
     void keyPressEvent(QKeyEvent* event) override;
+    void wheelEvent(QWheelEvent* event) override;
     void focusOutEvent(QFocusEvent* event) override;
     void hideEvent(QHideEvent* event) override;
 
@@ -47,8 +49,11 @@ private:
     void moveHover(int delta);
     void activate(int index);
     void resizeToContent(int min_width);
+    void ensureVisible(int index);
 
     QVector<Item> items_;
     int hover_ = -1;
+    int scroll_ = 0;
+    int content_height_ = 0;
     QFont font_;
 };

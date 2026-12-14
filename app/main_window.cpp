@@ -2446,7 +2446,9 @@ void MainWindow::applyMiniMode(bool on) {
     // Mini 下顶栏只保留日期输入：隐藏标题与盘型名、压缩高度，
     // 时间选择器放宽最小宽度（否则分钟/自选局被挤掉）。
     for (auto* selector : {time_selector_, ml_time_selector_}) {
-        if (selector) selector->setMinimumWidth(on ? 0 : 360);
+        if (!selector) continue;
+        // Mini 下也不能压到内部固定宽度以下，否则年/月/日/时/分会互相挤。
+        selector->setMinimumWidth(qMax(360, selector->sizeHint().width()));
     }
     if (app_title_) app_title_->setVisible(!on);
     if (pan_title_) pan_title_->setVisible(!on);
@@ -2477,10 +2479,24 @@ void MainWindow::applyMiniMode(bool on) {
 
     if (on) {
         pre_mini_geometry_ = saveGeometry();
-        // 放宽最小尺寸（默认 1200×700），否则小窗缩不下去。
-        setMinimumSize(600, 560);
+        // 窗口宽度自适应：至少容纳顶栏（时间选择器 + 自选局 + 上/下局/此刻），
+        // 屏幕不够时退回可用宽度，避免时间选择器被压到重叠。
+        int needed = 720;
+        if (top_bar_ && top_bar_->layout()) {
+            top_bar_->layout()->activate();
+            needed = qMax(needed, top_bar_->layout()->sizeHint().width() + 24);
+        }
+        int screen_width = 0;
+        if (const QScreen* screen = QGuiApplication::screenAt(mapToGlobal(rect().center()))) {
+            screen_width = screen->availableGeometry().width();
+        } else if (const QScreen* screen = QGuiApplication::primaryScreen()) {
+            screen_width = screen->availableGeometry().width();
+        }
+        const int width = screen_width > 0 ? qMin(needed, screen_width) : needed;
+        // 放宽最小尺寸（默认 1200×700），但保证顶栏完整。
+        setMinimumSize(qMax(600, width), 560);
         // 小窗：容纳「顶栏 + 紧凑信息栏 + 盘面 + 工具列」。
-        resize(720, 680);
+        resize(width, 680);
     } else if (!pre_mini_geometry_.isEmpty()) {
         setMinimumSize(1200, 700);
         restoreGeometry(pre_mini_geometry_);

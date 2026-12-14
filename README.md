@@ -172,6 +172,7 @@ Linux 暂定发布格式为 Arch Pacman 包，使用
 ```bash
 cd packaging/arch
 makepkg -f
+sudo pacman -U yinpanqimen-qt-git-*.pkg.tar.zst
 ```
 
 产物为 `.pkg.tar.zst`。Mac/Windows 当前不制作发布包；后续会提供预编译发布包，

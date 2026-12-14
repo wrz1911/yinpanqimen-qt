@@ -30,14 +30,21 @@ BackdropWidget::BackdropWidget(QWidget* parent) : QRhiWidget(parent) {
 
 bool BackdropWidget::available() {
     static const bool ok = [] {
+        const bool forced_on = qEnvironmentVariableIsSet("QIMEN_VULKAN") &&
+                               qEnvironmentVariableIntValue("QIMEN_VULKAN") == 1;
         // 允许用 QIMEN_VULKAN=0 强制回退到 QPainter 平涂背景。
         if (qEnvironmentVariableIsSet("QIMEN_VULKAN") &&
             qEnvironmentVariableIntValue("QIMEN_VULKAN") == 0) {
             return false;
         }
-        // offscreen/headless 截图与其它平台插件下不启用，保持原平涂行为。
         const QString platform = QGuiApplication::platformName();
-        if (platform != QLatin1String("wayland") && platform != QLatin1String("xcb")) {
+        // Qt 6.12 的 Wayland 后端下，QRhiWidget 与 QWidget 合成异常：
+        // 整窗颜色被反相（浅色主题显示成黑底白字）。默认回退平涂，
+        // 需要用 QIMEN_VULKAN=1 可强制启用做实验；xcb 不受影响。
+        if (platform == QLatin1String("wayland")) {
+            if (!forced_on) return false;
+        } else if (platform != QLatin1String("xcb")) {
+            // offscreen/headless 截图与其它平台插件下不启用，保持原平涂行为。
             return false;
         }
         QLibrary lib(QStringLiteral("vulkan"), QStringLiteral("1"));

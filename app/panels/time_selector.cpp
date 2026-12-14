@@ -1,6 +1,7 @@
 #include "time_selector.h"
 
 #include "theme.h"
+#include "services/app_limits.h"
 
 #include <QDate>
 #include <QHBoxLayout>
@@ -38,7 +39,7 @@ TimeSelector::TimeSelector(QWidget* parent) : QWidget(parent) {
         return box;
     };
 
-    year_ = makeBox(1950, 2050, 4, false, 88);
+    year_ = makeBox(app::limits::kMinYear, app::limits::kMaxYear, 4, false, 88);
     month_ = makeBox(1, 12, 2, false, 58);
     day_ = new NativeComboBox(this);
     day_->setFont(combo_font);
@@ -76,7 +77,10 @@ QDateTime TimeSelector::dateTime() const {
 }
 
 void TimeSelector::setDateTime(const QDateTime& dt) {
-    if (!dt.isValid()) return;
+    if (!dt.isValid() || dt.date().year() < app::limits::kMinYear ||
+        dt.date().year() > app::limits::kMaxYear) {
+        return;
+    }
 
     syncing_ = true;
     const QSignalBlocker b1(year_);

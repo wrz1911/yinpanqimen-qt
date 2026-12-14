@@ -53,6 +53,12 @@ public:
     void setJinKouDiFen(int index);
     void setXinPanFill(const qimen::XinPanFillResult& fill);
     void setXinPanCell(int palace, const qimen::XinPanCell& cell);
+    void restoreXinPan(const std::optional<qimen::XinPanFillResult>& fill,
+                       const std::array<std::optional<qimen::XinPanCell>, 9>& cells);
+    const std::optional<qimen::XinPanFillResult>& xinPanFill() const { return xinpan_fill_; }
+    const std::array<std::optional<qimen::XinPanCell>, 9>& xinPanCells() const {
+        return xinpan_cells_;
+    }
     void clearXinPan();
     void applyOptions(const qimen::ChartDataOptions& options);
     void refresh();

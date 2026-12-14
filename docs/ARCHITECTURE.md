@@ -59,6 +59,7 @@ licenses/                   运行时许可
 | `render/native_text_view.*` | 只读文本：QTextLayout 排版、滚动、链接 |
 | `render/typography.h` | 弹窗/详情统一字号与段距 |
 | `render/mingli_tables.*` | 命理表结构与配色 |
+| `render/detail_documents.*` | 宫位详情与四害图例的 UiDocument 构建 |
 | `render/mingli_view.*` | QTableView + QTextLayout delegate |
 | `render/board_widget.*` | 九宫盘面、选择与动画 |
 | `render/wayland_vulkan_backdrop.*` | 原生 Wayland/Vulkan 背景 |

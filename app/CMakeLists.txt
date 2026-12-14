@@ -41,6 +41,7 @@ qt_add_executable(qimen_app
     main_window.cpp
     main_window.h
     services/app_paths.cpp
+    services/app_limits.h
     services/app_paths.h
     panels/tool_button.cpp
     panels/tool_button.h
@@ -51,7 +52,9 @@ qt_add_executable(qimen_app
     render/backdrop_image.cpp
     render/backdrop_image.h
     render/mingli_tables.cpp
+    render/detail_documents.cpp
     render/mingli_tables.h
+    render/detail_documents.h
     panels/pillar_strip.cpp
     panels/pillar_strip.h
     panels/info_rows.cpp

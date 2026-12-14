@@ -45,7 +45,10 @@ bool qimen::apply_xinpan_cell(ChartData&, int palace, const XinPanCell&);
 - `HistoryEntry::fromJson` 校验版本、盘型、时间、自选局、向角度、山向参数；
 - `applyOptions` 恢复派生状态 `customJuIndex_`；
 - 历史迁移复制失败时保留旧文件，不再出现“找不到目标却删除源文件”的数据丢失路径；
-- `MainWindow` 历史恢复不再重复计算自选局索引。
+- `MainWindow` 历史恢复不再重复计算自选局索引；
+- 心盘 `XinPanFillResult` / 单宫 `XinPanCell` 写入历史 JSON，恢复时通过
+  `SessionController::restoreXinPan` 整体应用；
+- 历史去重签名 `signature()` 包含心盘 overlay，避免不同手工布局被误合并。
 
 ### 2.4 APP 服务层测试
 
@@ -54,15 +57,26 @@ bool qimen::apply_xinpan_cell(ChartData&, int palace, const XinPanCell&);
 - 历史 JSON round-trip；
 - 非法盘型/时间/版本拒绝；
 - 会话错误传播；
-- 自选局索引恢复。
+- 自选局索引恢复；
+- 心盘 fill / 单宫 overlay 历史持久化与恢复；
+- APP 年份范围边界校验。
+
+### 2.5 时间范围统一
+
+APP 对外时间范围统一为 1900–2200（`app::limits`），覆盖时间选择器、
+山向年份、历史校验与会话 setter；核心历法表格/天文回退支持更宽，
+但 UI 只承诺这一产品范围。
+
+### 2.6 文档构建抽离
+
+宫位详情与四害图例已从 `MainWindow` 抽到
+`app/render/detail_documents.*`，只依赖 `ChartData` 与 `Theme`。
 
 ## 3. 当前仍需人工/后续关注
 
-1. `MainWindow` 仍有约 2.6k 行，负责窗口组装、历史/设置/导出；可继续按“文档构建”“历史协调器”拆分；
-2. 时间选择器当前 UI 年份范围是 1950–2050，历法核心支持更宽；这是产品范围，不是算法限制；
-3. 心盘手动 overlay 尚未写入历史 JSON（历史保存的是 `ChartDataOptions`，不是完整盘面状态）；
-4. 颜色/字体/动画仍需真实 Wayland/KWin 环境人工回归；
-5. 无障碍/输入法需人工回归。
+1. 宫位详情/图例已抽离；`MainWindow` 仍负责窗口组装、历史/设置/导出，可继续拆历史协调器；
+2. 颜色/字体/动画仍需真实 Wayland/KWin 环境人工回归；
+3. 无障碍/输入法需人工回归。
 
 ## 4. 验证
 

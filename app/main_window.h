@@ -34,7 +34,6 @@ class PillarStrip;
 class InfoRows;
 class NativeTextView;
 class JinKouView;
-struct UiDocument;
 class QPushButton;
 class QToolButton;
 class QUrl;
@@ -122,8 +121,6 @@ private:
     void refreshChuanRenDetail();
     void refreshJinKouPanel();
     void refreshDetail();
-    UiDocument palaceDetail(int palace) const;
-    UiDocument legendDocument() const;
     void fitToScreen();
     int subchartIconSize() const;
     void resetViewForPanType();

@@ -1,6 +1,7 @@
 #include "history_store.h"
 
 #include "app_paths.h"
+#include "app_limits.h"
 
 #include <QDate>
 #include <QDir>
@@ -26,6 +27,71 @@ std::optional<std::string> readOpt(const QJsonObject& object, const QString& key
     const QJsonValue value = object.value(key);
     if (!value.isString()) return std::nullopt;
     return value.toString().toStdString();
+}
+
+QJsonObject cellJson(const qimen::XinPanCell& cell) {
+    return QJsonObject{{"deity", QString::fromStdString(cell.deity)},
+                       {"heavenStem", QString::fromStdString(cell.heaven_stem)},
+                       {"heavenStem2", QString::fromStdString(cell.heaven_stem2)},
+                       {"earthStem", QString::fromStdString(cell.earth_stem)},
+                       {"earthStem2", QString::fromStdString(cell.earth_stem2)},
+                       {"star", QString::fromStdString(cell.star)},
+                       {"gate", QString::fromStdString(cell.gate)}};
+}
+
+bool readCell(const QJsonValue& value, std::optional<qimen::XinPanCell>& out) {
+    if (value.isNull() || value.isUndefined()) {
+        out.reset();
+        return true;
+    }
+    if (!value.isObject()) return false;
+    const auto o = value.toObject();
+    qimen::XinPanCell cell;
+    cell.deity = o.value("deity").toString().toStdString();
+    cell.heaven_stem = o.value("heavenStem").toString().toStdString();
+    cell.heaven_stem2 = o.value("heavenStem2").toString().toStdString();
+    cell.earth_stem = o.value("earthStem").toString().toStdString();
+    cell.earth_stem2 = o.value("earthStem2").toString().toStdString();
+    cell.star = o.value("star").toString().toStdString();
+    cell.gate = o.value("gate").toString().toStdString();
+    out = cell;
+    return true;
+}
+
+bool readXinPan(const QJsonObject& object, HistoryEntry& entry) {
+    const QJsonValue fill_value = object.value("xinpanFill");
+    if (!fill_value.isUndefined() && !fill_value.isNull()) {
+        if (!fill_value.isObject()) return false;
+        const auto f = fill_value.toObject();
+        if (!f.value("cells").isArray() || !f.value("anGan").isArray()) return false;
+        const QJsonArray cells = f.value("cells").toArray();
+        const QJsonArray an_gan = f.value("anGan").toArray();
+        if (cells.size() != 9 || an_gan.size() != 9) return false;
+        qimen::XinPanFillResult fill;
+        fill.ju_gong = f.value("juGong").toInt(0);
+        if (fill.ju_gong < 0 || fill.ju_gong > 9) return false;
+        for (int i = 0; i < 9; ++i) {
+            std::optional<qimen::XinPanCell> cell;
+            if (!readCell(cells.at(i), cell) || !cell) return false;
+            fill.cells[static_cast<std::size_t>(i)] = *cell;
+            if (!an_gan.at(i).isString()) return false;
+            fill.an_gan[static_cast<std::size_t>(i)] =
+                an_gan.at(i).toString().toStdString();
+        }
+        entry.xinpan_fill = std::move(fill);
+    }
+    const QJsonValue cells_value = object.value("xinpanCells");
+    if (!cells_value.isUndefined() && !cells_value.isNull()) {
+        if (!cells_value.isArray()) return false;
+        const QJsonArray cells = cells_value.toArray();
+        if (cells.size() != 9) return false;
+        for (int i = 0; i < 9; ++i) {
+            if (!readCell(cells.at(i), entry.xinpan_cells[static_cast<std::size_t>(i)])) {
+                return false;
+            }
+        }
+    }
+    return true;
 }
 
 }  // namespace
@@ -63,8 +129,31 @@ QJsonObject HistoryEntry::optionsJson() const {
     return o;
 }
 
-QJsonObject HistoryEntry::toJson() const {
+QJsonObject HistoryEntry::stateJson() const {
     QJsonObject o = optionsJson();
+    if (xinpan_fill && xinpan_fill->error.empty()) {
+        QJsonArray cells;
+        for (const auto& cell : xinpan_fill->cells) cells.push_back(cellJson(cell));
+        QJsonArray an_gan;
+        for (const auto& stem : xinpan_fill->an_gan) an_gan.push_back(QString::fromStdString(stem));
+        o["xinpanFill"] = QJsonObject{{"juGong", xinpan_fill->ju_gong},
+                                      {"cells", cells},
+                                      {"anGan", an_gan}};
+    }
+    bool has_cells = false;
+    for (const auto& cell : xinpan_cells) has_cells = has_cells || cell.has_value();
+    if (has_cells) {
+        QJsonArray cells;
+        for (const auto& cell : xinpan_cells) {
+            cells.push_back(cell ? QJsonValue(cellJson(*cell)) : QJsonValue(QJsonValue::Null));
+        }
+        o["xinpanCells"] = cells;
+    }
+    return o;
+}
+
+QJsonObject HistoryEntry::toJson() const {
+    QJsonObject o = stateJson();
     o["title"] = title;
     o["createdAt"] = created_at;
     o["favorite"] = favorite;
@@ -120,22 +209,29 @@ std::optional<HistoryEntry> HistoryEntry::fromJson(const QJsonObject& object) {
         (e.options.mingli_time && !valid_time(*e.options.mingli_time))) {
         return std::nullopt;
     }
+    const auto valid_year = [](int year) {
+        return year >= app::limits::kMinYear && year <= app::limits::kMaxYear;
+    };
+    if (!valid_year(e.options.time.year) ||
+        (e.options.mingli_time && !valid_year(e.options.mingli_time->year))) {
+        return std::nullopt;
+    }
     if (e.options.custom_ju < 0 || e.options.custom_ju > 9 ||
         e.options.degree < 0 || e.options.degree > 359 ||
         e.options.shanxiang_variant < 0 || e.options.shanxiang_variant > 12 ||
-        (e.options.shanxiang_year != 0 &&
-         (e.options.shanxiang_year < 1900 || e.options.shanxiang_year > 2200)) ||
+        (e.options.shanxiang_year != 0 && !valid_year(e.options.shanxiang_year)) ||
         (e.options.jinkou_jiang_mode != 0 && e.options.jinkou_jiang_mode != 1) ||
         (e.options.custom_ju_yinyang && !e.options.custom_ju_yinyang->empty() &&
          *e.options.custom_ju_yinyang != "阴" && *e.options.custom_ju_yinyang != "阳")) {
         return std::nullopt;
     }
+    if (!readXinPan(object, e)) return std::nullopt;
     return e;
 }
 
 QString HistoryEntry::signature() const {
     return QString::fromUtf8(
-        QJsonDocument(optionsJson()).toJson(QJsonDocument::Compact));
+        QJsonDocument(stateJson()).toJson(QJsonDocument::Compact));
 }
 
 QString HistoryStore::filePath() {

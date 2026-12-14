@@ -6,6 +6,7 @@
 #include <algorithm>
 
 #include "qimen/engine/xinpan.h"
+#include "app_limits.h"
 
 SessionController::SessionController(QObject* parent)
     : QObject(parent), time_(QDateTime::currentDateTime()) {
@@ -32,7 +33,10 @@ void SessionController::setPanType(qimen::PanType type) {
 }
 
 void SessionController::setTime(const QDateTime& time) {
-    if (!time.isValid()) return;
+    if (!time.isValid() || time.date().year() < app::limits::kMinYear ||
+        time.date().year() > app::limits::kMaxYear) {
+        return;
+    }
     if (options_.pan_type == qimen::PanType::Xin) {
         xinpan_fill_.reset();
         xinpan_cells_.fill(std::nullopt);
@@ -47,7 +51,10 @@ void SessionController::setTime(const QDateTime& time) {
 }
 
 void SessionController::setMingLiTime(const QDateTime& time) {
-    if (!time.isValid()) return;
+    if (!time.isValid() || time.date().year() < app::limits::kMinYear ||
+        time.date().year() > app::limits::kMaxYear) {
+        return;
+    }
     mingli_time_ = time;
     if (options_.pan_type == qimen::PanType::MingLi) rebuild();
 }
@@ -137,7 +144,7 @@ void SessionController::setShanXiangDegree(int degree) {
 }
 
 void SessionController::setShanXiangYear(int year) {
-    if (year < 1900 || year > 2200) return;
+    if (year < app::limits::kMinYear || year > app::limits::kMaxYear) return;
     if (options_.shanxiang_year == year) return;
     options_.shanxiang_year = year;
     rebuild();
@@ -207,6 +214,15 @@ void SessionController::setXinPanCell(int palace, const qimen::XinPanCell& cell)
     if (palace < 1 || palace > 9 || palace == 5) return;
     xinpan_cells_[static_cast<std::size_t>(palace - 1)] = cell;
     xinpan_fill_.reset();
+    rebuild();
+}
+
+void SessionController::restoreXinPan(
+    const std::optional<qimen::XinPanFillResult>& fill,
+    const std::array<std::optional<qimen::XinPanCell>, 9>& cells) {
+    xinpan_fill_ = fill;
+    if (xinpan_fill_ && !xinpan_fill_->error.empty()) xinpan_fill_.reset();
+    xinpan_cells_ = cells;
     rebuild();
 }
 

@@ -1,8 +1,11 @@
 # L2 文本栈原型报告：HarfBuzz + FreeType vs QTextLayout
 
+> **历史归档**：2026-12-14 的原型报告，结论仍有效，但数据/环境不代表当前基线。
+> UI 决策见 [`../decisions/ADR-UI-PURITY.md`](../decisions/ADR-UI-PURITY.md)。
+
 > 日期：2026-12-14
 > 状态：POC 完成，结论为"主线保留 QTextLayout"
-> 关联：[`ADR-UI-PURITY.md`](ADR-UI-PURITY.md)
+> 关联：[`../decisions/ADR-UI-PURITY.md`](../decisions/ADR-UI-PURITY.md)
 
 ## 1. 目的
 

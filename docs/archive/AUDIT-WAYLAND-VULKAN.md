@@ -1,5 +1,8 @@
 # 审核报告：Wayland / Vulkan / C++26 强制技术基线
 
+> **历史归档**：2026-12-14 的审核快照，保留当时的发现与证据，不代表当前实现。
+> 当前渲染规范见 [`../rendering/WAYLAND-VULKAN.md`](../rendering/WAYLAND-VULKAN.md)。
+
 > 日期：2026-12-14
 > 范围：以“Wayland 第一优先、Vulkan 默认启用、C++26 强制”为目标的整个项目审核
 > 结论：**符合**。C++26、Wayland、Wayland 默认 Vulkan 均已达成；P0 已由原生
@@ -19,7 +22,7 @@
 ### 版本调研（2026-12-14）
 
 - 系统关键包与滚动仓库最新一致，`pacman -Qu` 为 0；版本清单见
-  [`ENVIRONMENT.md`](ENVIRONMENT.md)；
+  [`../ENVIRONMENT.md`](../ENVIRONMENT.md)；
 - Qt 6.12.1 是 Arch 当前最新；**Qt 6.12.2 计划 2027-01-14**，Qt 6.13 计划
   2027-03-17；
 - 因此 QRhiWidget 的修复不能靠升级 Qt；P0 已用原生子表面绕过（见 P0-1），

@@ -1,8 +1,8 @@
 # ADR：UI 深度 C++ 纯化路线
 
 > 日期：2026-12-14
-> 状态：接受
-> 关联：[`ARCHITECTURE.md`](ARCHITECTURE.md)、[`../AGENTS.md`](../AGENTS.md)
+> 状态：接受；L1 完成，L2 结论为保留 `QTextLayout`
+> 关联：[`../ARCHITECTURE.md`](../ARCHITECTURE.md)、[`../../AGENTS.md`](../../AGENTS.md)
 
 ## 1. 背景
 
@@ -71,7 +71,7 @@ L1 完成后，`check_pure_cpp.sh` 增加上述五个类的禁令。
   - 截图清晰度（浅色/深色、100%/150% DPI）；
   - shaping/光栅/缓存命中耗时；
   - 内存与启动成本；
-- 产出 `docs/NATIVE-TEXT-POC.md`：数据 + 是否迁移的结论；
+- 产出 [`../archive/NATIVE-TEXT-POC.md`](../archive/NATIVE-TEXT-POC.md)：数据 + 是否迁移的结论；
 - 结论为"迁移"时，才另立目标改造 `NativeTextView`/`MingLiView`。
 
 ### L3：QRhi 全渲染（实验记录，不实施）
@@ -116,9 +116,9 @@ ctest --test-dir build --output-on-failure
 
 ## 6. 文档
 
-- 项目记忆：[`../AGENTS.md`](../AGENTS.md)
-- 架构与约束：[`ARCHITECTURE.md`](ARCHITECTURE.md)
-- POC 报告（L2 产出）：`docs/NATIVE-TEXT-POC.md`
+- 项目记忆：[`../../AGENTS.md`](../../AGENTS.md)
+- 架构与约束：[`../ARCHITECTURE.md`](../ARCHITECTURE.md)
+- POC 报告（L2 产出）：[`../archive/NATIVE-TEXT-POC.md`](../archive/NATIVE-TEXT-POC.md)
 
 ## 7. 进度
 
@@ -132,4 +132,4 @@ ctest --test-dir build --output-on-failure
 - L2 原型完成：HarfBuzz/FreeType 热渲染 0.199 ms/iter（14 px），
   `QTextLayout` 重建布局 0.778 ms、复用布局仅 draw 0.338 ms；质量等价。
   结论：主线保留 `QTextLayout`，原型留作 GPU/RHI 基础。详见
-  [`NATIVE-TEXT-POC.md`](NATIVE-TEXT-POC.md)。
+  [`../archive/NATIVE-TEXT-POC.md`](../archive/NATIVE-TEXT-POC.md)。

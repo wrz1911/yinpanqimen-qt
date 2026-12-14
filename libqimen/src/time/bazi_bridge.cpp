@@ -221,19 +221,10 @@ std::expected<RawBaziChart, std::string> compute_bazi_raw(int year, int month, i
 std::expected<std::vector<RawLiuYueItem>, std::string> compute_liu_yue(int year) {
     try {
         std::vector<RawLiuYueItem> out;
-        for (int i = 0; i < 12; ++i) {
-            int mm = i + 2;
-            int yy = year;
-            if (mm > 12) {
-                mm -= 12;
-                yy = year + 1;
-            }
-            const auto jie = tyme::bazi::jie_of_month(yy, mm);
-            const auto st = tyme::SolarTime::from_ymd_hms(yy, mm, 15, 12, 0, 0);
-            const auto m_gz = st.get_lunar_hour().get_eight_char().get_month();
-            out.push_back(RawLiuYueItem{m_gz.get_heaven_stem().get_name(),
-                                        m_gz.get_earth_branch().get_name(), m_gz.get_name(),
-                                        std::string(jie.name), jie.year, jie.month, jie.day, yy, mm});
+        for (const auto& item : tyme::bazi::liu_yue(year)) {
+            out.push_back(RawLiuYueItem{item.gan, item.zhi, item.gz, item.jie, item.jie_year,
+                                        item.jie_month, item.jie_day, item.solar_year,
+                                        item.solar_month});
         }
         return out;
     } catch (const std::exception& e) {
@@ -244,43 +235,21 @@ std::expected<std::vector<RawLiuYueItem>, std::string> compute_liu_yue(int year)
 std::expected<std::vector<RawLiuRiItem>, std::string> compute_liu_ri(int year, int month,
                                                                      const std::string& month_gz) {
     try {
-        const auto a = tyme::bazi::jie_of_month(year, month);
-        const int ny = month == 12 ? year + 1 : year;
-        const int nm = month == 12 ? 1 : month + 1;
-        const auto b = tyme::bazi::jie_of_month(ny, nm);
-        auto cur = tyme::SolarDay::from_ymd(a.year, a.month, a.day);
-        const auto end = tyme::SolarDay::from_ymd(b.year, b.month, b.day);
         std::vector<RawLiuRiItem> out;
-        while (cur.is_before(end)) {
-            const auto st = tyme::SolarTime::from_ymd_hms(cur.get_year(), cur.get_month(), cur.get_day(),
-                                                          12, 0, 0);
-            const auto ec = st.get_lunar_hour().get_eight_char();
-            if (month_gz.empty() || ec.get_month().get_name() == month_gz) {
-                const auto d_gz = ec.get_day();
-                out.push_back(RawLiuRiItem{d_gz.get_heaven_stem().get_name(),
-                                           d_gz.get_earth_branch().get_name(), d_gz.get_name(),
-                                           cur.get_year(), cur.get_month(), cur.get_day()});
-            }
-            cur = cur.next(1);
-        }
-        if (!month_gz.empty() && out.empty()) {
-            return std::unexpected("流日月份干支不匹配: " + month_gz);
+        for (const auto& item : tyme::bazi::liu_ri(year, month, month_gz)) {
+            out.push_back(RawLiuRiItem{item.gan, item.zhi, item.gz, item.year, item.month, item.day});
         }
         return out;
     } catch (const std::exception& e) {
-        return std::unexpected(std::string("流日解析失败: ") + e.what());
+        return std::unexpected(std::string(e.what()));
     }
 }
 
 std::expected<std::vector<RawLiuShiItem>, std::string> compute_liu_shi(int year, int month, int day) {
     try {
         std::vector<RawLiuShiItem> out;
-        for (int i = 0; i < 12; ++i) {
-            const int hh = i * 2 % 24;
-            const auto st = tyme::SolarTime::from_ymd_hms(year, month, day, hh, 0, 0);
-            const auto h_gz = st.get_lunar_hour().get_eight_char().get_hour();
-            out.push_back(RawLiuShiItem{h_gz.get_heaven_stem().get_name(),
-                                        h_gz.get_earth_branch().get_name(), h_gz.get_name(), hh});
+        for (const auto& item : tyme::bazi::liu_shi(year, month, day)) {
+            out.push_back(RawLiuShiItem{item.gan, item.zhi, item.gz, item.hour});
         }
         return out;
     } catch (const std::exception& e) {

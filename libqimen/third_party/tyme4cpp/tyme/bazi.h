@@ -451,6 +451,43 @@ namespace tyme {
     /// @return 顺序为 旺、相、休、囚、死；未知输入返回空。
     std::string wang_xiang_of(std::string_view month_element);
 
+    struct LiuYue {
+        std::string gan;
+        std::string zhi;
+        std::string gz;
+        std::string jie;
+        int jie_year = 0;
+        int jie_month = 0;
+        int jie_day = 0;
+        int solar_year = 0;
+        int solar_month = 0;
+    };
+
+    struct LiuRi {
+        std::string gan;
+        std::string zhi;
+        std::string gz;
+        int year = 0;
+        int month = 0;
+        int day = 0;
+    };
+
+    struct LiuShi {
+        std::string gan;
+        std::string zhi;
+        std::string gz;
+        int hour = 0;
+    };
+
+    /// 某公历年的流月（从立春所在月界起，共 12 个）。
+    std::vector<LiuYue> liu_yue(int year);
+
+    /// 某公历月的流日；`month_gz` 非空且不匹配时抛 invalid_argument。
+    std::vector<LiuRi> liu_ri(int year, int month, std::string_view month_gz = {});
+
+    /// 某公历日的流时（12 个时辰）。
+    std::vector<LiuShi> liu_shi(int year, int month, int day);
+
     }  // namespace bazi
 
 }  // namespace tyme

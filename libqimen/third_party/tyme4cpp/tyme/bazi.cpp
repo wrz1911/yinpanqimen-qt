@@ -477,6 +477,64 @@ namespace tyme {
         }
     }
 
+    std::vector<LiuYue> liu_yue(const int year) {
+        std::vector<LiuYue> out;
+        for (int i = 0; i < 12; ++i) {
+            int month = i + 2;
+            int solar_year = year;
+            if (month > 12) {
+                month -= 12;
+                solar_year = year + 1;
+            }
+            const auto jie = jie_of_month(solar_year, month);
+            const auto time = SolarTime::from_ymd_hms(solar_year, month, 15, 12, 0, 0);
+            const auto month_gz = time.get_lunar_hour().get_eight_char().get_month();
+            out.push_back(LiuYue{month_gz.get_heaven_stem().get_name(),
+                                 month_gz.get_earth_branch().get_name(), month_gz.get_name(),
+                                 std::string(jie.name), jie.year, jie.month, jie.day, solar_year,
+                                 month});
+        }
+        return out;
+    }
+
+    std::vector<LiuRi> liu_ri(const int year, const int month, const std::string_view month_gz) {
+        const auto start = jie_of_month(year, month);
+        const int next_year = month == 12 ? year + 1 : year;
+        const int next_month = month == 12 ? 1 : month + 1;
+        const auto end = jie_of_month(next_year, next_month);
+        auto current = SolarDay::from_ymd(start.year, start.month, start.day);
+        const auto end_day = SolarDay::from_ymd(end.year, end.month, end.day);
+        std::vector<LiuRi> out;
+        while (current.is_before(end_day)) {
+            const auto time = SolarTime::from_ymd_hms(current.get_year(), current.get_month(),
+                                                      current.get_day(), 12, 0, 0);
+            const auto eight_char = time.get_lunar_hour().get_eight_char();
+            if (month_gz.empty() || eight_char.get_month().get_name() == month_gz) {
+                const auto day = eight_char.get_day();
+                out.push_back(LiuRi{day.get_heaven_stem().get_name(),
+                                    day.get_earth_branch().get_name(), day.get_name(),
+                                    current.get_year(), current.get_month(), current.get_day()});
+            }
+            current = current.next(1);
+        }
+        if (!month_gz.empty() && out.empty()) {
+            throw std::invalid_argument("流日月份干支不匹配: " + std::string(month_gz));
+        }
+        return out;
+    }
+
+    std::vector<LiuShi> liu_shi(const int year, const int month, const int day) {
+        std::vector<LiuShi> out;
+        for (int i = 0; i < 12; ++i) {
+            const int hour = i * 2 % 24;
+            const auto time = SolarTime::from_ymd_hms(year, month, day, hour, 0, 0);
+            const auto hour_gz = time.get_lunar_hour().get_eight_char().get_hour();
+            out.push_back(LiuShi{hour_gz.get_heaven_stem().get_name(),
+                                 hour_gz.get_earth_branch().get_name(), hour_gz.get_name(), hour});
+        }
+        return out;
+    }
+
     }  // namespace bazi
 
 }  // namespace tyme

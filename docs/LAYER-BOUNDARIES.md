@@ -19,6 +19,7 @@
 - `tyme::bazi::jie_days`；
 - `tyme::bazi::si_ling_of`（人元司令）；
 - `tyme::bazi::wang_xiang_of`（五行王相）；
+- `tyme::bazi::liu_yue/liu_ri/liu_shi`（流月/流日/流时）；
 - 名称输入 `string_view`、`SolarTermIndex` 强类型。
 
 ## libqimen（算法）
@@ -41,6 +42,7 @@
 | `jie_of_month` / `jie_days` | `tyme::bazi` | 通用节令/八字 |
 | `si_ling_of` | `tyme::bazi` | 通用人元司令 |
 | 王相文本 | `tyme::bazi::wang_xiang_of` | 通用五行旺衰 |
+| `compute_liu_yue/ri/shi` 循环 | `tyme::bazi::liu_*` | 通用八字历法查询；libqimen 只做 `Raw*` 适配 |
 
 ## app（UI）
 
@@ -56,9 +58,8 @@
 
 ## 后续可迁项
 
-1. `compute_liu_yue/ri/shi`：通用八字历法查询，适合继续迁入 `tyme::bazi`；
-2. `sexagenary_year` 包装可直接用 `tyme::SixtyCycleYear`；
-3. `names::kHeavenStems/kEarthBranches` 是 tyme 名称表的重复投影，可改成
+1. `sexagenary_year` 包装可直接用 `tyme::SixtyCycleYear`；
+2. `names::kHeavenStems/kEarthBranches` 是 tyme 名称表的重复投影，可改成
    从 tyme 表生成的只读视图；
-4. `wuxing::of(char32_t)` 是通用字 -> 五行映射，可评估迁入 tyme；
-5. 神煞规则保持 libqimen：它们是术数规则集，不是通用历法。
+3. `wuxing::of(char32_t)` 是通用字 -> 五行映射，可评估迁入 tyme；
+4. 神煞规则保持 libqimen：它们是术数规则集，不是通用历法。

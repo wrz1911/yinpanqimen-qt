@@ -1,8 +1,7 @@
 # Wayland / Vulkan 原生背景
 
 > 状态：已实现并默认启用；当前原生渲染规范。
-> 历史 QRhiWidget 问题与审核过程归档在
-> [`../archive/AUDIT-WAYLAND-VULKAN.md`](../archive/AUDIT-WAYLAND-VULKAN.md)。
+> 历史 QRhiWidget 问题与审核过程在项目外 data 归档，不提交。
 
 ## 1. 目标
 

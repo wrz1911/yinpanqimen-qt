@@ -106,8 +106,7 @@ ChartData.ming_li
 - 系统原生 `QFileDialog` 作为平台例外；
 - 静态检查：`tools/check_pure_cpp.sh`。
 
-UI 纯化决策与已完成的 L1/L2 记录见
-[`decisions/ADR-UI-PURITY.md`](decisions/ADR-UI-PURITY.md)。
+UI 纯化决策与 L1/L2 历史记录在项目外 data 归档，不提交。
 
 ## 6. libqimen 边界
 
@@ -141,4 +140,3 @@ UI 纯化决策与已完成的 L1/L2 记录见
 - 环境基线：[`ENVIRONMENT.md`](ENVIRONMENT.md)
 - C++26/工具链：[`CXX26.md`](CXX26.md)
 - 渲染：[`rendering/WAYLAND-VULKAN.md`](rendering/WAYLAND-VULKAN.md)
-- 决策：[`decisions/ADR-UI-PURITY.md`](decisions/ADR-UI-PURITY.md)

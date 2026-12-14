@@ -154,7 +154,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 11. **领域层纯文本**：刻柱、起运描述直接输出纯文本，不要先生成标记再剥离。
 12. **对话框**：消息框/多行输入用自绘对话框；正文走 `NativeTextView`。
 13. **文本栈**：主线保留 `QTextLayout`；HarfBuzz/FreeType 只在 `tools/` 原型，
-    结论见 [`docs/archive/NATIVE-TEXT-POC.md`](docs/archive/NATIVE-TEXT-POC.md)。
+    历史 POC 数据在项目外 data 归档，不提交。
 14. **长下拉菜单**：`NativeMenu` 必须限高并支持滚动；`qBound` 的 min > max
     会触发 Qt 断言 abort（年份 101 项曾复现）；高度上限取屏幕可用高度 3/4。
 15. **Mini 顶栏**：时间选择器最小宽度取 `sizeHint`，窗口宽度按顶栏内容自适应；
@@ -175,9 +175,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - 环境：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - C++26：[`docs/CXX26.md`](docs/CXX26.md)
 - 渲染：[`docs/rendering/WAYLAND-VULKAN.md`](docs/rendering/WAYLAND-VULKAN.md)
-- UI 决策：[`docs/decisions/ADR-UI-PURITY.md`](docs/decisions/ADR-UI-PURITY.md)
-- 历史审核：[`docs/archive/AUDIT-WAYLAND-VULKAN.md`](docs/archive/AUDIT-WAYLAND-VULKAN.md)
-- 文本 POC：[`docs/archive/NATIVE-TEXT-POC.md`](docs/archive/NATIVE-TEXT-POC.md)
+- 历史审核/ADR/文本 POC/开发笔记：项目外 data 归档，不提交。
 
 ## 8. 许可
 

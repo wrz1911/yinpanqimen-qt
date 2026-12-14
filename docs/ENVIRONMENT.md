@@ -66,4 +66,4 @@ Qt 6.12 起编译期设置 `QT_DISABLE_DEPRECATED_UP_TO=0x060c00`，
 - 无障碍/输入法仍需人工回归；
 - Windows/macOS 未在本机验证；
 - 原生渲染细节见 [`rendering/WAYLAND-VULKAN.md`](rendering/WAYLAND-VULKAN.md)；
-- 历史审核记录见 [`archive/AUDIT-WAYLAND-VULKAN.md`](archive/AUDIT-WAYLAND-VULKAN.md)。
+- 历史审核/POC/开发笔记在项目外 data 归档，不进入仓库。

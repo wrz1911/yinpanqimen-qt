@@ -49,4 +49,4 @@ ctest --test-dir build --output-on-failure
 
 - 写文档前先看 [`docs/README.md`](docs/README.md)；
 - 同一事实只维护一次，其它文档链接；
-- 历史材料放 `docs/archive/`，决策记录放 `docs/decisions/`。
+- 历史材料/ADR/开发笔记不进项目仓库，统一放 data 分区。

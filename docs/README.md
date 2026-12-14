@@ -15,13 +15,16 @@
 | [`CXX26.md`](CXX26.md) | C++26、编译器/库能力、工具链加固 |
 | [`rendering/WAYLAND-VULKAN.md`](rendering/WAYLAND-VULKAN.md) | 当前原生 Wayland/Vulkan 背景实现 |
 
-## 决策与历史
+## 项目外材料
 
-| 文档 | 性质 |
-|---|---|
-| [`decisions/ADR-UI-PURITY.md`](decisions/ADR-UI-PURITY.md) | UI 纯化决策记录；L1/L2 已完成 |
-| [`archive/AUDIT-WAYLAND-VULKAN.md`](archive/AUDIT-WAYLAND-VULKAN.md) | 2026-12-14 强制基线审核快照 |
-| [`archive/NATIVE-TEXT-POC.md`](archive/NATIVE-TEXT-POC.md) | 文本栈 POC 数据与结论 |
+历史审核、POC、ADR 与开发笔记不进入本仓库，统一放在本机 data 分区：
+
+```text
+/mnt/data/Src/yinpanqimen-dev/docs-archive/
+/mnt/data/Src/yinpanqimen-dev/dev-notes/
+```
+
+这些材料只作开发参考，不参与构建，也不出现在 GitHub 提交中。
 
 ## 约定
 
@@ -29,5 +32,5 @@
 - **版本/工具链**：只在 `ENVIRONMENT.md` 维护，README 只给链接。
 - **构建验证**：只在 `AGENTS.md` / `CONTRIBUTING.md` 维护。
 - **架构与模块**：只在 `ARCHITECTURE.md` 维护。
-- **历史材料**：必须带“历史归档”标记，不修改原始结论，只补当前入口。
+- **历史材料**：不放进项目目录；需要时放 data 分区，不提交。
 - **截图**：放在 `docs/screenshots/`；开发期临时截图放 `.tmp/`，不提交。

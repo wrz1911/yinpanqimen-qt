@@ -9,6 +9,7 @@
 #include <QLineEdit>
 #include <QPalette>
 #include <QPushButton>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QSpinBox>
 #include <QStringList>
@@ -463,6 +464,17 @@ private slots:
 
     void singleInstanceActivation() {
 #if defined(QIMEN_HAS_VARLINK)
+        // makepkg 的源码/构建路径可能很长；Unix socket 路径上限约 108 字节。
+        // 用短临时目录隔离 runtime，避免深层打包路径触发 ENAMETOOLONG。
+        QTemporaryDir runtime;
+        QVERIFY(runtime.isValid());
+        const QByteArray previous = qgetenv("XDG_RUNTIME_DIR");
+        const bool had_previous = qEnvironmentVariableIsSet("XDG_RUNTIME_DIR");
+        qputenv("XDG_RUNTIME_DIR", QFile::encodeName(runtime.path()));
+        const auto restore_environment = qScopeGuard([&] {
+            if (had_previous) qputenv("XDG_RUNTIME_DIR", previous);
+            else qunsetenv("XDG_RUNTIME_DIR");
+        });
         QVERIFY(!qEnvironmentVariableIsEmpty("XDG_RUNTIME_DIR"));
         auto window = makeWindow();
         window->hide();

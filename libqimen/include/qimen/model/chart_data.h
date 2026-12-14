@@ -36,14 +36,14 @@ struct MingLiData {
     std::string name;  ///< 名称
     std::string gender;  ///< 性别
     std::string zodiac;  ///< 生肖
-    std::array<std::string, 4> ten_gods{};
-    std::array<std::string, 4> hidden_stems{};
-    std::array<std::string, 4> na_yin{};
-    std::array<std::string, 4> stage{};
-    std::array<std::string, 4> self_sit{};
-    std::array<std::string, 4> kong{};
+    std::array<std::string, 4> ten_gods{};  ///< 十神，顺序为年/月/日/时
+    std::array<std::string, 4> hidden_stems{};  ///< 藏干文本（干·神），顺序为年/月/日/时
+    std::array<std::string, 4> na_yin{};  ///< 纳音，顺序为年/月/日/时
+    std::array<std::string, 4> stage{};  ///< 地势（十二长生），顺序为年/月/日/时
+    std::array<std::string, 4> self_sit{};  ///< 自坐，顺序为年/月/日/时
+    std::array<std::string, 4> kong{};  ///< 空亡，顺序为年/月/日/时
     std::vector<std::pair<std::string, std::string>> shen_sha;  ///< 神煞
-    std::array<std::vector<std::pair<std::string, std::string>>, 4> pillar_shen_sha{};
+    std::array<std::vector<std::pair<std::string, std::string>>, 4> pillar_shen_sha{};  ///< 各柱神煞（名称, 吉凶），顺序为年/月/日/时
     std::string tai_yuan;  ///< 胎元
     std::string tai_yuan_na_yin;  ///< 胎元纳音
     std::string ming_gong;  ///< 命宫
@@ -58,12 +58,12 @@ struct MingLiData {
     std::vector<LiuNianItem> liu_nian;  ///< 流年列表
 };
 struct ChuanRenData {
-    std::array<std::string, 12> ring_branches{};
-    std::array<std::string, 12> ring_stems{};
-    std::array<std::string, 12> ring_generals{};
-    std::array<std::string, 12> ring_duty{};
-    std::array<std::string, 5> san_chuan_stems{};
-    std::array<std::string, 5> san_chuan_branches{};
+    std::array<std::string, 12> ring_branches{};  ///< 外圈天盘支，按外圈位置 0–11（位置 p 对应地盘子…亥位）
+    std::array<std::string, 12> ring_stems{};  ///< 外圈天盘干（旬遁干），按外圈位置 0–11
+    std::array<std::string, 12> ring_generals{};  ///< 外圈十二天将，按外圈位置 0–11
+    std::array<std::string, 12> ring_duty{};  ///< 外圈建除十二神，按外圈位置 0–11
+    std::array<std::string, 5> san_chuan_stems{};  ///< `ChuanRenResult::tgsz` 的四格文本，下标 1–4；0 未用
+    std::array<std::string, 5> san_chuan_branches{};  ///< `ChuanRenResult::dzsz` 的四格文本，下标 1–4；0 未用
     std::string gui_ren;  ///< 贵人
     std::string yong_shen;  ///< 用神
     std::string nian_ming;  ///< 年命
@@ -102,15 +102,15 @@ struct ChartData {
     std::array<PalaceData, 9> palaces;  ///< 九宫数组（1–9）
     std::optional<std::array<PalaceData, 9>> background_palaces;  ///< 背景九宫（心盘）
 
-    std::array<std::string, 12> outer_ring{};
+    std::array<std::string, 12> outer_ring{};  ///< 外环 12 位显示数据（0–11；时/刻盘为天门地户，穿壬为十二支）
     std::string outer_ring_mode;  ///< 外环模式
-    std::array<std::string, 9> hidden_stems{};
-    std::array<std::string, 4> ma_markers{};
+    std::array<std::string, 9> hidden_stems{};  ///< 九宫暗干，0-based 九宫数组（下标 g-1 对应宫号 g）
+    std::array<std::string, 4> ma_markers{};  ///< 驿马地支（4 个角槽，按 ma1–ma4 顺序；空串表示无）
 
-    std::array<std::string, 9> earth_deities{};
-    std::array<std::string, 9> human_deities{};
-    std::array<std::string, 12> xuan_nv_ring{};
-    std::array<std::string, 9> xuan_nv_corners{};
+    std::array<std::string, 9> earth_deities{};  ///< 地八神，0-based 九宫数组（下标 g-1 对应宫号 g）
+    std::array<std::string, 9> human_deities{};  ///< 人八神，0-based 九宫数组（下标 g-1 对应宫号 g）
+    std::array<std::string, 12> xuan_nv_ring{};  ///< 玄女十二字环，按十二地支索引 0–11
+    std::array<std::string, 9> xuan_nv_corners{};  ///< 玄女四维字，0-based 九宫数组（下标 g-1 对应宫号 g）
 
     std::optional<JinKouPan> jin_kou;  ///< 金口诀数据
     std::optional<MingLiData> ming_li;  ///< 命理数据

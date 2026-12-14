@@ -42,13 +42,18 @@ python3 tools/check_abi_docs.py --check
 
 1. 每个纳入 ABI 的枚举值、结构字段都有注释；
 2. 声明中的类型、默认值、数字枚举值没有丢失；
-3. `docs/ABI-SURFACE.md` 与头文件生成结果逐字一致。
+3. 结构字段的 `{}` 初始化（如 `std::array<..., 10> palaces{};`）也能解析；
+   无法解析的字段声明直接报错，不静默跳过；
+4. `docs/ABI-SURFACE.md` 与头文件生成结果逐字一致。
 
-`ctest` 中的 `qimen_abi_docs` 会运行它；因此全量验收现在是：
+`ctest` 中的 `qimen_abi_docs` 会运行它，`qimen_abi_docs_selftest` 则覆盖字段
+解析器的回归；因此全量验收现在是：
 
 ```text
 qimen_unit_tests
+qimen_app_tests
 qimen_abi_docs
+qimen_abi_docs_selftest
 6 × UI smoke
 qimen_ui_smoke_mini_full
 ```

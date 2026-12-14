@@ -6,6 +6,11 @@ if(Python3_Interpreter_FOUND)
              COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/check_abi_docs.py --check)
     set_tests_properties(qimen_abi_docs PROPERTIES
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+    add_test(NAME qimen_abi_docs_selftest
+             COMMAND ${Python3_EXECUTABLE}
+                     ${CMAKE_SOURCE_DIR}/tests/python/test_check_abi_docs.py)
+    set_tests_properties(qimen_abi_docs_selftest PROPERTIES
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 endif()
 
 if(TARGET qimen_app)

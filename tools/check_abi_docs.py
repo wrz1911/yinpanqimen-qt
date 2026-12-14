@@ -6,8 +6,9 @@
   python3 tools/check_abi_docs.py --check   # 校验（CTest 使用）
   python3 tools/check_abi_docs.py --report  # 只打印审计结果
 
-范围是下方 TARGETS 明确列出的公共结果/领域类型；请求结构、Raw 桥接层
-和内部实现不在 ABI-SURFACE 范围内，避免文档被实现细节淹没。
+范围是 libqimen/include/qimen/**/*.h 中自动发现的公共 struct/enum，以及下方
+FUNCTION_TARGETS 明确列出的公共函数；内部实现和 Raw 桥接层不在 ABI-SURFACE
+范围内，避免文档被实现细节淹没。
 """
 from __future__ import annotations
 
@@ -158,14 +159,14 @@ def enum_body(header: str, name: str) -> str:
 
 
 def split_top_level(text: str) -> list[str]:
-    """按顶层逗号拆声明；模板/括号/方括号里的逗号不拆。"""
+    """按顶层逗号拆声明；模板/圆括号/方括号/花括号里的逗号不拆。"""
     parts: list[str] = []
     start = 0
     depth = 0
     for i, ch in enumerate(text):
-        if ch in "<([":
+        if ch in "<([{":
             depth += 1
-        elif ch in ">)]":
+        elif ch in ">)]}":
             depth -= 1
         elif ch == "," and depth == 0:
             parts.append(text[start:i].strip())
@@ -184,6 +185,33 @@ def balanced_type(text: str) -> bool:
             if depth < 0:
                 return False
     return depth == 0
+
+
+def parse_field_declarator(part: str, with_type: bool) -> tuple[str, str, str] | None:
+    """解析一个字段声明（不含结尾分号）。
+
+    支持 `= 默认值` 与 `{默认值}` 两种初始化；返回（类型, 名称, 默认值）。
+    首项必须带类型，后续多声明项沿用首项类型。无法解析时返回 None，由调用方报错。
+    """
+    if with_type:
+        m = re.match(
+            r"^(.*?)\s+([A-Za-z_]\w*)\s*(?:=\s*(.*)|\{(.*)\})?$", part
+        )
+        if not m:
+            return None
+        typ, name, equals, braces = m.group(1), m.group(2), m.group(3), m.group(4)
+    else:
+        m = re.match(r"^([A-Za-z_]\w*)\s*(?:=\s*(.*)|\{(.*)\})?$", part)
+        if not m:
+            return None
+        typ, name, equals, braces = "", m.group(1), m.group(2), m.group(3)
+    if equals is not None:
+        default = equals.strip()
+    elif braces is not None:
+        default = "{" + braces.strip() + "}"
+    else:
+        default = ""
+    return typ, name, default
 
 
 def parse_fields(body: str) -> list[dict[str, str]]:
@@ -221,21 +249,15 @@ def parse_fields(body: str) -> list[dict[str, str]]:
         parts = split_top_level(decl)
         base_type = ""
         for index, part in enumerate(parts):
+            parsed = parse_field_declarator(part, index == 0)
+            if parsed is None:
+                raise ValueError(f"无法解析字段声明: {part!r}")
+            typ, name, default = parsed
             if index == 0:
-                m = re.match(r"^(.*?)\s+([A-Za-z_]\w*)\s*(?:=\s*(.*))?$", part)
-                if not m:
-                    continue
-                typ = re.sub(r"\s+", " ", m.group(1)).strip()
+                typ = re.sub(r"\s+", " ", typ).strip()
                 base_type = typ
-                name = m.group(2)
-                default = (m.group(3) or "").strip()
             else:
-                m = re.match(r"^([A-Za-z_]\w*)\s*(?:=\s*(.*))?$", part)
-                if not m:
-                    continue
                 typ = base_type
-                name = m.group(1)
-                default = (m.group(2) or "").strip()
             comment = inline or " ".join(pending).strip()
             if not typ or not balanced_type(typ) or typ[0].isdigit():
                 raise ValueError(f"struct field type parse failed: {name}: {part!r}")

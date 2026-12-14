@@ -552,6 +552,7 @@
 | `tian_gans` | `std::array<std::optional<std::string>, 13>` | — | 下标 1–12 |
 | `gui_ren` | `NobleInfo` | — | 贵人 |
 | `tian_jiangs` | `std::array<std::optional<std::string>, 13>` | — | 十二天将 |
+| `duty_by_branch` | `std::array<std::string, 12>` | `{}` | 建除十二神，按地支索引 0–11；与 tian_pan 的地支对应。 |
 | `shi_zhi` | `int` | `0` | 时支索引 |
 | `shi_zhi_name` | `std::string` | — | 时支名 |
 | `shi_ke` | `std::string` | — | 时/刻家 |
@@ -716,9 +717,11 @@
 | `qr` | `std::optional<ChartResult>` | — | 奇门九宫结果 |
 | `bz` | `std::optional<BaZiDaYunResult>` | — | 大运结果 |
 | `bz_full` | `std::optional<BaziChart>` | — | 八字完整结果 |
+| `si_zhu` | `std::array<std::string, 4>` | `{}` | 四柱，顺序固定：[0]=年、[1]=月、[2]=日、[3]=时。 |
 | `gender` | `std::string` | — | 性别 |
 | `sheng_xiao` | `std::string` | — | 生肖 |
 | `name` | `std::string` | — | 名称 |
+| `kong` | `std::array<std::string, 4>` | `{}` | 四柱旬空，顺序与 si_zhu 一致。 |
 | `yue_jiang` | `std::string` | — | 月将 |
 | `ju_label` | `std::string` | — | 局名 |
 | `ring_kind` | `std::string` | `"none"` | 外环类型 |
@@ -773,6 +776,9 @@
 | `zhi_fu` | `std::string` | — | 值符 |
 | `zhi_shi` | `std::string` | — | 值使 |
 | `sx_hq` | `std::string` | — | 山向黄泉 |
+| `palaces` | `std::array<ShanXiangPalace, 10>` | `{}` | 九宫内容，下标 1–9；0 未用。 |
+| `kong_palaces` | `std::array<bool, 10>` | `{}` | 宫号 1–9 的空亡标记；0 未用。 |
+| `expectations` | `std::array<ShanXiangExpect, 10>` | `{}` | 九宫渲染辅助值，下标 1–9；0 未用。 |
 
 ### `XinPanCell`
 
@@ -840,7 +846,14 @@
 | `name` | `std::string` | — | 名称 |
 | `gender` | `std::string` | — | 性别 |
 | `zodiac` | `std::string` | — | 生肖 |
+| `ten_gods` | `std::array<std::string, 4>` | `{}` | 十神，顺序为年/月/日/时 |
+| `hidden_stems` | `std::array<std::string, 4>` | `{}` | 藏干文本（干·神），顺序为年/月/日/时 |
+| `na_yin` | `std::array<std::string, 4>` | `{}` | 纳音，顺序为年/月/日/时 |
+| `stage` | `std::array<std::string, 4>` | `{}` | 地势（十二长生），顺序为年/月/日/时 |
+| `self_sit` | `std::array<std::string, 4>` | `{}` | 自坐，顺序为年/月/日/时 |
+| `kong` | `std::array<std::string, 4>` | `{}` | 空亡，顺序为年/月/日/时 |
 | `shen_sha` | `std::vector<std::pair<std::string, std::string>>` | — | 神煞 |
+| `pillar_shen_sha` | `std::array<std::vector<std::pair<std::string, std::string>>, 4>` | `{}` | 各柱神煞（名称, 吉凶），顺序为年/月/日/时 |
 | `tai_yuan` | `std::string` | — | 胎元 |
 | `tai_yuan_na_yin` | `std::string` | — | 胎元纳音 |
 | `ming_gong` | `std::string` | — | 命宫 |
@@ -860,6 +873,12 @@
 
 | 字段 | 类型 | 默认值 | 注释 |
 |---|---|---|---|
+| `ring_branches` | `std::array<std::string, 12>` | `{}` | 外圈天盘支，按外圈位置 0–11（位置 p 对应地盘子…亥位） |
+| `ring_stems` | `std::array<std::string, 12>` | `{}` | 外圈天盘干（旬遁干），按外圈位置 0–11 |
+| `ring_generals` | `std::array<std::string, 12>` | `{}` | 外圈十二天将，按外圈位置 0–11 |
+| `ring_duty` | `std::array<std::string, 12>` | `{}` | 外圈建除十二神，按外圈位置 0–11 |
+| `san_chuan_stems` | `std::array<std::string, 5>` | `{}` | `ChuanRenResult::tgsz` 的四格文本，下标 1–4；0 未用 |
+| `san_chuan_branches` | `std::array<std::string, 5>` | `{}` | `ChuanRenResult::dzsz` 的四格文本，下标 1–4；0 未用 |
 | `gui_ren` | `std::string` | — | 贵人 |
 | `yong_shen` | `std::string` | — | 用神 |
 | `nian_ming` | `std::string` | — | 年命 |
@@ -901,7 +920,14 @@
 | `kong_wang` | `std::string` | — | 空亡 |
 | `palaces` | `std::array<PalaceData, 9>` | — | 九宫数组（1–9） |
 | `background_palaces` | `std::optional<std::array<PalaceData, 9>>` | — | 背景九宫（心盘） |
+| `outer_ring` | `std::array<std::string, 12>` | `{}` | 外环 12 位显示数据（0–11；时/刻盘为天门地户，穿壬为十二支） |
 | `outer_ring_mode` | `std::string` | — | 外环模式 |
+| `hidden_stems` | `std::array<std::string, 9>` | `{}` | 九宫暗干，0-based 九宫数组（下标 g-1 对应宫号 g） |
+| `ma_markers` | `std::array<std::string, 4>` | `{}` | 驿马地支（4 个角槽，按 ma1–ma4 顺序；空串表示无） |
+| `earth_deities` | `std::array<std::string, 9>` | `{}` | 地八神，0-based 九宫数组（下标 g-1 对应宫号 g） |
+| `human_deities` | `std::array<std::string, 9>` | `{}` | 人八神，0-based 九宫数组（下标 g-1 对应宫号 g） |
+| `xuan_nv_ring` | `std::array<std::string, 12>` | `{}` | 玄女十二字环，按十二地支索引 0–11 |
+| `xuan_nv_corners` | `std::array<std::string, 9>` | `{}` | 玄女四维字，0-based 九宫数组（下标 g-1 对应宫号 g） |
 | `jin_kou` | `std::optional<JinKouPan>` | — | 金口诀数据 |
 | `ming_li` | `std::optional<MingLiData>` | — | 命理数据 |
 | `chuan_ren` | `std::optional<ChuanRenData>` | — | 穿壬数据 |
@@ -1009,9 +1035,13 @@
 | `ma` | `MaResult` | — | 驿马 |
 | `zf` | `LocatedResult` | — | 值符 |
 | `zs` | `LocatedResult` | — | 值使 |
+| `hidden_stems` | `std::array<std::string, 10>` | `{}` | 九宫暗干，下标 1–9；0 未用。 |
 | `dgg` | `int` | `0` | 值符定位宫（1–9） |
 | `sgg` | `int` | `0` | 值符落宫（1–9） |
 | `mg` | `int` | `0` | 值使门落宫（1–9） |
+| `tian_men` | `std::array<std::string, 12>` | `{}` | 十二位天门，下标 0–11。 |
+| `di_hu` | `std::array<std::string, 12>` | `{}` | 十二位地户，下标 0–11。 |
+| `palaces` | `std::array<std::optional<PalaceResult>, 10>` | `{}` | 九宫结果，下标 1–9；中宫 5 允许为 nullopt，下标 0 未用。 |
 | `is_fu_all` | `bool` | `false` | 是否全局伏吟 |
 | `is_y` | `bool` | `false` | 是否阴遁 |
 

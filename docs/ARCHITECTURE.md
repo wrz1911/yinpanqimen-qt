@@ -144,5 +144,6 @@ ctest --test-dir build --output-on-failure
 - C++26：[`CXX26.md`](CXX26.md)
 - 强制基线审核：[`AUDIT-WAYLAND-VULKAN.md`](AUDIT-WAYLAND-VULKAN.md)
 - 环境与版本：[`ENVIRONMENT.md`](ENVIRONMENT.md)
+- 原生 Wayland/Vulkan：[`WAYLAND-VULKAN-NATIVE.md`](WAYLAND-VULKAN-NATIVE.md)
 - 贡献：[`../CONTRIBUTING.md`](../CONTRIBUTING.md)
 - 项目记忆：[`../AGENTS.md`](../AGENTS.md)

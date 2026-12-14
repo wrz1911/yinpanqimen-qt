@@ -102,6 +102,9 @@
    - 做最小复现（QRhiWidget 子控件 + QWidget）；
    - 优先实验 `WA_NativeWindow`（避免整窗 RHI 合成），再试
      `WA_TranslucentBackground`、`WA_NoSystemBackground`、`setColorFormat` 等组合；
+   - `WA_NativeWindow` 已在 Qt 6.12.1 Wayland 下实测段错误，不适用；
+   - 原生方案已验证可行：`wl_subsurface` + `vkCreateWaylandSurfaceKHR` 成功，
+     见 [`WAYLAND-VULKAN-NATIVE.md`](WAYLAND-VULKAN-NATIVE.md)；
    - Qt 6.12.2 计划 2027-01-14，发布后立即验证；当前 Arch 已是最新，不能靠升级规避；
    - 仍不可行时，记录“Vulkan 默认”与 Qt 版本的阻塞关系，不使用 OFF 构建规避。
 2. **P1**：Wayland 冒烟脚本、CI、Clang 构建守门；

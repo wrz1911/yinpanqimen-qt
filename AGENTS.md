@@ -13,6 +13,7 @@
 > 6. [`docs/NATIVE-TEXT-POC.md`](docs/NATIVE-TEXT-POC.md)：文本栈原型数据与结论。
 > 7. [`docs/AUDIT-WAYLAND-VULKAN.md`](docs/AUDIT-WAYLAND-VULKAN.md)：强制基线审核与 P0。
 > 8. [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)：滚动版本基线与开发前检查。
+> 9. [`docs/WAYLAND-VULKAN-NATIVE.md`](docs/WAYLAND-VULKAN-NATIVE.md)：原生 Wayland/Vulkan 背景方案。
 
 > 当前阶段：最新技术实验项目；六盘型、纯 C++ UI、C++26、领域解耦均完成；
 > 持续跟进 Wayland/Vulkan/Qt/C++ 新特性，不以旧平台兼容为目标。

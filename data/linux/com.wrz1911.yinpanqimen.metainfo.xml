@@ -7,7 +7,7 @@
   <project_license>MIT</project_license>
   <description>
     <p>阴盘奇门遁甲 Qt/C++ 版，支持时盘、刻盘、心盘、山向、穿壬、命理六盘型。</p>
-    <p>核心算法以 517 例 / 142,048 字段基准对拍，心盘 1,396,224 例零差异。</p>
+    <p>纯 C++ 领域核心与 Qt Widgets 原生界面，自带核心单测与六盘型界面回归。</p>
   </description>
   <launchable type="desktop-id">com.wrz1911.yinpanqimen.desktop</launchable>
   <url type="homepage">https://github.com/wrz1911/yinpanqimen-qt</url>

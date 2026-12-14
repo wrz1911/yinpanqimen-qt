@@ -49,7 +49,7 @@ struct ShiYunMing {
 struct ChuanRenResult {
     std::string gongli;
     std::string nongli;
-    std::string sizhu;       // 注意参考字段名全小写
+    std::string sizhu;       // 四柱
     std::string jieqi;
     std::string ju_label;
     std::string zhi_fu;

@@ -877,7 +877,7 @@ QWidget* MainWindow::buildSidePanel() {
     tabs_ = new QTabWidget(panel);
     tabs_->setAccessibleName(QStringLiteral("盘面信息页"));
 
-    // 详情页：参考版用卡片/Expander，不再把图例做成独立页签。
+    // 详情页用卡片/Expander，不把图例做成独立页签。
     auto* detail_scroll = new QScrollArea(tabs_);
     detail_scroll_ = detail_scroll;
     detail_scroll->setWidgetResizable(true);

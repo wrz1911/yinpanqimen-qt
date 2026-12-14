@@ -14,7 +14,7 @@ namespace qimen::time {
 struct SolarContext {
     CivilTime effective;  // 晚子时进位后的时间
     std::string gongli;   // 「2026年9月23日0时06分」
-    std::string nongli;   // 「2026年八月十二日」（保留参考 bug）
+    std::string nongli;   // 「2026年八月十二日」（保留历史 bug）
 
     std::string year_gz;
     std::string month_gz;

@@ -16,7 +16,7 @@ struct ShanXiangPalace {
     std::string xing;
     std::string men;
     std::string an_gan;
-    bool is_men_po = false;  // 参考基准恒 false；界面门迫另算
+    bool is_men_po = false;  // 引擎恒为 false；界面门迫另算
 };
 
 /// 山向盘的渲染辅助值。

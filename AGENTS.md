@@ -10,10 +10,12 @@
 > 3. [`docs/CXX26.md`](docs/CXX26.md)：C++26/编译器矩阵；
 > 4. [`CONTRIBUTING.md`](CONTRIBUTING.md)：开发与验证。
 > 5. [`docs/ADR-UI-PURITY.md`](docs/ADR-UI-PURITY.md)：UI 纯化路线与边界。
+> 6. [`docs/NATIVE-TEXT-POC.md`](docs/NATIVE-TEXT-POC.md)：文本栈原型数据与结论。
 
 > 当前阶段：六盘型、纯 C++ UI、C++26、领域解耦审核均完成；进入维护与小步改进。
 > 已清除早期 Web 实现遗留：刻柱/起运描述纯文本化，注释与命名收敛。
 > 原生消息框与多行输入已由纯 C++ 对话框替换。
+> L1 自绘控件替换完成；L2 文本栈 POC 结论为保留 QTextLayout。
 > 项目完全独立，运行时不依赖任何外部实现或开发期数据。
 
 ---
@@ -118,6 +120,8 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
     单测已锁定不含 `<`。
 12. **对话框**：消息框/多行输入用 `dialogs/message_dialog.*`、`text_input_dialog.*`；
     不要新增 Qt 原生消息框，正文一律走 `NativeTextView`。
+13. **文本栈**：主线保留 `QTextLayout`；自研 HarfBuzz/FreeType 只在 `tools/` 原型，
+    数据与结论见 `docs/NATIVE-TEXT-POC.md`。
 
 ## 7. 许可
 

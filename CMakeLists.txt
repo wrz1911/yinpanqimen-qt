@@ -20,6 +20,7 @@ endif()
 
 option(QIMEN_BUILD_APP   "Build the Qt Widgets application" ON)
 option(QIMEN_BUILD_TESTS "Build unit/UI tests"        ON)
+option(QIMEN_BUILD_TEXT_PROBE "Build the HarfBuzz/FreeType text probe (development)" OFF)
 option(QIMEN_WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
 # 交叉编译到较新 mingw-w64（CRT 不再导出 __imp___argc）时，Qt6EntryPoint
 # 无法链接；打开此项改用控制台入口（Windows 上会附带控制台窗口）。
@@ -43,6 +44,10 @@ endif()
 if(QIMEN_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
+endif()
+
+if(QIMEN_BUILD_TEXT_PROBE)
+    add_subdirectory(tools)
 endif()
 
 # Linux 桌面集成（desktop / AppStream / MIME / hicolor 图标）。

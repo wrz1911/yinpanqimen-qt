@@ -129,4 +129,7 @@ ctest --test-dir build --output-on-failure
 - `NativeTabBar` / `NativeTabView`：完成；右侧信息面板与宫位详解页签已迁移。
 - `NativeComboBox`：完成；时间选择器、盘型选项、历史筛选、设置、穿壬参数全部迁移。
   L1 自绘控件替换完成。
-- 下一步：L2 HarfBuzz/FreeType 文本原型与对比报告。
+- L2 原型完成：HarfBuzz/FreeType 热渲染 0.199 ms/iter（14 px），
+  `QTextLayout` 重建布局 0.778 ms、复用布局仅 draw 0.338 ms；质量等价。
+  结论：主线保留 `QTextLayout`，原型留作 GPU/RHI 基础。详见
+  [`NATIVE-TEXT-POC.md`](NATIVE-TEXT-POC.md)。

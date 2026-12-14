@@ -189,6 +189,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - 快速构建：`QIMEN_JOBS=24 ./tools/fast_cycle.sh`（[`docs/BUILD-FAST.md`](docs/BUILD-FAST.md)）
 - 内容表契约：[`docs/CONTENT-DATA.md`](docs/CONTENT-DATA.md)
 - 模块地图：[`docs/MODULES.md`](docs/MODULES.md)
+- 函数索引：[`docs/FUNCTION-INDEX.md`](docs/FUNCTION-INDEX.md)
 - 架构：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - 环境：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - C++26：[`docs/CXX26.md`](docs/CXX26.md)

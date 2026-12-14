@@ -30,6 +30,7 @@
 | [`BUILD-FAST.md`](BUILD-FAST.md) | 24 线程 Ninja/ccache/mold 快速循环 |
 | [`CONTENT-DATA.md`](CONTENT-DATA.md) | content/神煞查表的只读与遍历契约 |
 | [`MODULES.md`](MODULES.md) | 模块依赖方向、阅读顺序和职责边界 |
+| [`FUNCTION-INDEX.md`](FUNCTION-INDEX.md) | 公共函数、返回值、错误和下标速查 |
 
 ## 项目外材料
 

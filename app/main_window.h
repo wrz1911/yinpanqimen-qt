@@ -28,7 +28,7 @@ class QLineEdit;
 class QSpinBox;
 class QLabel;
 class NativeList;
-class QTabWidget;
+class NativeTabView;
 class MingLiView;
 class PillarStrip;
 class InfoRows;
@@ -181,7 +181,7 @@ private:
     QSplitter* splitter_ = nullptr;
     QVector<HistoryEntry> history_;
     bool nav_collapsed_ = false;
-    QTabWidget* tabs_ = nullptr;
+    NativeTabView* tabs_ = nullptr;
     QWidget* detail_scroll_ = nullptr;
     QWidget* legend_placeholder_ = nullptr;
     QWidget* jinkou_page_ = nullptr;

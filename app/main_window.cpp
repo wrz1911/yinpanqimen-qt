@@ -13,6 +13,7 @@
 #include "native_button_row.h"
 #include "native_menu.h"
 #include "native_list.h"
+#include "native_tab_view.h"
 
 #include "nav_indicator.h"
 
@@ -63,7 +64,6 @@
 #include <QStandardPaths>
 #include <QSpinBox>
 #include <QSplitter>
-#include <QTabWidget>
 #include <QStringList>
 #include <QPlainTextEdit>
 #include <QToolButton>
@@ -855,7 +855,7 @@ QWidget* MainWindow::buildSidePanel() {
     title->setContentsMargins(18, 14, 16, 8);
     layout->addWidget(title);
 
-    tabs_ = new QTabWidget(panel);
+    tabs_ = new NativeTabView(panel);
     tabs_->setAccessibleName(QStringLiteral("盘面信息页"));
 
     // 详情页用卡片/Expander，不把图例做成独立页签。
@@ -971,13 +971,13 @@ QWidget* MainWindow::buildSidePanel() {
         if (!subcharts_ || !subcharts_->isVisible()) return;
         subchart_refresh_timer_->start();
     });
-    connect(tabs_, &QTabWidget::currentChanged, this, [this] {
+    connect(tabs_, &NativeTabView::currentChanged, this, [this] {
         if (!subcharts_ || tabs_->currentWidget() != subcharts_) return;
         // 切到副盘页时布局可能尚未完成，延迟到布局稳定后按实际宽度重渲染。
         subchart_refresh_timer_->start();
     });
 
-    connect(tabs_, &QTabWidget::currentChanged, this, [this](int index) {
+    connect(tabs_, &NativeTabView::currentChanged, this, [this](int index) {
         if (tabs_) animatePageIn(tabs_->widget(index));
     });
 
@@ -2039,7 +2039,7 @@ void MainWindow::applyTabOrder(qimen::PanType type) {
     if (!tabs_) return;
     auto moveTo = [this](QWidget* widget, int target) {
         const int index = tabs_->indexOf(widget);
-        if (index >= 0 && index != target) tabs_->tabBar()->moveTab(index, target);
+        if (index >= 0 && index != target) tabs_->moveTab(index, target);
     };
     if (type == qimen::PanType::MingLi) {
         moveTo(pan_view_, 0);       // 命理

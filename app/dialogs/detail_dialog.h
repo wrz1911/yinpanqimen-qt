@@ -5,7 +5,7 @@
 
 #include "qimen/model/chart_data.h"
 
-class QTabWidget;
+class NativeTabView;
 
 class DetailDialog : public QDialog {
 public:
@@ -15,5 +15,5 @@ private:
     QWidget* makeTextPage(const QString& title, const std::string& text);
     QWidget* makeSectionPage(const QString& title, const std::string& text,
                              const std::string& extra = {});
-    QTabWidget* tabs_ = nullptr;
+    NativeTabView* tabs_ = nullptr;
 };

@@ -126,4 +126,5 @@ ctest --test-dir build --output-on-failure
 - `NativeButtonRow`：完成，替换全部 `QDialogButtonBox`（9 处）。
 - `NativeMenu`：完成，替换 `QMenu`（主题/关于菜单）。
 - `NativeList`：完成；导航、历史、副盘（Grid 模式）均已迁移。
-- 下一步：`NativeTabBar` 替换右侧信息页签。
+- `NativeTabBar` / `NativeTabView`：完成；右侧信息面板与宫位详解页签已迁移。
+- 下一步：`NativeComboBox` 替换下拉选择（时间、盘型、筛选、金口诀）。

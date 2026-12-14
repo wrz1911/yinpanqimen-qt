@@ -1,7 +1,6 @@
 #include "detail_dialog.h"
 
 #include <QPushButton>
-#include <QTabWidget>
 #include <QVBoxLayout>
 
 #include <array>
@@ -14,6 +13,7 @@
 
 #include "native_document.h"
 #include "native_button_row.h"
+#include "native_tab_view.h"
 #include "native_text_view.h"
 #include "typography.h"
 #include "theme.h"
@@ -87,7 +87,7 @@ DetailDialog::DetailDialog(const qimen::ChartData& chart, int palace, QWidget* p
     auto* outer = new QVBoxLayout(this);
     outer->setContentsMargins(12, 12, 12, 12);
     outer->setSpacing(8);
-    tabs_ = new QTabWidget(this);
+    tabs_ = new NativeTabView(this);
     outer->addWidget(tabs_, 1);
 
     if (palace < 1 || palace > 9 || palace == 5) {

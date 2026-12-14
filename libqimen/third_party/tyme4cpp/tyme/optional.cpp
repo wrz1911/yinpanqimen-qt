@@ -250,7 +250,7 @@ namespace tyme {
         return RabByungElement(index);
     }
 
-    RabByungElement RabByungElement::from_name(const std::string &name) {
+    RabByungElement RabByungElement::from_name(std::string_view name) {
         return RabByungElement(name);
     }
 
@@ -699,9 +699,9 @@ namespace tyme {
 
     }  // namespace
 
-    std::optional<Event> Event::from_name(const std::string &name) {
+    std::optional<Event> Event::from_name(std::string_view name) {
         if (const auto pos = find_event_record(name)) {
-            return Event(name, EventManager::DATA.substr(*pos, 9));
+            return Event(std::string(name), EventManager::DATA.substr(*pos, 9));
         }
         return std::nullopt;
     }

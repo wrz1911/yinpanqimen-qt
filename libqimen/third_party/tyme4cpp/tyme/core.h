@@ -328,7 +328,7 @@ namespace tyme {
          * @param names 名称列表
          * @param name 名称
          */
-        LoopTyme(const std::span<const std::string_view> names, const std::string &name)
+        LoopTyme(const std::span<const std::string_view> names, std::string_view name)
             : names(names), index(index_of(name)) {
         }
 
@@ -364,7 +364,7 @@ namespace tyme {
          * @param name 名称
          * @return 索引，从0开始
          */
-        int index_of(const std::string &name) const;
+        int index_of(std::string_view name) const;
 
         /**
          * @brief 转换为不超范围的索引

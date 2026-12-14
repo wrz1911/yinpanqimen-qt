@@ -95,7 +95,7 @@ namespace tyme {
         return Sixty(index);
     }
 
-    Sixty Sixty::from_name(const std::string &name) {
+    Sixty Sixty::from_name(std::string_view name) {
         return Sixty(name);
     }
 
@@ -111,7 +111,7 @@ namespace tyme {
         return Sound(index);
     }
 
-    Sound Sound::from_name(const std::string &name) {
+    Sound Sound::from_name(std::string_view name) {
         return Sound(name);
     }
 
@@ -157,7 +157,7 @@ namespace tyme {
         return Taboo(index);
     }
 
-    Taboo Taboo::from_name(const std::string &name) {
+    Taboo Taboo::from_name(std::string_view name) {
         return Taboo(name);
     }
 
@@ -215,7 +215,7 @@ namespace tyme {
         return Ten(index);
     }
 
-    Ten Ten::from_name(const std::string &name) {
+    Ten Ten::from_name(std::string_view name) {
         return Ten(name);
     }
 
@@ -231,7 +231,7 @@ namespace tyme {
         return Terrain(index);
     }
 
-    Terrain Terrain::from_name(const std::string &name) {
+    Terrain Terrain::from_name(std::string_view name) {
         return Terrain(name);
     }
 
@@ -247,7 +247,7 @@ namespace tyme {
         return Twenty(index);
     }
 
-    Twenty Twenty::from_name(const std::string &name) {
+    Twenty Twenty::from_name(std::string_view name) {
         return Twenty(name);
     }
 
@@ -267,7 +267,7 @@ namespace tyme {
         return Week(index);
     }
 
-    Week Week::from_name(const std::string &name) {
+    Week Week::from_name(std::string_view name) {
         return Week(name);
     }
 
@@ -287,7 +287,7 @@ namespace tyme {
         return Zodiac(index);
     }
 
-    Zodiac Zodiac::from_name(const std::string &name) {
+    Zodiac Zodiac::from_name(std::string_view name) {
         return Zodiac(name);
     }
 
@@ -311,7 +311,7 @@ namespace tyme {
         return Zone(index);
     }
 
-    Zone Zone::from_name(const std::string &name) {
+    Zone Zone::from_name(std::string_view name) {
         return Zone(name);
     }
 
@@ -411,7 +411,7 @@ namespace tyme {
         return Dog(index);
     }
 
-    Dog Dog::from_name(const std::string &name) {
+    Dog Dog::from_name(std::string_view name) {
         return Dog(name);
     }
 
@@ -532,7 +532,7 @@ namespace tyme {
         return Nine(index);
     }
 
-    Nine Nine::from_name(const std::string &name) {
+    Nine Nine::from_name(std::string_view name) {
         return Nine(name);
     }
 
@@ -564,7 +564,7 @@ namespace tyme {
         return PengZuHeavenStem(index);
     }
 
-    PengZuHeavenStem PengZuHeavenStem::from_name(const std::string &name) {
+    PengZuHeavenStem PengZuHeavenStem::from_name(std::string_view name) {
         return PengZuHeavenStem(name);
     }
 
@@ -580,7 +580,7 @@ namespace tyme {
         return PengZuEarthBranch(index);
     }
 
-    PengZuEarthBranch PengZuEarthBranch::from_name(const std::string &name) {
+    PengZuEarthBranch PengZuEarthBranch::from_name(std::string_view name) {
         return PengZuEarthBranch(name);
     }
 
@@ -659,7 +659,7 @@ namespace tyme {
         return ThreePhenology(index);
     }
 
-    ThreePhenology ThreePhenology::from_name(const std::string &name) {
+    ThreePhenology ThreePhenology::from_name(std::string_view name) {
         return ThreePhenology(name);
     }
 
@@ -675,7 +675,7 @@ namespace tyme {
         return PlumRain(index);
     }
 
-    PlumRain PlumRain::from_name(const std::string &name) {
+    PlumRain PlumRain::from_name(std::string_view name) {
         return PlumRain(name);
     }
 
@@ -707,7 +707,7 @@ namespace tyme {
         return MinorRen(index);
     }
 
-    MinorRen MinorRen::from_name(const std::string &name) {
+    MinorRen MinorRen::from_name(std::string_view name) {
         return MinorRen(name);
     }
 
@@ -732,7 +732,7 @@ namespace tyme {
         return Dipper(index);
     }
 
-    Dipper Dipper::from_name(const std::string &name) {
+    Dipper Dipper::from_name(std::string_view name) {
         return Dipper(name);
     }
 
@@ -752,7 +752,7 @@ namespace tyme {
         return NineStar(index);
     }
 
-    NineStar NineStar::from_name(const std::string &name) {
+    NineStar NineStar::from_name(std::string_view name) {
         return NineStar(name);
     }
 
@@ -788,7 +788,7 @@ namespace tyme {
         return SevenStar(index);
     }
 
-    SevenStar SevenStar::from_name(const std::string &name) {
+    SevenStar SevenStar::from_name(std::string_view name) {
         return SevenStar(name);
     }
 
@@ -808,7 +808,7 @@ namespace tyme {
         return SixStar(index);
     }
 
-    SixStar SixStar::from_name(const std::string &name) {
+    SixStar SixStar::from_name(std::string_view name) {
         return SixStar(name);
     }
 
@@ -824,7 +824,7 @@ namespace tyme {
         return TenStar(index);
     }
 
-    TenStar TenStar::from_name(const std::string &name) {
+    TenStar TenStar::from_name(std::string_view name) {
         return TenStar(name);
     }
 
@@ -840,7 +840,7 @@ namespace tyme {
         return Ecliptic(index);
     }
 
-    Ecliptic Ecliptic::from_name(const std::string &name) {
+    Ecliptic Ecliptic::from_name(std::string_view name) {
         return Ecliptic(name);
     }
 
@@ -860,7 +860,7 @@ namespace tyme {
         return TwelveStar(index);
     }
 
-    TwelveStar TwelveStar::from_name(const std::string &name) {
+    TwelveStar TwelveStar::from_name(std::string_view name) {
         return TwelveStar(name);
     }
 
@@ -881,7 +881,7 @@ namespace tyme {
         return TwentyEightStar(index);
     }
 
-    TwentyEightStar TwentyEightStar::from_name(const std::string &name) {
+    TwentyEightStar TwentyEightStar::from_name(std::string_view name) {
         return TwentyEightStar(name);
     }
 
@@ -1002,7 +1002,7 @@ namespace tyme {
         return HeavenStem(index);
     }
 
-    HeavenStem HeavenStem::from_name(const std::string &name) {
+    HeavenStem HeavenStem::from_name(std::string_view name) {
         return HeavenStem(name);
     }
 
@@ -1118,7 +1118,7 @@ namespace tyme {
         return EarthBranch(index);
     }
 
-    EarthBranch EarthBranch::from_name(const std::string &name) {
+    EarthBranch EarthBranch::from_name(std::string_view name) {
         return EarthBranch(name);
     }
 
@@ -1218,7 +1218,7 @@ namespace tyme {
         return SixtyCycle(index);
     }
 
-    SixtyCycle SixtyCycle::from_name(const std::string &name) {
+    SixtyCycle SixtyCycle::from_name(std::string_view name) {
         return SixtyCycle(name);
     }
 

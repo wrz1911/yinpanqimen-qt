@@ -73,12 +73,12 @@ namespace tyme {
         explicit RabByungElement(const int index) : Element(NAMES, index) {
         }
 
-        explicit RabByungElement(const std::string &name) : Element(NAMES, name) {
+        explicit RabByungElement(std::string_view name) : Element(NAMES, name) {
         }
 
         static RabByungElement from_index(int index);
 
-        static RabByungElement from_name(const std::string &name);
+        static RabByungElement from_name(std::string_view name);
 
         RabByungElement next(int n) const;
 
@@ -474,7 +474,7 @@ namespace tyme {
 
         static EventBuilder builder();
 
-        static std::optional<Event> from_name(const std::string &name);
+        static std::optional<Event> from_name(std::string_view name);
 
         /**
          * @brief 指定公历日的事件列表

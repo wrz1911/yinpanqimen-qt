@@ -23,12 +23,12 @@ namespace tyme {
         explicit Animal(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Animal(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Animal(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Animal from_index(int index);
 
-        static Animal from_name(const std::string &name);
+        static Animal from_name(std::string_view name);
 
         Animal next(int n) const;
 
@@ -51,12 +51,12 @@ namespace tyme {
         explicit Constellation(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Constellation(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Constellation(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Constellation from_index(int index);
 
-        static Constellation from_name(const std::string &name);
+        static Constellation from_name(std::string_view name);
 
         Constellation next(int n) const;
     };
@@ -78,20 +78,20 @@ namespace tyme {
         explicit Element(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Element(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Element(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         explicit Element(const std::span<const std::string_view> names, const int index)
             : LoopTyme(names, index) {
         }
 
-        explicit Element(const std::span<const std::string_view> names, const std::string &name)
+        explicit Element(const std::span<const std::string_view> names, std::string_view name)
             : LoopTyme(names, name) {
         }
 
         static Element from_index(int index);
 
-        static Element from_name(const std::string &name);
+        static Element from_name(std::string_view name);
 
         Element next(int n) const;
 
@@ -140,12 +140,12 @@ namespace tyme {
         explicit Land(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Land(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Land(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Land from_index(int index);
 
-        static Land from_name(const std::string &name);
+        static Land from_name(std::string_view name);
 
         Land next(int n) const;
 
@@ -168,12 +168,12 @@ namespace tyme {
         explicit Direction(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Direction(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Direction(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Direction from_index(int index);
 
-        static Direction from_name(const std::string &name);
+        static Direction from_name(std::string_view name);
 
         Direction next(int n) const;
 
@@ -202,12 +202,12 @@ namespace tyme {
         explicit Duty(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Duty(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Duty(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Duty from_index(int index);
 
-        static Duty from_name(const std::string &name);
+        static Duty from_name(std::string_view name);
 
         Duty next(int n) const;
     };
@@ -224,12 +224,12 @@ namespace tyme {
         explicit Luck(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Luck(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Luck(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Luck from_index(int index);
 
-        static Luck from_name(const std::string &name);
+        static Luck from_name(std::string_view name);
 
         Luck next(int n) const;
     };
@@ -246,12 +246,12 @@ namespace tyme {
         explicit Sixty(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Sixty(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Sixty(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Sixty from_index(int index);
 
-        static Sixty from_name(const std::string &name);
+        static Sixty from_name(std::string_view name);
 
         Sixty next(int n) const;
     };
@@ -268,12 +268,12 @@ namespace tyme {
         explicit Sound(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Sound(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Sound(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Sound from_index(int index);
 
-        static Sound from_name(const std::string &name);
+        static Sound from_name(std::string_view name);
 
         Sound next(int n) const;
     };
@@ -290,12 +290,12 @@ namespace tyme {
         explicit Ten(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Ten(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Ten(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Ten from_index(int index);
 
-        static Ten from_name(const std::string &name);
+        static Ten from_name(std::string_view name);
 
         Ten next(int n) const;
     };
@@ -312,12 +312,12 @@ namespace tyme {
         explicit Terrain(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Terrain(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Terrain(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Terrain from_index(int index);
 
-        static Terrain from_name(const std::string &name);
+        static Terrain from_name(std::string_view name);
 
         Terrain next(int n) const;
     };
@@ -334,12 +334,12 @@ namespace tyme {
         explicit Twenty(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Twenty(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Twenty(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Twenty from_index(int index);
 
-        static Twenty from_name(const std::string &name);
+        static Twenty from_name(std::string_view name);
 
         Twenty next(int n) const;
 
@@ -366,12 +366,12 @@ namespace tyme {
         explicit Week(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Week(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Week(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Week from_index(int index);
 
-        static Week from_name(const std::string &name);
+        static Week from_name(std::string_view name);
 
         Week next(int n) const;
 
@@ -394,12 +394,12 @@ namespace tyme {
         explicit SevenStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit SevenStar(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit SevenStar(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static SevenStar from_index(int index);
 
-        static SevenStar from_name(const std::string &name);
+        static SevenStar from_name(std::string_view name);
 
         SevenStar next(int n) const;
 
@@ -427,12 +427,12 @@ namespace tyme {
         explicit Zodiac(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Zodiac(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Zodiac(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Zodiac from_index(int index);
 
-        static Zodiac from_name(const std::string &name);
+        static Zodiac from_name(std::string_view name);
 
         Zodiac next(int n) const;
 
@@ -462,12 +462,12 @@ namespace tyme {
         explicit Zone(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Zone(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Zone(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Zone from_index(int index);
 
-        static Zone from_name(const std::string &name);
+        static Zone from_name(std::string_view name);
 
         Zone next(int n) const;
 
@@ -496,12 +496,12 @@ namespace tyme {
         explicit Beast(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Beast(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Beast(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Beast from_index(int index);
 
-        static Beast from_name(const std::string &name);
+        static Beast from_name(std::string_view name);
 
         Beast next(int n) const;
 
@@ -524,12 +524,12 @@ namespace tyme {
         explicit TwentyEightStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit TwentyEightStar(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit TwentyEightStar(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static TwentyEightStar from_index(int index);
 
-        static TwentyEightStar from_name(const std::string &name);
+        static TwentyEightStar from_name(std::string_view name);
 
         TwentyEightStar next(int n) const;
 
@@ -576,12 +576,12 @@ namespace tyme {
         explicit Dipper(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Dipper(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Dipper(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Dipper from_index(int index);
 
-        static Dipper from_name(const std::string &name);
+        static Dipper from_name(std::string_view name);
 
         Dipper next(int n) const;
     };
@@ -600,12 +600,12 @@ namespace tyme {
         explicit NineStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit NineStar(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit NineStar(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static NineStar from_index(int index);
 
-        static NineStar from_name(const std::string &name);
+        static NineStar from_name(std::string_view name);
 
         NineStar next(int n) const;
 
@@ -648,12 +648,12 @@ namespace tyme {
         explicit SixStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit SixStar(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit SixStar(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static SixStar from_index(int index);
 
-        static SixStar from_name(const std::string &name);
+        static SixStar from_name(std::string_view name);
 
         SixStar next(int n) const;
     };
@@ -670,12 +670,12 @@ namespace tyme {
         explicit TenStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit TenStar(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit TenStar(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static TenStar from_index(int index);
 
-        static TenStar from_name(const std::string &name);
+        static TenStar from_name(std::string_view name);
 
         TenStar next(int n) const;
     };
@@ -692,12 +692,12 @@ namespace tyme {
         explicit Ecliptic(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Ecliptic(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Ecliptic(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Ecliptic from_index(int index);
 
-        static Ecliptic from_name(const std::string &name);
+        static Ecliptic from_name(std::string_view name);
 
         Ecliptic next(int n) const;
 
@@ -720,12 +720,12 @@ namespace tyme {
         explicit TwelveStar(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit TwelveStar(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit TwelveStar(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static TwelveStar from_index(int index);
 
-        static TwelveStar from_name(const std::string &name);
+        static TwelveStar from_name(std::string_view name);
 
         TwelveStar next(int n) const;
 
@@ -748,12 +748,12 @@ namespace tyme {
         explicit Dog(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Dog(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Dog(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Dog from_index(int index);
 
-        static Dog from_name(const std::string &name);
+        static Dog from_name(std::string_view name);
 
         Dog next(int n) const;
     };
@@ -833,12 +833,12 @@ namespace tyme {
         explicit Nine(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Nine(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Nine(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Nine from_index(int index);
 
-        static Nine from_name(const std::string &name);
+        static Nine from_name(std::string_view name);
 
         Nine next(int n) const;
     };
@@ -884,12 +884,12 @@ namespace tyme {
         explicit PengZuHeavenStem(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit PengZuHeavenStem(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit PengZuHeavenStem(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static PengZuHeavenStem from_index(int index);
 
-        static PengZuHeavenStem from_name(const std::string &name);
+        static PengZuHeavenStem from_name(std::string_view name);
 
         PengZuHeavenStem next(int n) const;
     };
@@ -906,12 +906,12 @@ namespace tyme {
         explicit PengZuEarthBranch(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit PengZuEarthBranch(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit PengZuEarthBranch(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static PengZuEarthBranch from_index(int index);
 
-        static PengZuEarthBranch from_name(const std::string &name);
+        static PengZuEarthBranch from_name(std::string_view name);
 
         PengZuEarthBranch next(int n) const;
     };
@@ -928,12 +928,12 @@ namespace tyme {
         explicit ThreePhenology(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit ThreePhenology(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit ThreePhenology(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static ThreePhenology from_index(int index);
 
-        static ThreePhenology from_name(const std::string &name);
+        static ThreePhenology from_name(std::string_view name);
 
         ThreePhenology next(int n) const;
     };
@@ -950,12 +950,12 @@ namespace tyme {
         explicit PlumRain(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit PlumRain(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit PlumRain(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static PlumRain from_index(int index);
 
-        static PlumRain from_name(const std::string &name);
+        static PlumRain from_name(std::string_view name);
 
         PlumRain next(int n) const;
     };
@@ -1001,12 +1001,12 @@ namespace tyme {
         explicit MinorRen(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit MinorRen(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit MinorRen(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static MinorRen from_index(int index);
 
-        static MinorRen from_name(const std::string &name);
+        static MinorRen from_name(std::string_view name);
 
         MinorRen next(int n) const;
 
@@ -1035,12 +1035,12 @@ namespace tyme {
         explicit HeavenStem(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit HeavenStem(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit HeavenStem(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static HeavenStem from_index(int index);
 
-        static HeavenStem from_name(const std::string &name);
+        static HeavenStem from_name(std::string_view name);
 
         HeavenStem next(int n) const;
 
@@ -1211,12 +1211,12 @@ namespace tyme {
         explicit EarthBranch(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit EarthBranch(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit EarthBranch(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static EarthBranch from_index(int index);
 
-        static EarthBranch from_name(const std::string &name);
+        static EarthBranch from_name(std::string_view name);
 
         EarthBranch next(int n) const;
 
@@ -1323,12 +1323,12 @@ namespace tyme {
         explicit SixtyCycle(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit SixtyCycle(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit SixtyCycle(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static SixtyCycle from_index(int index);
 
-        static SixtyCycle from_name(const std::string &name);
+        static SixtyCycle from_name(std::string_view name);
 
         SixtyCycle next(int n) const;
 
@@ -1381,12 +1381,12 @@ namespace tyme {
         explicit God(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit God(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit God(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static God from_index(int index);
 
-        static God from_name(const std::string &name);
+        static God from_name(std::string_view name);
 
         static std::vector<God> get_day_gods(const SixtyCycle &month, const SixtyCycle &day);
 
@@ -1414,12 +1414,12 @@ namespace tyme {
         explicit Taboo(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit Taboo(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit Taboo(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         static Taboo from_index(int index);
 
-        static Taboo from_name(const std::string &name);
+        static Taboo from_name(std::string_view name);
 
         Taboo next(int n) const;
 

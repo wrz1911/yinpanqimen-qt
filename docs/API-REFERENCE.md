@@ -129,3 +129,8 @@ golden_hash = 17621965798515939739
 1. 先确认 HKO/Zenodo/Swiss 对拍仍通过；
 2. 再更新 golden 常量；
 3. 在 ABI/行为变更说明中记录原因。
+
+## 7. 名称输入
+
+`from_name` 与循环类型构造器接受 `std::string_view`；名称表为静态
+`std::array<std::string_view, N>`，不会复制输入名称。

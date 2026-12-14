@@ -95,3 +95,9 @@ std::array<std::string, 12> duty_by_branch;
 - 算法不变量以注释写清，UI 展示格式只在工厂/渲染层处理；
 - 任何破坏性 ABI 改动都必须更新本文件；
 - 回归顺序固定为：`ctest` → HKO 日期 → Zenodo 干支 → ASan/UBSan 全矩阵 → GCC/Clang。
+
+## 名称输入改为 string_view
+
+所有 `LoopTyme` 派生类型和 `from_name` 的名称参数由
+`const std::string&` 改为 `std::string_view`。调用方传 `std::string`、
+字面量或已有字符串视图都不需要额外分配；名称表本身仍是只读静态视图。

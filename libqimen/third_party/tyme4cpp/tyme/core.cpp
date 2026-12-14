@@ -122,13 +122,13 @@ namespace tyme {
         return std::string(get_name_view());
     }
 
-    int LoopTyme::index_of(const std::string &name) const {
+    int LoopTyme::index_of(std::string_view name) const {
         for (int i = 0, j = get_size(); i < j; i++) {
             if (std::string_view(name) == names[i]) {
                 return i;
             }
         }
-        throw std::invalid_argument("illegal name: " + name);
+        throw std::invalid_argument("illegal name: " + std::string(name));
     }
 
     int LoopTyme::index_of(const int i) const {

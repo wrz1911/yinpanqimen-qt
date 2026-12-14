@@ -116,7 +116,7 @@ namespace tyme {
         return LunarSeason(index);
     }
 
-    LunarSeason LunarSeason::from_name(const std::string &name) {
+    LunarSeason LunarSeason::from_name(std::string_view name) {
         return LunarSeason(name);
     }
 

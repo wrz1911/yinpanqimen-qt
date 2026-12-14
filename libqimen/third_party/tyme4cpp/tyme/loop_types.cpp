@@ -16,7 +16,7 @@ namespace tyme {
         return Animal(index);
     }
 
-    Animal Animal::from_name(const std::string &name) {
+    Animal Animal::from_name(std::string_view name) {
         return Animal(name);
     }
 
@@ -36,7 +36,7 @@ namespace tyme {
         return Beast(index);
     }
 
-    Beast Beast::from_name(const std::string &name) {
+    Beast Beast::from_name(std::string_view name) {
         return Beast(name);
     }
 
@@ -56,7 +56,7 @@ namespace tyme {
         return Constellation(index);
     }
 
-    Constellation Constellation::from_name(const std::string &name) {
+    Constellation Constellation::from_name(std::string_view name) {
         return Constellation(name);
     }
 
@@ -75,7 +75,7 @@ namespace tyme {
         return Direction(index);
     }
 
-    Direction Direction::from_name(const std::string &name) {
+    Direction Direction::from_name(std::string_view name) {
         return Direction(name);
     }
 
@@ -100,7 +100,7 @@ namespace tyme {
         return Duty(index);
     }
 
-    Duty Duty::from_name(const std::string &name) {
+    Duty Duty::from_name(std::string_view name) {
         return Duty(name);
     }
 
@@ -116,7 +116,7 @@ namespace tyme {
         return Element(index);
     }
 
-    Element Element::from_name(const std::string &name) {
+    Element Element::from_name(std::string_view name) {
         return Element(name);
     }
 
@@ -173,7 +173,7 @@ namespace tyme {
         return God(index);
     }
 
-    God God::from_name(const std::string &name) {
+    God God::from_name(std::string_view name) {
         return God(name);
     }
 
@@ -210,7 +210,7 @@ namespace tyme {
         return Land(index);
     }
 
-    Land Land::from_name(const std::string &name) {
+    Land Land::from_name(std::string_view name) {
         return Land(name);
     }
 
@@ -230,7 +230,7 @@ namespace tyme {
         return Luck(index);
     }
 
-    Luck Luck::from_name(const std::string &name) {
+    Luck Luck::from_name(std::string_view name) {
         return Luck(name);
     }
 

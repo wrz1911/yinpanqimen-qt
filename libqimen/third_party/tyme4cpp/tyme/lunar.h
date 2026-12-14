@@ -137,14 +137,14 @@ namespace tyme {
         explicit LunarSeason(const int index) : LoopTyme(NAMES, index) {
         }
 
-        explicit LunarSeason(const std::string &name) : LoopTyme(NAMES, name) {
+        explicit LunarSeason(std::string_view name) : LoopTyme(NAMES, name) {
         }
 
         LunarSeason(const LunarSeason &other) = default;
 
         static LunarSeason from_index(int index);
 
-        static LunarSeason from_name(const std::string &name);
+        static LunarSeason from_name(std::string_view name);
 
         LunarSeason next(int n) const;
     };

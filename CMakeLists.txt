@@ -28,11 +28,21 @@ include(cmake/Arch.cmake)
 
 # Linux 现代工具链加固；不改变业务逻辑。
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    add_compile_options(-fstack-protector-strong -fstack-clash-protection)
+    add_compile_definitions(_GLIBCXX_ASSERTIONS)
+    add_compile_definitions($<$<CONFIG:Release>:_FORTIFY_SOURCE=3>)
+    add_compile_options(-fstack-protector-strong -fstack-clash-protection
+                        -fno-plt -fzero-call-used-regs=used
+                        -ftrivial-auto-var-init=zero)
     add_link_options(-Wl,-z,relro,-z,now)
     if(QIMEN_ARCH_X86_64_V3)
         add_compile_options(-fcf-protection=full)
     endif()
+endif()
+
+include(CheckIPOSupported)
+check_ipo_supported(RESULT QIMEN_IPO_SUPPORTED OUTPUT QIMEN_IPO_ERROR)
+if(QIMEN_IPO_SUPPORTED)
+    set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE ON)
 endif()
 
 option(QIMEN_BUILD_APP   "Build the Qt Widgets application" ON)

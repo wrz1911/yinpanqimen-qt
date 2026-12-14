@@ -20,6 +20,7 @@
 | 组件 | 本机 | 仓库最新 | 说明 |
 |---|---|---|---|
 | 系统 | Arch Linux rolling（CachyOS 仓库） | 滚动 | `pacman -Qu` 为 0 |
+| glibc | 2.44 | Arch core 2.44 | `_FORTIFY_SOURCE=3` |
 | 内核 | 7.3.8-x64v3-xanmod-custom | 自定义内核 | 按项目内核方案构建 |
 | systemd | 262.2-1 | Arch core 262.2-1 | `sd-varlink` / `varlinkctl` |
 | systemd-libs | 262.2-1 | Arch core 262.2-1 | libsystemd |
@@ -40,6 +41,7 @@
 | 组件 | 最低 |
 |---|---|
 | Qt（qt6-base / qt6-wayland） | 6.12 |
+| glibc | **2.44** |
 | CPU（x86） | **x86-64-v3**（AVX2/BMI1/BMI2/FMA/LZCNT/POPCNT） |
 | CPU（ARM Linux/Windows） | **ARMv9-A** |
 | CPU（Apple Silicon） | Xcode/Apple Clang 原生 ARM64 |

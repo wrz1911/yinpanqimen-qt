@@ -3,6 +3,7 @@
 string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" QIMEN_ARCH_PROCESSOR)
 
 if(QIMEN_ARCH_PROCESSOR MATCHES "^(x86_64|amd64)$")
+    set(QIMEN_ARCH_X86_64_V3 ON)
     add_compile_definitions(QIMEN_ARCH_X86_64_V3=1)
     if(MSVC)
         add_compile_options(/arch:AVX2)

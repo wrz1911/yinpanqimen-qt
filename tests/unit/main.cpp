@@ -11,6 +11,9 @@
 #if __cpp_lib_generator
 #include <generator>
 #endif
+#if __cpp_lib_inplace_vector
+#include <inplace_vector>
+#endif
 #if __cpp_lib_mdspan
 #include <mdspan>
 #endif
@@ -72,6 +75,17 @@ int main() {
     std::array<int, 6> grid{1, 2, 3, 4, 5, 6};
     std::mdspan<int, std::extents<std::size_t, 2, 3>> view(grid.data());
     expect(view[1, 2] == 6, "std::mdspan");
+#endif
+#if __cpp_lib_inplace_vector
+    std::inplace_vector<int, 4> inplace{1, 2, 3};
+    inplace.push_back(4);
+    expect(inplace.size() == 4 && inplace.back() == 4, "std::inplace_vector");
+#endif
+#if __cpp_lib_submdspan
+    std::array<int, 12> subdata{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+    std::mdspan<int, std::extents<std::size_t, 3, 4>> matrix(subdata.data());
+    auto sub = std::submdspan(matrix, std::pair{0, 2}, std::full_extent);
+    expect(sub.extent(0) == 2 && sub[1, 2] == 7, "std::submdspan");
 #endif
 #if __cpp_lib_print
     std::print("latest libraries: flat_map/generator/mdspan/print\n");

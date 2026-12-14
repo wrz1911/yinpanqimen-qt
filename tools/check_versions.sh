@@ -99,6 +99,7 @@ echo "  内核：$(uname -r)"
 echo
 
 echo "== 关键包（滚动最新基线） =="
+check_pkg glibc 2.44
 check_pkg systemd 262
 check_pkg systemd-libs 262
 check_pkgconfig libsystemd 262
@@ -138,6 +139,7 @@ echo
 if [ "$online" -eq 1 ]; then
     echo "== Arch 官方最新（在线） =="
     declare -A repos=(
+        [glibc]="core/x86_64"
         [systemd]="core/x86_64"
         [systemd-libs]="core/x86_64"
         [qt6-base]="extra/x86_64"

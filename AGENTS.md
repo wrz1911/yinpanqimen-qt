@@ -68,6 +68,10 @@
   构建期用 `-march=x86-64-v3`/`-march=armv9-a` 与架构守卫强制，不提供运行时回退；
   启动时还会执行 AVX2/FMA/BMI1/BMI2 或 ARM NEON/FMA 基线指令自检，
   旧硬件即使能启动也不在支持范围。
+- **工具链基线**：glibc 2.44；Linux Release 启用 LTO、
+  `_FORTIFY_SOURCE=3`、`_GLIBCXX_ASSERTIONS`、`-fno-plt`、
+  `-fzero-call-used-regs=used`、`-ftrivial-auto-var-init=zero`、
+  PIE/RELRO/NOW、stack protector/CET。
 - **systemd 强制基线**：Linux 构建与桌面集成以 **systemd 262 / libsystemd 262**
   为最低基线（本机 262.2，`varlinkctl` 同版本）。单实例/进程间通信使用
   `sd-varlink` + `sd-event`，systemd user socket 是系统集成路径；

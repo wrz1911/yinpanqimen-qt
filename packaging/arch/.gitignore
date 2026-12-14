@@ -1,0 +1,7 @@
+/src/
+/pkg/
+/yinpanqimen-qt-git/
+/*.pkg.tar.*
+/*.src.tar.gz
+/*.log
+/PKGBUILD.proto

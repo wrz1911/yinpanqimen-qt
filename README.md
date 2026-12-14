@@ -160,6 +160,19 @@ varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
 正常 GUI 必须原生 Wayland + Vulkan；失败抛异常退出，不回退 XWayland。
 项目代码/链接不直接依赖 D-Bus；Qt6Gui 自身仍会带入 `libQt6DBus`，属 Qt 内部依赖。
 
+## 发布
+
+默认发布物是 Linux 可执行 zip（不制作 Mac/Windows 发布包）：
+
+```bash
+./packaging/zip/make-release-zip.sh
+```
+
+产物在 `dist/`，包含 Release 二进制、桌面/systemd/Varlink 资源、许可证、README
+和完整文档，同时生成 `.sha256` 校验文件。Arch 本机也可以使用
+[`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD) 生成 `.pkg.tar.zst`。
+细节见 [`packaging/zip/README.md`](packaging/zip/README.md)。
+
 ## 技术栈
 
 | 项 | 选择 |

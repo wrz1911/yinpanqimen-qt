@@ -121,8 +121,9 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
 QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screenshot .tmp/mini-full.png
 ```
 
-- Linux 一级平台；Windows/macOS 仅在发布或明确要求时验证；
+- Linux 一级平台；Windows/macOS 不制作发布包；
 - 日常不构建 Windows/macOS；GCC 16 / Clang 23；Qt 跟随系统最新 Qt 6。
+- 发布默认物为 Linux zip（`packaging/zip/README.md`）；不维护 Mac/Windows 发布包。
 
 ## 5. 环境与偏好
 

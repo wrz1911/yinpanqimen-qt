@@ -76,7 +76,7 @@ L1 完成后，`check_pure_cpp.sh` 增加上述五个类的禁令。
 
 ### L3：QRhi 全渲染（实验记录，不实施）
 
-已有 `QRhiWidget` Vulkan 背景基础，但全 UI 走 RHI 需要字形 atlas、SDF/九宫格、
+已有原生 Wayland Vulkan 子表面背景；全 UI 走 RHI 需要字形 atlas、SDF/九宫格、
 动画帧时钟与跨后端验证；收益主要在视觉/性能，不在实现纯度。记录为将来实验，
 本次不改主线。
 

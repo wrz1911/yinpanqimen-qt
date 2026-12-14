@@ -8,7 +8,7 @@
 - `libqimen`：纯 C++ 领域核心，零 Qt，可被 CLI/WASM/其他 GUI 复用；
 - `app`：Qt 6 Widgets 前端，纯 C++ 自绘，不使用 HTML/QSS/QML/WebEngine；
 - 六盘型：时盘 / 刻盘 / 心盘 / 山向 / 穿壬 / 命理；
-- **强制技术基线**：Arch 滚动最新、C++26（不降级）、Wayland 一级、Vulkan/RHI、
+- **强制技术基线**：Arch 滚动最新、C++26（不降级）、Wayland 唯一、原生 Vulkan、
   systemd 262 / libsystemd 262；
 - **发行版范围**：本项目纯属实验项目，不可能兼顾旧版本；只支持滚动发行版最新
   状态，**过旧发行版完全不支持**，任何代码/脚本都不为旧发行版准备；旧环境只能
@@ -118,12 +118,12 @@ ChartData.ming_li
 
 - 六盘型、八字/大运/神煞、心盘、金口诀、内容数据完成；
 - 纯 C++ UI、C++26、领域解耦审核完成；
-- 强制基线：C++26、Wayland 一级、Vulkan/RHI；
+- 强制基线：C++26、Wayland 唯一、原生 Vulkan；
 - systemd 262 / libsystemd 262 为强制基线；2026-12-14 当前快照即起点，
   单实例使用 `sd-varlink` + systemd user socket；项目不再直接链接 D-Bus
   （Qt6Gui 仍可能带入系统级 libQt6DBus）；
 - Wayland 默认 `WaylandVulkanBackdrop`（原生 `wl_subsurface` + Vulkan swapchain），
-  绕过 QRhiWidget 合成；`SoftwareBackdrop` 仅回退/截图；
+  X11/xcb、QRhiWidget 与 `BackdropWidget` 已移除；`SoftwareBackdrop` 仅回退/截图；
 - 自带核心单测 + 六盘型 UI smoke；
 - 已知例外：Qt 输入控件/平台文件对话框、`NativeTextView` 只读、Windows/macOS 未在本机验证。
 - 原生消息框与多行输入已替换为纯 C++ 对话框。
@@ -141,7 +141,7 @@ ctest --test-dir build --output-on-failure
 
 - `ctest`：核心单测 + 6 个 UI smoke；
 - GCC 16 / Clang 23；
-- Linux 构建强制包含 Vulkan/RHI 背景（CMake 强制 ON，不可用 OFF 排除）；
+- Linux 构建只包含原生 Wayland Vulkan 背景（无 RHI/xcb 开关）；
 - Wayland 验收：原生 Wayland 运行主程序（默认原生 Vulkan），额外验证
   `QIMEN_VULKAN=1` 与 `QIMEN_VULKAN=0`；`--screenshot` 固定软件背景；
 - C++26 详见 [`CXX26.md`](CXX26.md)。

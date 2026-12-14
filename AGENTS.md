@@ -39,7 +39,7 @@
 
 ### 2.1 强制技术基线（本项目是新技术实验项目）
 
-> 以下要求是强制的，不因旧发行版、旧编译器、旧 Qt 或 X11 兼容性而降低。
+> 以下要求是强制的，不因旧发行版、旧编译器、旧 Qt 或旧平台兼容性而降低。
 
 - **C++26 强制**：CMake 固定 `CXX_STANDARD 26`、`CXX_STANDARD_REQUIRED ON`；
   编译器必须支持 C++26。禁止降级到 C++23/20，禁止为兼容旧编译器删除新标准用法。
@@ -63,17 +63,17 @@
   KWin 6.8.4、systemd 262.2、Mesa 26.3.2、GCC 16.2.1、Clang 23.1.7、
   CMake 4.5.1、Ninja 1.13.2）。从该快照开始开发，只允许滚动升级，不允许降级；
   低于该快照的版本不保证兼容。
-- **Wayland 强制一级平台**：Linux 桌面设计、主题、字体、DPI、输入法与截图验收
-  以原生 Wayland 为准；X11/XWayland 仅兼容，不作为回退基线。
-- **Vulkan/RHI 强制路径**：Linux 构建强制包含 Vulkan/RHI 背景与依赖
-  （CMake 强制 ON，不允许 `-DQIMEN_VULKAN_BACKDROP=OFF` 排除）；`BackdropWidget`、
-  shader、ShaderTools/GuiPrivate 必须保留；Wayland 下必须能通过 `QIMEN_VULKAN=1`
-  强制启用验证；`QIMEN_VULKAN=0` 仅用于诊断临时回退软件背景。
+- **Wayland 唯一平台**：Linux 桌面设计、主题、字体、DPI、输入法与截图验收
+  全部以原生 Wayland 为准；**X11/XWayland 支持已移除**，xcb 正常启动直接拒绝。
+- **Vulkan 强制路径**：Linux 仅使用原生 Wayland Vulkan 子表面
+  （`WaylandVulkanBackdrop`）；`QRhiWidget`、`BackdropWidget`、backdrop shader、
+  ShaderTools/GuiPrivate 与 `QIMEN_VULKAN_BACKDROP` 已删除。必须能通过
+  `QIMEN_VULKAN=1` 强制启用验证；`QIMEN_VULKAN=0` 仅用于诊断/离屏软件背景。
 - **Wayland 原生 Vulkan 背景**：Wayland 默认使用 `WaylandVulkanBackdrop`
   （`QWaylandApplication` + `wl_subsurface` + `VkSurfaceKHR/swapchain`），不再依赖
-  `QRhiWidget` 的 texture-backed 合成；`SoftwareBackdrop` 仅用于
-  `QIMEN_VULKAN=0`、截图/离屏与非 Wayland 回退。
-- **不为兼容性降级**：不因旧发行版、旧 Qt、旧 systemd、旧编译器或 X11 而移除
+  `QRhiWidget` 的 texture-backed 合成（该路径已删除）；`SoftwareBackdrop`
+  仅用于 `QIMEN_VULKAN=0`、截图/离屏与原生背景失败回退。
+- **不为兼容性降级**：不因旧发行版、旧 Qt、旧 systemd、旧编译器或旧平台而移除
   上述基线，也不添加面向更低版本的兼容分支。
 
 ### 2.2 UI 与领域约束
@@ -177,9 +177,9 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
     Qt 断言 abort（年份 101 项曾复现）。菜单高度上限取屏幕可用高度的 3/4。
 15. **Mini 顶栏**：时间选择器最小宽度取 `sizeHint`，窗口宽度按顶栏内容自适应；
     否则小窗会把年/月/日/时/分压到互相重叠。
-16. **Wayland 背景**：Wayland 默认走原生 `WaylandVulkanBackdrop`（`wl_subsurface`
-    + Vulkan swapchain），绕过 QRhiWidget 合成；主窗口需透明，`board_host` 用
-    `SoftwareBackdrop` 并在原生 attach 成功后关闭绘制。`--screenshot` 固定软件背景
+16. **Wayland 背景**：Wayland 只走原生 `WaylandVulkanBackdrop`（`wl_subsurface`
+    + Vulkan swapchain）；`QRhiWidget`/`BackdropWidget`/xcb 已删除。主窗口需透明，
+    `board_host` 用 `SoftwareBackdrop` 并在原生 attach 成功后关闭绘制。`--screenshot` 固定软件背景
     （`QWidget::grab` 抓不到原生子表面）；`QIMEN_VULKAN=0` 回退软件背景。分数缩放
     走 `wp_viewporter` + `fractional-scale-v1`（buffer scale 1、viewport destination），
     父 surface 重建必须处理 `QPlatformSurfaceEvent`，不能只比较 `winId` 指针。

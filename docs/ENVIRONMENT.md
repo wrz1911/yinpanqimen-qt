@@ -22,7 +22,6 @@
 | libsystemd（pkg-config） | 262 | 262 | 强制基线 |
 | Qt | 6.12.1-2.1 | Arch extra 6.12.1-2 | CachyOS 重建，等价上游 |
 | qt6-wayland | 6.12.1-1.1 | 6.12.1-1 | 等价 |
-| qt6-shadertools | 6.12.1-1.1 | 6.12.1-1 | 等价 |
 | KWin / Plasma | 6.8.4 | 6.8.4 | KDE Plasma 6.8.4（2026-12-01） |
 | Wayland | 1.26.0 | 1.26.0 | |
 | wayland-protocols | 1.50 | 1.50 | |
@@ -36,7 +35,7 @@
 
 | 组件 | 最低 |
 |---|---|
-| Qt（qt6-base / qt6-wayland / qt6-shadertools） | 6.12 |
+| Qt（qt6-base / qt6-wayland） | 6.12 |
 | systemd / systemd-libs / libsystemd | 262 |
 | KWin / plasma-desktop | 6.8 |
 | Wayland | 1.26 |
@@ -92,18 +91,18 @@ Arch 官方仓库。版本落后时**先 `pacman -Syu`**，再开始新特性。
 - **Qt 6.12.2 计划 2027-01-14**；
 - Qt 6.13 最终版计划 2027-03-17。
 
-该时间线不再阻塞 P0：Wayland 已改用原生子表面，不依赖 QRhiWidget 合成修复；
-Qt 6.12.2 发布后仍应回归验证。
+该时间线不再阻塞 P0：Wayland 已改用原生子表面，QRhiWidget 路径已删除；
+Qt 6.12.2 发布后仅需回归原生路径。
 
 ## 5. 原生 Vulkan 背景（P0 已解决）
 
 - Wayland 默认 `WaylandVulkanBackdrop`：`wl_subsurface` 放到 Qt 内容下方，
-  Vulkan swapchain 呈现 `render_backdrop_image`；不再经过 QRhiWidget；
+  Vulkan swapchain 呈现 `render_backdrop_image`；QRhiWidget 路径已删除；
 - 实测：浅色中心 `#FDFDFB`、暗色中心 `#18181B`，完整窗口/小窗口/resize 正常，
   `QIMEN_VULKAN=1` 不再黑屏或反相；
 - `QIMEN_VULKAN=0` 回退 `SoftwareBackdrop`；`--screenshot` 也固定软件背景
   （`QWidget::grab` 抓不到原生子表面）；
-- Qt 6.12.2（2027-01-14）发布后回归 QRhiWidget 路径，但原生路径不依赖它。
+- Qt 6.12.2（2027-01-14）发布后回归原生路径；X11/xcb 不再支持。
 
 参考：
 

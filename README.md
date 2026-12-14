@@ -40,9 +40,9 @@ Linux 原生优先，Windows / macOS 共用同一套 C++ 核心与排版语言�
 
 - `libqimen`：六盘型、八字、大运、神煞、心盘、金口诀全部打通；
 - Qt Widgets 六盘型界面完成，纯 C++ UI 迁移与 C++26 审核已完成；
-- 强制基线：C++26、Wayland 一级、Vulkan/RHI、systemd 262；
-- Wayland 默认启用原生 Vulkan 背景（`wl_subsurface` + swapchain），不再受
-  QRhiWidget 合成问题影响；
+- 强制基线：C++26、Wayland 唯一、原生 Vulkan、systemd 262；
+- Wayland 只启用原生 Vulkan 背景（`wl_subsurface` + swapchain）；
+  `QRhiWidget`/`BackdropWidget`/X11/xcb 路径已删除；
 - 原生背景支持 `fractional-scale-v1`/`viewporter` 分数缩放与
   `QPlatformSurfaceEvent` 生命周期重建；
 - 单实例已迁移到 `sd-varlink` + systemd user socket；项目代码与链接不再直接
@@ -113,11 +113,11 @@ docs/             架构与 C++26
   回退；
 - **基线快照**：2026-12-14 当前系统状态即开发基线，只允许滚动升级，不允许降级；
   低于该快照的版本不保证兼容；
-- **Wayland 强制一级**：主题、DPI、输入法与截图验收以原生 Wayland 为准；
-- **Vulkan/RHI 强制路径**：Linux 构建强制包含 `QIMEN_VULKAN_BACKDROP`、shader
-  与 `BackdropWidget`，不能用 `-DQIMEN_VULKAN_BACKDROP=OFF` 排除；Wayland 默认
-  `WaylandVulkanBackdrop`，xcb 用 Vulkan `BackdropWidget`；`QIMEN_VULKAN=0`
-  仅用于诊断回退软件背景。
+- **Wayland 唯一平台**：主题、DPI、输入法与截图验收只支持原生 Wayland；
+  **X11/XWayland 支持已移除**，xcb 正常启动直接拒绝；
+- **Vulkan 强制路径**：Linux 仅使用 `WaylandVulkanBackdrop` 原生 Vulkan 子表面；
+  `QRhiWidget`/`BackdropWidget`/backdrop shader/ShaderTools/GuiPrivate 已删除；
+  `QIMEN_VULKAN=0` 仅用于诊断/离屏软件背景。
 
 | 项 | 选择 |
 |---|---|
@@ -127,8 +127,8 @@ docs/             架构与 C++26
 | Qt | 跟随系统最新 Qt 6（本机验证 6.12.1） |
 | 历法 | [tyme4cpp](https://github.com/6tail/tyme4cpp)（MIT，内置） |
 | 测试 | CTest、单测、六盘型 UI smoke、截图回归 |
-| 平台 | **Arch Linux 滚动最新 + Wayland 强制一级**；X11/XWayland 兼容；Windows / macOS 二级 |
-| 渲染 | Wayland 原生 Vulkan 子表面（分数缩放/生命周期）；`SoftwareBackdrop` 仅回退/截图；xcb 用 QRhiWidget |
+| 平台 | **Arch Linux 滚动最新 + Wayland 唯一**；X11/XWayland 已移除；Windows / macOS 二级 |
+| 渲染 | Wayland 原生 Vulkan 子表面（分数缩放/生命周期）；`SoftwareBackdrop` 仅回退/截图 |
 | 系统集成 | **systemd 262 强制基线**；单实例使用 sd-varlink + systemd user socket |
 
 C++26 实践与编译器矩阵见

@@ -12,11 +12,11 @@
 - 系统基线：**systemd 262 / libsystemd 262**（本机 262.2）；单实例/Varlink
   使用 `sd-varlink`/`sd-event`；低于 262 不保证兼容，不写非 systemd 回退；
 - 语言：**C++26 强制**；构建：CMake ≥ 3.25 + Ninja；禁止降级到 C++23/20；
-- 平台：**Wayland 强制一级**；X11/XWayland 仅兼容；验收以原生 Wayland 为准；
-- 渲染：**Vulkan/RHI 是强制路径**；Wayland 默认 `WaylandVulkanBackdrop`
-  （`wl_subsurface` + Vulkan swapchain），xcb 保留 `BackdropWidget`；
-  `QIMEN_VULKAN_BACKDROP`、shader、`BackdropWidget` 与 ShaderTools/GuiPrivate
-  依赖必须保留，不得删除；`SoftwareBackdrop` 仅回退/截图；
+- 平台：**Wayland 唯一**；**X11/XWayland 支持已移除**，xcb 正常启动直接拒绝；
+- 渲染：**原生 Wayland Vulkan 是唯一路径**；`WaylandVulkanBackdrop`
+  （`wl_subsurface` + Vulkan swapchain）；`QRhiWidget`/`BackdropWidget`/
+  backdrop shader/ShaderTools/GuiPrivate 已删除，不得重新引入；
+  `SoftwareBackdrop` 仅回退/截图；
 - 核心：`libqimen` 不依赖 Qt/UI 类型；
 - 前端：Qt 6 Widgets，不使用 HTML/QSS/QML/WebEngine；
 - 领域规则放 `libqimen`，UI 只做布局、颜色、字体、动画与绘制；
@@ -30,7 +30,7 @@
 - systemd：262 / libsystemd 262 为强制最低版本；2026-12-14 当前状态即基线，
   只允许滚动升级，低于基线不保证兼容；
 - 不得降低 CMake 的 C++ 标准或删除 C++26 特性探测；
-- 不得因 X11 或旧 Qt 删除 Wayland/Vulkan 路径；
+- 不得因旧平台或旧 Qt 删除 Wayland/Vulkan 路径；
 - Wayland 默认已是原生 Vulkan；`QIMEN_VULKAN=1` 仍必须能强制验证，
   `QIMEN_VULKAN=0` 只用于诊断回退；
 - `--screenshot` 固定走软件背景（`QWidget::grab` 抓不到原生子表面），

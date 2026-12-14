@@ -13,6 +13,8 @@
 - Qt 6.12.2 计划 2027-01-14，当前 Arch 已是最新，无法靠升级绕过；
 - 项目强制 Vulkan，因此改用**直接操作 Wayland 子表面 + Vulkan**，不经过 Qt RHI
   的 texture-backed widget 合成。
+- **后续激进清理**：X11/xcb、`QRhiWidget`/`BackdropWidget`、backdrop shader、
+  ShaderTools/GuiPrivate 与 `QIMEN_VULKAN_BACKDROP` 已全部删除。
 
 ## 2. 已验证链路
 
@@ -94,7 +96,7 @@ QWidget 主窗口
   - `minImageCount >= 3`；
   - `OUT_OF_DATE`/`SUBOPTIMAL` 后重建并重试一次。
 - 回退：
-  - `QIMEN_VULKAN=0`、非 Wayland、无 Vulkan loader/驱动 → `SoftwareBackdrop`；
+  - `QIMEN_VULKAN=0`、离屏截图、无 Vulkan loader/驱动 → `SoftwareBackdrop`；
   - Wayland 默认 `WaylandVulkanBackdrop`；attach 成功后 `SoftwareBackdrop` 停绘，
     失败则保留软件绘制。
 
@@ -135,7 +137,6 @@ QWidget 主窗口
 
 - 其他合成器/多 GPU 的 Vulkan 子表面矩阵验证；
 - Wayland 自动冒烟与 CI；
-- xcb Vulkan shader 与 Wayland 背景约 7 色阶补偿差异；
 - `QPlatformSurfaceEvent` 的真实输出迁移场景仍需多显示器回归。
 
 ## 6. 新特性采用清单

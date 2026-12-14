@@ -35,7 +35,7 @@
 - 运行验证：Wayland 默认路径、`QIMEN_VULKAN=1` 强制路径、离屏截图；
 - 颜色对比：活动窗口截图采样、主题 token `--theme-dump`；
 - 回归：`ctest`、`check_pure_cpp.sh`、`check_core_no_qt.sh`；
-- 强制项验证：`-DQIMEN_VULKAN_BACKDROP=OFF` 是否仍能排除 Vulkan 路径。
+- 强制项验证：Linux 构建不再存在 QIMEN_VULKAN_BACKDROP/RHI 开关。
 
 ## 3. 符合性矩阵
 
@@ -43,7 +43,7 @@
 |---|---|---|
 | C++26 强制 | **PASS** | CMake `CXX_STANDARD 26` + `CXX_STANDARD_REQUIRED ON`；编译命令含 `-std=c++26`；GCC 16 与 Clang 23 均构建通过；实验特性按能力宏保留 |
 | Wayland 一级 | **PASS（运行）/ PARTIAL（自动化）** | 原生 Wayland 默认运行、主题/DPI/截图正常；自动回归仍只有 offscreen，缺 Wayland 冒烟 |
-| Vulkan/RHI 强制路径 | **PASS** | Wayland 默认 `WaylandVulkanBackdrop`（wl_subsurface + swapchain）；`QIMEN_VULKAN=1` 浅色/暗色正常；CMake 强制 ON（本轮已修） |
+| 原生 Wayland Vulkan | **PASS** | `WaylandVulkanBackdrop`（wl_subsurface + swapchain）；`QIMEN_VULKAN=1` 浅色/暗色正常；X11/RHI 路径已删除 |
 | 文档基线 | **PASS** | AGENTS 2.1、CXX26、README、CONTRIBUTING、ARCHITECTURE 已写入强制口径 |
 
 ## 4. 发现的问题
@@ -60,11 +60,12 @@
   均正常；`QIMEN_VULKAN=1` 不再反相；`QIMEN_VULKAN=0` 软件回退正常；
 - 状态：**已解决**；Wayland 默认原生 Vulkan，`SoftwareBackdrop` 仅回退/截图。
 
-### P1-1：CMake 允许关闭 Vulkan 路径（本轮已修复）
+### P1-1：CMake 允许关闭 Vulkan 路径（已随旧路径删除关闭）
 
-- 审核时 `-DQIMEN_VULKAN_BACKDROP=OFF` 配置成功，Vulkan 代码/依赖被排除；
-- 已改为 Linux 强制 `ON`（`FORCE`），验证 `-D...=OFF` 后 `CMakeCache.txt` 仍为 `ON`；
-- 运行时 `QIMEN_VULKAN=0` 保留为诊断回退，不改变构建路径。
+- 历史问题：`-DQIMEN_VULKAN_BACKDROP=OFF` 可排除 Vulkan；
+- 现在 `QIMEN_VULKAN_BACKDROP`、`BackdropWidget`、shader 与 ShaderTools/GuiPrivate
+  已整体删除；Linux 只构建原生 Wayland Vulkan，不存在关闭开关；
+- `QIMEN_VULKAN=0` 仅保留为诊断/离屏软件背景。
 
 ### P1-2：无 Wayland/Vulkan 自动回归（未修复）
 
@@ -78,18 +79,15 @@
 - 仓库无 `.github/`；Clang 23 构建、Wayland 运行均为手工验证；
 - 强制基线的守门依赖开发者本地执行，建议至少增加构建/单测/静态检查 CI。
 
-### P2-1：Wayland 原生背景与 xcb shader 的颜色补偿不一致（未修复）
+### P2-1：xcb shader 颜色补偿（已随 X11 删除关闭）
 
-- `backdrop.frag` 对主题色做了 `-0.027` 的回退补偿（QRhi 合成会抬亮约 7 色阶）；
-- Wayland 原生路径用 `render_backdrop_image`，不带该补偿；xcb（Vulkan shader）
-  与 Wayland 背景仍可能存在约 7 色阶差；
-- 建议统一两套渲染的颜色补偿，或移除 shader 补偿保持同色。
+- `backdrop.frag`/xcb RHI 路径已删除；不再存在两套背景颜色补偿；
+- 当前仅 `render_backdrop_image` 一条渲染路径。
 
-### P2-2：平台判断只认 `wayland` / `xcb`（未修复）
+### P2-2：xcb 平台判断（已关闭）
 
-- `BackdropWidget::available()` 用 `QGuiApplication::platformName()` 精确匹配；
-- 若出现 `wayland-egl` 等平台名会落入软件背景；
-- 建议改为前缀判断并在 Wayland 变体下验证。
+- `BackdropWidget` 已删除；正常启动在 xcb 下直接拒绝；
+- `WaylandVulkanBackdrop::available()` 只接受原生 `wayland`。
 
 ### P2-3：无障碍/输入法例外未纳入强制基线验证（未修复）
 
@@ -99,7 +97,7 @@
 
 ## 5. 本轮已修复
 
-- Linux 构建强制 Vulkan：`QIMEN_VULKAN_BACKDROP` 改为 `FORCE ON`，不能用 CMake OFF 排除；
+- 历史：Linux 构建曾强制 `QIMEN_VULKAN_BACKDROP`；该选项与 RHI 路径已删除；
 - 更新 `backdrop_widget.cpp`、`board_widget.*` 注释：软件背景是回退路径，不再写“回退平涂”；
 - 新增 `WaylandVulkanBackdrop`：Wayland 默认原生 Vulkan 子表面背景，绕过 QRhiWidget；
 - 主窗口透明 + `SoftwareBackdrop` attach 成功后停绘，失败保留软件回退；
@@ -110,13 +108,15 @@
 - 生命周期路径已用合成 surface 事件验证：销毁/重建后背景保持、无崩溃；
 - `--screenshot` 固定软件背景，UI smoke 仍可抓完整窗口；
 - 文档补充：构建强制 ON、`QIMEN_VULKAN=0` 仅诊断、`--full` 完整窗口。
+- **后续激进清理**：删除 X11/xcb 支持、`QRhiWidget`/`BackdropWidget`、backdrop
+  shader、ShaderTools/GuiPrivate 与 `QIMEN_VULKAN_BACKDROP`；xcb 正常启动直接拒绝。
 
 ## 6. 后续优先级
 
 1. **P1**：Wayland 冒烟脚本、CI、Clang 构建守门；
-2. **P2**：颜色补偿统一、平台名判断、无障碍/输入法回归清单；
+2. **P2**：无障碍/输入法回归清单；
 3. **P2**：多显示器输出迁移、其他合成器/GPU 的 fractional 子表面矩阵；
-4. 跟踪 Qt 6.12.2（2027-01-14），回归 QRhiWidget 路径，但原生 Vulkan 路径不依赖它。
+4. 跟踪 Qt 6.12.2（2027-01-14），只回归原生 Wayland 路径。
 
 ## 7. 证据命令
 
@@ -128,9 +128,8 @@ ctest --test-dir build --output-on-failure        # 7/7
 ./tools/check_core_no_qt.sh
 ./tools/check_versions.sh --strict --online   # 滚动版本基线，当前 OK
 
-# 强制 Vulkan 构建（OFF 仍被 FORCE 为 ON）
-cmake -S . -B /tmp/build-force -G Ninja -DQIMEN_VULKAN_BACKDROP=OFF
-grep QIMEN_VULKAN_BACKDROP /tmp/build-force/CMakeCache.txt   # ON
+# X11/xcb 已移除：应直接失败
+QT_QPA_PLATFORM=xcb ./build/app/qimen_app
 
 # Wayland 默认（原生 Vulkan，中心 #FDFDFB）
 WAYLAND_DISPLAY=wayland-1 QT_QPA_PLATFORM=wayland ./build/app/qimen_app
@@ -142,8 +141,7 @@ QIMEN_VULKAN=0 WAYLAND_DISPLAY=wayland-1 QT_QPA_PLATFORM=wayland ./build/app/qim
 
 ## 8. 结论
 
-强制技术基线已经达成：系统滚动最新，C++26 与 Wayland 运行符合；Wayland 默认
-原生 Vulkan 背景（`wl_subsurface` + swapchain）已替换软件默认，`QIMEN_VULKAN=1`
-不再反相，P0 关闭。剩余 P1（Wayland 自动回归/CI）与 P2（颜色补偿、平台名、
-无障碍/输入法）为非阻塞改进；Qt 6.12.2 发布后回归 QRhiWidget 路径即可。
-审核结论为“符合”。
+强制技术基线已经达成：系统滚动最新，C++26 与 Wayland 唯一平台符合；Wayland 只走
+原生 Vulkan 背景（`wl_subsurface` + swapchain），X11/RHI 旧路径已整体删除，
+`QIMEN_VULKAN=1` 不再反相，P0 关闭。剩余 P1（Wayland 自动回归/CI）与
+P2（无障碍/输入法、多显示器/合成器矩阵）为非阻塞改进。审核结论为“符合”。

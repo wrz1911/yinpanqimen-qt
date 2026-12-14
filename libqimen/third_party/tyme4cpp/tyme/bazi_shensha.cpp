@@ -1,8 +1,84 @@
-// 阴盘奇门遁甲 · libqimen
-// 神煞规则表（由 tools/gen-shensha-rules-cpp.py 生成，勿手改）
-#include "qimen/constants/shensha_rules.h"
+// 通用八字神煞实现；规则表由 libqimen 迁移，UTF-8 辅助仅本文件使用。
+#include "tyme/bazi_shensha.h"
 
-namespace qimen::shensha {
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <vector>
+
+namespace tyme::bazi::shensha {
+
+namespace {
+
+constexpr char32_t kReplacement = 0xFFFD;
+
+std::size_t utf8_sequence_length(unsigned char b) noexcept {
+    if (b < 0x80) return 1;
+    if ((b & 0xE0) == 0xC0) return 2;
+    if ((b & 0xF0) == 0xE0) return 3;
+    if ((b & 0xF8) == 0xF0) return 4;
+    return 0;
+}
+
+bool utf8_is_continuation(unsigned char b) noexcept { return (b & 0xC0) == 0x80; }
+
+struct Utf8Decoded {
+    char32_t cp = 0;
+    std::size_t length = 0;
+};
+
+Utf8Decoded utf8_decode_at(std::string_view s, std::size_t pos) noexcept {
+    if (pos >= s.size()) return {};
+    const auto b0 = static_cast<unsigned char>(s[pos]);
+    const auto len = utf8_sequence_length(b0);
+    if (len == 0 || pos + len > s.size()) return {kReplacement, 1};
+    char32_t cp = len == 1 ? b0 : (b0 & (0x7F >> len));
+    for (std::size_t i = 1; i < len; ++i) {
+        const auto b = static_cast<unsigned char>(s[pos + i]);
+        if (!utf8_is_continuation(b)) return {kReplacement, 1};
+        cp = (cp << 6) | (b & 0x3F);
+    }
+    if ((len == 2 && cp < 0x80) || (len == 3 && cp < 0x800) ||
+        (len == 4 && cp < 0x10000) || (cp >= 0xD800 && cp <= 0xDFFF) ||
+        cp > 0x10FFFF) {
+        return {kReplacement, 1};
+    }
+    return {cp, len};
+}
+
+std::size_t utf8_count(std::string_view s) noexcept {
+    std::size_t n = 0;
+    for (std::size_t i = 0; i < s.size();) {
+        i += utf8_decode_at(s, i).length;
+        ++n;
+    }
+    return n;
+}
+
+char32_t utf8_first_cp(std::string_view s) noexcept {
+    return s.empty() ? U'\0' : utf8_decode_at(s, 0).cp;
+}
+
+std::string utf8_first(std::string_view s) {
+    if (s.empty()) return {};
+    const auto len = utf8_decode_at(s, 0).length;
+    return std::string(s.substr(0, len));
+}
+
+std::string utf8_at_str(std::string_view s, std::size_t index) {
+    std::size_t i = 0;
+    for (std::size_t n = 0; i < s.size(); ++n) {
+        const auto d = utf8_decode_at(s, i);
+        if (n == index) return std::string(s.substr(i, d.length));
+        i += d.length;
+    }
+    return {};
+}
+
+}  // namespace
 
 const std::vector<Rule>& rules() {
     static const std::vector<Rule> value = {
@@ -157,4 +233,165 @@ const std::vector<std::string_view>& order() {
     return value;
 }
 
-}  // namespace qimen::shensha
+
+
+
+namespace {
+
+std::string at(const std::vector<std::string>& v, std::size_t i) {
+    return i < v.size() ? v[i] : std::string();
+}
+
+std::string value_of(int code, const std::vector<std::string>& g,
+                     const std::vector<std::string>& z, const std::vector<std::string>& gz,
+                     const std::vector<std::string>& ny) {
+    if (code >= 1 && code <= 4) return at(g, static_cast<std::size_t>(code - 1));
+    if (code == 5) return at(g, 4);
+    if (code == 6) return at(g, 5);
+    if (code >= 7 && code <= 10) return at(z, static_cast<std::size_t>(code - 7));
+    if (code == 11) return at(z, 4);
+    if (code == 12) return at(z, 5);
+    if (code >= 13 && code <= 16) return at(gz, static_cast<std::size_t>(code - 13));
+    if (code == 19) return at(gz, 4);
+    if (code >= 23 && code <= 26) return at(gz, static_cast<std::size_t>(code - 23));
+    if (code == 17 || code == 20 || code == 21 || code == 22) {
+        const std::size_t k = code == 17 ? 0 : code == 20 ? 1 : code == 21 ? 2 : 3;
+        const std::string s = at(ny, k);
+        return s.empty() ? std::string() : utf8_at_str(s, utf8_count(s) - 1);
+    }
+    if (code == 18) {
+        std::string out;
+        for (std::size_t i = 0; i < 4 && i < g.size(); ++i) out += g[i];
+        return out;
+    }
+    return {};
+}
+
+int pillar_of(int code) {
+    if (code >= 1 && code <= 4) return code - 1;
+    if (code >= 7 && code <= 10) return code - 7;
+    if (code >= 13 && code <= 16) return code - 13;
+    if (code >= 23 && code <= 26) return code - 23;
+    if (code == 17) return 0;
+    if (code == 20) return 1;
+    if (code == 21) return 2;
+    if (code == 22) return 3;
+    if (code == 5 || code == 11 || code == 19) return 4;
+    if (code == 6 || code == 12) return 5;
+    return -1;
+}
+
+void suppress(std::vector<std::string>& names, std::string_view higher, std::string_view lower) {
+    const auto hi = std::ranges::find(names, higher);
+    if (hi == names.end()) return;
+    const auto lo = std::ranges::find(names, lower);
+    if (lo != names.end()) names.erase(lo);
+}
+
+}  // namespace
+
+std::array<std::vector<std::string>, 6> compute(
+    const std::span<const Pillar> pillars, const std::string_view gender,
+    const std::optional<std::string_view> yun_gz,
+    const std::optional<std::string_view> ln_gz) {
+    const bool has_extra = (yun_gz && !yun_gz->empty()) || (ln_gz && !ln_gz->empty());
+
+    std::vector<std::string> g, z, gz, ny;
+    for (const auto& p : pillars) {
+        g.push_back(p.gan);
+        z.push_back(p.zhi);
+        gz.push_back(p.gz);
+        ny.push_back(p.na_yin);
+    }
+    if (has_extra) {
+        const std::string yg = yun_gz ? std::string(*yun_gz) : std::string();
+        const std::string lg = ln_gz ? std::string(*ln_gz) : std::string();
+        g.push_back(yg.empty() ? std::string() : utf8_first(yg));
+        g.push_back(lg.empty() ? std::string() : utf8_first(lg));
+        z.push_back(utf8_count(yg) > 1 ? utf8_at_str(yg, 1) : std::string());
+        z.push_back(utf8_count(lg) > 1 ? utf8_at_str(lg, 1) : std::string());
+        gz.push_back(yg);
+    }
+
+    const int top = has_extra ? 5 : 3;
+    std::array<std::vector<std::string>, 6> output;
+    std::array<std::vector<std::string>, 6> seen;
+    for (auto& v : output) v.reserve(16);
+    for (auto& v : seen) v.reserve(16);
+
+    auto mark = [&](int pillar_index, const std::string& name) {
+        if (pillar_index < 0 || pillar_index > top) return;
+        auto& names = seen[static_cast<std::size_t>(pillar_index)];
+        if (std::ranges::find(names, name) != names.end()) return;
+        names.push_back(name);
+        output[static_cast<std::size_t>(pillar_index)].push_back(name);
+    };
+
+    const bool year_yang = !g.empty() && !g[0].empty() &&
+                           std::string_view("甲丙戊庚壬").find(utf8_first(g[0])) !=
+                               std::string_view::npos;
+    const int table_no = (year_yang == (gender == "男")) ? 1 : 2;
+
+    for (const auto& rule : rules()) {
+        if (rule.x != 0 && rule.x != table_no) continue;
+
+        for (int mc : rule.m) {
+            const std::string key = value_of(mc, g, z, gz, ny);
+            if (key.empty()) continue;
+
+            std::string hit;
+            if (rule.d.find(key) != rule.d.end()) {
+                hit = key;
+            } else if (mc == 18) {
+                for (const auto& [k, v] : rule.d) {
+                    if (key.find(k) != std::string::npos) {
+                        hit = k;
+                        break;
+                    }
+                }
+            }
+            if (hit.empty()) continue;
+
+            if (rule.t.empty()) {
+                if (mc == 18) {
+                    const std::size_t pos = key.find(hit);
+                    const std::size_t cp = utf8_count(std::string_view(key).substr(0, pos));
+                    mark(static_cast<int>(cp + utf8_count(hit) - 1), std::string(rule.name));
+                } else {
+                    mark(pillar_of(mc), std::string(rule.name));
+                }
+                continue;
+            }
+
+            const auto dit = rule.d.find(hit);
+            if (dit == rule.d.end() || dit->second.empty()) continue;
+            const std::string& target = dit->second;
+
+            for (int tc : rule.t) {
+                if (tc == mc) continue;
+                const std::string val = value_of(tc, g, z, gz, ny);
+                if (!val.empty() && target.find(val) != std::string::npos) {
+                    mark(pillar_of(tc), std::string(rule.name));
+                }
+            }
+        }
+    }
+
+    for (auto& names : output) {
+        suppress(names, "正学堂", "学堂");
+        suppress(names, "正词馆", "词馆");
+    }
+
+    std::array<std::vector<std::string>, 6> ordered;
+    for (std::size_t i = 0; i < output.size(); ++i) {
+        for (auto name : order()) {
+            if (std::ranges::contains(output[i], name)) {
+                ordered[i].emplace_back(name);
+            }
+        }
+    }
+    return ordered;
+}
+
+
+}  // namespace tyme::bazi::shensha

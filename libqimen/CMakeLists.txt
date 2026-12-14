@@ -4,7 +4,6 @@ add_library(qimen STATIC
     src/util/format.cpp
     src/contract_runtime.cpp
     src/constants/names.cpp
-    src/constants/shensha_rules.cpp
     src/content/data.cpp
     src/content/detail_formatter.cpp
     src/constants/wuxing.cpp
@@ -51,6 +50,7 @@ add_library(tyme STATIC
     third_party/tyme4cpp/tyme/util.cpp
     third_party/tyme4cpp/tyme/internal/cache.cpp
     third_party/tyme4cpp/tyme/bazi.cpp
+    third_party/tyme4cpp/tyme/bazi_shensha.cpp
     third_party/tyme4cpp/tyme/optional.cpp)
 target_include_directories(tyme PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/third_party/tyme4cpp)
 target_compile_features(tyme PUBLIC cxx_std_26)

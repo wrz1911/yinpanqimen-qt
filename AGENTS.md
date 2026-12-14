@@ -188,6 +188,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - 公共 API：[`docs/API-REFERENCE.md`](docs/API-REFERENCE.md)
 - 快速构建：`QIMEN_JOBS=24 ./tools/fast_cycle.sh`（[`docs/BUILD-FAST.md`](docs/BUILD-FAST.md)）
 - 内容表契约：[`docs/CONTENT-DATA.md`](docs/CONTENT-DATA.md)
+- 神煞归属：[`docs/SHENSHA-BOUNDARIES.md`](docs/SHENSHA-BOUNDARIES.md)
 - 模块地图：[`docs/MODULES.md`](docs/MODULES.md)
 - 三层边界：[`docs/LAYER-BOUNDARIES.md`](docs/LAYER-BOUNDARIES.md)
 - 函数索引：[`docs/FUNCTION-INDEX.md`](docs/FUNCTION-INDEX.md)

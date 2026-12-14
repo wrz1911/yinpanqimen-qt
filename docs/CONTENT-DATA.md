@@ -1,4 +1,4 @@
-# content / 神煞查表契约
+# content 术语表与神煞归属
 
 ## 术语内容表
 
@@ -15,7 +15,7 @@
 
 ## 神煞规则表
 
-`qimen::shensha::Rule`：
+`tyme::bazi::shensha::Rule`：
 
 ```cpp
 std::string_view name; // 简称
@@ -26,7 +26,7 @@ std::map<std::string, std::string> d; // 查法参数
 ```
 
 规则表只读；`d` 的键是规则字段名，不是用户界面文案。
-神煞算法以 `libqimen` 的输出和不变量为准，内容表只提供术语说明。
+神煞算法在 `tyme::bazi::shensha`，内容表只提供术语说明。
 
 ## 修改规则
 

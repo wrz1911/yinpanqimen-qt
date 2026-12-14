@@ -20,6 +20,7 @@
 - `tyme::bazi::si_ling_of`（人元司令）；
 - `tyme::bazi::wang_xiang_of`（五行王相）；
 - `tyme::bazi::liu_yue/liu_ri/liu_shi`（流月/流日/流时）；
+- `tyme::bazi::shensha`（通用八字神煞规则与判定）；
 - 名称输入 `string_view`、`SolarTermIndex` 强类型。
 
 ## libqimen（算法）
@@ -30,7 +31,7 @@
 - 阴遁/阳遁、局数、飞步；
 - 四害、空亡、驿马等奇门盘面规则；
 - 金口诀、穿壬、山向、命理组合；
-- 神煞规则表与奇门术语映射；
+- 金口诀课体神煞与奇门术语映射；
 - `na_yin_fix` 等本项目显示口径修正。
 
 本轮迁出：
@@ -43,6 +44,7 @@
 | `si_ling_of` | `tyme::bazi` | 通用人元司令 |
 | 王相文本 | `tyme::bazi::wang_xiang_of` | 通用五行旺衰 |
 | `compute_liu_yue/ri/shi` 循环 | `tyme::bazi::liu_*` | 通用八字历法查询；libqimen 只做 `Raw*` 适配 |
+| `shensha_rules` / 八字神煞判定 | `tyme::bazi::shensha` | 通用八字规则；libqimen 只做输入适配 |
 
 ## app（UI）
 
@@ -61,4 +63,4 @@
 1. `names::kHeavenStems/kEarthBranches` 是 tyme 名称表的公共只读投影；
    保持现状，避免 qimen 公共头反向暴露 tyme；
 2. `wuxing::of(char32_t)` 是通用字 -> 五行映射，可评估迁入 tyme；
-3. 神煞规则保持 libqimen：它们是术数规则集，不是通用历法。
+3. 金口诀课体神煞保持 libqimen：它们与金口诀盘面位置强相关。

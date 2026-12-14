@@ -6,4 +6,5 @@
 #include "loop_types.h"
 #include "calendar.h"
 #include "bazi.h"
+#include "bazi_shensha.h"
 #include "optional.h"

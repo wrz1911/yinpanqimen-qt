@@ -29,6 +29,7 @@
 | [`API-REFERENCE.md`](API-REFERENCE.md) | 公共 API 入口、错误语义和下标契约 |
 | [`BUILD-FAST.md`](BUILD-FAST.md) | 24 线程 Ninja/ccache/mold 快速循环 |
 | [`CONTENT-DATA.md`](CONTENT-DATA.md) | content/神煞查表的只读与遍历契约 |
+| [`SHENSHA-BOUNDARIES.md`](SHENSHA-BOUNDARIES.md) | 通用八字/金口诀/术语三类神煞归属 |
 | [`MODULES.md`](MODULES.md) | 模块依赖方向、阅读顺序和职责边界 |
 | [`LAYER-BOUNDARIES.md`](LAYER-BOUNDARIES.md) | tyme/libqimen/app 三层职责与迁移记录 |
 | [`FUNCTION-INDEX.md`](FUNCTION-INDEX.md) | 公共函数、返回值、错误和下标速查 |

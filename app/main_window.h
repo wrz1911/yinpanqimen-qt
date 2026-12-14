@@ -28,7 +28,6 @@ class QLineEdit;
 class QSpinBox;
 class QLabel;
 class NativeList;
-class QListWidget;
 class QTabWidget;
 class MingLiView;
 class PillarStrip;
@@ -193,7 +192,7 @@ private:
     QFrame* chuanren_card_ = nullptr;
     JinKouView* jinkou_view_ = nullptr;
     QComboBox* jinkou_jiang_ = nullptr;
-    QListWidget* subcharts_ = nullptr;
+    NativeList* subcharts_ = nullptr;
     QLabel* notice_ = nullptr;
     int ml_dayun_ = -1;
     int ml_year_ = 0;

@@ -232,10 +232,14 @@ void NativeList::paintItem(QPainter& painter, int index, const QRect& rect) cons
 
     if (mode_ == Mode::Grid) {
         if (!item.icon.isNull()) {
-            QPixmap scaled = item.icon.scaled(icon_size_, Qt::KeepAspectRatio,
+            const qreal dpr = item.icon.devicePixelRatio();
+            const QSize target(qRound(icon_size_.width() * dpr),
+                               qRound(icon_size_.height() * dpr));
+            QPixmap scaled = item.icon.scaled(target, Qt::KeepAspectRatio,
                                               Qt::SmoothTransformation);
-            scaled.setDevicePixelRatio(item.icon.devicePixelRatio());
-            const qreal x = rect.left() + (rect.width() - icon_size_.width()) / 2.0;
+            scaled.setDevicePixelRatio(dpr);
+            const qreal logical_width = scaled.width() / dpr;
+            const qreal x = rect.left() + (rect.width() - logical_width) / 2.0;
             const qreal y = rect.top() + 4.0;
             painter.drawPixmap(QPointF(x, y), scaled);
         }
@@ -271,11 +275,17 @@ void NativeList::paintItem(QPainter& painter, int index, const QRect& rect) cons
     }
 
     if (!item.icon.isNull()) {
-        const QPixmap pixmap = item.icon.scaled(icon_size_, Qt::KeepAspectRatio,
-                                                Qt::SmoothTransformation);
-        const qreal x = compact_ ? rect.center().x() - pixmap.width() / 2.0
+        const qreal dpr = item.icon.devicePixelRatio();
+        const QSize target(qRound(icon_size_.width() * dpr),
+                           qRound(icon_size_.height() * dpr));
+        QPixmap pixmap = item.icon.scaled(target, Qt::KeepAspectRatio,
+                                          Qt::SmoothTransformation);
+        pixmap.setDevicePixelRatio(dpr);
+        const qreal logical_width = pixmap.width() / dpr;
+        const qreal logical_height = pixmap.height() / dpr;
+        const qreal x = compact_ ? rect.center().x() - logical_width / 2.0
                                  : rect.left() + 12.0;
-        const qreal y = rect.center().y() - pixmap.height() / 2.0;
+        const qreal y = rect.center().y() - logical_height / 2.0;
         painter.drawPixmap(QPointF(x, y), pixmap);
     }
     if (compact_) return;

@@ -23,12 +23,12 @@
 #include "text_shadow.h"
 
 #include <QApplication>
+#include <QAbstractItemView>
 #include <QPropertyAnimation>
 #include <QGraphicsOpacityEffect>
 #include <QButtonGroup>
 #include <QComboBox>
 #include <QDateTime>
-#include <QAbstractItemView>
 #include <QAbstractSpinBox>
 #include <QCloseEvent>
 #include <QKeyEvent>
@@ -54,8 +54,6 @@
 #include <QLayoutItem>
 #include <QLineEdit>
 #include <QPushButton>
-#include <QListWidget>
-#include <QListWidgetItem>
 #include <QScreen>
 #include <QTimer>
 #include <QScrollBar>
@@ -101,20 +99,6 @@ void set_panel_color(QWidget* widget, const QColor& color) {
     QPalette palette = widget->palette();
     palette.setColor(QPalette::Window, color);
     widget->setPalette(palette);
-}
-
-void set_transparent_list(QListWidget* list) {
-    if (!list) return;
-    list->setFrameShape(QFrame::NoFrame);
-    list->setAutoFillBackground(false);
-    QPalette palette = list->palette();
-    palette.setColor(QPalette::Base, Qt::transparent);
-    palette.setColor(QPalette::Window, Qt::transparent);
-    list->setPalette(palette);
-    list->viewport()->setAutoFillBackground(false);
-    QPalette viewport = list->viewport()->palette();
-    viewport.setColor(QPalette::Base, Qt::transparent);
-    list->viewport()->setPalette(viewport);
 }
 
 class CardFrame : public QFrame {
@@ -970,21 +954,13 @@ QWidget* MainWindow::buildSidePanel() {
     detail_layout->addStretch(1);
     detail_scroll->setWidget(detail_page);
 
-    subcharts_ = new QListWidget(tabs_);
-    subcharts_->setFrameShape(QFrame::NoFrame);
-    set_transparent_list(subcharts_);
-    subcharts_->setSelectionMode(QAbstractItemView::NoSelection);
+    subcharts_ = new NativeList(tabs_);
+    subcharts_->setMode(NativeList::Mode::Grid);
+    subcharts_->setSelectionEnabled(false);
+    subcharts_->setAccessibleName(QStringLiteral("副盘缩略图"));
     subcharts_->setIconSize(QSize(300, 300));
     subcharts_->setGridSize(QSize(326, 356));
-    subcharts_->setViewMode(QListView::IconMode);
-    subcharts_->setFlow(QListView::TopToBottom);
-    subcharts_->setWrapping(false);
-    subcharts_->setMovement(QListView::Static);
     subcharts_->setSpacing(6);
-    QPalette chart_palette = subcharts_->palette();
-    chart_palette.setColor(QPalette::Highlight, QColor(0, 0, 0, 0));
-    chart_palette.setColor(QPalette::HighlightedText, Theme::instance().textPrimary());
-    subcharts_->setPalette(chart_palette);
 
     // 副盘尺寸随侧栏宽度变化：拖动分隔条后防抖重渲染，切回副盘页时也检查。
     subchart_refresh_timer_ = new QTimer(this);
@@ -1209,9 +1185,8 @@ void MainWindow::refreshSubcharts() {
                                      .arg(item.deg)
                                      .arg(QString::fromStdString(item.sx_name),
                                           QString::fromStdString(item.ju_label));
-            auto* row = new QListWidgetItem(QIcon(pixmap), text, subcharts_);
-            row->setData(Qt::UserRole, item.deg);
-            row->setSizeHint(QSize(icon + 20, icon + 52));
+            const int row = subcharts_->addItem(text, pixmap);
+            subcharts_->setItemData(row, Qt::UserRole, item.deg);
         }
         return;
     }
@@ -1229,9 +1204,8 @@ void MainWindow::refreshSubcharts() {
         pixmap.setDevicePixelRatio(preview_dpr);
         pixmap.fill(Theme::instance().surface());
         preview.render(&pixmap);
-        auto* row = new QListWidgetItem(QIcon(pixmap), QStringLiteral("顺转 %1 宫").arg(i), subcharts_);
-        row->setData(Qt::UserRole, i);
-        row->setSizeHint(QSize(icon + 20, icon + 52));
+        const int row = subcharts_->addItem(QStringLiteral("顺转 %1 宫").arg(i), pixmap);
+        subcharts_->setItemData(row, Qt::UserRole, i);
     }
 }
 

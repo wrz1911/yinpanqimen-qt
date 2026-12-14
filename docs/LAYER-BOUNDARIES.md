@@ -24,6 +24,7 @@
 - `tyme::bazi::wang_xiang_of`（五行王相）；
 - `tyme::bazi::liu_yue/liu_ri/liu_shi`（流月/流日/流时）；
 - `tyme::bazi::shensha`（通用八字神煞规则与判定）；
+- `tyme::bazi::xiaoyun`（小运顺逆与干支序列）；
 - 名称输入 `string_view`、`SolarTermIndex` 强类型。
 
 ## libqimen（算法）
@@ -48,6 +49,7 @@
 | 王相文本 | `tyme::bazi::wang_xiang_of` | 通用五行旺衰 |
 | `compute_liu_yue/ri/shi` 循环 | `tyme::bazi::liu_*` | 通用八字历法查询；libqimen 只做 `Raw*` 适配 |
 | `shensha_rules` / 八字神煞判定 | `tyme::bazi::shensha` | 通用八字规则；libqimen 只做输入适配 |
+| `compute_xiaoyun` 规则 | `tyme::bazi::xiaoyun` | 通用小运顺逆；qimen 只做输入适配 |
 
 ## app（UI）
 

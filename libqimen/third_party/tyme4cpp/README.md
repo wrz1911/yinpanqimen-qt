@@ -71,7 +71,7 @@ tyme/
   `std::array<std::string_view, N>`，对象不再复制名称向量；
 - `SolarTermIndex`、`PalaceNumber` 等强类型进入公共契约；
 - 通用八字神煞规则与判定迁入 `tyme::bazi::shensha`；
-- 通用八字节令、人元司令、王相、流月/流日/流时迁入 `tyme::bazi`；
+- 通用八字节令、人元司令、王相、流月/流日/流时、小运迁入 `tyme::bazi`；
 - 移除临时 `std::regex` 解析，改为固定记录/显式扫描；
 - 新增内容不参与“与上游 ABI 对比”；本报告只比较共同历法/八字 API 的
   返回结果与性能。

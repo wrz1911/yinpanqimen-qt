@@ -33,7 +33,9 @@ struct DetailBlock {
 
 inline constexpr double kDetailGapHeight = 6.0;
 
+/// 把详解正文排版为结构化块（段落/编号/间隔）。
 std::vector<DetailBlock> format_detail(std::string_view text);
+/// 把结构化块还原为纯文本，用于复制/导出。
 std::string detail_to_plain(const std::vector<DetailBlock>& blocks);
 
 }  // namespace qimen::content

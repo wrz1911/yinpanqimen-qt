@@ -11,7 +11,7 @@
 ```text
 7 个公共枚举
 69 个公共结构
-33 个公共入口函数
+43 个公共入口函数
 ```
 
 生成表：
@@ -25,7 +25,7 @@
 - 结果/模型：`ChartResult`、`ChartData`、`PalaceData`、`ShanXiangItem`、
   `MingLiResult`、`ChuanRenResult`、`JinKouPan`、`XinPanFillResult` 等；
 - 请求/选项/分析/content 的公共结构；
-- 33 个公共入口函数签名；
+- 43 个公共入口函数签名；
 - 所有字段/枚举值的注释。
 
 **内部头已移出公共 ABI**：
@@ -59,6 +59,7 @@ libqimen/include/qimen/time/bazi_bridge.h -> libqimen/src/time/bazi_bridge.h
 
 - 通用历法/节气/农历/干支/八字基础规则在 `tyme`；
 - 通用八字神煞在 `tyme::bazi::shensha`；
+- 通用小运规则在 `tyme::bazi::xiaoyun`；
 - `libqimen` 只做奇门/命理产品规则、输入转换和 `expected` 错误包装；
 - `app` 只做 Qt/UI，不直接 include tyme；
 - `libqimen` 公共头不 include tyme；

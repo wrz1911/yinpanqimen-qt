@@ -57,7 +57,7 @@ tyme/
 - 名称表从 `vector<string>` 改为 `array<string_view,N>`；
 - 名称输入从 `const string&` 改为 `string_view`；
 - 节气索引改 `SolarTermIndex` 强类型；
-- 通用八字规则（节令/人元司令/王相/流月日时）归入 `tyme::bazi`；
+- 通用八字规则（节令/人元司令/王相/流月日时/小运）归入 `tyme::bazi`；
 - 通用八字神煞归入 `tyme::bazi::shensha`；
 - 懒加载表与缓存移入 `internal/`；
 - 解析层不再使用 `std::regex`；

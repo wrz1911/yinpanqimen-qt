@@ -10,7 +10,7 @@ struct/enum，并生成：
 
 - 7 个强类型枚举；
 - 69 个公共结构（当前自动发现结果）；
-- 33 个公共入口函数签名及声明上方 Doxygen 注释。
+- 43 个公共入口函数签名及声明上方 Doxygen 注释。
 
 内部 `src/time/bazi_bridge.h` 的 `Raw*` 适配类型已移出公共头，不进入此表；
 content/analysis/请求结构现在是公共类型的一部分。低层 utility 函数与模板反射

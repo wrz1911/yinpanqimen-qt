@@ -116,5 +116,8 @@ std::expected<std::vector<RawLiuYueItem>, std::string> compute_liu_yue(int year)
 std::expected<std::vector<RawLiuRiItem>, std::string> compute_liu_ri(int year, int month,
                                                                      const std::string& month_gz);
 std::expected<std::vector<RawLiuShiItem>, std::string> compute_liu_shi(int year, int month, int day);
+std::vector<std::string> compute_xiaoyun(std::string_view year_gan, std::string_view hour_gan,
+                                         std::string_view hour_zhi, std::string_view gender,
+                                         int count);
 
 }  // namespace qimen::time

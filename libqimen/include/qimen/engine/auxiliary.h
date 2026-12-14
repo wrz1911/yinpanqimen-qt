@@ -11,9 +11,13 @@
 
 namespace qimen::auxiliary {
 
+/// 按值符宫与阴/阳遁推演地八神（9 宫数组，0-based 存储）。
 std::array<std::string, 9> earth_deities(const ChartData& chart);
+/// 按值使门与阴/阳遁推演人八神（9 宫数组）。
 std::array<std::string, 9> human_deities(const ChartData& chart);
+/// 玄女十二字环（按十二地支索引）。
 std::array<std::string, 12> xuan_nv_ring(const ChartData& chart);
+/// 玄女四维字（9 宫数组）。
 std::array<std::string, 9> xuan_nv_corners(const ChartData& chart);
 
 }  // namespace qimen::auxiliary

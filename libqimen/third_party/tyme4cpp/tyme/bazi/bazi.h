@@ -488,6 +488,17 @@ namespace tyme {
     /// 某公历日的流时（12 个时辰）。
     std::vector<LiuShi> liu_shi(int year, int month, int day);
 
+    /// 小运：自时柱起，阳男阴女顺、阴男阳女逆，一年一位。
+    /// @param year_gan 年干（用于判定阳年）
+    /// @param hour_gan 时干
+    /// @param hour_zhi 时支
+    /// @param gender "男" 或其它（按女处理）
+    /// @param count 输出位数；<=0 使用 10
+    /// @return 小运干支列表（从第 1 位开始）
+    std::vector<std::string> xiaoyun(std::string_view year_gan, std::string_view hour_gan,
+                                     std::string_view hour_zhi, std::string_view gender,
+                                     int count = 10);
+
     }  // namespace bazi
 
 }  // namespace tyme

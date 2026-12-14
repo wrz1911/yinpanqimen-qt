@@ -253,4 +253,10 @@ std::expected<std::vector<RawLiuShiItem>, std::string> compute_liu_shi(int year,
     }
 }
 
+std::vector<std::string> compute_xiaoyun(std::string_view year_gan,
+                                         std::string_view hour_gan, std::string_view hour_zhi,
+                                         std::string_view gender, int count) {
+    return tyme::bazi::xiaoyun(year_gan, hour_gan, hour_zhi, gender, count);
+}
+
 }  // namespace qimen::time

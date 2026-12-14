@@ -20,7 +20,7 @@ struct MingLiDayunYear {
 
 struct MingLiDayunView {
     int visual_yun = 0;  // 0 = 小运；1..9 = 大运序号
-    int small_years = 0;  ///< 小运年龄列表
+    int small_years = 0;  ///< 小运起始年龄
     int first_dayun_year = 0;  ///< 首个大运起始年
     int selected_year = 0;  ///< 当前选中流年
     std::vector<DaYunItem> dayuns;  ///< 大运列表
@@ -52,6 +52,8 @@ struct MingLiViewData {
 };
 
 // current_year 显式传入，领域层不依赖系统时钟。
+/// 构建命理大运/流年/流月/流日/流时选择视图。
+/// @param current_year 显式传入当前年，领域层不读取系统时钟。
 MingLiViewData build_mingli_view(const ChartData& chart, int dayun, int year, int month,
                                  int day, int current_year);
 

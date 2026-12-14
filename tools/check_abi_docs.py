@@ -60,6 +60,14 @@ FUNCTION_TARGETS = [
     ("libqimen/include/qimen/engine/xinpan.h",
      ["compute_xinpan_fill", "xinpan_kun2_options", "xinpan_build_fly_order"]),
     ("libqimen/include/qimen/engine/shensha.h", ["compute_shensha"]),
+    ("libqimen/include/qimen/engine/auxiliary.h",
+     ["earth_deities", "human_deities", "xuan_nv_ring", "xuan_nv_corners"]),
+    ("libqimen/include/qimen/analysis/mingli_view.h", ["build_mingli_view"]),
+    ("libqimen/include/qimen/engine/jinkou_shensha.h", ["compute_jinkou_shensha"]),
+    ("libqimen/include/qimen/content/data.h",
+     ["resolve_shen_sha_key", "shen_sha_nature"]),
+    ("libqimen/include/qimen/content/detail_formatter.h",
+     ["format_detail", "detail_to_plain"]),
 ]
 
 
@@ -348,8 +356,8 @@ def render(structs: list[dict], enums: list[dict], functions: list[dict]) -> str
     lines += [
         "## 范围",
         "",
-        "本表覆盖结果/领域 ABI 结构、强类型枚举和 33 个公共入口函数；",
-        "请求结构、Raw 桥接层与内部类型由 `API-REFERENCE.md` / 头文件注释单独说明。",
+        "本表覆盖全部公共 struct/enum 及公共入口函数；",
+        "低层 utility 函数由 `API-REFERENCE.md` / 头文件注释单独说明。",
         "",
         "## 校验",
         "",

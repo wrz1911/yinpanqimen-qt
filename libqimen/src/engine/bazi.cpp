@@ -193,23 +193,8 @@ BaZiDaYunResult compute_dayun_from_chart(const BaziChart& chart, const BaZiReque
 
 std::vector<std::string> compute_xiaoyun(const std::vector<BaziPillar>& pillars,
                                          const std::string& gender, int count) {
-    std::vector<std::string> result;
-    if (pillars.size() < 4) return result;
-
-    const bool yang = !pillars[0].gan.empty() &&
-                      std::string_view("甲丙戊庚壬").find(pillars[0].gan) != std::string_view::npos;
-    const bool forward = yang == (gender == "男");
-    const int g0 = names::gan_index(pillars[3].gan);
-    const int z0 = names::zhi_index(pillars[3].zhi);
-    const int n = count > 0 ? count : 10;
-    for (int i = 1; i <= n; ++i) {
-        const int k = forward ? i : -i;
-        const int g = ((g0 + k) % 10 + 10) % 10;
-        const int z = ((z0 + k) % 12 + 12) % 12;
-        result.push_back(std::string(names::kHeavenStems[static_cast<std::size_t>(g)]) +
-                         std::string(names::kEarthBranches[static_cast<std::size_t>(z)]));
-    }
-    return result;
+    if (pillars.size() < 4) return {};
+    return time::compute_xiaoyun(pillars[0].gan, pillars[3].gan, pillars[3].zhi, gender, count);
 }
 
 std::pair<std::vector<std::string>, std::vector<std::string>> compute_yun_shensha(

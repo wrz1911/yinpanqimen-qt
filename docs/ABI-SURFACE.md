@@ -136,7 +136,7 @@
 | 字段 | 类型 | 默认值 | 注释 |
 |---|---|---|---|
 | `visual_yun` | `int` | `0` | 0 = 小运；1..9 = 大运序号 |
-| `small_years` | `int` | `0` | 小运年龄列表 |
+| `small_years` | `int` | `0` | 小运起始年龄 |
 | `first_dayun_year` | `int` | `0` | 首个大运起始年 |
 | `selected_year` | `int` | `0` | 当前选中流年 |
 | `dayuns` | `std::vector<DaYunItem>` | — | 大运列表 |
@@ -1163,11 +1163,21 @@
 | `xinpan_kun2_options` | `std::pair<std::string, std::string> xinpan_kun2_options(bool is_yin);` | 坤 2 地盘「戊」的两种取局结果：{2局, 5局}。 |
 | `xinpan_build_fly_order` | `std::array<int, 9> xinpan_build_fly_order(int ju_gong, bool is_yin);` | 飞步序列（从局宫起，阴逆阳顺）。 |
 | `compute_shensha` | `std::array<std::vector<std::string>, 6> compute_shensha( const std::vector<BaziPillar>& pillars, const std::string& gender, const std::optional<std::string>& yun_gz = std::nullopt, const std::optional<std::string>& ln_gz = std::nullopt);` | 六个槽位：0–3 四柱，4 大运，5 流年。 |
+| `earth_deities` | `std::array<std::string, 9> earth_deities(const ChartData& chart);` | 按值符宫与阴/阳遁推演地八神（9 宫数组，0-based 存储）。 |
+| `human_deities` | `std::array<std::string, 9> human_deities(const ChartData& chart);` | 按值使门与阴/阳遁推演人八神（9 宫数组）。 |
+| `xuan_nv_ring` | `std::array<std::string, 12> xuan_nv_ring(const ChartData& chart);` | 玄女十二字环（按十二地支索引）。 |
+| `xuan_nv_corners` | `std::array<std::string, 9> xuan_nv_corners(const ChartData& chart);` | 玄女四维字（9 宫数组）。 |
+| `build_mingli_view` | `MingLiViewData build_mingli_view(const ChartData& chart, int dayun, int year, int month, int day, int current_year);` | current_year 显式传入，领域层不依赖系统时钟。 构建命理大运/流年/流月/流日/流时选择视图。 current_year 显式传入当前年，领域层不读取系统时钟。 |
+| `compute_jinkou_shensha` | `JinKouShenShaResult compute_jinkou_shensha(int month_branch, int day_gz_index, const std::array<int, 5>& gan, const std::array<int, 5>& zhi, const std::array<int, 5>& kg, const std::array<int, 5>& kz, const std::string& year_gan, const std::string& month_gan, const std::string& day_gan, const std::string& hour_gan);` | 金口诀课体神煞：按四位干支与日旬计算十干/十二支/四位神煞。 |
+| `resolve_shen_sha_key` | `std::string_view resolve_shen_sha_key(std::string_view name);` | 神煞简称 → 释义键（精确，或唯一前缀）。 |
+| `shen_sha_nature` | `std::string_view shen_sha_nature(std::string_view name);` | 神煞吉凶：吉 / 凶 / 中（查不到返回「中」）。 |
+| `format_detail` | `std::vector<DetailBlock> format_detail(std::string_view text);` | 把详解正文排版为结构化块（段落/编号/间隔）。 |
+| `detail_to_plain` | `std::string detail_to_plain(const std::vector<DetailBlock>& blocks);` | 把结构化块还原为纯文本，用于复制/导出。 |
 
 ## 范围
 
-本表覆盖结果/领域 ABI 结构、强类型枚举和 33 个公共入口函数；
-请求结构、Raw 桥接层与内部类型由 `API-REFERENCE.md` / 头文件注释单独说明。
+本表覆盖全部公共 struct/enum 及公共入口函数；
+低层 utility 函数由 `API-REFERENCE.md` / 头文件注释单独说明。
 
 ## 校验
 

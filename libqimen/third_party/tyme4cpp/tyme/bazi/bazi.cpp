@@ -535,6 +535,28 @@ namespace tyme {
         return out;
     }
 
+    std::vector<std::string> xiaoyun(const std::string_view year_gan,
+                                     const std::string_view hour_gan,
+                                     const std::string_view hour_zhi,
+                                     const std::string_view gender, const int count) {
+        const auto year = HeavenStem::from_name(year_gan);
+        const auto hour_stem = HeavenStem::from_name(hour_gan);
+        const auto hour_branch = EarthBranch::from_name(hour_zhi);
+        const bool yang = year.get_index() % 2 == 0;
+        const bool forward = yang == (gender == "男");
+        const int n = count > 0 ? count : 10;
+        std::vector<std::string> out;
+        out.reserve(static_cast<std::size_t>(n));
+        for (int i = 1; i <= n; ++i) {
+            const int k = forward ? i : -i;
+            const int g = (hour_stem.get_index() + k + 100) % 10;
+            const int z = (hour_branch.get_index() + k + 120) % 12;
+            out.push_back(HeavenStem::from_index(g).get_name() +
+                          EarthBranch::from_index(z).get_name());
+        }
+        return out;
+    }
+
     }  // namespace bazi
 
 }  // namespace tyme

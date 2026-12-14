@@ -16,6 +16,7 @@ struct JinKouShenShaResult {
     std::string si_sh;  ///< 四大空亡
 };
 
+/// 金口诀课体神煞：按四位干支与日旬计算十干/十二支/四位神煞。
 JinKouShenShaResult compute_jinkou_shensha(int month_branch, int day_gz_index,
                                            const std::array<int, 5>& gan,
                                            const std::array<int, 5>& zhi,

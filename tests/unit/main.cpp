@@ -3,11 +3,14 @@
 #include <string>
 
 #include <array>
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <format>
 #include <random>
 #include <string_view>
+#include <thread>
+#include <vector>
 
 #if __cpp_lib_flat_map
 #include <flat_map>
@@ -48,7 +51,7 @@ namespace {
 int failures = 0;
 void expect(bool condition, const char* message);
 
-std::uint64_t golden_hash = 1469598103934665603ULL;
+thread_local std::uint64_t golden_hash = 1469598103934665603ULL;
 
 void golden_mix(std::string_view text) {
     for (const unsigned char byte : text) {
@@ -421,6 +424,107 @@ void test_parse_gongli_properties() {
         expect(first.has_value() == second.has_value() && (!first || *first == *second),
                "parse_gongli deterministic on random bytes");
     }
+}
+
+void test_concurrency_consistency() {
+    const std::array<qimen::CivilTime, 4> times = {{
+        {1900, 1, 1, 0, 0, 0},
+        {2026, 9, 23, 0, 6, 0},
+        {2033, 12, 22, 23, 59, 0},
+        {2100, 12, 31, 23, 59, 0},
+    }};
+    std::vector<qimen::ChartDataOptions> cases;
+    for (const auto& time : times) {
+        for (const auto type : {qimen::PanType::Shi, qimen::PanType::Ke,
+                                qimen::PanType::Xin, qimen::PanType::ShanXiang,
+                                qimen::PanType::ChuanRen, qimen::PanType::MingLi}) {
+            qimen::ChartDataOptions options;
+            options.time = time;
+            options.pan_type = type;
+            options.degree = (time.day * 7) % 360;
+            options.shanxiang_year = time.year;
+            options.gender = "乾造";
+            options.now_year = 2026;
+            cases.push_back(options);
+        }
+    }
+
+    const auto digest = [&cases]() -> std::uint64_t {
+        golden_hash = 1469598103934665603ULL;
+        for (const auto& options : cases) {
+            qimen::ChartRequest request;
+            request.year = options.time.year;
+            request.month = options.time.month;
+            request.day = options.time.day;
+            request.hour = options.time.hour;
+            request.minute = options.time.minute;
+            const auto context = qimen::time::resolve_time(request);
+            golden_mix(context.has_value());
+            if (context) {
+                golden_mix(context->gongli);
+                golden_mix(context->nongli);
+                golden_mix(context->year_gz);
+                golden_mix(context->month_gz);
+                golden_mix(context->day_gz);
+                golden_mix(context->hour_gz);
+                golden_mix(context->year_index);
+                golden_mix(context->hour_index);
+                golden_mix(context->hour_branch_index);
+                golden_mix(context->lunar_year);
+                golden_mix(context->lunar_month);
+                golden_mix(context->lunar_day);
+                golden_mix(context->is_leap);
+                golden_mix(qimen::term_index_value(context->term_index));
+                golden_mix(context->yue_jiang);
+                golden_mix(context->yue_jiang_index);
+            }
+            const auto chart = qimen::create_chart_data(options);
+            golden_mix(chart.has_value());
+            if (chart) {
+                golden_chart(*chart);
+            } else {
+                golden_mix(chart.error());
+            }
+        }
+        return golden_hash;
+    };
+
+    const auto saved = golden_hash;
+    const std::uint64_t baseline = digest();
+    expect(digest() == baseline, "concurrency baseline is deterministic");
+
+    constexpr int kThreads = 6;
+    constexpr int kIterations = 20;
+    std::vector<int> mismatches(kThreads, 0);
+    std::vector<int> exceptions(kThreads, 0);
+    std::atomic<int> ready{0};
+    std::atomic<bool> start{false};
+    std::vector<std::thread> threads;
+    threads.reserve(kThreads);
+    for (int t = 0; t < kThreads; ++t) {
+        threads.emplace_back([&, t] {
+            ready.fetch_add(1);
+            while (!start.load()) std::this_thread::yield();
+            try {
+                for (int iteration = 0; iteration < kIterations; ++iteration) {
+                    if (digest() != baseline) ++mismatches[static_cast<std::size_t>(t)];
+                }
+            } catch (...) {
+                exceptions[static_cast<std::size_t>(t)] = 1;
+            }
+        });
+    }
+    while (ready.load() < kThreads) std::this_thread::yield();
+    start.store(true);
+    for (auto& thread : threads) thread.join();
+
+    for (int t = 0; t < kThreads; ++t) {
+        expect(mismatches[static_cast<std::size_t>(t)] == 0,
+               "concurrent chart digest stable");
+        expect(exceptions[static_cast<std::size_t>(t)] == 0,
+               "concurrent chart computation does not throw");
+    }
+    golden_hash = saved;
 }
 
 void test_public_api_golden() {
@@ -849,6 +953,7 @@ int main() {
     test_compute_chart_pan_scope();
     test_parse_gongli_properties();
     test_public_api_golden();
+    test_concurrency_consistency();
     {
         qimen::ChartData data;
         data.palaces[0].palace_number = 1;

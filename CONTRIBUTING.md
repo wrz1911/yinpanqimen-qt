@@ -31,7 +31,8 @@ ctest --test-dir build --output-on-failure
 
 测试范围：
 
-- `tests/unit`：核心单测、C++26 库特性与 `parse_gongli` 随机/变异性质测试；
+- `tests/unit`：核心单测、C++26 库特性、`parse_gongli` 随机/变异性质测试与
+  六线程公共 API 并发一致性回归；
 - `tests/app`：历史/存档、会话状态与 `HistoryEntry::fromJson` 模糊性质测试；
 - `tests/ui`：离屏 QtTest 交互回归（主题、山向角度、心盘弹窗、金口诀、历史保存/加载，
   以及 `help_text::parse` 性质测试）；

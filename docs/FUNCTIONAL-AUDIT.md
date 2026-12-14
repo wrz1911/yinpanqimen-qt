@@ -104,7 +104,9 @@ ASan/UBSan：0 错误
 
 7. **线程安全**
    - tyme 热路径使用 `thread_local` 缓存；
-   - 已保证单线程确定性，但没有并发压测。
+   - 已加入多线程确定性回归：6 线程并行调用 `resolve_time` 与六盘型
+     `create_chart_data`，每轮与单线程输出指纹比对；
+   - 尚未做 ThreadSanitizer 与长时间压力测试。
 
 8. **解析器/序列化 fuzz**
    - `parse_gongli`、`HistoryEntry::fromJson`（随机字段变异与变异 JSON 文本）、
@@ -118,6 +120,6 @@ ASan/UBSan：0 错误
 - 有效路径覆盖；
 - 剩余 UI 交互路径；
 - 规则语义 oracle；
-- 并发与长期 fuzz。
+- ThreadSanitizer/长时间并发压力与长期 fuzz。
 
 这些属于下一阶段工程化，不是继续调数字。

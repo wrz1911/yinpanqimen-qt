@@ -7,7 +7,7 @@
 
 #include "qimen/engine/chart_data_factory.h"
 
-class QComboBox;
+class NativeComboBox;
 
 class ChuanRenDialog : public QDialog {
 public:
@@ -20,9 +20,9 @@ public:
     std::string ziJu() const;
 
 private:
-    QComboBox* yong_ = nullptr;
-    QComboBox* gui_ = nullptr;
-    QComboBox* nian_ = nullptr;
-    QComboBox* shi_ = nullptr;
-    QComboBox* zi_ = nullptr;
+    NativeComboBox* yong_ = nullptr;
+    NativeComboBox* gui_ = nullptr;
+    NativeComboBox* nian_ = nullptr;
+    NativeComboBox* shi_ = nullptr;
+    NativeComboBox* zi_ = nullptr;
 };

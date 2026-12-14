@@ -21,9 +21,9 @@ class NativeMenu : public QWidget {
 public:
     explicit NativeMenu(QWidget* parent = nullptr);
 
-    void addItem(const QString& text, std::function<void()> action);
+    void addItem(const QString& text, std::function<void()> action, bool checked = false);
     void addSeparator();
-    void popupAt(const QPoint& global_pos);
+    void popupAt(const QPoint& global_pos, int min_width = 0);
 
 protected:
     void paintEvent(QPaintEvent* event) override;
@@ -39,13 +39,14 @@ private:
         QString text;
         std::function<void()> action;
         bool separator = false;
+        bool checked = false;
     };
 
     int itemAt(const QPoint& pos) const;
     QRect itemRect(int index) const;
     void moveHover(int delta);
     void activate(int index);
-    void resizeToContent();
+    void resizeToContent(int min_width);
 
     QVector<Item> items_;
     int hover_ = -1;

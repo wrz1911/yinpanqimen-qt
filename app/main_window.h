@@ -18,7 +18,7 @@
 
 class BoardWidget;
 class QButtonGroup;
-class QComboBox;
+class NativeComboBox;
 class QFrame;
 class QCloseEvent;
 class QKeyEvent;
@@ -134,17 +134,17 @@ private:
     BoardWidget* board_ = nullptr;
     TimeSelector* time_selector_ = nullptr;
     TimeSelector* ml_time_selector_ = nullptr;
-    QComboBox* custom_ju_ = nullptr;
+    NativeComboBox* custom_ju_ = nullptr;
     QWidget* pan_options_ = nullptr;
     QSpinBox* degree_spin_ = nullptr;
     QSpinBox* sx_year_spin_ = nullptr;
     QLabel* sx_summary_ = nullptr;
     QLabel* degree_label_ = nullptr;
     QLabel* sx_year_label_ = nullptr;
-    QComboBox* shi_ke_combo_ = nullptr;
-    QComboBox* gui_ren_combo_ = nullptr;
-    QComboBox* zi_ju_combo_ = nullptr;
-    QComboBox* gender_combo_ = nullptr;
+    NativeComboBox* shi_ke_combo_ = nullptr;
+    NativeComboBox* gui_ren_combo_ = nullptr;
+    NativeComboBox* zi_ju_combo_ = nullptr;
+    NativeComboBox* gender_combo_ = nullptr;
     QLineEdit* name_edit_ = nullptr;
     QWidget* tool_column_ = nullptr;
     QWidget* side_panel_ = nullptr;
@@ -191,7 +191,7 @@ private:
     NativeTextView* chuanren_view_ = nullptr;
     QFrame* chuanren_card_ = nullptr;
     JinKouView* jinkou_view_ = nullptr;
-    QComboBox* jinkou_jiang_ = nullptr;
+    NativeComboBox* jinkou_jiang_ = nullptr;
     NativeList* subcharts_ = nullptr;
     QLabel* notice_ = nullptr;
     int ml_dayun_ = -1;

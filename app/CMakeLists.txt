@@ -29,6 +29,8 @@ qt_add_executable(qimen_app
     panels/native_tab_bar.h
     panels/native_tab_view.cpp
     panels/native_tab_view.h
+    panels/native_combo_box.cpp
+    panels/native_combo_box.h
     services/session_controller.cpp
     services/session_controller.h
     render/board_widget.cpp

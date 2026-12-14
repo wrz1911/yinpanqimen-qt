@@ -29,15 +29,15 @@ NativeMenu::NativeMenu(QWidget* parent) : QWidget(parent) {
     connect(&Theme::instance(), &Theme::changed, this, [this] { update(); });
 }
 
-void NativeMenu::addItem(const QString& text, std::function<void()> action) {
-    items_.append(Item{text, std::move(action), false});
+void NativeMenu::addItem(const QString& text, std::function<void()> action, bool checked) {
+    items_.append(Item{text, std::move(action), false, checked});
 }
 
 void NativeMenu::addSeparator() {
-    items_.append(Item{QString(), {}, true});
+    items_.append(Item{QString(), {}, true, false});
 }
 
-void NativeMenu::resizeToContent() {
+void NativeMenu::resizeToContent(int min_width) {
     font_ = Theme::instance().uiFont(13);
     const QFontMetricsF fm(font_);
     int text_width = 0;
@@ -50,11 +50,18 @@ void NativeMenu::resizeToContent() {
             text_width = qMax(text_width, qCeil(fm.horizontalAdvance(item.text)));
         }
     }
-    resize(qMax(160, text_width + 40), height);
+    resize(qMax(qMax(160, min_width), text_width + 40), height);
 }
 
-void NativeMenu::popupAt(const QPoint& global_pos) {
-    resizeToContent();
+void NativeMenu::popupAt(const QPoint& global_pos, int min_width) {
+    resizeToContent(min_width);
+    hover_ = -1;
+    for (int i = 0; i < items_.size(); ++i) {
+        if (items_[i].checked) {
+            hover_ = i;
+            break;
+        }
+    }
     int x = global_pos.x();
     int y = global_pos.y();
     if (QScreen* screen = QGuiApplication::screenAt(global_pos)) {
@@ -135,7 +142,8 @@ void NativeMenu::paintEvent(QPaintEvent*) {
                                      kMenuRadius - 2);
             painter.fillPath(highlight, wash);
         }
-        painter.setPen(Theme::instance().textPrimary());
+        painter.setPen(items_[i].checked ? Theme::instance().theme()
+                                         : Theme::instance().textPrimary());
         painter.drawText(r.adjusted(10, 0, -10, 0), Qt::AlignVCenter | Qt::AlignLeft,
                          items_[i].text);
     }

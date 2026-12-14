@@ -1,16 +1,16 @@
 #include "chuanren_dialog.h"
 
-#include <QComboBox>
 #include <QFormLayout>
 #include <QPushButton>
 #include <QVBoxLayout>
 
 #include "qimen/constants/names.h"
 #include "native_button_row.h"
+#include "native_combo_box.h"
 
 namespace {
 
-void selectText(QComboBox* combo, const std::string& text) {
+void selectText(NativeComboBox* combo, const std::string& text) {
     const int index = combo->findText(QString::fromStdString(text));
     combo->setCurrentIndex(index >= 0 ? index : 0);
 }
@@ -28,7 +28,7 @@ ChuanRenDialog::ChuanRenDialog(const qimen::ChartDataOptions& options, QWidget* 
     form->setHorizontalSpacing(14);
     form->setVerticalSpacing(10);
 
-    yong_ = new QComboBox(this);
+    yong_ = new NativeComboBox(this);
     yong_->addItem(QString());
     for (auto s : qimen::names::kHeavenStems) {
         yong_->addItem(QString::fromUtf8(s.data(), static_cast<int>(s.size())));
@@ -39,12 +39,12 @@ ChuanRenDialog::ChuanRenDialog(const qimen::ChartDataOptions& options, QWidget* 
     if (options.yong_shen) selectText(yong_, *options.yong_shen);
     form->addRow(QStringLiteral("用神"), yong_);
 
-    gui_ = new QComboBox(this);
+    gui_ = new NativeComboBox(this);
     gui_->addItems({QStringLiteral("阳贵"), QStringLiteral("阴贵")});
     selectText(gui_, options.gui_ren);
     form->addRow(QStringLiteral("贵人取法"), gui_);
 
-    nian_ = new QComboBox(this);
+    nian_ = new NativeComboBox(this);
     nian_->addItem(QString());
     for (auto gz : qimen::names::sixty_jia_zi()) {
         nian_->addItem(QString::fromUtf8(gz.data(), static_cast<int>(gz.size())));
@@ -52,12 +52,12 @@ ChuanRenDialog::ChuanRenDialog(const qimen::ChartDataOptions& options, QWidget* 
     if (options.nian_ming) selectText(nian_, *options.nian_ming);
     form->addRow(QStringLiteral("年命"), nian_);
 
-    shi_ = new QComboBox(this);
+    shi_ = new NativeComboBox(this);
     shi_->addItems({QStringLiteral("时家"), QStringLiteral("刻家")});
     selectText(shi_, options.shi_ke);
     form->addRow(QStringLiteral("起课法"), shi_);
 
-    zi_ = new QComboBox(this);
+    zi_ = new NativeComboBox(this);
     for (auto option : qimen::names::kCustomJuOptions) {
         zi_->addItem(QString::fromUtf8(option.data(), static_cast<int>(option.size())));
     }

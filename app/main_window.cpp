@@ -14,6 +14,7 @@
 #include "native_menu.h"
 #include "native_list.h"
 #include "native_tab_view.h"
+#include "native_combo_box.h"
 
 #include "nav_indicator.h"
 
@@ -28,7 +29,6 @@
 #include <QPropertyAnimation>
 #include <QGraphicsOpacityEffect>
 #include <QButtonGroup>
-#include <QComboBox>
 #include <QDateTime>
 #include <QAbstractSpinBox>
 #include <QCloseEvent>
@@ -481,13 +481,13 @@ QWidget* MainWindow::buildTopBar() {
     });
     layout->addWidget(ml_time_selector_);
 
-    custom_ju_ = new QComboBox(bar);
+    custom_ju_ = new NativeComboBox(bar);
     for (const auto& option : qimen::names::kCustomJuOptions) {
         custom_ju_->addItem(QString::fromUtf8(option.data(), static_cast<int>(option.size())));
     }
     custom_ju_->setAccessibleName(QStringLiteral("自选局"));
     custom_ju_->setFixedWidth(82);
-    connect(custom_ju_, &QComboBox::currentIndexChanged, this, &MainWindow::onCustomJuChanged);
+    connect(custom_ju_, &NativeComboBox::currentIndexChanged, this, &MainWindow::onCustomJuChanged);
     layout->addWidget(custom_ju_);
 
     pan_options_ = new QWidget(bar);
@@ -527,21 +527,21 @@ QWidget* MainWindow::buildTopBar() {
     sx_summary_->setAccessibleName(QStringLiteral("山向当前山名与局数"));
     pan_options->addWidget(sx_summary_);
 
-    shi_ke_combo_ = new QComboBox(pan_options_);
+    shi_ke_combo_ = new NativeComboBox(pan_options_);
     shi_ke_combo_->setAccessibleName(QStringLiteral("穿壬起课类型"));
     shi_ke_combo_->addItems({QStringLiteral("时家"), QStringLiteral("刻家")});
     shi_ke_combo_->setFixedWidth(76);
     shi_ke_combo_->setToolTip(QStringLiteral("穿壬：时家 / 刻家"));
     pan_options->addWidget(shi_ke_combo_);
 
-    gui_ren_combo_ = new QComboBox(pan_options_);
+    gui_ren_combo_ = new NativeComboBox(pan_options_);
     gui_ren_combo_->setAccessibleName(QStringLiteral("穿壬贵人"));
     gui_ren_combo_->addItems({QStringLiteral("阳贵"), QStringLiteral("阴贵")});
     gui_ren_combo_->setFixedWidth(76);
     gui_ren_combo_->setToolTip(QStringLiteral("穿壬：贵人求法"));
     pan_options->addWidget(gui_ren_combo_);
 
-    zi_ju_combo_ = new QComboBox(pan_options_);
+    zi_ju_combo_ = new NativeComboBox(pan_options_);
     zi_ju_combo_->setAccessibleName(QStringLiteral("穿壬自选局"));
     for (const auto& option : qimen::names::kCustomJuOptions) {
         zi_ju_combo_->addItem(QString::fromUtf8(option.data(), static_cast<int>(option.size())));
@@ -550,7 +550,7 @@ QWidget* MainWindow::buildTopBar() {
     zi_ju_combo_->setToolTip(QStringLiteral("穿壬：自选局"));
     pan_options->addWidget(zi_ju_combo_);
 
-    gender_combo_ = new QComboBox(pan_options_);
+    gender_combo_ = new NativeComboBox(pan_options_);
     gender_combo_->setAccessibleName(QStringLiteral("命理性别"));
     gender_combo_->addItems({QStringLiteral("乾造"), QStringLiteral("坤造")});
     gender_combo_->setFixedWidth(76);
@@ -581,19 +581,19 @@ QWidget* MainWindow::buildTopBar() {
         controller_->setShanXiangYear(value);
         refreshChart();
     });
-    connect(shi_ke_combo_, &QComboBox::currentTextChanged, this, [this](const QString& text) {
+    connect(shi_ke_combo_, &NativeComboBox::currentTextChanged, this, [this](const QString& text) {
         controller_->setShiKe(text);
         refreshChart();
     });
-    connect(gui_ren_combo_, &QComboBox::currentTextChanged, this, [this](const QString& text) {
+    connect(gui_ren_combo_, &NativeComboBox::currentTextChanged, this, [this](const QString& text) {
         controller_->setGuiRen(text);
         refreshChart();
     });
-    connect(zi_ju_combo_, &QComboBox::currentTextChanged, this, [this](const QString& text) {
+    connect(zi_ju_combo_, &NativeComboBox::currentTextChanged, this, [this](const QString& text) {
         controller_->setZiJu(text);
         refreshChart();
     });
-    connect(gender_combo_, &QComboBox::currentTextChanged, this, [this](const QString& text) {
+    connect(gender_combo_, &NativeComboBox::currentTextChanged, this, [this](const QString& text) {
         controller_->setGender(text);
         refreshChart();
     });
@@ -995,10 +995,10 @@ QWidget* MainWindow::buildSidePanel() {
     auto* jinkou_label = new QLabel(QStringLiteral("排盘方法"), jinkou_page);
     jinkou_label->setProperty("role", "muted");
     jinkou_head->addWidget(jinkou_label);
-    jinkou_jiang_ = new QComboBox(jinkou_page);
+    jinkou_jiang_ = new NativeComboBox(jinkou_page);
     jinkou_jiang_->addItems({QStringLiteral("中气换将"), QStringLiteral("交节换将")});
     jinkou_jiang_->setAccessibleName(QStringLiteral("金口诀换将口径"));
-    connect(jinkou_jiang_, &QComboBox::currentIndexChanged, this, [this](int index) {
+    connect(jinkou_jiang_, &NativeComboBox::currentIndexChanged, this, [this](int index) {
         controller_->setJiangMode(index);
         refreshChart();
     });
@@ -1545,7 +1545,7 @@ void MainWindow::applyHistoryEntry(const HistoryEntry& entry) {
                                                           : entry.options.time.year;
         sx_year_spin_->setValue(year);
     }
-    const auto setCombo = [](QComboBox* combo, const QString& text) {
+    const auto setCombo = [](NativeComboBox* combo, const QString& text) {
         if (!combo) return;
         const int index = combo->findText(text);
         if (index >= 0) {
@@ -1635,7 +1635,7 @@ void MainWindow::openHistory() {
     auto* filter_row = new QHBoxLayout;
     auto* filter_label = new QLabel(QStringLiteral("盘型"), &dialog);
     filter_label->setProperty("role", "muted");
-    auto* filter = new QComboBox(&dialog);
+    auto* filter = new NativeComboBox(&dialog);
     filter->addItem(QStringLiteral("全部"), 0);
     const std::array<std::pair<const char*, qimen::PanType>, 6> modes = {{
         {"时盘", qimen::PanType::Shi}, {"刻盘", qimen::PanType::Ke},
@@ -1698,7 +1698,7 @@ void MainWindow::openHistory() {
         HistoryStore::save(history_);
         dialog.accept();
     };
-    connect(filter, &QComboBox::currentIndexChanged, &dialog, [&] { rebuild(); });
+    connect(filter, &NativeComboBox::currentIndexChanged, &dialog, [&] { rebuild(); });
     connect(list, &NativeList::itemDoubleClicked, &dialog, [&](int) { openCurrent(); });
     connect(open, &QPushButton::clicked, &dialog, openCurrent);
     connect(favorite, &QPushButton::clicked, &dialog, [&] {
@@ -1815,7 +1815,7 @@ void MainWindow::openSettings() {
     auto* layout = new QVBoxLayout(&dialog);
     auto* form = new QFormLayout;
 
-    auto* theme = new QComboBox(&dialog);
+    auto* theme = new NativeComboBox(&dialog);
     theme->addItems({QStringLiteral("跟随系统"), QStringLiteral("象牙白"),
                      QStringLiteral("暗夜黑")});
     theme->setCurrentIndex(static_cast<int>(Theme::instance().mode()));
@@ -1945,7 +1945,7 @@ void MainWindow::keyPressEvent(QKeyEvent* event) {
     QWidget* focus = QApplication::focusWidget();
     const bool editing =
         qobject_cast<QLineEdit*>(focus) || qobject_cast<QAbstractSpinBox*>(focus) ||
-        qobject_cast<QComboBox*>(focus) || qobject_cast<NativeTextView*>(focus);
+        qobject_cast<NativeComboBox*>(focus) || qobject_cast<NativeTextView*>(focus);
     const bool item_view = qobject_cast<QAbstractItemView*>(focus) != nullptr;
 
     // Mini 模式下 Esc 退出（优先于其他处理）。

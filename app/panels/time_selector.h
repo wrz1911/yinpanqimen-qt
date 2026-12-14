@@ -5,7 +5,7 @@
 #include <QDateTime>
 #include <QWidget>
 
-class QComboBox;
+class NativeComboBox;
 
 class TimeSelector : public QWidget {
     Q_OBJECT
@@ -25,10 +25,10 @@ private:
     void rebuildDays(int year, int month, int keepDay);
     void emitChanged();
 
-    QComboBox* year_ = nullptr;
-    QComboBox* month_ = nullptr;
-    QComboBox* day_ = nullptr;
-    QComboBox* hour_ = nullptr;
-    QComboBox* minute_ = nullptr;
+    NativeComboBox* year_ = nullptr;
+    NativeComboBox* month_ = nullptr;
+    NativeComboBox* day_ = nullptr;
+    NativeComboBox* hour_ = nullptr;
+    NativeComboBox* minute_ = nullptr;
     bool syncing_ = false;
 };

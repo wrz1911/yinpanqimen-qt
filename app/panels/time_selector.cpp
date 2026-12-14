@@ -2,12 +2,13 @@
 
 #include "theme.h"
 
-#include <QComboBox>
 #include <QDate>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QSignalBlocker>
 #include <QtMath>
+
+#include "native_combo_box.h"
 
 TimeSelector::TimeSelector(QWidget* parent) : QWidget(parent) {
     auto* layout = new QHBoxLayout(this);
@@ -25,7 +26,7 @@ TimeSelector::TimeSelector(QWidget* parent) : QWidget(parent) {
 
     auto makeBox = [this, combo_font, metrics, chrome, box_h](int min, int max, int digits,
                                                               bool pad, int min_width) {
-        auto* box = new QComboBox(this);
+        auto* box = new NativeComboBox(this);
         for (int v = min; v <= max; ++v) {
             box->addItem(pad ? QString("%1").arg(v, 2, 10, QChar('0')) : QString::number(v));
         }
@@ -33,17 +34,17 @@ TimeSelector::TimeSelector(QWidget* parent) : QWidget(parent) {
         const int text_w = qCeil(metrics.horizontalAdvance(QString(digits, QLatin1Char('8'))));
         box->setFixedWidth(qMax(min_width, text_w + chrome));
         box->setFixedHeight(box_h);
-        connect(box, &QComboBox::currentIndexChanged, this, &TimeSelector::onPartChanged);
+        connect(box, &NativeComboBox::currentIndexChanged, this, &TimeSelector::onPartChanged);
         return box;
     };
 
     year_ = makeBox(1950, 2050, 4, false, 88);
     month_ = makeBox(1, 12, 2, false, 58);
-    day_ = new QComboBox(this);
+    day_ = new NativeComboBox(this);
     day_->setFont(combo_font);
     day_->setFixedWidth(qMax(58, qCeil(metrics.horizontalAdvance(QStringLiteral("88"))) + chrome));
     day_->setFixedHeight(box_h);
-    connect(day_, &QComboBox::currentIndexChanged, this, &TimeSelector::onPartChanged);
+    connect(day_, &NativeComboBox::currentIndexChanged, this, &TimeSelector::onPartChanged);
     hour_ = makeBox(0, 23, 2, true, 58);
     minute_ = makeBox(0, 59, 2, true, 58);
 

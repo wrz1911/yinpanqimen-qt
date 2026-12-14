@@ -13,9 +13,13 @@ if(QIMEN_ARCH_PROCESSOR MATCHES "^(x86_64|amd64)$")
     endif()
 elseif(QIMEN_ARCH_PROCESSOR MATCHES "^(aarch64|arm64)$")
     if(APPLE)
-        message(FATAL_ERROR "Apple Silicon 目前低于 ARMv9，不在支持范围")
+        # Apple Silicon 使用 Xcode/Apple Clang 的原生 arm64 基线；
+        # 不强制 -march=armv9-a，避免破坏 Apple 工具链和部署目标。
+        add_compile_definitions(QIMEN_ARCH_ARM_APPLE=1)
     elseif(MSVC)
-        message(FATAL_ERROR "ARMv9 基线需要 GCC/Clang，不支持 MSVC ARM64")
+        # MSVC ARM64 没有与 -march=armv9-a 等价的稳定开关；
+        # 由 Windows ARM64 工具链目标负责，守卫只确认目标架构。
+        add_compile_definitions(QIMEN_ARCH_ARM_WINDOWS=1)
     elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
         add_compile_definitions(QIMEN_ARCH_ARM_V9=1)
         add_compile_options(-march=armv9-a)

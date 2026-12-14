@@ -11,7 +11,9 @@
 > **本项目纯属实验项目，不可能兼顾旧版本**；旧环境只能自行通过虚拟机/容器
 > 运行受支持的滚动环境，项目不提供适配、安装脚本或支持。
 > **目标用户是开发者**；X11/XWayland 与旧特性完全不支持。
-> **CPU 最低基线：x86-64-v3 / ARMv9-A**；更老硬件与其它架构不支持。
+> **CPU 最低基线：x86-64-v3；Linux/Windows ARM64 为 ARMv9-A**；
+> Apple Silicon 走 Xcode/Apple Clang 原生 ARM64；更老硬件与其它架构不支持。
+> 启动时执行基线指令自检，不使用运行时指令集回退。
 
 ## 1. 当前版本（2026-12-14 实测）
 
@@ -39,7 +41,8 @@
 |---|---|
 | Qt（qt6-base / qt6-wayland） | 6.12 |
 | CPU（x86） | **x86-64-v3**（AVX2/BMI1/BMI2/FMA/LZCNT/POPCNT） |
-| CPU（ARM） | **ARMv9-A** |
+| CPU（ARM Linux/Windows） | **ARMv9-A** |
+| CPU（Apple Silicon） | Xcode/Apple Clang 原生 ARM64 |
 | systemd / systemd-libs / libsystemd | 262 |
 | KWin / plasma-desktop | 6.8 |
 | Wayland | 1.26 |

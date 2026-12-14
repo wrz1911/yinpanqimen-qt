@@ -34,8 +34,11 @@ MSVC 本机无工具链，未做实测，不声称支持。
 - `std::ranges::find`/`std::ranges::contains`/`std::ranges::none_of`：
   替代手写迭代器算法；
 - `std::countr_zero`：位扫描热点，x86-64-v3 走 TZCNT、ARMv9 走 CLZ；
-- CPU 基线：x86-64-v3 / ARMv9-A；CMake 用 `-march` 与架构守卫强制，
+- CPU 基线：x86-64-v3；Linux/Windows ARM64 为 ARMv9-A；Apple Silicon
+  使用 Xcode/Apple Clang 原生 ARM64；CMake 用 `-march` 与架构守卫强制，
   不提供旧指令集回退；
+- 启动自检实际执行 AVX2/FMA/BMI1/BMI2/LZCNT/POPCNT 或 ARM NEON/FMA/CLZ/CNT
+  代表指令，失败直接抛异常；
 - `std::expected`/`std::format`/`std::optional`/`std::string_view`：按实际标准使用；
 - Qt 6 容器统一 `QList`，Qt 6.12 弃用 API 在编译期禁用，弃用警告视为错误；
 - `libqimen/include/qimen/features.h`：`QIMEN_CXX_VERSION`、pack indexing、

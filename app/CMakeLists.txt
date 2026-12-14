@@ -3,6 +3,8 @@ set(CMAKE_AUTORCC ON)
 
 qt_add_executable(qimen_app
     main.cpp
+    arch/cpu_features.cpp
+    arch/cpu_features.h
     theme/theme.cpp
     services/history_store.cpp
     theme/theme.h

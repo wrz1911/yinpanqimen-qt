@@ -22,6 +22,14 @@
 #  if !defined(__ARM_ARCH) || __ARM_ARCH < 9
 #    error "ARM 基线需要 ARMv9-A（-march=armv9-a）"
 #  endif
+#elif defined(QIMEN_ARCH_ARM_APPLE)
+#  if !defined(__aarch64__) || !defined(__APPLE__)
+#    error "QIMEN_ARCH_ARM_APPLE 需要 Apple Silicon arm64"
+#  endif
+#elif defined(QIMEN_ARCH_ARM_WINDOWS)
+#  if !defined(_M_ARM64) && !defined(__aarch64__)
+#    error "QIMEN_ARCH_ARM_WINDOWS 需要 Windows arm64"
+#  endif
 #else
-#  error "未定义 QIMEN_ARCH_X86_64_V3 或 QIMEN_ARCH_ARM_V9"
+#  error "未定义受支持的 CPU 架构宏"
 #endif

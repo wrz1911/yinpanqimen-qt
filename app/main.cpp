@@ -13,12 +13,14 @@
 #if defined(QIMEN_HAS_VARLINK)
 #include "instance_server.h"
 #endif
+#include "arch/cpu_features.h"
 #include "app_paths.h"
 #include "main_window.h"
 #include "theme.h"
 
 int main(int argc, char** argv) {
     try {
+    qimen::arch::verify_cpu_features();
     // X11/xcb 支持已移除；在 QApplication 初始化前直接拒绝强制 xcb。
     if (qEnvironmentVariable("QT_QPA_PLATFORM") == QLatin1String("xcb")) {
         throw std::runtime_error(

@@ -98,6 +98,50 @@ void golden_chart(const qimen::ChartData& data) {
     for (const auto& value : data.hidden_stems) golden_mix(value);
     for (const auto& value : data.ma_markers) golden_mix(value);
     golden_mix(data.outer_ring_mode);
+    if (data.chuan_ren) {
+        for (const auto& value : data.chuan_ren->ring_branches) golden_mix(value);
+        for (const auto& value : data.chuan_ren->ring_stems) golden_mix(value);
+        for (const auto& value : data.chuan_ren->ring_generals) golden_mix(value);
+        for (const auto& value : data.chuan_ren->ring_duty) golden_mix(value);
+        for (const auto& value : data.chuan_ren->san_chuan_stems) golden_mix(value);
+        for (const auto& value : data.chuan_ren->san_chuan_branches) golden_mix(value);
+        golden_mix(data.chuan_ren->gui_ren);
+        golden_mix(data.chuan_ren->yong_shen);
+        golden_mix(data.chuan_ren->nian_ming);
+    }
+    if (data.ming_li) {
+        const auto& m = *data.ming_li;
+        golden_mix(m.name); golden_mix(m.gender); golden_mix(m.zodiac);
+        for (const auto& value : m.ten_gods) golden_mix(value);
+        for (const auto& value : m.hidden_stems) golden_mix(value);
+        for (const auto& value : m.na_yin) golden_mix(value);
+        for (const auto& value : m.stage) golden_mix(value);
+        for (const auto& value : m.self_sit) golden_mix(value);
+        for (const auto& value : m.kong) golden_mix(value);
+        for (const auto& value : m.shen_sha) { golden_mix(value.first); golden_mix(value.second); }
+        golden_mix(m.tai_yuan); golden_mix(m.tai_yuan_na_yin);
+        golden_mix(m.ming_gong); golden_mix(m.ming_gong_na_yin);
+        golden_mix(m.shen_gong); golden_mix(m.shen_gong_na_yin);
+        golden_mix(m.wang_xiang); golden_mix(m.si_ling); golden_mix(m.birth_year);
+        golden_mix(m.qi_yun_desc);
+        for (const auto& d : m.da_yun) { golden_mix(d.start_year); golden_mix(d.gan_zhi); golden_mix(d.ten_god); }
+        for (const auto& n : m.liu_nian) { golden_mix(n.year); golden_mix(n.gan_zhi); golden_mix(n.age); }
+    }
+    if (data.shan_xiang) {
+        golden_mix(data.shan_xiang->degree); golden_mix(data.shan_xiang->year);
+        golden_mix(data.shan_xiang->mountain_name); golden_mix(data.shan_xiang->huang_quan);
+    }
+    if (data.jin_kou) {
+        const auto& j = *data.jin_kou;
+        for (const auto& value : j.si_zhu) golden_mix(value);
+        for (const auto& value : j.kong4) golden_mix(value);
+        golden_mix(j.yue_jiang); golden_mix(j.yue_jiang_name); golden_mix(j.day_night);
+        golden_mix(j.current_index); golden_mix(j.wang_wu_xing);
+        for (const auto& value : j.wu_dong) golden_mix(value);
+        for (const auto& value : j.san_dong) golden_mix(value);
+        golden_mix(j.current().ren_yuan); golden_mix(j.current().gui_shen);
+        golden_mix(j.current().jiang_shen); golden_mix(j.current().di_fen_zhi);
+    }
     (void)sizeof(PanType);
 }
 
@@ -155,7 +199,7 @@ void test_public_api_golden() {
             golden_mix(jinkou->jin_kou.has_value());
         }
     }
-    expect(golden_hash == 17621965798515939739ULL, "public API golden hash");
+    expect(golden_hash == 3494513762326271263ULL, "public API golden hash");
 }
 void expect(bool condition, const char* message) {
     if (!condition) {

@@ -74,19 +74,7 @@ namespace tyme::util {
         1980, 51.0, 1.29, -0.026, 0.0032,
         2000, 63.87, 0.1, 0, 0,
         2005, 64.7, 0.21, 0, 0,
-        2012, 66.8, 0.22, 0, 0,
-        // 2018, 69.0, 0.36, 0, 0,
-        // 使用skyfeild的DE440s△T预测数据拟合
-        2016, 68.1024, 0.5456, -0.0542, -0.001172,
-        2020, 69.3612, 0.0422, -0.0502, 0.006216,
-        2024, 69.1752, -0.0335, -0.0048, 0.000811,
-        2028, 69.0206, -0.0275, 0.0055, -0.000014,
-        2032, 68.9981, 0.0163, 0.0054, 0.000006,
-        2036, 69.1498, 0.0599, 0.0053, 0.000026,
-        2040, 69.4751, 0.1035, 0.0051, 0.000046,
-        2044, 69.9737, 0.1469, 0.0050, 0.000066,
-        2048, 70.6451, 0.1903, 0.0049, 0.000085,
-        2050, 71.0457
+        2012, 66.8, 0.22, 0, 0
     };
 
     const double ShouXingUtil::XL0[] = {
@@ -531,20 +519,58 @@ namespace tyme::util {
         return -20 + jsd * dy * dy;
     }
 
-    double ShouXingUtil::dt_calc(double y) {
-        // DT_AT 已扩展到 2050；必须使用真实长度，不能沿用旧的 122。
-        constexpr int size = static_cast<int>(sizeof(DT_AT) / sizeof(DT_AT[0]));
-        const double y0 = DT_AT[size - 2];
-        const double t0 = DT_AT[size - 1];
-        if (y >= y0) {
-            constexpr double jsd = 31;
-            if (y > y0 + 100) {
-                return dt_ext(y, jsd);
-            }
-            return dt_ext(y, jsd) - (dt_ext(y0, jsd) - t0) * (y0 + 100 - y) / 100;
+    namespace {
+
+        // 2012–2024 的 ΔT 近期节点（秒），PCHIP 斜率由四点单调样条预先算好；
+        // 连续通过历史节点，避免旧表在分段边界的跳变。
+        constexpr std::array<double, 4> kDtRecentYears = {2012.0, 2016.0, 2020.0, 2024.0};
+        constexpr std::array<double, 4> kDtRecentValues = {66.8, 68.1024, 69.3612, 69.1752};
+        constexpr std::array<double, 4> kDtRecentSlopes = {
+            0.33105, 0.3200572232, 0.0, -0.1395};
+        constexpr double kDtLastObservedYear = 2024.0;
+        constexpr double kDtTransitionEnd = 2036.0;
+
+        // Stephenson/Morrison/Hohenkerk 2016 公开长期三次式（单位：秒）。
+        double delta_t_shm2016(double y) {
+            const double b = y - 2000.0;
+            return 64.0 + b * 521.0 / 3000.0 + b * b / 1250.0 +
+                   b * b * b * 121.0 / 30000000.0;
         }
-        int i;
-        for (i = 0; i < size; i += 5) {
+
+        double delta_t_after_2012(double y) {
+            if (y >= kDtTransitionEnd) {
+                return delta_t_shm2016(y);
+            }
+            if (y >= kDtLastObservedYear) {
+                const double weight =
+                    (kDtTransitionEnd - y) / (kDtTransitionEnd - kDtLastObservedYear);
+                const double residual =
+                    kDtRecentValues.back() - delta_t_shm2016(kDtLastObservedYear);
+                return delta_t_shm2016(y) + residual * weight;
+            }
+            for (std::size_t i = 0; i + 1 < kDtRecentYears.size(); ++i) {
+                if (y > kDtRecentYears[i + 1]) continue;
+                const double h = kDtRecentYears[i + 1] - kDtRecentYears[i];
+                const double t = (y - kDtRecentYears[i]) / h;
+                const double t2 = t * t;
+                const double t3 = t2 * t;
+                return (2.0 * t3 - 3.0 * t2 + 1.0) * kDtRecentValues[i] +
+                       (t3 - 2.0 * t2 + t) * h * kDtRecentSlopes[i] +
+                       (-2.0 * t3 + 3.0 * t2) * kDtRecentValues[i + 1] +
+                       (t3 - t2) * h * kDtRecentSlopes[i + 1];
+            }
+            return kDtRecentValues.back();
+        }
+
+    }  // namespace
+
+    double ShouXingUtil::dt_calc(double y) {
+        if (y >= kDtRecentYears.front()) {
+            return delta_t_after_2012(y);
+        }
+        constexpr int size = static_cast<int>(sizeof(DT_AT) / sizeof(DT_AT[0]));
+        int i = 0;
+        for (; i + 5 < size; i += 5) {
             if (y < DT_AT[i + 5]) {
                 break;
             }

@@ -4,6 +4,7 @@
 
 #include <array>
 #include <atomic>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <format>
@@ -44,6 +45,7 @@
 #include "qimen/time/tyme_bridge.h"
 #include "qimen/reflect.h"
 #include "qimen/utf8.h"
+#include "tyme/core/util.h"
 #include "tyme/tyme.h"
 
 namespace {
@@ -606,10 +608,10 @@ void test_public_api_golden() {
             }
         }
     }
-    if (golden_hash != 4273053412533221789ULL) {
+    if (golden_hash != 12368793008998682678ULL) {
         std::cerr << "golden hash: " << golden_hash << "\n";
     }
-    expect(golden_hash == 4273053412533221789ULL, "public API golden hash");
+    expect(golden_hash == 12368793008998682678ULL, "public API golden hash");
 }
 void expect(bool condition, const char* message) {
     if (!condition) {
@@ -718,6 +720,28 @@ void test_tyme_lunar_year_months() {
         expect(months.front().get_month() == 1, "tyme lunar year starts month 1");
         expect(months.back().get_month() == 12, "tyme lunar year ends month 12");
     }
+}
+
+void test_delta_t_model() {
+    using tyme::util::ShouXingUtil;
+    constexpr double eps = 1e-6;
+    for (const double year : {2012.0, 2016.0, 2020.0, 2024.0, 2025.0, 2028.0,
+                              2032.0, 2036.0, 2040.0, 2044.0, 2048.0, 2050.0}) {
+        expect(std::abs(ShouXingUtil::dt_calc(year - eps) - ShouXingUtil::dt_calc(year)) < 0.01,
+               "dt_calc continuous at node");
+    }
+    expect(std::abs(ShouXingUtil::dt_calc(2016.0) - 68.1024) < 1e-9,
+           "dt_calc 2016 observed node");
+    expect(std::abs(ShouXingUtil::dt_calc(2020.0) - 69.3612) < 1e-9,
+           "dt_calc 2020 observed node");
+    expect(std::abs(ShouXingUtil::dt_calc(2024.0) - 69.1752) < 1e-9,
+           "dt_calc 2024 observed node");
+    expect(std::abs(ShouXingUtil::dt_calc(2036.0) -
+                    (64.0 + 36.0 * 521.0 / 3000.0 + 36.0 * 36.0 / 1250.0 +
+                     36.0 * 36.0 * 36.0 * 121.0 / 30000000.0)) < 1e-9,
+           "dt_calc 2036 SHM 2016 transition");
+    expect(std::abs(ShouXingUtil::dt_calc(2100.0) - 93.4) < 1e-9,
+           "dt_calc 2100 SHM 2016");
 }
 
 int main() {
@@ -962,6 +986,7 @@ int main() {
     }
     test_tyme_lunar_year_months();
     test_tyme_regression();
+    test_delta_t_model();
 
     if (failures == 0) {
         std::cout << "qimen_unit_tests: all passed\n";

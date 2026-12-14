@@ -189,6 +189,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - 公共 API：[`docs/API-REFERENCE.md`](docs/API-REFERENCE.md)
 - ABI 审计：[`docs/ABI-AUDIT.md`](docs/ABI-AUDIT.md)
 - libqimen 审核：[`docs/LIBQIMEN-AUDIT.md`](docs/LIBQIMEN-AUDIT.md)
+- 人排时盘手册：[`docs/QIMEN-MANUAL.md`](docs/QIMEN-MANUAL.md)
 - APP 审核：[`docs/APP-AUDIT.md`](docs/APP-AUDIT.md)
 - 快速构建：`QIMEN_JOBS=24 ./tools/fast_cycle.sh`（[`docs/BUILD-FAST.md`](docs/BUILD-FAST.md)）
 - 内容表契约：[`docs/CONTENT-DATA.md`](docs/CONTENT-DATA.md)

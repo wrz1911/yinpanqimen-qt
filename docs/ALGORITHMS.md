@@ -20,6 +20,8 @@
 | 盘型 | 核心引擎 | 主要输出 |
 |---|---|---|
 | 时盘 | `compute_chart` | 九宫、八门、九星、八神、值符值使、驿马空亡 |
+
+> 时盘的人工排盘步骤、算例和 LLM 专用伪代码见 [`QIMEN-MANUAL.md`](QIMEN-MANUAL.md)。
 | 刻盘 | `compute_chart` | 刻柱起局、刻家参数 |
 | 心盘 | `compute_xinpan` / `compute_chart` | 手动布宫、飞布顺序、坤二选项 |
 | 山向 | `compute_shanxiang` | 24 山、360°、逐度副盘 |

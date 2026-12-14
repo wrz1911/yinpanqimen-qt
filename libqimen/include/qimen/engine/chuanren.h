@@ -51,7 +51,7 @@ struct ShiYunMing {
 
 struct ChuanRenResult {
     std::string gongli;  ///< 公历文本
-    std::string nongli;  ///< 农历文本
+    std::string nongli;  ///< 农历文本（历史字段：十二月月名可能为空；准确文本用 time::lunar_texts）
     std::string sizhu;       // 四柱
     std::string jieqi;  ///< 节气区间
     std::string ju_label;  ///< 局名

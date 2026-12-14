@@ -69,7 +69,7 @@ struct GzResult {
 /// 这是值对象；`std::array` 保证固定大小，调用方可直接按宫号索引。
 struct ChartResult {
     std::string gongli;     ///< 公历显示文本
-    std::string nongli;     ///< 农历显示文本（历史字段：十二月可能少「腊」；准确文本用 time::lunar_texts）
+    std::string nongli;     ///< 农历显示文本（历史字段：十二月月名可能为空；准确文本用 time::lunar_texts）
     std::string yin_yang;   ///< "阴"/"阳"
     int ju_num = 0;         ///< 局数 1–9
     std::string ju_label;   ///< 例如「阳遁三局」

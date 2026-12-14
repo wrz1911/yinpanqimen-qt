@@ -537,7 +537,7 @@
 | 字段 | 类型 | 默认值 | 注释 |
 |---|---|---|---|
 | `gongli` | `std::string` | — | 公历文本 |
-| `nongli` | `std::string` | — | 农历文本 |
+| `nongli` | `std::string` | — | 农历文本（历史字段：十二月月名可能为空；准确文本用 time::lunar_texts） |
 | `sizhu` | `std::string` | — | 四柱 |
 | `jieqi` | `std::string` | — | 节气区间 |
 | `ju_label` | `std::string` | — | 局名 |
@@ -1023,7 +1023,7 @@
 | 字段 | 类型 | 默认值 | 注释 |
 |---|---|---|---|
 | `gongli` | `std::string` | — | 公历显示文本 |
-| `nongli` | `std::string` | — | 农历显示文本（历史字段：十二月可能少「腊」；准确文本用 time::lunar_texts） |
+| `nongli` | `std::string` | — | 农历显示文本（历史字段：十二月月名可能为空；准确文本用 time::lunar_texts） |
 | `yin_yang` | `std::string` | — | "阴"/"阳" |
 | `ju_num` | `int` | `0` | 局数 1–9 |
 | `ju_label` | `std::string` | — | 例如「阳遁三局」 |
@@ -1103,7 +1103,7 @@
 |---|---|---|---|
 | `effective` | `CivilTime` | — | 有效时间 |
 | `gongli` | `std::string` | — | 「2026年10月19日 19:47」 |
-| `nongli` | `std::string` | — | 农历文本 |
+| `nongli` | `std::string` | — | 农历文本（历史字段：十二月月名可能为空；准确文本用 lunar_texts） |
 | `year_gz` | `std::string` | — | 年柱干支 |
 | `month_gz` | `std::string` | — | 月柱干支 |
 | `day_gz` | `std::string` | — | 日柱干支 |

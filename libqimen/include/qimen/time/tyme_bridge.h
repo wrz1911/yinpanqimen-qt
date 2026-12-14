@@ -54,7 +54,7 @@ std::expected<SolarContext, std::string> resolve_time(const ChartRequest& reques
 struct ChuanRenContext {
     CivilTime effective;  ///< 有效时间
     std::string gongli;   // 「2026年10月19日 19:47」
-    std::string nongli;  ///< 农历文本
+    std::string nongli;  ///< 农历文本（历史字段：十二月月名可能为空；准确文本用 lunar_texts）
     std::string year_gz;  ///< 年柱干支
     std::string month_gz;  ///< 月柱干支
     std::string day_gz;  ///< 日柱干支

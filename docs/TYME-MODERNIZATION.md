@@ -168,3 +168,9 @@ optional/
 - `RabByungMonth` 的内联大构造与 `std::istringstream` 移到 `optional.cpp`；
 - 公共头不再包含 `<sstream>`；
 - `optional.h` 显式包含 `<stdexcept>`，不依赖传递 include。
+
+## 解析层进展
+
+- `util.cpp` 的 `decode()` 已从 30+ 次 `std::regex_replace` 改为单次字符映射；
+- 天文级数解码不再构造 regex，输出与旧实现一致；
+- `optional.cpp` / `loop_types.cpp` 的 regex 解析仍待继续迁移。

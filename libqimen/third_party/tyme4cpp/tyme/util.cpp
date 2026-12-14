@@ -1,5 +1,4 @@
 #include "util.h"
-#include <regex>
 #include <string_view>
 #include <cmath>
 #include <numbers>
@@ -363,38 +362,46 @@ namespace tyme::util {
         "EqoFscDcrFpmEsF2DfFideFelFpFfFfFiaipqti1ksttikptikqckstekqttgkqttgkqteksttikptikq2fjstgjqttjkqttgkqtekstfkptikq2tijstgjiFkirFsAeACoFsiDaDiADc1AFbBfgdfikijFifegF1FhaikgFag1E2btaieeibggiffdeigFfqDfaiBkF1kEaikhkigeidhhdiegcFfakF1ggkidbiaedksaFffckekidhhdhdikcikiakicjF1deedFhFccgicdekgiFbiaikcfi1kbFibefgEgFdcFkFeFkdcfkF1kfkcickEiFkDacFiEfbiaejcFfffkhkdgkaiei1ehigikhdFikfckF1dhhdikcfgjikhfjicjicgiehdikcikggcifgiejF1jkieFhegikggcikFegiegkfjebhigikggcikdgkaFkijcfkcikfkcifikiggkaeeigefkcdfcfkhkdgkegieidhijcFfakhfgeidieidiegikhfkfckfcjbdehdikggikgkfkicjicjF1dbidikFiggcifgiejkiegkigcdiegfggcikdbgfgefjF1kfegikggcikdgFkeeijcfkcikfkekcikdgkabhkFikaffcfkhkdgkegbiaekfkiakicjhfgqdq2fkiakgkfkhfkfcjiekgFebicggbedF1jikejbbbiakgbgkacgiejkijjgigfiakggfggcibFifjefjF1kfekdgjcibFeFkijcfkfhkfkeaieigekgbhkfikidfcjeaibgekgdkiffiffkiakF1jhbakgdki1dj1ikfkicjicjieeFkgdkicggkighdF1jfgkgfgbdkicggfggkidFkiekgijkeigfiskiggfaidheigF1jekijcikickiggkidhhdbgcfkFikikhkigeidieFikggikhkffaffijhidhhakgdkhkijF1kiakF1kfheakgdkifiggkigicjiejkieedikgdfcggkigieeiejfgkgkigbgikicggkiaideeijkefjeijikhkiggkiaidheigcikaikffikijgkiahi1hhdikgjfifaakekighie1hiaikggikhkffakicjhiahaikggikhkijF1kfejfeFhidikggiffiggkigicjiekgieeigikggiffiggkidheigkgfjkeigiegikifiggkidhedeijcfkFikikhkiggkidhh1ehigcikaffkhkiggkidhh1hhigikekfiFkFikcidhh1hitcikggikhkfkicjicghiediaikggikhkijbjfejfeFhaikggifikiggkigiejkikgkgieeigikggiffiggkigieeigekijcijikggifikiggkideedeijkefkfckikhkiggkidhh1ehijcikaffkhkiggkidhh1hhigikhkikFikfckcidhh1hiaikgjikhfjicjicgiehdikcikggifikigiejfejkieFhegikggifikiggfghigkfjeijkhigikggifikiggkigieeijcijcikfksikifikiggkidehdeijcfdckikhkiggkhghh1ehijikifffffkhsFngErD1pAfBoDd1BlEtFqA2AqoEpDqElAEsEeB2BmADlDkqBtC1FnEpDqnEmFsFsAFnllBbFmDsDiCtDmAB2BmtCgpEplCpAEiBiEoFqFtEqsDcCnFtADnFlEgdkEgmEtEsCtDmADqFtAFrAtEcCqAE1BoFqC1F1DrFtBmFtAC2ACnFaoCgADcADcCcFfoFtDlAFgmFqBq2bpEoAEmkqnEeCtAE1bAEqgDfFfCrgEcBrACfAAABqAAB1AAClEnFeCtCgAADqDoBmtAAACbFiAAADsEtBqAB2FsDqpFqEmFsCeDtFlCeDtoEpClEqAAFrAFoCgFmFsFqEnAEcCqFeCtFtEnAEeFtAAEkFnErAABbFkADnAAeCtFeAfBoAEpFtAABtFqAApDcCGJ");
 
     std::string ShouXingUtil::decode(const std::string &s) {
-        std::string o = "0000000000";
-        std::string o2 = o + o;
-        std::string rs = std::regex_replace(s, std::regex("J"), "00");
-        rs = std::regex_replace(rs, std::regex("I"), "000");
-        rs = std::regex_replace(rs, std::regex("H"), "0000");
-        rs = std::regex_replace(rs, std::regex("G"), "00000");
-        rs = std::regex_replace(rs, std::regex("t"), "02");
-        rs = std::regex_replace(rs, std::regex("s"), "002");
-        rs = std::regex_replace(rs, std::regex("r"), "0002");
-        rs = std::regex_replace(rs, std::regex("q"), "00002");
-        rs = std::regex_replace(rs, std::regex("p"), "000002");
-        rs = std::regex_replace(rs, std::regex("o"), "0000002");
-        rs = std::regex_replace(rs, std::regex("n"), "00000002");
-        rs = std::regex_replace(rs, std::regex("m"), "000000002");
-        rs = std::regex_replace(rs, std::regex("l"), "0000000002");
-        rs = std::regex_replace(rs, std::regex("k"), "01");
-        rs = std::regex_replace(rs, std::regex("j"), "0101");
-        rs = std::regex_replace(rs, std::regex("i"), "001");
-        rs = std::regex_replace(rs, std::regex("h"), "001001");
-        rs = std::regex_replace(rs, std::regex("g"), "0001");
-        rs = std::regex_replace(rs, std::regex("f"), "00001");
-        rs = std::regex_replace(rs, std::regex("e"), "000001");
-        rs = std::regex_replace(rs, std::regex("d"), "0000001");
-        rs = std::regex_replace(rs, std::regex("c"), "00000001");
-        rs = std::regex_replace(rs, std::regex("b"), "000000001");
-        rs = std::regex_replace(rs, std::regex("a"), "0000000001");
-        rs = std::regex_replace(rs, std::regex("A"), o2 + o2 + o2);
-        rs = std::regex_replace(rs, std::regex("B"), o2 + o2 + o);
-        rs = std::regex_replace(rs, std::regex("C"), o2 + o2);
-        rs = std::regex_replace(rs, std::regex("D"), o2 + o);
-        rs = std::regex_replace(rs, std::regex("E"), o2);
-        rs = std::regex_replace(rs, std::regex("F"), o);
+        // 固定编码表：A-F 是 10 个 0 的倍数，a-l 是长度/模式缩写。
+        // 单次扫描替代逐字符 std::regex_replace，结果与旧实现一致。
+        std::string rs;
+        rs.reserve(s.size() * 4);
+        auto zeros = [&](const std::size_t n) { rs.append(n, '0'); };
+        for (const char c : s) {
+            switch (c) {
+                case 'J': zeros(2); break;
+                case 'I': zeros(3); break;
+                case 'H': zeros(4); break;
+                case 'G': zeros(5); break;
+                case 't': rs += "02"; break;
+                case 's': rs += "002"; break;
+                case 'r': rs += "0002"; break;
+                case 'q': rs += "00002"; break;
+                case 'p': rs += "000002"; break;
+                case 'o': rs += "0000002"; break;
+                case 'n': rs += "00000002"; break;
+                case 'm': rs += "000000002"; break;
+                case 'l': rs += "0000000002"; break;
+                case 'k': rs += "01"; break;
+                case 'j': rs += "0101"; break;
+                case 'i': rs += "001"; break;
+                case 'h': rs += "001001"; break;
+                case 'g': rs += "0001"; break;
+                case 'f': rs += "00001"; break;
+                case 'e': rs += "000001"; break;
+                case 'd': rs += "0000001"; break;
+                case 'c': rs += "00000001"; break;
+                case 'b': rs += "000000001"; break;
+                case 'a': rs += "0000000001"; break;
+                case 'A': zeros(60); break;
+                case 'B': zeros(50); break;
+                case 'C': zeros(40); break;
+                case 'D': zeros(30); break;
+                case 'E': zeros(20); break;
+                case 'F': zeros(10); break;
+                default: break;
+            }
+        }
         return rs;
     }
 

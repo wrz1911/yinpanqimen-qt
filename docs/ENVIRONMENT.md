@@ -48,8 +48,8 @@ Qt 6.12 起编译期设置 `QT_DISABLE_DEPRECATED_UP_TO=0x060c00`，
 - 2026-12-14 当前状态即基线；只允许滚动升级，不允许降级；
 - 低于基线不保证兼容；不增加旧版本兼容分支，遇到问题优先升级系统；
 - 关键包必须为仓库最新；旧快照/LTS/stable 只能自行用虚拟机/容器运行。
-- 唯一维护系统为 Arch Linux rolling；其他 Linux 发行版不提供版本基线、打包或
-  兼容兜底，用户需自行移植。
+- Linux 发行版只维护 Arch Linux rolling；其他 Linux 发行版不提供版本基线、打包
+  或兼容兜底，用户需自行移植。
 
 ## 4. 开发前检查
 
@@ -66,6 +66,7 @@ Qt 6.12 起编译期设置 `QT_DISABLE_DEPRECATED_UP_TO=0x060c00`，
 - `--screenshot` 固定软件背景；原生 Vulkan 验收用桌面截图；
 - 分数缩放仅在本机 KWin 1.5× 验证；其它合成器/多 GPU 未验证；
 - 无障碍/输入法仍需人工回归；
-- Windows/macOS 不在维护范围；其他 Linux 发行版不提供兼容兜底；
+- Windows/macOS 当前未在本机验证，后续仍需制作预编译发布包；其他 Linux 发行版
+  不提供兼容兜底；
 - 原生渲染细节见 [`rendering/WAYLAND-VULKAN.md`](rendering/WAYLAND-VULKAN.md)；
 - 历史审核/POC/开发笔记在项目外 data 归档，不进入仓库。

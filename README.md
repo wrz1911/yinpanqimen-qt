@@ -5,9 +5,10 @@
 **道家阴盘 · 六盘同参 · 纯 C++ 自绘的桌面应用**
 
 时盘、刻盘、心盘、山向、穿壬、命理——六种盘型各臻其用；<br>
-Linux 原生 Wayland，只维护 Arch Linux；其他平台和发行版不兜底。
+Linux 原生 Wayland 优先；Arch Linux 是第一平台，Windows / macOS 预编译发布
+后续再做。
 
-![platform](https://img.shields.io/badge/platform-Linux%20Wayland%20%7C%20Arch%20Linux-0078D4?style=flat-square)
+![platform](https://img.shields.io/badge/platform-Linux%20Wayland%20%7C%20Windows%20%7C%20macOS-0078D4?style=flat-square)
 ![framework](https://img.shields.io/badge/Qt-6%20Widgets-41CD52?style=flat-square)
 ![language](https://img.shields.io/badge/C%2B%2B-26-00599C?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
@@ -98,9 +99,10 @@ L2 文本栈结论（保留 `QTextLayout`）均已完成。详细状态见
 - 目标用户：使用最新滚动 Arch + Wayland 的开发者；
 - 平台：Linux 原生 Wayland 唯一；X11/XWayland 不支持；
 - CPU：x86-64-v3；Linux/Windows ARM64 为 ARMv9-A；Apple Silicon 走原生 ARM64；
-- 系统：只维护 Arch Linux rolling；其他 Linux 发行版不提供安装包、兼容或兜底，
-  由用户自行决定是否移植；
-- Windows/macOS：不在维护范围，不制作发布包；代码中的平台分支不构成支持承诺；
+- 系统：Linux 只支持 Arch Linux rolling；其他 Linux 发行版不提供安装包、兼容或
+  兜底，由用户自行决定是否移植；
+- Windows/macOS：平台代码分支保留；当前暂不构建、不验证，后续仍需制作预编译
+  发布包；
 - 正常启动失败直接抛异常退出，不回退旧图形栈。
 
 完整硬约束见 [`AGENTS.md`](AGENTS.md)，版本基线见
@@ -172,8 +174,8 @@ cd packaging/arch
 makepkg -f
 ```
 
-产物为 `.pkg.tar.zst`。Mac/Windows 当前不制作发布包；zip 仅作为这两个平台
-将来发布时的候选方式，不是 Linux 发布格式。
+产物为 `.pkg.tar.zst`。Mac/Windows 当前不制作发布包；后续会提供预编译发布包，
+zip 是候选格式之一，不是 Linux 发布格式。
 
 ## 技术栈
 

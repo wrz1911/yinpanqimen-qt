@@ -40,6 +40,7 @@
 | A 数值 | Zenodo 中国历法数据集（JPL DE421 复算，CC BY 4.0） | 节气秒级时刻、干支日 |
 | A 数值 | 香港天文台 1901–2100 公历农历对照表 | 农历日序、月首、节气日期 |
 | A 原始 | NASA/JPL DE440s、NASA 日月食目录 | 星历/天象原始参考 |
+| A 外部 | Swiss Ephemeris（DE441 压缩） | 独立高精度星历 oracle；AGPL/商业许可，不并入运行时 |
 | B 时间 | NADC 时间频率公报、IERS Leap_Second.dat | UTC/闰秒参考 |
 | C 规则 | 紫金山天文台历法资料、GB/T 33661-2017 | 农历编算规则来源 |
 | D 文献 | 奇门/八字/六壬经典文本 | 规则来源，不作数值真值 |
@@ -50,7 +51,7 @@
 - Zenodo 干支：55,883 天，全部一致；
 - Zenodo 节气：3,672 条，最大偏差 46 秒，全部在 60 秒内；
 - 说明：HKO 日期级是官方民用历；Zenodo 秒级是独立复算，不能把“日期一致”和“秒级一致”混为一个结论；
-  误差归因与权威排序见 [`calendar-accuracy.md`](calendar-accuracy.md)；实时接口见 [`LIVE-APIS.md`](LIVE-APIS.md)。
+  误差归因与权威排序见 [`calendar-accuracy.md`](calendar-accuracy.md)；实时接口见 [`LIVE-APIS.md`](LIVE-APIS.md)；Swiss 星历见 [`SWISS-EPHEMERIS.md`](SWISS-EPHEMERIS.md)。
 
 ## 4. 边界
 

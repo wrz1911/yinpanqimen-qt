@@ -18,6 +18,7 @@
 | [`ALGORITHMS.md`](ALGORITHMS.md) | 算法清单、验收边界与权威数据分级 |
 | [`calendar-accuracy.md`](calendar-accuracy.md) | 农历/节气差异归因、权威排序与 2033 边界 |
 | [`LIVE-APIS.md`](LIVE-APIS.md) | 实时/按需天文 API 地址、可达性与综合核算 |
+| [`SWISS-EPHEMERIS.md`](SWISS-EPHEMERIS.md) | Swiss Ephemeris 精度、数据、AGPL 与验收用法 |
 
 ## 项目外材料
 

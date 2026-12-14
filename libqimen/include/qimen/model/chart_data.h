@@ -99,8 +99,8 @@ struct ChartData {
     std::string ma_xing;  ///< 驿马
     std::string kong_wang;  ///< 空亡
 
-    std::array<PalaceData, 9> palaces;  ///< 九宫数组（1–9）
-    std::optional<std::array<PalaceData, 9>> background_palaces;  ///< 背景九宫（心盘）
+    std::array<PalaceData, 9> palaces;  ///< 九宫数组（存储下标 0–8 对应宫号 1–9；operator[] 接受宫号 1–9）
+    std::optional<std::array<PalaceData, 9>> background_palaces;  ///< 背景九宫（心盘；存储下标同 palaces）
 
     std::array<std::string, 12> outer_ring{};  ///< 外环 12 位显示数据（0–11；时/刻盘为天门地户，穿壬为十二支）
     std::string outer_ring_mode;  ///< 外环模式

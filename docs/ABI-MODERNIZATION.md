@@ -133,3 +133,11 @@ std::array<std::string, 12> duty_by_branch;
 八神、天将、建除的固定配色；已移到 `app/theme/wuxing_lookup.*`。libqimen 只保留
 `WuXing` 枚举、四害名称等语义数据，不再持有 UI 配色规则。外部若直接调用旧函数，
 需要在 UI 层实现同样的显示分类。
+
+## compute_chart 的盘型范围
+
+`compute_chart` 只接受 `PanType::Shi`、`PanType::Ke`、`PanType::Xin`。
+传入 `PanType::ShanXiang`、`PanType::ChuanRen` 或 `PanType::MingLi` 时现在返回
+明确错误，不再静默按非刻盘（时盘）计算。需要山向/穿壬/命理时分别调用
+`compute_shanxiang` / `compute_chuanren` / `compute_mingli`；六种盘型的统一入口
+仍是 `create_chart_data`（内部按盘型分发）。

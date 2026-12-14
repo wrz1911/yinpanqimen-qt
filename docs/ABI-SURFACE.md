@@ -918,8 +918,8 @@
 | `zhi_shi` | `std::string` | — | 值使 |
 | `ma_xing` | `std::string` | — | 驿马 |
 | `kong_wang` | `std::string` | — | 空亡 |
-| `palaces` | `std::array<PalaceData, 9>` | — | 九宫数组（1–9） |
-| `background_palaces` | `std::optional<std::array<PalaceData, 9>>` | — | 背景九宫（心盘） |
+| `palaces` | `std::array<PalaceData, 9>` | — | 九宫数组（存储下标 0–8 对应宫号 1–9；operator[] 接受宫号 1–9） |
+| `background_palaces` | `std::optional<std::array<PalaceData, 9>>` | — | 背景九宫（心盘；存储下标同 palaces） |
 | `outer_ring` | `std::array<std::string, 12>` | `{}` | 外环 12 位显示数据（0–11；时/刻盘为天门地户，穿壬为十二支） |
 | `outer_ring_mode` | `std::string` | — | 外环模式 |
 | `hidden_stems` | `std::array<std::string, 9>` | `{}` | 九宫暗干，0-based 九宫数组（下标 g-1 对应宫号 g） |
@@ -1006,7 +1006,7 @@
 | `tm` | `bool` | `false` | 天盘干入墓 |
 | `dx` | `bool` | `false` | 地盘干击刑 |
 | `dm` | `bool` | `false` | 地盘干入墓 |
-| `mp` | `bool` | `false` | 门迫 |
+| `mp` | `bool` | `false` | 门回本宫（引擎口径：门伏吟；不是门克宫的门迫） |
 
 ### `GzResult`
 
@@ -1023,7 +1023,7 @@
 | 字段 | 类型 | 默认值 | 注释 |
 |---|---|---|---|
 | `gongli` | `std::string` | — | 公历显示文本 |
-| `nongli` | `std::string` | — | 农历显示文本 |
+| `nongli` | `std::string` | — | 农历显示文本（历史字段：十二月可能少「腊」；准确文本用 time::lunar_texts） |
 | `yin_yang` | `std::string` | — | "阴"/"阳" |
 | `ju_num` | `int` | `0` | 局数 1–9 |
 | `ju_label` | `std::string` | — | 例如「阳遁三局」 |
@@ -1078,14 +1078,14 @@
 |---|---|---|---|
 | `effective` | `CivilTime` | — | 晚子时进位后的时间 |
 | `gongli` | `std::string` | — | 「2026年9月23日0时06分」 |
-| `nongli` | `std::string` | — | 「2026年八月十二日」（保留历史 bug） |
+| `nongli` | `std::string` | — | 「2026年八月十二日」（保留历史 bug；准确文本用 lunar_texts） |
 | `year_gz` | `std::string` | — | 年柱干支 |
 | `month_gz` | `std::string` | — | 月柱干支 |
 | `day_gz` | `std::string` | — | 日柱干支 |
 | `hour_gz` | `std::string` | — | 时柱干支 |
-| `year_index` | `int` | `0` | 年索引 |
-| `hour_index` | `int` | `0` | 时支索引 |
-| `hour_branch_index` | `int` | `0` | 时支索引 |
+| `year_index` | `int` | `0` | 年柱六十甲子序号（0–59） |
+| `hour_index` | `int` | `0` | 时柱六十甲子序号（0–59） |
+| `hour_branch_index` | `int` | `0` | 时支索引（0–11） |
 | `lunar_year` | `int` | `0` | 农历年 |
 | `lunar_month` | `int` | `0` | 农历月 |
 | `lunar_day` | `int` | `0` | 农历日 |
@@ -1111,11 +1111,11 @@
 | `day_stem` | `std::string` | — | 日干 |
 | `day_branch` | `std::string` | — | 日支 |
 | `jieqi_short` | `std::string` | — | 「小雪~大雪」 |
-| `year_index` | `int` | `0` | 年索引 |
-| `hour_index` | `int` | `0` | 时支索引 |
+| `year_index` | `int` | `0` | 年柱六十甲子序号（0–59） |
+| `hour_index` | `int` | `0` | 时柱六十甲子序号（0–59） |
 | `day_stem_index` | `int` | `0` | 日干索引 |
 | `day_branch_index` | `int` | `0` | 日支索引 |
-| `hour_branch_index` | `int` | `0` | 时支索引 |
+| `hour_branch_index` | `int` | `0` | 时支索引（0–11） |
 | `lunar_year` | `int` | `0` | 农历年 |
 | `lunar_month` | `int` | `0` | 农历月 |
 | `lunar_day` | `int` | `0` | 农历日 |
@@ -1160,13 +1160,13 @@
 
 | 函数 | 签名 | 注释 |
 |---|---|---|
-| `resolve_time` | `std::expected<SolarContext, std::string> resolve_time(const ChartRequest& request);` | 解析排盘时间。  request 民用时间（本地北京时间口径）。 历法/四柱/节气上下文；非法日期或范围返回错误文本。 这是 libqimen 唯一使用 tyme 的时间边界。 默认按晚子时进位；穿壬请用 `resolve_chuanren_time`。 |
+| `resolve_time` | `std::expected<SolarContext, std::string> resolve_time(const ChartRequest& request);` | 解析排盘时间。  request 民用时间（本地北京时间口径）。 历法/四柱/节气上下文；非法日期或范围返回错误文本。 这是 libqimen 的公共时间解析入口；其他实现文件可包含 tyme，但不得把 tyme 类型暴露到公共头。 默认按晚子时进位；穿壬请用 `resolve_chuanren_time`。 |
 | `resolve_chuanren_time` | `std::expected<ChuanRenContext, std::string> resolve_chuanren_time(const ChartRequest& request);` | 穿壬专用时间解析；不推晚子时。 失败返回 expected 错误，不返回空盘/空上下文。 |
 | `jie_qi_text` | `std::string jie_qi_text(const CivilTime& time);` | 节气区间文本：「白露 9.7 22:41 ～ 秋分 9.23 08:05」。 |
 | `lunar_short` | `std::string lunar_short(const CivilTime& time);` | 农历简式：「八月十三」。 |
 | `lunar_full` | `std::string lunar_full(const CivilTime& time);` | 农历全式：「农历丙午年八月十三日」。 |
 | `lunar_texts` | `LunarTexts lunar_texts(const CivilTime& time);` | 一次解析返回农历简式与全式，避免工厂层重复构造历法对象。 |
-| `compute_chart` | `std::expected<ChartResult, std::string> compute_chart(const ChartRequest& request);` | 计算一盘奇门。  request 民用时间、盘型、自定义局等输入。 成功返回算法结果；非法输入或时间解析失败返回错误文本。 不抛业务异常；即使输入错误也通过 expected 返回。 |
+| `compute_chart` | `std::expected<ChartResult, std::string> compute_chart(const ChartRequest& request);` | 计算一盘奇门。  request 民用时间、盘型、自定义局等输入；盘型仅支持 PanType::Shi、 PanType::Ke、PanType::Xin。 成功返回算法结果；其他盘型、非法输入或时间解析失败返回错误文本。 不抛业务异常；即使输入错误也通过 expected 返回。山向/穿壬/命理分别用 compute_shanxiang/compute_chuanren/compute_mingli；统一分发用 create_chart_data。 |
 | `create_chart_data` | `std::expected<ChartData, std::string> create_chart_data(const ChartDataOptions& options);` | 排一盘并转成界面/外部数据。  options 时间、盘型、视角/命理等选项。 成功返回 ChartData；算法或时间失败返回错误文本。 结果中的宫位数组是 0-based 存储，宫号访问请用 `operator[](int)`。 |
 | `create_chart_data_from_result` | `ChartData create_chart_data_from_result(const ChartResult& result, const ChartDataOptions& options);` | 算法结果 → 界面数据（时/刻/心路径；也可供穿壬/命理复用九宫）。  result 已成功计算的 ChartResult。 options 只影响展示/附加数据，不重新计算主盘。 |
 | `create_jinkou_panel` | `std::expected<ChartData, std::string> create_jinkou_panel( const ChartDataOptions& options, int yue_jiang_mode = 1, std::optional<int> difen = std::nullopt);` | 起一盘金口诀，并挂到 ChartData.jin_kou（UI 面板用）。  options 时间与金口诀选项。 yue_jiang_mode 1=交节，0=中气。 difen 可选地分索引；`nullopt` 自动取。 成功返回包含 `jin_kou` 的数据；主盘/时间失败返回错误。 |

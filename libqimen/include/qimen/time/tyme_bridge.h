@@ -1,5 +1,5 @@
 // 阴盘奇门遁甲 · libqimen
-// tyme4cpp 桥：时间口径解析（唯一包含 tyme.h 的模块）
+// tyme4cpp 桥：时间口径解析（公共头不暴露 tyme）
 /// @file tyme_bridge.h
 /// @brief libqimen 公共契约；详细语义见 docs/API-REFERENCE.md。
 #pragma once
@@ -18,16 +18,16 @@ namespace qimen::time {
 struct SolarContext {
     CivilTime effective;  // 晚子时进位后的时间
     std::string gongli;   // 「2026年9月23日0时06分」
-    std::string nongli;   // 「2026年八月十二日」（保留历史 bug）
+    std::string nongli;   // 「2026年八月十二日」（保留历史 bug；准确文本用 lunar_texts）
 
     std::string year_gz;  ///< 年柱干支
     std::string month_gz;  ///< 月柱干支
     std::string day_gz;  ///< 日柱干支
     std::string hour_gz;  ///< 时柱干支
 
-    int year_index = 0;  ///< 年索引
-    int hour_index = 0;  ///< 时支索引
-    int hour_branch_index = 0;  ///< 时支索引
+    int year_index = 0;  ///< 年柱六十甲子序号（0–59）
+    int hour_index = 0;  ///< 时柱六十甲子序号（0–59）
+    int hour_branch_index = 0;  ///< 时支索引（0–11）
 
     int lunar_year = 0;  ///< 农历年
     int lunar_month = 0;  ///< 农历月
@@ -45,7 +45,8 @@ struct SolarContext {
 ///
 /// @param request 民用时间（本地北京时间口径）。
 /// @return 历法/四柱/节气上下文；非法日期或范围返回错误文本。
-/// @note 这是 libqimen 唯一使用 tyme 的时间边界。
+/// @note 这是 libqimen 的公共时间解析入口；其他实现文件可包含 tyme，但不得把
+///       tyme 类型暴露到公共头。
 /// @note 默认按晚子时进位；穿壬请用 `resolve_chuanren_time`。
 std::expected<SolarContext, std::string> resolve_time(const ChartRequest& request);
 
@@ -61,11 +62,11 @@ struct ChuanRenContext {
     std::string day_stem;  ///< 日干
     std::string day_branch;  ///< 日支
     std::string jieqi_short;  // 「小雪~大雪」
-    int year_index = 0;  ///< 年索引
-    int hour_index = 0;  ///< 时支索引
+    int year_index = 0;  ///< 年柱六十甲子序号（0–59）
+    int hour_index = 0;  ///< 时柱六十甲子序号（0–59）
     int day_stem_index = 0;  ///< 日干索引
     int day_branch_index = 0;  ///< 日支索引
-    int hour_branch_index = 0;  ///< 时支索引
+    int hour_branch_index = 0;  ///< 时支索引（0–11）
     int lunar_year = 0;  ///< 农历年
     int lunar_month = 0;  ///< 农历月
     int lunar_day = 0;  ///< 农历日

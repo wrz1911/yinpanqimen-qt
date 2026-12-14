@@ -338,6 +338,28 @@ void test_other_pan_examples() {
     }
 }
 
+void test_compute_chart_pan_scope() {
+    qimen::ChartRequest request;
+    request.year = 2026; request.month = 5; request.day = 23;
+    request.hour = 15; request.minute = 0;
+    for (const auto type : {qimen::PanType::ShanXiang, qimen::PanType::ChuanRen,
+                            qimen::PanType::MingLi}) {
+        request.pan_type = type;
+        const auto result = qimen::compute_chart(request);
+        expect(!result.has_value(), "compute_chart rejects non-main pan type");
+        if (!result) {
+            expect(result.error().find("仅支持") != std::string::npos,
+                   "compute_chart pan scope error");
+        }
+    }
+    for (const auto type : {qimen::PanType::Shi, qimen::PanType::Ke,
+                            qimen::PanType::Xin}) {
+        request.pan_type = type;
+        expect(qimen::compute_chart(request).has_value(),
+               "compute_chart accepts main pan types");
+    }
+}
+
 void test_public_api_golden() {
     const std::array<qimen::CivilTime, 7> times = {{
         {1900, 1, 1, 0, 0, 0}, {1950, 6, 15, 23, 59, 0},
@@ -761,6 +783,7 @@ int main() {
 
     test_manual_examples();
     test_other_pan_examples();
+    test_compute_chart_pan_scope();
     test_public_api_golden();
     {
         qimen::ChartData data;

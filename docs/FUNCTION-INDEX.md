@@ -17,7 +17,7 @@
 
 | 函数 | 返回 | 说明 |
 |---|---|---|
-| `compute_chart(ChartRequest)` | `expected<ChartResult,string>` | 时/刻/心盘算法结果 |
+| `compute_chart(ChartRequest)` | `expected<ChartResult,string>` | 时/刻/心盘算法结果；其他盘型返回错误 |
 | `create_chart_data(ChartDataOptions)` | `expected<ChartData,string>` | 算法结果转 UI/外部契约 |
 | `create_chart_data_from_result(ChartResult, options)` | `ChartData` | 已有算法结果转数据 |
 | `create_jinkou_panel(options, mode, difen)` | `expected<ChartData,string>` | 金口诀面板 |

@@ -51,7 +51,7 @@ struct PalaceResult {
     bool tm = false;  ///< 天盘干入墓
     bool dx = false;  ///< 地盘干击刑
     bool dm = false;  ///< 地盘干入墓
-    bool mp = false;  ///< 门迫
+    bool mp = false;  ///< 门回本宫（引擎口径：门伏吟；不是门克宫的门迫）
 };
 
 struct GzResult {
@@ -69,7 +69,7 @@ struct GzResult {
 /// 这是值对象；`std::array` 保证固定大小，调用方可直接按宫号索引。
 struct ChartResult {
     std::string gongli;     ///< 公历显示文本
-    std::string nongli;     ///< 农历显示文本
+    std::string nongli;     ///< 农历显示文本（历史字段：十二月可能少「腊」；准确文本用 time::lunar_texts）
     std::string yin_yang;   ///< "阴"/"阳"
     int ju_num = 0;         ///< 局数 1–9
     std::string ju_label;   ///< 例如「阳遁三局」

@@ -82,6 +82,10 @@ void lay_fu_yin(std::array<std::string, 10>& hidden, int cycle_index, bool is_yi
 }  // namespace
 
 std::expected<ChartResult, std::string> compute_chart(const ChartRequest& request) {
+    if (request.pan_type != PanType::Shi && request.pan_type != PanType::Ke &&
+        request.pan_type != PanType::Xin) {
+        return std::unexpected("compute_chart 仅支持时盘、刻盘、心盘");
+    }
     const auto ctx_opt = time::resolve_time(request);
     if (!ctx_opt) return std::unexpected(ctx_opt.error());
     const auto& t = *ctx_opt;

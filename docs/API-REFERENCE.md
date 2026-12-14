@@ -33,6 +33,11 @@ qimen/constants/ 名称、神煞、五行、长生等表
 | `apply_xinpan_fill` / `apply_xinpan_cell` | 返回 `bool`；错误字段/非法宫号不修改 `ChartData` |
 | `compute_liu_ri` | 月份干支不匹配时返回 `unexpected` |
 
+`compute_chart` 仅接受 `PanType::Shi`、`PanType::Ke`、`PanType::Xin`；传入
+`PanType::ShanXiang`、`PanType::ChuanRen` 或 `PanType::MingLi` 会返回错误。
+山向/穿壬/命理分别用 `compute_shanxiang` / `compute_chuanren` / `compute_mingli`，
+六种盘型的统一入口是 `create_chart_data`。
+
 纯查询/构造器仍可能对非法索引抛出 `std::invalid_argument`；公共入口应先用
 `resolve_time` 或显式范围检查。
 
@@ -56,6 +61,10 @@ if (p) { /* ... */ }
 
 中宫 5 可以为 `std::nullopt`。
 
+历史字段口径：`ChartResult::nongli` 保留农历十二月少「腊」字的旧行为，准确
+文本请用 `time::lunar_texts`；`PalaceResult::mp` 是引擎的“门回本宫”（门伏吟）
+标记，不是门克宫的门迫，门迫请用 `PalaceData::is_gate_po()`。
+
 ### MingLiResult
 
 ```cpp
@@ -78,7 +87,8 @@ std::array<std::string, 12> duty_by_branch; // [0..11] 地支索引
 ### ChartData
 
 `ChartData::palaces` 是算法结果转到 UI 的 0-based 存储；`PalaceData::palace_number`
-保留传统宫号 1–9。不要混用两个下标约定。
+保留传统宫号 1–9。`ChartData::operator[]` 接受宫号 1–9 并自行转换，不要混用
+数组下标与宫号这两个约定。
 
 ## 4. 典型调用
 

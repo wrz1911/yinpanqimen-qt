@@ -9,6 +9,7 @@
 > 2. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)：架构、模块、约束、状态；
 > 3. [`docs/CXX26.md`](docs/CXX26.md)：C++26/编译器矩阵；
 > 4. [`CONTRIBUTING.md`](CONTRIBUTING.md)：开发与验证。
+> 5. [`docs/ADR-UI-PURITY.md`](docs/ADR-UI-PURITY.md)：UI 纯化路线与边界。
 
 > 当前阶段：六盘型、纯 C++ UI、C++26、领域解耦审核均完成；进入维护与小步改进。
 > 已清除早期 Web 实现遗留：刻柱/起运描述纯文本化，注释与命名收敛。

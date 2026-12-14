@@ -173,6 +173,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - 文档总索引：[`docs/README.md`](docs/README.md)
 - 日期核心调研：[`docs/date-core-research.md`](docs/date-core-research.md)
 - 算法与验收：[`docs/ALGORITHMS.md`](docs/ALGORITHMS.md)
+- 历法差异分析：[`docs/calendar-accuracy.md`](docs/calendar-accuracy.md)
 - 架构：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - 环境：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - C++26：[`docs/CXX26.md`](docs/CXX26.md)

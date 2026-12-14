@@ -137,7 +137,8 @@ varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
 中国历法数据集（JPL DE421 复算）、NASA/JPL 星历与 NASA 日月食目录等。
 这些资料**不随源码分发**，运行 `python3 tools/fetch_astronomy_data.py` 自行拉取，
 再运行 `python3 tools/verify_astronomy.py`；原始数据与报告在 `data/astronomy/`
-下，Git 忽略。详见 [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md)。
+下，Git 忽略。详见 [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md) 与
+[`docs/calendar-accuracy.md`](docs/calendar-accuracy.md)。
 
 ## 结构
 

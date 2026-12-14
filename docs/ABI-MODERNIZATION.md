@@ -141,3 +141,10 @@ std::array<std::string, 12> duty_by_branch;
 明确错误，不再静默按非刻盘（时盘）计算。需要山向/穿壬/命理时分别调用
 `compute_shanxiang` / `compute_chuanren` / `compute_mingli`；六种盘型的统一入口
 仍是 `create_chart_data`（内部按盘型分发）。
+
+## BaZiDaYunResult.qi_yun_day
+
+`BaZiDaYunResult` 新增 `qi_yun_day`，与已有的 `qi_yun_sui` / `qi_yun_month` /
+`qi_yun_year` 以及 `BaziChart.jiao_yun.d` 对齐；数值来自
+`BaziChart.jiao_yun`，用于补齐起运岁/月/日/年信息并与旧 JS
+`computeBaZiDaYun().qiYunDay` 对拍。

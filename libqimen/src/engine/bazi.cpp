@@ -153,6 +153,7 @@ BaZiDaYunResult compute_dayun_from_chart(const BaziChart& chart, const BaZiReque
     }
     out.qi_yun_sui = chart.jiao_yun.y;
     out.qi_yun_month = chart.jiao_yun.m;
+    out.qi_yun_day = chart.jiao_yun.d;
     out.qi_yun_year = chart.da_yun.size() > 1 ? chart.da_yun[1].year : chart.jiao_yun.year;
 
     const int step = chart.shun == "顺" ? 1 : -1;

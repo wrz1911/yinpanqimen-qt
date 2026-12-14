@@ -139,6 +139,7 @@ struct BaZiDaYunResult {
     std::vector<std::string> xun_kong;  ///< 旬空
     int qi_yun_sui = 0;  ///< 起运岁数
     int qi_yun_month = 0;  ///< 起运月数
+    int qi_yun_day = 0;  ///< 起运日数
     int qi_yun_year = 0;  ///< 起运年
     std::vector<BaZiDaYunEntry> dayun;  ///< 大运视图
     std::vector<std::string> dayun_ss;  ///< 大运十神

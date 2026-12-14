@@ -402,6 +402,7 @@
 | `xun_kong` | `std::vector<std::string>` | — | 旬空 |
 | `qi_yun_sui` | `int` | `0` | 起运岁数 |
 | `qi_yun_month` | `int` | `0` | 起运月数 |
+| `qi_yun_day` | `int` | `0` | 起运日数 |
 | `qi_yun_year` | `int` | `0` | 起运年 |
 | `dayun` | `std::vector<BaZiDaYunEntry>` | — | 大运视图 |
 | `dayun_ss` | `std::vector<std::string>` | — | 大运十神 |

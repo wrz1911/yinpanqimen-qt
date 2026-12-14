@@ -37,6 +37,7 @@ ctest --test-dir build --output-on-failure
 - `tests/ui`：离屏 QtTest 交互回归（主题、山向角度、心盘弹窗、金口诀、历史保存/加载，
   以及 `help_text::parse` 性质测试）；
 - `tests/python`：ABI 生成器字段解析回归（`qimen_abi_docs_selftest`）；
+- `tests/oracle`：由旧 JS 独立实现冻结的规则样例对拍（时盘、神煞、金口诀）；
 - `qimen_ui_smoke_*`：六盘型离屏截图；
 - `qimen_ui_smoke_mini_full`：mini → 完整模式切换回归；
 - 原生 Wayland 验收：真实会话运行主程序；xcb 启动必须失败；

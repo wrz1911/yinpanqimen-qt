@@ -55,6 +55,7 @@ qimen_app_tests
 qimen_abi_docs
 qimen_abi_docs_selftest
 qimen_ui_interaction_tests
+qimen_rule_oracle_tests
 6 × UI smoke
 qimen_ui_smoke_mini_full
 ```

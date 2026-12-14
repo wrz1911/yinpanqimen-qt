@@ -30,4 +30,5 @@ if(TARGET qimen_app)
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
         TIMEOUT 30)
     add_subdirectory(ui)
+    add_subdirectory(oracle)
 endif()

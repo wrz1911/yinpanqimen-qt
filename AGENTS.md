@@ -169,6 +169,11 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 18. **Wayland 生命周期**：`QPlatformSurfaceEvent` 触发 surface 重建；不能只比较
     `winId` 指针。分数缩放走 `wp_viewporter` + `fractional-scale-v1`
     （buffer scale 1、viewport destination）。
+19. **穿壬昼夜/顺逆**：`NobleInfo.sun` 是占时昼夜（卯至申为昼）；十二天将顺逆
+    由贵人临地盘位置决定（亥至辰顺、巳至戌逆），两者不能混用；`yong_shen`
+    可以是单天干、单地支或干支组合。
+20. **心盘外盘干**：自动外盘干取“旬首仪宫”的原始门作为值使门，不能取“值符宫”
+    的原始门；单宫叠加不重算外盘干。
 
 ## 7. 文档
 

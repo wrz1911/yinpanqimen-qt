@@ -487,7 +487,7 @@
 | `minute` | `int` | `0` | 分 |
 | `shi_ke` | `std::string` | `"时家"` | 时家 / 刻家 |
 | `zi_ju` | `std::string` | `"自动"` | 自动 / 阴3 / 阳5… |
-| `yong_shen` | `std::optional<std::string>` | — | 用神 |
+| `yong_shen` | `std::optional<std::string>` | — | 用神：空 / 单天干 / 单地支 / 干支组合 |
 | `gui_ren` | `std::string` | `"阳贵"` | 阳贵 / 阴贵 |
 | `nian_ming` | `std::optional<std::string>` | — | 年命 |
 
@@ -508,8 +508,8 @@
 | 字段 | 类型 | 默认值 | 注释 |
 |---|---|---|---|
 | `zhi` | `std::string` | — | 地支 |
-| `pos` | `int` | `0` | 位置 |
-| `sun` | `bool` | `false` | 是否昼贵 |
+| `pos` | `int` | `0` | 贵人所在的 1–12 地支位置 |
+| `sun` | `bool` | `false` | 是否昼贵（由占时决定，不是天将顺逆） |
 
 ### `ChuanRenCustomJu`
 

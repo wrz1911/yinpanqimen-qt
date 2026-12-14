@@ -33,12 +33,23 @@ bool parse_zi_ju(const std::string& value, ChuanRenCustomJu& out) {
     return out.yin_yang == "阴" || out.yin_yang == "阳";
 }
 
-std::string first_or(std::string_view s, std::string_view fallback) {
-    return s.empty() ? std::string(fallback) : utf8::first(s);
-}
+struct YongShenPair {
+    std::string gan;
+    std::string zhi;
+};
 
-std::string second_or(std::string_view s, std::string_view fallback) {
-    return utf8::count(s) < 2 ? std::string(fallback) : utf8::at_str(s, 1);
+YongShenPair resolve_yong_shen(const std::optional<std::string>& value,
+                               const time::ChuanRenContext& t) {
+    YongShenPair out{t.day_stem, t.day_branch};
+    if (!value || value->empty()) return out;
+    const std::string first = utf8::first(*value);
+    if (names::gan_index(first) >= 0) out.gan = first;
+    if (names::zhi_index(first) >= 0) out.zhi = first;
+    if (utf8::count(*value) >= 2) {
+        const std::string second = utf8::at_str(*value, 1);
+        if (names::zhi_index(second) >= 0) out.zhi = second;
+    }
+    return out;
 }
 
 }  // namespace
@@ -97,7 +108,8 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
     }
 
     // 3. 贵人
-    const std::string ys_gan = first_or(request.yong_shen.value_or(""), ri_gan);
+    const YongShenPair yong = resolve_yong_shen(request.yong_shen, *t);
+    const std::string& ys_gan = yong.gan;
     const int gr_zhi_idx = names::noble_branch_index(ys_gan, request.gui_ren != "阴贵");
     const std::string gr_zhi{names::kEarthBranches[static_cast<std::size_t>(gr_zhi_idx)]};
     int gr_tp_pos = -1;
@@ -109,19 +121,21 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
     }
 
     // 4. 十二天将
-    const bool sun = (gr_tp_pos >= 1 && gr_tp_pos <= 5) || gr_tp_pos == 12;
+    // 昼贵/夜贵由占时决定，贵人顺逆由贵人落在地盘的位置决定，两者不能混用。
+    const bool is_day = shi_z >= 3 && shi_z <= 8;  // 卯至申为昼，酉至寅为夜
+    const bool forward = (gr_tp_pos >= 1 && gr_tp_pos <= 5) || gr_tp_pos == 12;
     std::array<std::optional<std::string>, 13> tjs;
     for (int i = 1; i <= 12; ++i) {
         int di = i - gr_tp_pos;
-        if (!sun) di = -di;
+        if (!forward) di = -di;
         if (di < 0) di += 12;
         const std::string value{names::kHeavenGeneralAbbr[static_cast<std::size_t>(di)]};
         tjs[static_cast<std::size_t>(i)] = value;
     }
 
     // 5. 天干分布
-    const std::string ys_gan_char = first_or(request.yong_shen.value_or(""), ri_gan);
-    const std::string ys_zhi_char = second_or(request.yong_shen.value_or(""), ri_zhi);
+    const std::string& ys_gan_char = yong.gan;
+    const std::string& ys_zhi_char = yong.zhi;
     const int gz_cha = names::gan_index(ys_gan_char) - names::zhi_index(ys_zhi_char);
     constexpr std::string_view gan_wheel = "甲乙丙丁戊己庚辛壬癸甲乙";
     std::array<std::optional<std::string>, 13> tgs;
@@ -259,7 +273,7 @@ std::expected<ChuanRenResult, std::string> compute_chuanren(const ChuanRenReques
     result.yue_jiang = MoonGeneralInfo{yj_idx, yj_name, yj_zhi};
     result.tian_pan = tp;
     result.tian_gans = tgs;
-    result.gui_ren = NobleInfo{gr_zhi, gr_tp_pos, sun};
+    result.gui_ren = NobleInfo{gr_zhi, gr_tp_pos, is_day};
     result.tian_jiangs = tjs;
     result.duty_by_branch = duty_by_branch;
     result.shi_zhi = shi_z;

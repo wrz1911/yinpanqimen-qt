@@ -33,6 +33,8 @@
 #include "qimen/engine/bazi.h"
 #include "qimen/engine/chart_data_factory.h"
 #include "qimen/engine/chart_engine.h"
+#include "qimen/engine/chuanren.h"
+#include "qimen/engine/shanxiang.h"
 #include "qimen/engine/xinpan.h"
 #include "qimen/time/tyme_bridge.h"
 #include "qimen/reflect.h"
@@ -218,6 +220,95 @@ void test_manual_examples() {
     }
 }
 
+void test_other_pan_examples() {
+    // 刻盘：15:10 的刻柱与定局。
+    {
+        qimen::ChartRequest r;
+        r.year = 2026; r.month = 5; r.day = 23; r.hour = 15; r.minute = 10;
+        r.pan_type = qimen::PanType::Ke;
+        const auto c = qimen::compute_chart(r);
+        expect(c.has_value(), "ke example computes");
+        if (c) {
+            expect(c->ju_label == "阳遁2局", "ke example ju");
+            expect(c->si_zhu.minute && *c->si_zhu.minute == "癸丑", "ke pillar");
+            expect(c->dgg == 6 && c->sgg == 7 && c->mg == 6, "ke dgg/sgg/mg");
+            expect(c->zf.name == "天心星" && c->zs.name == "开门", "ke names");
+        }
+    }
+    // 心盘：从标准 13:00 阳八局锚点反推，要求九宫与外盘干都还原。
+    {
+        qimen::XinPanFillInput in;
+        in.is_yin = false;
+        in.anchor_palace = 4;
+        in.si_zhu = {"丙午", "癸巳", "丁酉", "丁未"};
+        in.anchor.deity = "地";
+        in.anchor.heaven_stem = "庚";
+        in.anchor.earth_stem = "癸";
+        in.anchor.star = "蓬";
+        in.anchor.gate = "惊";
+        const auto fill = qimen::compute_xinpan_fill(in);
+        expect(fill.error.empty() && fill.ju_gong == 8, "xin fill ju");
+        expect(fill.cells[3].deity == "地" && fill.cells[3].heaven_stem == "庚" &&
+                   fill.cells[3].earth_stem == "癸" && fill.cells[3].star == "蓬" &&
+                   fill.cells[3].gate == "惊",
+               "xin anchor cell");
+        const std::array<std::string, 9> expected = {
+            "乙", "癸", "庚", "戊", "", "辛丁", "己", "丙", "壬"};
+        bool an_ok = true;
+        for (std::size_t i = 0; i < expected.size(); ++i) {
+            if (fill.an_gan[i] != expected[i]) an_ok = false;
+        }
+        expect(an_ok, "xin automatic outer stems");
+    }
+    // 山向：0° 的 13 副盘与中心副盘。
+    {
+        const auto sx = qimen::compute_shanxiang(0, 2026);
+        expect(sx.size() == 13, "shanxiang 13 subcharts");
+        if (sx.size() == 13) {
+            expect(sx[6].deg == 0 && sx[6].sx_name == "丁山癸向" &&
+                       sx[6].ju_label == "阴遁7局" && sx[6].sx_shi_zhu == "丙午 己丑",
+                   "shanxiang 0 degree");
+        }
+    }
+    // 穿壬：外圈四层 + 昼夜/顺逆分开 + 单地支用神。
+    {
+        qimen::ChuanRenRequest r;
+        r.year = 2026; r.month = 5; r.day = 23; r.hour = 15; r.minute = 0;
+        const auto c = qimen::compute_chuanren(r);
+        expect(c.has_value(), "chuanren example computes");
+        if (c) {
+            expect(c->ju_label == "阳遁9局" && c->yue_jiang.zhi == "申",
+                   "chuanren base/month general");
+            expect(c->tian_pan[1] && *c->tian_pan[1] == "子" &&
+                       c->tian_gans[1] && *c->tian_gans[1] == "庚" &&
+                       c->tian_jiangs[12] && *c->tian_jiangs[12] == "贵",
+                   "chuanren three outer layers");
+            expect(c->duty_by_branch[8] == "建", "chuanren duty");
+            expect(c->is_fu_yin, "chuanren fuyin");
+            expect(c->gui_ren.sun, "chuanren day noble flag");
+        }
+        r.gui_ren = "阴贵";
+        const auto night_selected = qimen::compute_chuanren(r);
+        if (night_selected) {
+            expect(night_selected->gui_ren.zhi == "酉" &&
+                       night_selected->gui_ren.pos == 10 &&
+                       night_selected->gui_ren.sun,
+                   "chuanren day flag independent of direction position");
+            expect(night_selected->tian_jiangs[10] &&
+                       *night_selected->tian_jiangs[10] == "贵" &&
+                       night_selected->tian_jiangs[11] &&
+                       *night_selected->tian_jiangs[11] == "后",
+                   "chuanren reverse generals");
+        }
+        r.yong_shen = "午";
+        const auto branch_only = qimen::compute_chuanren(r);
+        if (branch_only) {
+            expect(branch_only->tgsz[1] == "丁" && branch_only->dzsz[1] == "午",
+                   "chuanren branch-only yong shen");
+        }
+    }
+}
+
 void test_public_api_golden() {
     const std::array<qimen::CivilTime, 7> times = {{
         {1900, 1, 1, 0, 0, 0}, {1950, 6, 15, 23, 59, 0},
@@ -297,10 +388,10 @@ void test_public_api_golden() {
             }
         }
     }
-    if (golden_hash != 878193566259911819ULL) {
+    if (golden_hash != 3832906893600006389ULL) {
         std::cerr << "golden hash: " << golden_hash << "\n";
     }
-    expect(golden_hash == 878193566259911819ULL, "public API golden hash");
+    expect(golden_hash == 3832906893600006389ULL, "public API golden hash");
 }
 void expect(bool condition, const char* message) {
     if (!condition) {
@@ -640,6 +731,7 @@ int main() {
     }
 
     test_manual_examples();
+    test_other_pan_examples();
     test_public_api_golden();
     {
         qimen::ChartData data;

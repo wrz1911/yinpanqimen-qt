@@ -20,13 +20,15 @@
 | 盘型 | 核心引擎 | 主要输出 |
 |---|---|---|
 | 时盘 | `compute_chart` | 九宫、八门、九星、八神、值符值使、驿马空亡 |
-
-> 时盘的人工排盘步骤、算例和 LLM 专用伪代码见 [`QIMEN-MANUAL.md`](QIMEN-MANUAL.md)。
-| 刻盘 | `compute_chart` | 刻柱起局、刻家参数 |
-| 心盘 | `compute_xinpan` / `compute_chart` | 手动布宫、飞布顺序、坤二选项 |
-| 山向 | `compute_shanxiang` | 24 山、360°、逐度副盘 |
-| 穿壬 | `compute_chuanren` | 奇门 + 六壬十二位、天地盘、将神 |
+| 刻盘 | `compute_chart` | 10 分钟刻柱起局、刻家参数 |
+| 心盘 | `compute_xinpan_fill` / `compute_chart` | 锚点手动布宫、自动外盘干、飞布顺序 |
+| 山向 | `compute_shanxiang` | 24 山、360°、13 副盘 |
+| 穿壬 | `compute_chuanren` | 奇门九宫 + 六壬十二位外圈四层 |
 | 命理 | `compute_mingli` / `compute_bazi` | 四柱、十神、藏干、大运、流年、流月、流日、流时 |
+
+> 六盘型的人工排盘步骤、算例和 LLM 专用伪代码见 [`QIMEN-MANUAL.md`](QIMEN-MANUAL.md)。
+>
+> 口径注意：穿壬 `NobleInfo.sun` 表示占时昼夜（卯至申为昼），天将顺逆另由贵人临地盘位置决定；心盘自动外盘干取旬首仪宫原始门，不取值符宫。
 
 辅助：
 

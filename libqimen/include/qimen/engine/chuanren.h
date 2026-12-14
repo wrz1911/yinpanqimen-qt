@@ -21,7 +21,7 @@ struct ChuanRenRequest {
     int minute = 0;  ///< 分
     std::string shi_ke = "时家";   // 时家 / 刻家
     std::string zi_ju = "自动";    // 自动 / 阴3 / 阳5…
-    std::optional<std::string> yong_shen;  ///< 用神
+    std::optional<std::string> yong_shen;  ///< 用神：空 / 单天干 / 单地支 / 干支组合
     std::string gui_ren = "阳贵";  // 阳贵 / 阴贵
     std::optional<std::string> nian_ming;  ///< 年命
 };
@@ -34,8 +34,8 @@ struct MoonGeneralInfo {
 
 struct NobleInfo {
     std::string zhi;  ///< 地支
-    int pos = 0;  ///< 位置
-    bool sun = false;  ///< 是否昼贵
+    int pos = 0;  ///< 贵人所在的 1–12 地支位置
+    bool sun = false;  ///< 是否昼贵（由占时决定，不是天将顺逆）
 };
 
 struct ChuanRenCustomJu {

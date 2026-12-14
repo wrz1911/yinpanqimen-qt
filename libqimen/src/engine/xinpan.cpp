@@ -7,6 +7,7 @@
 #include <utility>
 #include <vector>
 
+#include "qimen/constants/names.h"
 #include "qimen/constants/sihai.h"
 #include "qimen/model/chart_data.h"
 #include "qimen/utf8.h"
@@ -90,7 +91,7 @@ bool contains(const std::string& haystack, const std::string& needle) {
 
 std::array<std::string, 9> build_an_gan(const XinPanFillInput& input, bool is_yin,
                                         const std::array<std::string, 10>& di_map,
-                                        const std::array<std::string, 10>& men_map, int fu_gong) {
+                                        const std::array<std::string, 10>& men_map, int dgg) {
     std::array<std::string, 9> result{};
     if (input.si_zhu.size() < 4 || input.si_zhu[3].empty()) return result;
 
@@ -110,7 +111,9 @@ std::array<std::string, 9> build_an_gan(const XinPanFillInput& input, bool is_yi
     }
     if (an_gan_start.empty()) return result;
 
-    const std::string zhi_shi_men(orig_gate(fu_gong));
+    // 值使门取“旬首仪宫”的原始门；中宫按坤二环位取门。
+    if (dgg < 1 || dgg > 9) return result;
+    const std::string zhi_shi_men(orig_gate(dgg == 5 ? 2 : dgg));
     int zhi_shi_gong = 0;
     for (int g : kEightPalaces) {
         if (men_map[static_cast<std::size_t>(g)] == zhi_shi_men) {
@@ -210,15 +213,33 @@ XinPanFillResult compute_xinpan_fill(const XinPanFillInput& input) {
             std::string(kGods[static_cast<std::size_t>((gi + god_offset + 8) % 8)]);
     }
 
-    int fu_gong = 0;
-    for (int g : kEightPalaces) {
-        if (god_map[static_cast<std::size_t>(g)] == "符") {
-            fu_gong = g;
-            break;
+    // 由时柱求旬首仪，再在已推得的地盘上定位 dgg。
+    int xun_head_dgg = 0;
+    if (input.si_zhu.size() >= 4) {
+        const auto& jiazi = names::sixty_jia_zi();
+        int hour_idx = -1;
+        for (std::size_t i = 0; i < jiazi.size(); ++i) {
+            if (jiazi[i] == input.si_zhu[3]) {
+                hour_idx = static_cast<int>(i);
+                break;
+            }
+        }
+        if (hour_idx >= 0) {
+            const int xun_index = hour_idx / 10 * 10;
+            const int hidden_index = xun_index / 10 % 6 + 4;
+            const std::string head_gan(names::kHeavenStems[static_cast<std::size_t>(hidden_index)]);
+            if (head_gan == zhong_gan) {
+                xun_head_dgg = 5;
+            } else {
+                for (int g : kEightPalaces) {
+                    if (contains(di_map[static_cast<std::size_t>(g)], head_gan)) {
+                        xun_head_dgg = g;
+                        break;
+                    }
+                }
+            }
         }
     }
-    if (fu_gong == 0) fu_gong = anchor_gong;
-
     std::array<std::string, 8> star_seq;
     std::array<std::string, 8> men_seq;
     for (int i = 0; i < 8; ++i) {
@@ -301,7 +322,7 @@ XinPanFillResult compute_xinpan_fill(const XinPanFillInput& input) {
         result.cells[static_cast<std::size_t>(g - 1)] = cell;
     }
 
-    result.an_gan = build_an_gan(input, is_yin, di_map, men_map, fu_gong);
+    result.an_gan = build_an_gan(input, is_yin, di_map, men_map, xun_head_dgg);
     return result;
 }
 

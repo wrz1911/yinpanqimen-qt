@@ -33,8 +33,9 @@ Linux 原生 Wayland 优先的阴盘奇门 Qt/C++ 项目，定位为**最新技�
 - **旧 API 禁止**：Qt 6.12 及更早弃用 API 编译期禁用，弃用警告视为错误；
   容器用 `QList`，禁止 `QVector`、`QRegExp`、`QTextCodec`、`Q_FOREACH`、
   `SIGNAL`/`SLOT` 等旧接口。
-- **滚动系统强制**：Arch Linux 或等价滚动发行版；Qt/Wayland/KWin/Mesa/GCC/
-  Clang/systemd 必须为仓库最新；开发前运行 `./tools/check_versions.sh --strict`。
+- **Arch Linux 强制**：只维护 Arch Linux（含 CachyOS 仓库）；其他发行版不提供
+  兼容兜底或发布包，由用户自行移植；Qt/Wayland/KWin/Mesa/GCC/Clang/systemd
+  必须为仓库最新；开发前运行 `./tools/check_versions.sh --strict`。
 - **实验项目边界**：纯实验项目，不是大众兼容产品；过旧发行版、LTS、stable、
   固定版本一概不支持。旧环境只能自行用虚拟机/容器运行受支持的滚动环境。
 - **目标用户**：使用最新滚动 Arch + Wayland 的开发者，不是普通用户；
@@ -121,8 +122,8 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/u
 QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screenshot .tmp/mini-full.png
 ```
 
-- Linux 一级平台；Windows/macOS 不制作发布包；
-- 日常不构建 Windows/macOS；GCC 16 / Clang 23；Qt 跟随系统最新 Qt 6。
+- 只维护 Arch Linux；其他 Linux 发行版不提供兼容兜底。
+- Windows/macOS 不制作发布包；日常不构建；GCC 16 / Clang 23；Qt 跟随系统最新 Qt 6。
 - Linux 发布物为 Arch Pacman 包（`packaging/arch/PKGBUILD`）；Mac/Windows 暂不
   制作发布包，zip 仅作为其将来候选发布格式。
 

@@ -5,9 +5,9 @@
 **道家阴盘 · 六盘同参 · 纯 C++ 自绘的桌面应用**
 
 时盘、刻盘、心盘、山向、穿壬、命理——六种盘型各臻其用；<br>
-Linux 原生 Wayland 优先，Windows / macOS 共用同一套 C++ 核心。
+Linux 原生 Wayland，只维护 Arch Linux；其他平台和发行版不兜底。
 
-![platform](https://img.shields.io/badge/platform-Linux%20Wayland%20%7C%20Windows%20%7C%20macOS-0078D4?style=flat-square)
+![platform](https://img.shields.io/badge/platform-Linux%20Wayland%20%7C%20Arch%20Linux-0078D4?style=flat-square)
 ![framework](https://img.shields.io/badge/Qt-6%20Widgets-41CD52?style=flat-square)
 ![language](https://img.shields.io/badge/C%2B%2B-26-00599C?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
@@ -98,7 +98,9 @@ L2 文本栈结论（保留 `QTextLayout`）均已完成。详细状态见
 - 目标用户：使用最新滚动 Arch + Wayland 的开发者；
 - 平台：Linux 原生 Wayland 唯一；X11/XWayland 不支持；
 - CPU：x86-64-v3；Linux/Windows ARM64 为 ARMv9-A；Apple Silicon 走原生 ARM64；
-- 系统：Arch 滚动最新；旧发行版、LTS、固定版本不在支持范围；
+- 系统：只维护 Arch Linux rolling；其他 Linux 发行版不提供安装包、兼容或兜底，
+  由用户自行决定是否移植；
+- Windows/macOS：不在维护范围，不制作发布包；代码中的平台分支不构成支持承诺；
 - 正常启动失败直接抛异常退出，不回退旧图形栈。
 
 完整硬约束见 [`AGENTS.md`](AGENTS.md)，版本基线见

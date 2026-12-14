@@ -27,6 +27,7 @@ class QSplitter;
 class QLineEdit;
 class QSpinBox;
 class QLabel;
+class NativeList;
 class QListWidget;
 class QTabWidget;
 class MingLiView;
@@ -177,7 +178,7 @@ private:
     QWidget* general_grid_ = nullptr;
     QLabel* deity_section_ = nullptr;
     ToolButton* life_button_ = nullptr;
-    QListWidget* nav_ = nullptr;
+    NativeList* nav_ = nullptr;
     QSplitter* splitter_ = nullptr;
     QVector<HistoryEntry> history_;
     bool nav_collapsed_ = false;

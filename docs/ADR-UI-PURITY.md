@@ -125,4 +125,5 @@ ctest --test-dir build --output-on-failure
 - 2026-12-14：ADR 建立；调研完成。
 - `NativeButtonRow`：完成，替换全部 `QDialogButtonBox`（9 处）。
 - `NativeMenu`：完成，替换 `QMenu`（主题/关于菜单）。
-- 下一步：`NativeList` 替换 `QListWidget`（导航、历史、副盘）。
+- `NativeList`：List 模式完成；导航（含 `NavItemDelegate` 删除）与历史列表已迁移。
+- 下一步：`NativeList` Grid 模式替换副盘 `QListWidget`，再做 `NativeTabBar`。

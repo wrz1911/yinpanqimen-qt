@@ -23,6 +23,8 @@ qt_add_executable(qimen_app
     panels/native_button_row.h
     panels/native_menu.cpp
     panels/native_menu.h
+    panels/native_list.cpp
+    panels/native_list.h
     services/session_controller.cpp
     services/session_controller.h
     render/board_widget.cpp
@@ -37,8 +39,6 @@ qt_add_executable(qimen_app
     render/mingli_view.h
     render/mingli_tables.cpp
     render/mingli_tables.h
-    panels/nav_item_delegate.cpp
-    panels/nav_item_delegate.h
     panels/pillar_strip.cpp
     panels/pillar_strip.h
     panels/info_rows.cpp

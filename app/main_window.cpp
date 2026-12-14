@@ -3,7 +3,6 @@
 #include "app_paths.h"
 #include "mingli_view.h"
 #include "mingli_tables.h"
-#include "nav_item_delegate.h"
 #include "pillar_strip.h"
 #include "info_rows.h"
 #include "native_text_view.h"
@@ -13,6 +12,7 @@
 #include "text_input_dialog.h"
 #include "native_button_row.h"
 #include "native_menu.h"
+#include "native_list.h"
 
 #include "nav_indicator.h"
 
@@ -53,10 +53,9 @@
 #include <QPixmap>
 #include <QLayoutItem>
 #include <QLineEdit>
+#include <QPushButton>
 #include <QListWidget>
 #include <QListWidgetItem>
-#include <QListWidgetItem>
-#include <QPushButton>
 #include <QScreen>
 #include <QTimer>
 #include <QScrollBar>
@@ -427,8 +426,9 @@ void MainWindow::buildUi() {
             if (board_host_) set_panel_color(board_host_, Theme::instance().surface());
             if (nav_) {
                 for (int i = 0; i < nav_->count(); ++i) {
-                    const int pan = nav_->item(i)->data(Qt::UserRole).toInt();
-                    nav_->item(i)->setIcon(panIcon(static_cast<qimen::PanType>(pan)));
+                    const int pan = nav_->itemData(i, Qt::UserRole).toInt();
+                    nav_->setItemIcon(
+                        i, panIcon(static_cast<qimen::PanType>(pan)).pixmap(20, 20));
                 }
                 nav_->viewport()->update();
             }
@@ -648,14 +648,12 @@ QWidget* MainWindow::buildTopBar() {
 }
 
 QWidget* MainWindow::buildNav() {
-    nav_ = new QListWidget(this);
-    set_transparent_list(nav_);
+    nav_ = new NativeList(this);
     nav_->setAccessibleName(QStringLiteral("盘型导航"));
     nav_->setIconSize(QSize(20, 20));
+    nav_->setRowHeight(40);
     nav_->setFixedWidth(184);
-    nav_->setFrameShape(QFrame::NoFrame);
-    nav_->setMouseTracking(true);
-    nav_->setItemDelegate(new NavItemDelegate(nav_));
+    nav_->setSelectionPill(false);
 
     struct Item {
         qimen::PanType type;
@@ -672,21 +670,21 @@ QWidget* MainWindow::buildNav() {
 
     for (const auto& item : items) {
         const QString full = QString::fromUtf8(item.text);
-        auto* list_item = new QListWidgetItem(full + QStringLiteral("  %1").arg(static_cast<int>(item.type)));
-        list_item->setIcon(panIcon(item.type));
-        list_item->setData(Qt::UserRole, static_cast<int>(item.type));
-        list_item->setData(Qt::UserRole + 1, full);
-        list_item->setToolTip(full + QStringLiteral("（快捷键 %1）")
-                                         .arg(static_cast<int>(item.type)));
-        nav_->addItem(list_item);
+        const int row = nav_->addItem(
+            full + QStringLiteral("  %1").arg(static_cast<int>(item.type)),
+            panIcon(item.type).pixmap(20, 20));
+        nav_->setItemData(row, Qt::UserRole, static_cast<int>(item.type));
+        nav_->setItemData(row, Qt::UserRole + 1, full);
+        nav_->setItemToolTip(row, full + QStringLiteral("（快捷键 %1）")
+                                      .arg(static_cast<int>(item.type)));
     }
 
-    connect(nav_, &QListWidget::currentRowChanged, this, &MainWindow::onPanTypeChanged);
+    connect(nav_, &NativeList::currentRowChanged, this, &MainWindow::onPanTypeChanged);
 
     nav_indicator_ = new NavIndicator(nav_->viewport());
     nav_indicator_->setGeometry(nav_->viewport()->rect());
     nav_indicator_->raise();
-    connect(nav_, &QListWidget::currentRowChanged, this, [this](int) { updateNavIndicator(); });
+    connect(nav_, &NativeList::currentRowChanged, this, [this](int) { updateNavIndicator(); });
     connect(nav_->verticalScrollBar(), &QScrollBar::valueChanged, this,
             [this](int) { updateNavIndicator(); });
     QTimer::singleShot(0, this, &MainWindow::updateNavIndicator);
@@ -1678,7 +1676,9 @@ void MainWindow::openHistory() {
     filter_row->addStretch(1);
     layout->addLayout(filter_row);
 
-    auto* list = new QListWidget(&dialog);
+    auto* list = new NativeList(&dialog);
+    list->setRowHeight(36);
+    list->setAccessibleName(QStringLiteral("历史记录列表"));
     layout->addWidget(list, 1);
     QVector<int> visible_indices;
 
@@ -1690,12 +1690,11 @@ void MainWindow::openHistory() {
             const auto& entry = history_[i];
             if (mode != 0 && static_cast<int>(entry.options.pan_type) != mode) continue;
             visible_indices.push_back(i);
-            auto* item = new QListWidgetItem(
+            const int row = list->addItem(
                 (entry.favorite ? QStringLiteral("★ ") : QStringLiteral("  ")) + entry.title +
                 QStringLiteral("  ·  ") + entry.created_at +
                 (entry.note.isEmpty() ? QString() : QStringLiteral("  ·  ") + entry.note));
-            item->setToolTip(entry.note);
-            list->addItem(item);
+            list->setItemToolTip(row, entry.note);
         }
     };
     rebuild();
@@ -1726,7 +1725,7 @@ void MainWindow::openHistory() {
         dialog.accept();
     };
     connect(filter, &QComboBox::currentIndexChanged, &dialog, [&] { rebuild(); });
-    connect(list, &QListWidget::itemDoubleClicked, &dialog, [&](QListWidgetItem*) { openCurrent(); });
+    connect(list, &NativeList::itemDoubleClicked, &dialog, [&](int) { openCurrent(); });
     connect(open, &QPushButton::clicked, &dialog, openCurrent);
     connect(favorite, &QPushButton::clicked, &dialog, [&] {
         const int index = currentIndex();
@@ -1930,12 +1929,7 @@ void MainWindow::updateNavIndicator() {
     if (!nav_ || !nav_indicator_) return;
     nav_indicator_->setGeometry(nav_->viewport()->rect());
     const int row = nav_->currentRow();
-    QListWidgetItem* item = row >= 0 ? nav_->item(row) : nullptr;
-    if (!item) {
-        nav_indicator_->hide();
-        return;
-    }
-    const QRect r = nav_->visualItemRect(item);
+    const QRect r = row >= 0 ? nav_->itemRect(row) : QRect();
     if (r.isEmpty()) {
         nav_indicator_->hide();
         return;
@@ -1952,13 +1946,12 @@ void MainWindow::updateResponsiveNav() {
     if (collapsed != nav_collapsed_ || nav_->width() != (collapsed ? 56 : 184)) {
         nav_collapsed_ = collapsed;
         nav_->setFixedWidth(collapsed ? 56 : 184);
+        nav_->setCompact(collapsed);
         for (int i = 0; i < nav_->count(); ++i) {
-            auto* item = nav_->item(i);
-            const QString full = item->data(Qt::UserRole + 1).toString();
-            const int number = item->data(Qt::UserRole).toInt();
-            item->setText(collapsed ? full.left(1) : full + QStringLiteral("  %1").arg(number));
-            item->setTextAlignment(collapsed ? Qt::AlignCenter
-                                             : (Qt::AlignLeft | Qt::AlignVCenter));
+            const QString full = nav_->itemData(i, Qt::UserRole + 1).toString();
+            const int number = nav_->itemData(i, Qt::UserRole).toInt();
+            nav_->setItemText(i, collapsed ? full.left(1)
+                                           : full + QStringLiteral("  %1").arg(number));
         }
         if (user_button_) {
             user_button_->setText(collapsed ? QStringLiteral("⚙")

@@ -139,6 +139,8 @@ varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
 再运行 `python3 tools/verify_astronomy.py`；原始数据与报告在 `data/astronomy/`
 下，Git 忽略。详见 [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md) 与
 [`docs/calendar-accuracy.md`](docs/calendar-accuracy.md)。
+实时/按需天文接口清单与综合检查见 [`docs/LIVE-APIS.md`](docs/LIVE-APIS.md)，
+本地运行 `python3 tools/live_astronomy_check.py`。
 
 ## 结构
 

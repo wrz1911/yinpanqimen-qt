@@ -39,7 +39,13 @@ enum class SiHai {
     Ma = 6,      ///< 驿马
 };
 
-/// 民用时间（本地时间，不带时区）。核心库不依赖 QDateTime/std::chrono 时区。
+/// 民用时间（本地时间，不带时区）。
+///
+/// 约定：
+/// - 输入必须满足公历范围；
+/// - `second` 允许 0–59；
+/// - 不携带时区，所有历法计算按项目既定的北京时间口径；
+/// - 非法输入由 `resolve_time`/`expected` 入口返回错误。
 struct CivilTime {
     int year = 2000;
     int month = 1;

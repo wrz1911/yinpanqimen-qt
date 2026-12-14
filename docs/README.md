@@ -28,6 +28,7 @@
 | [`ABI-MODERNIZATION.md`](ABI-MODERNIZATION.md) | qimen 公共结果结构的破坏性 ABI 迁移说明 |
 | [`API-REFERENCE.md`](API-REFERENCE.md) | 公共 API 入口、错误语义和下标契约 |
 | [`BUILD-FAST.md`](BUILD-FAST.md) | 24 线程 Ninja/ccache/mold 快速循环 |
+| [`CONTENT-DATA.md`](CONTENT-DATA.md) | content/神煞查表的只读与遍历契约 |
 
 ## 项目外材料
 

@@ -1,5 +1,11 @@
 // 阴盘奇门遁甲 · libqimen
-// 内置内容数据（由 tools/gen-content-cpp.py 生成，勿手改）
+// 内置内容数据（由 tools/gen-content-cpp.py 生成，勿手改）。
+//
+// 契约：
+// - 所有返回的 map 都是只读的生成表，键是中文显示名（如“天蓬”“子”）；
+// - 调用方只能 find/遍历，不得修改；
+// - shen_sha_tips 的“唯一前缀”解析依赖稳定遍历顺序，不要改成无序容器；
+// - 这些表是术语/释义内容，不是算法结果 ABI。
 #pragma once
 
 #include <map>
@@ -8,12 +14,14 @@
 
 namespace qimen::content {
 
+/// 九宫术语。键为宫号字符串（"1"…"9"）。
 struct GongFull {
     std::string name;
     std::string wx;
     std::string text;
 };
 
+/// 术语释义。字段分别对应：概念、来源/规则、吉凶、古籍原文。
 struct TermTip {
     std::string c;
     std::string q;
@@ -21,6 +29,7 @@ struct TermTip {
     std::string g;
 };
 
+/// 九宫术语表；只读。
 const std::map<std::string, GongFull>& gong_full();
 const std::map<std::string, std::string>& shen_full();
 const std::map<std::string, std::string>& xing_full();

@@ -119,3 +119,10 @@ ctest --test-dir build --output-on-failure
 - 项目记忆：[`../AGENTS.md`](../AGENTS.md)
 - 架构与约束：[`ARCHITECTURE.md`](ARCHITECTURE.md)
 - POC 报告（L2 产出）：`docs/NATIVE-TEXT-POC.md`
+
+## 7. 进度
+
+- 2026-12-14：ADR 建立；调研完成。
+- `NativeButtonRow`：完成，替换全部 `QDialogButtonBox`（9 处）。
+- `NativeMenu`：完成，替换 `QMenu`（主题/关于菜单）。
+- 下一步：`NativeList` 替换 `QListWidget`（导航、历史、副盘）。

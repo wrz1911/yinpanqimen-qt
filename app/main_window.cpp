@@ -12,6 +12,7 @@
 #include "message_dialog.h"
 #include "text_input_dialog.h"
 #include "native_button_row.h"
+#include "native_menu.h"
 
 #include "nav_indicator.h"
 
@@ -55,7 +56,6 @@
 #include <QListWidget>
 #include <QListWidgetItem>
 #include <QListWidgetItem>
-#include <QMenu>
 #include <QPushButton>
 #include <QScreen>
 #include <QTimer>
@@ -715,15 +715,15 @@ QWidget* MainWindow::buildNav() {
     // 左键打开设置；右键保留主题切换与关于。
     user_button_->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(user_button_, &QWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
-        QMenu menu(user_button_);
-        menu.addAction(QStringLiteral("主题切换"), this, &MainWindow::onTheme);
-        menu.addSeparator();
-        menu.addAction(QStringLiteral("关于"), this, [this] {
+        auto* menu = new NativeMenu(user_button_);
+        menu->addItem(QStringLiteral("主题切换"), [this] { onTheme(); });
+        menu->addSeparator();
+        menu->addItem(QStringLiteral("关于"), [this] {
             MessageDialog::about(this, QStringLiteral("关于"),
                                  QStringLiteral("阴盘奇门遁甲 · Qt/C++ 版\n"
                                                 "六盘型排盘 · 本地离线 · MIT"));
         });
-        menu.exec(user_button_->mapToGlobal(pos));
+        menu->popupAt(user_button_->mapToGlobal(pos));
     });
     layout->addWidget(user_button_);
     return panel;

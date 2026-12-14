@@ -21,6 +21,8 @@ qt_add_executable(qimen_app
     panels/time_selector.h
     panels/native_button_row.cpp
     panels/native_button_row.h
+    panels/native_menu.cpp
+    panels/native_menu.h
     services/session_controller.cpp
     services/session_controller.h
     render/board_widget.cpp

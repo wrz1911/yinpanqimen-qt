@@ -42,16 +42,16 @@ target_compile_features(qimen PUBLIC cxx_std_26)
 
 # 内置 tyme4cpp：直接编静态库，不启用其 tests / SHARED 目标
 add_library(tyme STATIC
-    third_party/tyme4cpp/tyme/core.cpp
-    third_party/tyme4cpp/tyme/loop_types.cpp
-    third_party/tyme4cpp/tyme/calendar_misc.cpp
-    third_party/tyme4cpp/tyme/lunar.cpp
-    third_party/tyme4cpp/tyme/solar.cpp
-    third_party/tyme4cpp/tyme/util.cpp
+    third_party/tyme4cpp/tyme/core/core.cpp
+    third_party/tyme4cpp/tyme/core/loop_types.cpp
+    third_party/tyme4cpp/tyme/core/util.cpp
+    third_party/tyme4cpp/tyme/calendar/misc.cpp
+    third_party/tyme4cpp/tyme/calendar/lunar.cpp
+    third_party/tyme4cpp/tyme/calendar/solar.cpp
     third_party/tyme4cpp/tyme/internal/cache.cpp
-    third_party/tyme4cpp/tyme/bazi.cpp
-    third_party/tyme4cpp/tyme/bazi_shensha.cpp
-    third_party/tyme4cpp/tyme/optional.cpp)
+    third_party/tyme4cpp/tyme/bazi/bazi.cpp
+    third_party/tyme4cpp/tyme/bazi/bazi_shensha.cpp
+    third_party/tyme4cpp/tyme/culture/optional.cpp)
 target_include_directories(tyme PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/third_party/tyme4cpp)
 target_compile_features(tyme PUBLIC cxx_std_26)
 target_link_libraries(qimen PUBLIC tyme)

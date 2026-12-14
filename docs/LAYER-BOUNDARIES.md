@@ -1,5 +1,8 @@
 # 三层职责边界
 
+> 本文只定义 tyme/libqimen/app 的**跨层归属**；目录、模块职责和数据流
+> 以 [`ARCHITECTURE.md`](ARCHITECTURE.md) 为准，不重复维护。
+
 > 目标：`tyme` 通用历法/干支库；`libqimen` 奇门算法层；`app` 只做 Qt/UI。
 
 ## tyme（通用）

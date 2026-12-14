@@ -110,6 +110,9 @@ UI 纯化决策与 L1/L2 历史记录在项目外 data 归档，不提交。
 
 ## 6. libqimen 边界
 
+> 模块职责以本文为准；跨层归属规则另见
+> [`LAYER-BOUNDARIES.md`](LAYER-BOUNDARIES.md)。
+
 - 不 include 任何 Qt 头文件；
 - 不使用 `QString/QColor/UiDocument`；
 - 年份/大运/流年/流月/流日/流时选择、十神/神煞分类等规则在领域层；

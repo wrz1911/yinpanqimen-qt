@@ -12,9 +12,9 @@
 #include <tuple>
 #include <vector>
 
-#include "tyme.h"
-#include "internal/calendar_helpers.h"
-#include "internal/cache.h"
+#include "tyme/tyme.h"
+#include "tyme/internal/calendar_helpers.h"
+#include "tyme/internal/cache.h"
 
 namespace tyme {
 

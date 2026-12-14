@@ -7,8 +7,8 @@
 位置：
 
 ```text
-libqimen/third_party/tyme4cpp/tyme/bazi_shensha.h
-libqimen/third_party/tyme4cpp/tyme/bazi_shensha.cpp
+libqimen/third_party/tyme4cpp/tyme/bazi/bazi_shensha.h
+libqimen/third_party/tyme4cpp/tyme/bazi/bazi_shensha.cpp
 ```
 
 命名空间：

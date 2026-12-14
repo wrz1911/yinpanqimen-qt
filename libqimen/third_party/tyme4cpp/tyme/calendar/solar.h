@@ -12,9 +12,9 @@
 #include <string_view>
 #include <utility>
 #include <vector>
-#include "core.h"
-#include "loop_types.h"
-#include "forward.h"
+#include "tyme/core/core.h"
+#include "tyme/core/loop_types.h"
+#include "tyme/core/forward.h"
 
 namespace tyme {
     /**

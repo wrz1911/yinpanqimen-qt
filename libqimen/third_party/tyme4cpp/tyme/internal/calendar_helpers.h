@@ -2,7 +2,7 @@
 
 // 历法表索引与缓存键；只在内部翻译单元使用，不进入公共头。
 #include <cstddef>
-#include "tyme/calendar_tables.h"
+#include "tyme/calendar/tables.h"
 
 namespace tyme {
 

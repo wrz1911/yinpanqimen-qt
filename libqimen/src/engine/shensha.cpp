@@ -6,7 +6,7 @@
 #include <string_view>
 #include <vector>
 
-#include "tyme/bazi_shensha.h"
+#include "tyme/bazi/bazi_shensha.h"
 
 namespace qimen {
 

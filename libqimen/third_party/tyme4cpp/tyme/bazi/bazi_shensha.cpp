@@ -1,5 +1,5 @@
 // 通用八字神煞实现；规则表由 libqimen 迁移，UTF-8 辅助仅本文件使用。
-#include "tyme/bazi_shensha.h"
+#include "tyme/bazi/bazi_shensha.h"
 
 #include <algorithm>
 #include <array>

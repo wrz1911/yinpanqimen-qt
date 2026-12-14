@@ -7,7 +7,7 @@
 #include <string>
 #include <string_view>
 #include <vector>
-#include "core.h"
+#include "tyme/core/core.h"
 
 namespace tyme {
     class TwentyEightStar;

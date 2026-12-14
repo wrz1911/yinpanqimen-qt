@@ -91,7 +91,7 @@ HKO 午夜边界：8 个节气精确瞬时与官方日期不同日
 ## 7. 扩展
 
 - Swiss Ephemeris：外部 `swetest`/`pyswisseph` 进程，AGPL，不并入；
-  修正 DT_AT 后对 Swiss 独立残差 5.91 秒，见 calendar-accuracy；
+  修正 DT_AT 后对 Swiss 独立残差 5.91 秒，见 ALGORITHM-ACCURACY；
 - JPL Horizons/USNO：网络可达后加入秒级星历 oracle；
 - DE440s/DE441：作为根计算，不直接当日期表；
 - 紫金山官方逐年资料：最高优先级，取得后加入。

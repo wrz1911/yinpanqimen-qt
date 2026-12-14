@@ -32,8 +32,8 @@ libqimen 的 `src/time/tyme_bridge.cpp` 使用它计算：
 
 ```cmake
 add_library(tyme STATIC
-    libqimen/third_party/tyme4cpp/tyme/tyme.cpp
-    libqimen/third_party/tyme4cpp/tyme/util.cpp)
+    libqimen/third_party/tyme4cpp/tyme/core/core.cpp
+    libqimen/third_party/tyme4cpp/tyme/core/util.cpp)
 target_include_directories(tyme PUBLIC libqimen/third_party/tyme4cpp)
 ```
 

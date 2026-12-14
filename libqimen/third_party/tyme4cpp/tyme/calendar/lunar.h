@@ -1,7 +1,7 @@
 #pragma once
 
 // tyme 农历声明；依赖 solar.h 与 forward.h。
-#include "solar.h"
+#include "tyme/calendar/solar.h"
 
 namespace tyme {
     /**

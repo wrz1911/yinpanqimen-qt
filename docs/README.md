@@ -16,21 +16,20 @@
 | [`rendering/WAYLAND-VULKAN.md`](rendering/WAYLAND-VULKAN.md) | 当前原生 Wayland/Vulkan 背景实现 |
 | [`date-core-research.md`](date-core-research.md) | 日期核心、表驱动与性能路线调研 |
 | [`ALGORITHMS.md`](ALGORITHMS.md) | 算法清单、验收边界与权威数据分级 |
-| [`calendar-accuracy.md`](calendar-accuracy.md) | 农历/节气差异归因、权威排序与 2033 边界 |
+| [`ALGORITHM-ACCURACY.md`](ALGORITHM-ACCURACY.md) | 算法推导、误差分层、权威排序、2033/午夜边界 |
 | [`LIVE-APIS.md`](LIVE-APIS.md) | 实时/按需天文 API 地址、可达性与综合核算 |
 | [`SWISS-EPHEMERIS.md`](SWISS-EPHEMERIS.md) | Swiss Ephemeris 精度、数据、AGPL 与验收用法 |
 | [`CROSS-VALIDATION.md`](CROSS-VALIDATION.md) | 多来源并行对拍、冲突分类与 LLM 边界 |
 | [`OPTIMIZATION-GOALS.md`](OPTIMIZATION-GOALS.md) | 精度/性能目标、验收门槛与不可破坏约束 |
-| [`ALGORITHM-ACCURACY.md`](ALGORITHM-ACCURACY.md) | 节气/农历算法推导、误差分层与数值基准 |
 | [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md) | 向量化、PGO、浮点与多线程实测结论 |
 | [`FUNCTIONAL-AUDIT.md`](FUNCTIONAL-AUDIT.md) | 全功能矩阵、Sanitizer 结果与剩余提升点 |
 | [`TYME-MODERNIZATION.md`](TYME-MODERNIZATION.md) | tyme 模块拆分、span 名称表与现代化路线 |
+| [`../libqimen/third_party/tyme4cpp/tyme/README.md`](../libqimen/third_party/tyme4cpp/tyme/README.md) | tyme 目录、include 规则与模块边界 |
 | [`ABI-MODERNIZATION.md`](ABI-MODERNIZATION.md) | qimen 公共结果结构的破坏性 ABI 迁移说明 |
 | [`API-REFERENCE.md`](API-REFERENCE.md) | 公共 API 入口、错误语义和下标契约 |
 | [`BUILD-FAST.md`](BUILD-FAST.md) | 24 线程 Ninja/ccache/mold 快速循环 |
-| [`CONTENT-DATA.md`](CONTENT-DATA.md) | content/神煞查表的只读与遍历契约 |
+| [`CONTENT-DATA.md`](CONTENT-DATA.md) | content 术语表、只读与神煞归属 |
 | [`SHENSHA-BOUNDARIES.md`](SHENSHA-BOUNDARIES.md) | 通用八字/金口诀/术语三类神煞归属 |
-| [`MODULES.md`](MODULES.md) | 模块依赖方向、阅读顺序和职责边界 |
 | [`LAYER-BOUNDARIES.md`](LAYER-BOUNDARIES.md) | tyme/libqimen/app 三层职责与迁移记录 |
 | [`FUNCTION-INDEX.md`](FUNCTION-INDEX.md) | 公共函数、返回值、错误和下标速查 |
 | [`FINAL-AUDIT.md`](FINAL-AUDIT.md) | 收尾边界、保留设计与验证证据 |

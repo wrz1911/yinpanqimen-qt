@@ -618,10 +618,10 @@ void test_public_api_golden() {
             }
         }
     }
-    if (golden_hash != 12368793008998682678ULL) {
+    if (golden_hash != 1261282922915940287ULL) {
         std::cerr << "golden hash: " << golden_hash << "\n";
     }
-    expect(golden_hash == 12368793008998682678ULL, "public API golden hash");
+    expect(golden_hash == 1261282922915940287ULL, "public API golden hash");
 }
 void expect(bool condition, const char* message) {
     if (!condition) {
@@ -752,6 +752,17 @@ void test_delta_t_model() {
            "dt_calc 2036 SHM 2016 transition");
     expect(std::abs(ShouXingUtil::dt_calc(2100.0) - 93.4) < 1e-9,
            "dt_calc 2100 SHM 2016");
+}
+
+void test_nutation_2000b() {
+    // 取自 ERFA eraNut00b() 的 Δψ 参考值（弧度），J2000 与 J2100。
+    const auto nutation = [](double t) {
+        return tyme::util::ShouXingUtil::nutation_lon2(t);
+    };
+    expect(std::abs(nutation(0.0) - (-0.000067542612540)) < 1e-12,
+           "IAU 2000B nutation J2000");
+    expect(std::abs(nutation(1.0) - 0.000015866778139) < 1e-12,
+           "IAU 2000B nutation J2100");
 }
 
 void test_calendar_table_fingerprint() {
@@ -1004,6 +1015,7 @@ int main() {
     test_tyme_lunar_year_months();
     test_tyme_regression();
     test_delta_t_model();
+    test_nutation_2000b();
     test_calendar_table_fingerprint();
 
     if (failures == 0) {

@@ -66,3 +66,10 @@ target_include_directories(tyme PUBLIC
 
 tyme4cpp 版权归 6tail，MIT 许可。libqimen 仅作为依赖内置，
 不改变其版权与许可证；分发本仓库时请保留本目录的 `LICENSE` 与 `README.md`。
+
+## 附加第三方来源
+
+`tyme/core/nutation2000b.cpp` 的 IAU 2000B 章动系数与算法改编自 ERFA
+`src/nut00b.c`（commit `1a8044cde5b7763295d472a6443387239127c6c8`，SOFA 派生），
+按 BSD-3-Clause 分发；许可证全文见仓库根目录
+`licenses/erfa-BSD-3-Clause.txt`。该部分不改变 tyme 上游的 MIT 许可。

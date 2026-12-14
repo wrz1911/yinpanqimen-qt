@@ -64,7 +64,6 @@ namespace tyme::util {
     private:
         static std::string decode(const std::string &s);
 
-        static const double NUT_B[];
         static const double DT_AT[];
         static const double XL0[];
         static const std::vector<std::vector<double>> XL1;

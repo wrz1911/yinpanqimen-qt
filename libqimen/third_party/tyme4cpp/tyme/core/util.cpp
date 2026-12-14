@@ -1,4 +1,5 @@
 #include "tyme/core/util.h"
+#include "nutation2000b.h"
 #include <string_view>
 #include <cmath>
 #include <numbers>
@@ -39,19 +40,6 @@ namespace tyme::util {
     const int ShouXingUtil::SECOND_PER_DAY = 86400;
 
     const double ShouXingUtil::SECOND_PER_RAD = 180 * 3600 / std::numbers::pi;
-
-    const double ShouXingUtil::NUT_B[] = {
-        2.1824, -33.75705, 36e-6, -1720, 920,
-        3.5069, 1256.66393, 11e-6, -132, 57,
-        1.3375, 16799.4182, -51e-6, -23, 10,
-        4.3649, -67.5141, 72e-6, 21, -9,
-        0.04, -628.302, 0, -14, 0,
-        2.36, 8328.691, 0, 7, 0,
-        3.46, 1884.966, 0, -5, 2,
-        5.44, 16833.175, 0, -4, 2,
-        3.69, 25128.110, 0, -3, 0,
-        3.55, 628.362, 0, 2, 0
-    };
 
     const double ShouXingUtil::DT_AT[] = {
         -4000, 108371.7, -13036.80, 392.000, 0.0000,
@@ -394,16 +382,10 @@ namespace tyme::util {
     }
 
     double ShouXingUtil::nutation_lon2(const double t) {
-        // length of NUT_B
-        constexpr int j = 50;
-        double a = -1.742 * t;
-        double dl = 0;
-        const double t2 = t * t;
-        for (int i = 0; i < j; i += 5) {
-            dl += (NUT_B[i + 3] + a) * std::sin(NUT_B[i] + NUT_B[i + 1] * t + NUT_B[i + 2] * t2);
-            a = 0;
-        }
-        return dl / 100 / SECOND_PER_RAD;
+        double dpsi = 0.0;
+        double deps = 0.0;
+        nutation2000b::compute(t, dpsi, deps);
+        return dpsi;
     }
 
     double ShouXingUtil::e_lon(double t, const int n) {

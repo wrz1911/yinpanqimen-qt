@@ -32,6 +32,7 @@ ctest --test-dir build --output-on-failure
 cmake -S . -B build-fuzz -G Ninja -DCMAKE_CXX_COMPILER=clang++ \
   -DQIMEN_BUILD_APP=OFF -DQIMEN_BUILD_TESTS=OFF -DQIMEN_BUILD_FUZZERS=ON
 python3 tools/eop_astronomy_check.py    # 需先拉取 EOP/闰秒数据
+python3 tools/swiss_precision_check.py --swiss-src /tmp/swisseph-src  # 外部 Swiss 验收
 ```
 
 测试范围：

@@ -1,11 +1,12 @@
 # tyme 回归测试报告
 
 > 报告日期：2026-12-14
-> 被测试对象：本目录 tyme fork（ΔT 修复基线 `bb959e6`）
+> 被测试对象：本目录 tyme fork（2026-12-14 复核；ΔT 修复 + IAU 2000B 章动升级）
 > 对照对象：上游 tyme4cpp v1.2.1，commit `a95c11d21c7f82ae1aa5aef2698bad3080757002`
 > 原则：新增模块不参与 ABI 对比；只比较共同 API 的返回结果与性能。
-> 快照说明：本文是 2026-12-14 在 ΔT 修复后的验证记录；ASan/UBSan 检查数沿用
-> 此前全量运行，其余精度、对照与测试项已在本基线重跑；复现方法见第 9 节。
+> 快照说明：本文是 2026-12-14 在 ΔT 修复与 IAU 2000B 章动升级后的验证记录；
+> ASan/UBSan 全量检查数沿用此前快照，当前代码另跑完整 ctest 的 ASan+UBSan、
+> TSan 与 Clang 复核；其余精度、对照与测试项已重跑；复现方法见第 9 节。
 
 ## 1. 结论摘要
 
@@ -13,20 +14,20 @@
 |---|---|
 | HKO 日期级 | 73,049 天 / 2,474 月首 / 4,800 节气日期，0 差异 |
 | 干支日 | Zenodo 55,883 天，0 差异 |
-| 节气秒级 | Zenodo/DE421 3,672 条：最大 46 s，>5 s 1,673 条，>60 s 0 |
-| Swiss/DE441 1900–2052 | fork 最大 3.34 s、平均 +0.25 s；上游最大 39 s、平均 −2.78 s |
-| Swiss/DE441 1900–2100 | fork 最大 3.34 s、平均 +0.25 s；上游最大 119 s、平均 −20.69 s |
+| 节气秒级 | Zenodo/DE421 3,672 条：最大 46 s，>5 s 1,684 条，>60 s 0 |
+| Swiss/DE441 1900–2052 | fork 最大 2.51 s、平均 +0.29 s；上游最大 39 s、平均 −2.78 s |
+| Swiss/DE441 1900–2100 | fork 最大 2.51 s、平均 +0.29 s；上游最大 119 s、平均 −20.69 s |
 | 日期/四柱/农历 | 与上游 73,049 天逐项对比，仅 2 个边界“月柱”字段差异 |
-| 节气时刻 vs 上游 | 4,824 条中 1,888 条有秒级差异；日期不同 1 条；最大 119 s；1900–2011 完全一致 |
-| 童限 vs 上游 | 73,049 条中 28,870 条起运时刻不同；2,037 条年/月/日计数不同；2,198 条起运日期不同 |
-| 性能 | 四个共同工作负载约为上游的 285× / 155× / 262× / 215×（9 次采样复核） |
-| 本 fork 测试 | ctest 全量通过；ASan/UBSan 全日期与全功能矩阵通过 |
+| 节气时刻 vs 上游 | 4,824 条中 3,015 条有秒级差异；日期不同 1 条；最大 119 s；首次差异 1900 |
+| 童限 vs 上游 | 73,049 条中 45,906 条起运时刻不同；2,068 条年/月/日计数不同；2,259 条起运日期不同 |
+| 性能 | 四个共同工作负载约为上游的 285× / 155× / 258× / 213×（9 次采样复核） |
+| 本 fork 测试 | GCC/Clang ctest 全量通过；当前 ASan+UBSan 全 ctest 13/13；TSan 8×200 通过 |
 | 上游测试 | 上游自带 CMake 测试 1/1 通过 |
 
-**重要口径**：2012–2024 ΔT 连续化并采用 SHM 2016 远期模型后，1900–2052 与
-1900–2100 对 Swiss/DE441 的秒级残差最大均为 3.34 s、平均 +0.25 s
-（project−Swiss），两个范围都达到 5 s 目标；旧版的 5.91 s / 95 s 是修复前快照。
-两个范围仍必须分列。
+**重要口径**：2012–2024 ΔT 连续化并采用 SHM 2016 远期模型、章动升级为
+IAU 2000B 后，1900–2052 与 1900–2100 对 Swiss/DE441 的秒级残差最大均为
+2.51 s、平均 +0.29 s（project−Swiss），两个范围都达到 5 s 目标；
+旧版的 5.91 s / 95 s 是 ΔT 修复前快照。两个范围仍必须分列。
 
 ## 2. 测试环境
 
@@ -100,13 +101,13 @@ SolarDay -> LunarDay
 |---|---:|---|---|
 | HKO 农历日/月首 | 73,049 天 / 2,474 月首 | 逐日解析 HKO 1901–2100 对照表 | 0 差异 |
 | HKO 节气日期 | 4,800 条 | 项目节气落日期 vs HKO 表 | 0 差异 |
-| Zenodo 节气秒级 | 3,672 条（1900–2052） | 项目精确时刻 vs Zenodo DE421/北京时间 | 最大 46 s；>5 s 1,673；>60 s 0 |
+| Zenodo 节气秒级 | 3,672 条（1900–2052） | 项目精确时刻 vs Zenodo DE421/北京时间 | 最大 46 s；>5 s 1,684；>60 s 0 |
 | Zenodo 干支日 | 55,883 天 | 项目干支日 vs 数据集 | 0 差异 |
-| Swiss/DE441 1900–2052 | 3,672 个节气 | Swiss 2.10.04 + DE441 直接求根 | fork 最大 3.34 s；上游最大 39 s |
-| Swiss/DE441 1900–2100 | 4,824 个节气 | 同上 | fork 最大 3.34 s；上游最大 119 s |
+| Swiss/DE441 1900–2052 | 3,672 个节气 | Swiss 2.10.04 + DE441 直接求根 | fork 最大 2.51 s；上游最大 39 s |
+| Swiss/DE441 1900–2100 | 4,824 个节气 | 同上 | fork 最大 2.51 s；上游最大 119 s |
 | 上游共同 API 日期扫描 | 73,049 天 | fork vs 上游 v1.2.1 | 日期/农历/干支/四柱仅 2 个月柱字段差异 |
-| 上游共同 API 节气 | 4,824 条 | 同上 | 1,888 条秒级差异；日期不同 1 条 |
-| 上游共同 API 童限 | 73,049 条 | 12:30 出生、男命 | 28,870 条起运时刻差异 |
+| 上游共同 API 节气 | 4,824 条 | 同上 | 3,015 条秒级差异；日期不同 1 条 |
+| 上游共同 API 童限 | 73,049 条 | 12:30 出生、男命 | 45,906 条起运时刻差异 |
 | 性能 | 4 组工作负载 | 同一 probe，median/min/cold | 见第 7 节 |
 | fork 全量测试 | 全量 | ctest + ABI 文档门禁 + APP/UI smoke | 全量通过 |
 | fork Sanitizer | 全日期 + 全功能矩阵 | ASan/UBSan | 1,761,936 + 1,836,617 检查，0 失败 |
@@ -130,8 +131,8 @@ HKO 交叉报告中还有 8 个“接近午夜”的边界案例（Zenodo 与 HK
 - 底层星历：JPL DE421；节气为北京时间；
 - 文件：`data/astronomy/raw/zenodo/`；
 - 校验：`python3 tools/verify_astronomy.py`、`tools/cross_validate_astronomy.py`；
-- 结果：3,672 节气，最大 46 s，平均 8.81 s（project−Zenodo），超过 5 s 的
-  1,673 条，超过 60 s 为 0；55,883 干支日 0 差异。
+- 结果：3,672 节气，最大 46 s，平均 8.84 s（project−Zenodo），超过 5 s 的
+  1,684 条，超过 60 s 为 0；55,883 干支日 0 差异。
 - 解释：Zenodo/DE421 是独立复算记录，其 ΔT/星历与项目不同；46 s 不应被当成
   项目对“真值”的最终误差，而应作为独立第二来源差异。
 
@@ -145,18 +146,19 @@ HKO 交叉报告中还有 8 个“接近午夜”的边界案例（Zenodo 与 HK
 
 ```text
 1900–2052（3,672 条）:
-  fork   最大 3.34 s，平均 +0.25 s
+  fork   最大 2.51 s，平均 +0.29 s
   upstream 最大 39 s，平均 −2.78 s
 
 1900–2100（4,824 条）:
-  fork   最大 3.34 s，平均 +0.25 s
+  fork   最大 2.51 s，平均 +0.29 s
   upstream 最大 119 s，平均 −20.69 s
 ```
 
 本 fork 的 ΔT 模型：2012 年前用历史表；2012–2024 用 PCHIP；2024–2036 线性过渡；
 2036 年起为 SHM 2016 三次式。旧版未来外推在 2053–2100 与 Swiss 的约 95 s
-差异已消除，5 s 目标在两个范围达到；剩余最大约 2.79 s 来自截断太阳视黄经/章动
-星历模型（例如 1914 年霜降事件），不是 ΔT。SHM 2016 文献：Stephenson,
+差异已消除，5 s 目标在两个范围达到；章动从旧 10 项公式升级为 IAU 2000B
+（77 项，ERFA/SOFA 派生，BSD-3 许可）后，扣除 ΔT 差异的模型残差最大约
+1.70 s，剩余主要来自截断太阳几何黄经模型。SHM 2016 文献：Stephenson,
 Morrison & Hohenkerk (2016), Proc. R. Soc. A 472: 20160404,
 DOI 10.1098/rspa.2016.0404。
 
@@ -201,7 +203,7 @@ upstream 小暑 2076-07-06 11:59:53
 fork     小暑 2076-07-06 12:01:10
 
 upstream 立秋 2095-08-07 11:58:13
-fork     立秋 2095-08-07 12:00:03
+fork     立秋 2095-08-07 12:00:04
 ```
 
 测试固定用 12:00，因此秒级时刻变化恰好跨过月柱切换点。两处都说明
@@ -212,24 +214,24 @@ fork     立秋 2095-08-07 12:00:03
 
 ```text
 节气数              4,824（1900–2100）
-完全一致            2,936
-秒级差异            1,888
+完全一致            1,809
+秒级差异            3,015
 日期不同            1
 最大绝对差          119 s
-首次差异年份        2012
-1900–2011           完全一致
+首次差异年份        1900
+1900–2011           存在秒级差异（章动升级造成）
 ```
 
 唯一日期不同的项是 2084 春分：
 
 ```text
 upstream 2084-03-19 23:59:02
-fork     2084-03-20 00:00:32
+fork     2084-03-20 00:00:31
 ```
 
-差异来自 fork 连续化 2012 年起的 ΔT 节点并改用 SHM 2016 远期式；上游仍使用
-旧的未来外推。秒级差异从 2012 年起出现（不再只是 2028 年后的外推区间），
-但日期级 HKO 表仍 0 差异，说明精确瞬时表与日期表已分层。
+差异来自 fork 的 ΔT 连续化、SHM 2016 远期式与 IAU 2000B 章动升级；上游仍使用
+旧的未来外推与旧章动公式。因此秒级差异从 1900 年起即存在；日期级 HKO 表
+仍 0 差异，说明精确瞬时表与日期表已分层。
 
 ### 6.3 童限
 
@@ -238,16 +240,17 @@ fork     2084-03-20 00:00:32
 
 ```text
 出生样本                      73,049
-起运时刻不同                  28,870
-童限年/月/日计数不同           2,037
-起运日期不同                   2,198
-起运时刻差中位数（非零）        6,240 s
-起运时刻差 P95                13,440 s
-起运时刻差最大绝对值           165,240 s（约 45.9 h，边界样本）
-首次差异                      2013-01-06
+起运时刻不同                  45,906
+童限年/月/日计数不同           2,068
+起运日期不同                   2,259
+起运时刻差中位数（非零）        1,800 s
+起运时刻差 P95                12,960 s
+起运时刻差最大绝对值           165,360 s（约 45.9 h，边界样本）
+首次差异                      1901-03-07
 ```
 
-童限结论：差异是本 fork 对 2012 年起 ΔT 的分段修复与远期模型替换，通过
+童限结论：差异是本 fork 对 2012 年起 ΔT 的分段修复、远期模型替换与
+IAU 2000B 章动升级，通过
 “出生时刻→节令→起运时刻”传播，不是起运规则改写。日期级童限结果仍可用，
 但依赖边界节气时刻的样本必须保留上游/fork 的版本标记。
 
@@ -289,18 +292,18 @@ ctest -j24 -> tyme_test 1/1 通过
 
 | 工作负载 | upstream median | fork median | 加速 |
 |---|---:|---:|---:|
-| lunar_1900_2100 | 3,637,210 | 12,745.4 | 285.4× |
-| terms_1900_2100 | 53,111.5 | 342.672 | 155.0× |
-| bazi_1900_2100_6pa | 279,803 | 1,068.95 | 261.8× |
-| child_limit_1900_2100_6pa | 309,530 | 1,440.52 | 214.9× |
+| lunar_1900_2100 | 3,637,210 | 12,763 | 285.0× |
+| terms_1900_2100 | 53,111.5 | 343.076 | 154.8× |
+| bazi_1900_2100_6pa | 279,803 | 1,085.02 | 257.9× |
+| child_limit_1900_2100_6pa | 309,530 | 1,455.65 | 212.6× |
 
 冷启动/最小值示例：
 
 ```text
-lunar: upstream cold 3,810,340 / fork cold 66,498.5
-terms: upstream cold 53,132.5  / fork cold 353.881
-bazi:  upstream cold 279,826   / fork cold 1,553.95
-child: upstream cold 309,656   / fork cold 1,442.82
+lunar: upstream cold 3,810,340 / fork cold 63,951.4
+terms: upstream cold 53,132.5  / fork cold 360.758
+bazi:  upstream cold 279,826   / fork cold 1,580.26
+child: upstream cold 309,656   / fork cold 1,440
 ```
 
 折算到单次操作约：
@@ -308,8 +311,8 @@ child: upstream cold 309,656   / fork cold 1,442.82
 ```text
 lunar: upstream ~49.5 µs/天 -> fork ~0.17 µs/天
 terms: upstream ~11.0 µs/节气 -> fork ~0.071 µs/节气
-bazi:  upstream ~232 µs -> fork ~0.89 µs
-child: upstream ~257 µs -> fork ~1.19 µs
+bazi:  upstream ~232 µs -> fork ~0.90 µs
+child: upstream ~257 µs -> fork ~1.21 µs
 ```
 
 说明：
@@ -324,6 +327,8 @@ child: upstream ~257 µs -> fork ~1.19 µs
 
 注：本节为 2026-12-14 当前代码的 9 次采样复核（GCC 16、
 `-O3 -march=x86-64-v3 -DNDEBUG`、无 LTO）；性能倍数不是跨 CPU 常数。
+该采样包含 IAU 2000B 章动升级，`bazi`/`child` 中位数较上一快照约 +1%，
+仍低于 10% 性能门禁。
 
 ## 8. 功能/工程验证
 
@@ -338,8 +343,10 @@ ctest -j24                全量通过
   qimen_ui_interaction_tests UI 交互回归（离屏 QtTest）
   qimen_rule_oracle_tests 独立 JS 规则样例对拍
 上游 tyme 测试             1/1
-ASan/UBSan 全日期          1,761,936 检查，0 失败
-ASan/UBSan 全功能矩阵      1,836,617 检查，0 失败
+ASan/UBSan 全日期（历史）  1,761,936 检查，0 失败
+ASan/UBSan 全功能矩阵（历史）1,836,617 检查，0 失败
+ASan+UBSan 当前全 ctest    13/13
+TSan 当前 8 线程 × 200 轮  3/3
 GCC 16 / Clang 23          构建通过
 check_core_no_qt           OK
 check_pure_cpp             OK
@@ -348,9 +355,11 @@ check_pure_cpp             OK
 新增 API 的边界测试（例如 `bazi_shensha`、流月/流日/流时强类型）不参与本报告的
 上游 ABI 对比；它们由 fork 自身单测和 golden 覆盖。
 
-ASan/UBSan 两行沿用上一快照的全量结果，本次 ΔT 改动未重跑全矩阵；本次另补跑
-ASan/UBSan 的 `qimen_unit_tests`，通过。本次重跑的是 ctest 全量、ABI 生成器
-自测、HKO/Zenodo 对拍、Swiss 对拍和上游 probe。
+“全日期/全功能矩阵”两行是历史快照的检查数；当前代码用
+`tools/run_sanitizers.sh asan-ubsan --full` 跑完整 ctest，13/13 通过；
+`tools/run_sanitizers.sh tsan` 以 8 线程 × 200 轮跑 unit/app/oracle 3/3 通过。
+本次重跑的是 ctest 全量（GCC/Clang）、ABI 生成器自测、HKO/Zenodo 对拍、
+Swiss 对拍、EOP 核查和上游 probe。
 
 ## 9. 如何复现
 
@@ -384,6 +393,11 @@ cd /home/wrz/Src/yinpanqimen-qt
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 cmake --build build -j24
 QIMEN_JOBS=24 ./tools/fast_cycle.sh
+
+# 本节性能数字使用 -O3、无 LTO 的独立构建
+cmake -S . -B build-perf -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O3 -DNDEBUG -g"
+cmake --build build-perf --target tyme -j24
 ```
 
 ### 9.3 共同 API probe
@@ -394,7 +408,7 @@ g++ -std=c++26 -O3 -march=x86-64-v3 -DNDEBUG \
   /tmp/tyme-upstream-build/libtyme-upstream.a -o /tmp/tyme-probe-upstream
 g++ -std=c++26 -O3 -march=x86-64-v3 -DNDEBUG \
   -Ilibqimen/third_party/tyme4cpp tools/tyme_regression_probe.cpp \
-  build/libqimen/libtyme.a -o /tmp/tyme-probe-fork
+  build-perf/libqimen/libtyme.a -o /tmp/tyme-probe-fork
 
 /tmp/tyme-probe-upstream scan > /tmp/upstream-scan.tsv
 /tmp/tyme-probe-fork     scan > /tmp/fork-scan.tsv
@@ -402,8 +416,8 @@ g++ -std=c++26 -O3 -march=x86-64-v3 -DNDEBUG \
 /tmp/tyme-probe-fork     terms > /tmp/fork-terms.tsv
 /tmp/tyme-probe-upstream child > /tmp/upstream-child.tsv
 /tmp/tyme-probe-fork     child > /tmp/fork-child.tsv
-/tmp/tyme-probe-upstream bench 5
-/tmp/tyme-probe-fork     bench 5
+/tmp/tyme-probe-upstream bench 9
+/tmp/tyme-probe-fork     bench 9
 ```
 
 ### 9.4 天文对拍
@@ -416,12 +430,12 @@ python3 tools/cross_validate_astronomy.py
 Swiss 只作为本机外部进程，数据/库不进入仓库：
 
 ```bash
-# 本机临时构建（示意；具体路径不属于项目运行时）
-/tmp/swiss_solar_cross data/astronomy/raw/swisseph/ephe
+python3 tools/swiss_precision_check.py --swiss-src /tmp/swisseph-src
 ```
 
-报告中的 Swiss 数字使用同一套 fork/上游节气输出、逐节气传入
-`swe_solcross_ut`，再换算北京时间；1900–2052 与 1900–2100 分开统计。
+脚本编译外部探针、逐节气调用 `swe_solcross_ut` 并换算北京时间，报告中
+1900–2052 与 1900–2100 分开统计；结果写入
+`data/astronomy/reference/swiss-report.json`（Git 忽略）。
 
 ### 9.5 精确节气表重生成
 
@@ -440,8 +454,8 @@ cp /tmp/calendar_tables.h libqimen/third_party/tyme4cpp/tyme/calendar/tables.h
 1. **HKO 是日期级权威**，不能拿它反推秒级；Zenodo/DE421 与 Swiss/DE441 的
    差异也不能用单一阈值混判；
 2. **范围必须分列**：当前 fork 在 1900–2052 与 1900–2100 对 Swiss 最大均为
-   3.34 s、平均 +0.25 s，5 s 目标达到；旧版 5.91 s / 95 s 属于 ΔT 修复前快照；
-3. **剩余模型误差**：最大约 2.79 s（约 0.11″）来自截断太阳视黄经/章动模型，
+   2.51 s、平均 +0.29 s，5 s 目标达到；旧版 5.91 s / 95 s 属于 ΔT 修复前快照；
+3. **剩余模型误差**：最大约 1.70 s（约 0.07″）来自截断太阳几何黄经等模型项，
    0.05″（约 1.2 s）目标未达；下一步升级星历模型，而不是继续拟合记录；
 4. **性能倍数不是算法常数**：fork 表路径覆盖 1890–2210，表外会回退；
    测量未使用 LTO，且 fork median 受缓存影响；

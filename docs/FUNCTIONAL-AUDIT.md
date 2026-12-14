@@ -134,9 +134,10 @@ ASan/UBSan：0 错误
 
 ### 当前补充验证
 
-`tools/run_sanitizers.sh asan-ubsan` 在当前代码上运行 `qimen_unit_tests`、
-`qimen_app_tests`、`qimen_rule_oracle_tests` 全部通过；脚本支持 `--full`
-跑全部 ctest。历史全日期/全功能矩阵的检查数记录仍是上一快照。
+`tools/run_sanitizers.sh asan-ubsan --full` 在当前代码上完成完整 ctest，
+13/13 通过；`tools/run_sanitizers.sh tsan` 以 8 线程 × 200 轮通过
+`qimen_unit_tests`、`qimen_app_tests`、`qimen_rule_oracle_tests`；GCC/Clang
+全量 ctest 通过。历史全日期/全功能矩阵的检查数记录仍是上一快照。
 
 ## 5. 结论
 

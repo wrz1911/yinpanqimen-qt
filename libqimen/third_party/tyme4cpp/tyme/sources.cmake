@@ -4,6 +4,7 @@ set(TYME_SOURCES
     "${TYME_SOURCE_DIR}/core/core.cpp"
     "${TYME_SOURCE_DIR}/core/loop_types.cpp"
     "${TYME_SOURCE_DIR}/core/util.cpp"
+    "${TYME_SOURCE_DIR}/core/nutation2000b.cpp"
     "${TYME_SOURCE_DIR}/calendar/misc.cpp"
     "${TYME_SOURCE_DIR}/calendar/lunar.cpp"
     "${TYME_SOURCE_DIR}/calendar/solar.cpp"

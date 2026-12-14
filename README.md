@@ -213,13 +213,14 @@ Swiss Ephemeris 的精度、AGPL 边界与验收用法见 [`docs/SWISS-EPHEMERIS
 可验证性边界：
 
 - 日期级：HKO 全量一致；
-- 2012–2024 ΔT 改为连续 PCHIP，2024–2036 线性过渡到 SHM 2016 长期式后，对
-  Swiss/DE441 在 1900–2052 与 1900–2100 最大均为 3.34 秒、平均 +0.25 秒
-  （project−Swiss）；上游对应最大 39/119 秒，详见回归报告；
-- 对 Zenodo/DE421 旧记录最大 46 秒、平均 8.81 秒（project−Zenodo；早期 DE421
+- 2012–2024 ΔT 改为连续 PCHIP，2024–2036 线性过渡到 SHM 2016 长期式，并把
+  章动升级为 IAU 2000B 后，对 Swiss/DE441 在 1900–2052 与 1900–2100 最大
+  均为 2.51 秒、平均 +0.29 秒（project−Swiss）；上游对应最大 39/119 秒，
+  详见回归报告；
+- 对 Zenodo/DE421 旧记录最大 46 秒、平均 8.84 秒（project−Zenodo；早期 DE421
   记录与 DE441 不一致）；
 - 5 秒独立目标在 1900–2052 与 1900–2100 两个范围均已达到；日期级 HKO 仍全零差异；
-- 剩余秒级残差主要来自截断星历/章动模型（最大约 2.79 秒）；
+- 剩余秒级残差主要来自截断太阳几何黄经模型（最大约 1.70 秒）；
 - 多源一致不等于绝对权威；HKO/Zenodo 可能共享 JPL/ΔT/规则假设；
 - 紫金山/GB/T 是最终历法权威，本项目只证明“多方对拍可复现”。
 
@@ -256,4 +257,6 @@ docs/             文档（入口见 docs/README.md）
 ## 许可
 
 MIT，作者地天泰。第三方许可保留在 `licenses/` 与
-`libqimen/third_party/tyme4cpp/LICENSE`。
+`libqimen/third_party/tyme4cpp/LICENSE`。IAU 2000B 章动实现改编自 ERFA
+（SOFA 派生），按 BSD-3-Clause 分发，全文见
+`licenses/erfa-BSD-3-Clause.txt`。

@@ -8,7 +8,7 @@
 
 #include "qimen/constants/names.h"
 #include "qimen/engine/shensha.h"
-#include "qimen/time/bazi_bridge.h"
+#include "time/bazi_bridge.h"
 #include "qimen/utf8.h"
 
 namespace qimen {

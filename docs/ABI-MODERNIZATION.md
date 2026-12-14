@@ -119,3 +119,10 @@ std::array<std::string, 12> duty_by_branch;
 `SolarContext::term_index` / `ChuanRenContext::term_index` 由裸 int 改为
 `SolarTermIndex`（0=冬至 … 23=大雪）。需要数组下标时显式调用
 `term_index_value()`；需要从整数恢复时用 `term_index_from_value()`。
+
+## 内部 Raw 桥接移出公共头
+
+`qimen/time/bazi_bridge.h` 的 `RawBazi*` / `RawLiu*` 是 tyme -> 公共结果的
+内部适配类型。已移动到 `libqimen/src/time/bazi_bridge.h`，公共头只保留
+`qimen/time/tyme_bridge.h`。外部不应再 include 或依赖这些 Raw 类型；公共入口
+继续使用 `BaziChart` / `BaZiDaYunResult` / `LiuYueItem` 等稳定结构。

@@ -30,6 +30,8 @@
 | [`API-REFERENCE.md`](API-REFERENCE.md) | 公共 API 入口、错误语义和下标契约 |
 | [`ABI-SURFACE.md`](ABI-SURFACE.md) | 由公共头自动生成的 ABI 字段/枚举表 |
 | [`ABI-AUDIT.md`](ABI-AUDIT.md) | ABI 文档审计范围、门禁与失败示例 |
+| [`LIBQIMEN-AUDIT.md`](LIBQIMEN-AUDIT.md) | libqimen 公共 ABI、错误/tyme 边界与整体审核 |
+| [`../libqimen/README.md`](../libqimen/README.md) | libqimen 模块、构建与历法 fork 入口 |
 | [`BUILD-FAST.md`](BUILD-FAST.md) | 24 线程 Ninja/ccache/mold 快速循环 |
 | [`CONTENT-DATA.md`](CONTENT-DATA.md) | content 术语表、只读与神煞归属 |
 | [`SHENSHA-BOUNDARIES.md`](SHENSHA-BOUNDARIES.md) | 通用八字/金口诀/术语三类神煞归属 |

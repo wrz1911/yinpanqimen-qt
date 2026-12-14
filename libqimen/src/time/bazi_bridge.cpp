@@ -1,4 +1,4 @@
-#include "qimen/time/bazi_bridge.h"
+#include "time/bazi_bridge.h"
 
 #include <array>
 #include <cmath>

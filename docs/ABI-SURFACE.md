@@ -6,6 +6,27 @@
 
 ## 枚举
 
+### `DetailBlockKind`
+
+来源：`libqimen/include/qimen/content/detail_formatter.h`
+
+| 枚举值 | 数值 | 注释 |
+|---|---:|---|
+| `Paragraph` | `0` | 普通段落 |
+| `Numbered` | `1` | 编号段落 |
+| `Gap` | `2` | 空行/间隔 |
+
+### `PillarSlot`
+
+来源：`libqimen/include/qimen/engine/mingli.h`
+
+| 枚举值 | 数值 | 注释 |
+|---|---:|---|
+| `Year` | `0` | 年柱 |
+| `Month` | `1` | 月柱 |
+| `Day` | `2` | 日柱 |
+| `Hour` | `3` | 时柱 |
+
 ### `PanType`
 
 来源：`libqimen/include/qimen/types.h`
@@ -93,183 +114,226 @@
 | `MinorSnow` | `22` | 小雪 |
 | `MajorSnow` | `23` | 大雪 |
 
-### `PillarSlot`
-
-来源：`libqimen/include/qimen/engine/mingli.h`
-
-| 枚举值 | 数值 | 注释 |
-|---|---:|---|
-| `Year` | `0` | 年柱 |
-| `Month` | `1` | 月柱 |
-| `Day` | `2` | 日柱 |
-| `Hour` | `3` | 时柱 |
-
 ## 结构
 
 字段顺序即声明顺序；类型串完全保留源码写法。
 
-### `CivilTime`
+### `MingLiDayunYear`
 
-来源：`libqimen/include/qimen/types.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `year` | `int` | `2000` | 公历年 |
-| `month` | `int` | `1` | 1–12 |
-| `day` | `int` | `1` | 1–31，按公历实际月份 |
-| `hour` | `int` | `0` | 0–23 |
-| `minute` | `int` | `0` | 0–59 |
-| `second` | `int` | `0` | 0–59 |
-
-### `PillarResult`
-
-来源：`libqimen/include/qimen/model/chart_result.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `gan_zhi` | `std::string` | — | 干支 |
-
-### `SiZhuResult`
-
-来源：`libqimen/include/qimen/model/chart_result.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `year` | `PillarResult` | — | 年 |
-| `month` | `PillarResult` | — | 月 |
-| `day` | `PillarResult` | — | 日 |
-| `hour` | `PillarResult` | — | 时 |
-| `minute` | `std::optional<std::string>` | — | 刻柱（仅刻盘有值；上游历史片段字段）。 |
-
-### `LocatedResult`
-
-来源：`libqimen/include/qimen/model/chart_result.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `name` | `std::string` | — | 全名，如「天蓬星」 |
-| `short_name` | `std::string` | — | 简称，如「蓬」 |
-| `palace` | `int` | `0` | 宫号（1–9） |
-
-### `MaResult`
-
-来源：`libqimen/include/qimen/model/chart_result.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `zhi` | `std::string` | — | 地支 |
-| `palace` | `int` | `0` | 宫号（1–9） |
-| `position_id` | `std::string` | — | ma1–ma4 |
-
-### `GzResult`
-
-来源：`libqimen/include/qimen/model/chart_result.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `gz` | `std::string` | — | 干支 |
-
-### `PalaceResult`
-
-来源：`libqimen/include/qimen/model/chart_result.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `shen` | `std::string` | — | 八神 |
-| `tian` | `std::string` | — | 天盘干 |
-| `di` | `std::string` | — | 地盘干 |
-| `xing` | `std::string` | — | 九星 |
-| `men` | `std::string` | — | 八门 |
-| `an_gan` | `std::string` | — | 暗干 |
-| `kong` | `bool` | `false` | 是否空亡 |
-| `ma` | `bool` | `false` | 是否驿马 |
-| `tx` | `bool` | `false` | 天盘干击刑 |
-| `tm` | `bool` | `false` | 天盘干入墓 |
-| `dx` | `bool` | `false` | 地盘干击刑 |
-| `dm` | `bool` | `false` | 地盘干入墓 |
-| `mp` | `bool` | `false` | 门迫 |
-
-### `ChartResult`
-
-来源：`libqimen/include/qimen/model/chart_result.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `gongli` | `std::string` | — | 公历显示文本 |
-| `nongli` | `std::string` | — | 农历显示文本 |
-| `yin_yang` | `std::string` | — | "阴"/"阳" |
-| `ju_num` | `int` | `0` | 局数 1–9 |
-| `ju_label` | `std::string` | — | 例如「阳遁三局」 |
-| `jieqi` | `std::string` | — | 节气区间 |
-| `yue_jiang` | `std::string` | — | 月将 |
-| `si_zhu` | `SiZhuResult` | — | 年/月/日/时四柱 |
-| `xs` | `GzResult` | — | 旬首干支 |
-| `kw` | `GzResult` | — | 空亡干支 |
-| `ma` | `MaResult` | — | 驿马 |
-| `zf` | `LocatedResult` | — | 值符 |
-| `zs` | `LocatedResult` | — | 值使 |
-| `dgg` | `int` | `0` | 值符定位宫（1–9） |
-| `sgg` | `int` | `0` | 值符落宫（1–9） |
-| `mg` | `int` | `0` | 值使门落宫（1–9） |
-| `is_fu_all` | `bool` | `false` | 是否全局伏吟 |
-| `is_y` | `bool` | `false` | 是否阴遁 |
-
-### `PalaceData`
-
-来源：`libqimen/include/qimen/model/palace_data.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `palace_number` | `int` | `0` | 传统宫号 1–9 |
-| `deity` | `std::optional<std::string>` | — | 八神简称 |
-| `heaven_stem` | `std::optional<std::string>` | — | 天盘干（1–2 字） |
-| `earth_stem` | `std::optional<std::string>` | — | 地盘干（1–2 字） |
-| `star` | `std::optional<std::string>` | — | 九星简称 |
-| `gate` | `std::optional<std::string>` | — | 八门简称 |
-| `hidden_stem` | `std::optional<std::string>` | — | 暗干 |
-| `four_corner_word` | `std::optional<std::string>` | — | 四维字（玄女） |
-| `human_deity` | `std::optional<std::string>` | — | 人八神 |
-| `earth_deity` | `std::optional<std::string>` | — | 地八神 |
-| `is_kong` | `bool` | `false` | 是否空亡 |
-| `is_ma` | `bool` | `false` | 是否驿马 |
-| `heaven_state` | `SiHai` | `SiHai::None` | 天盘干四害 |
-| `heaven_state2` | `SiHai` | `SiHai::None` | 天盘第二干四害 |
-| `earth_state` | `SiHai` | `SiHai::None` | 地盘干四害 |
-| `earth_state2` | `SiHai` | `SiHai::None` | 地盘第二干四害 |
-| `heaven_life_stage` | `std::optional<std::string>` | — | 天盘干十二长生 |
-| `earth_life_stage` | `std::optional<std::string>` | — | 地盘干十二长生 |
-
-### `DaYunItem`
-
-来源：`libqimen/include/qimen/model/chart_data.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `start_year` | `int` | `0` | 起始年 |
-| `gan_zhi` | `std::string` | — | 干支 |
-| `ten_god` | `std::string` | — | 十神 |
-
-### `LiuNianItem`
-
-来源：`libqimen/include/qimen/model/chart_data.h`
+来源：`libqimen/include/qimen/analysis/mingli_view.h`
 
 | 字段 | 类型 | 默认值 | 注释 |
 |---|---|---|---|
 | `year` | `int` | `0` | 年 |
-| `gan_zhi` | `std::string` | — | 干支 |
 | `age` | `int` | `0` | 年龄 |
+| `gan_zhi` | `std::string` | — | 干支 |
 | `shen_sha` | `std::vector<std::pair<std::string, std::string>>` | — | 神煞 |
 
-### `MingLiData`
+### `MingLiDayunView`
 
-来源：`libqimen/include/qimen/model/chart_data.h`
+来源：`libqimen/include/qimen/analysis/mingli_view.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `visual_yun` | `int` | `0` | 0 = 小运；1..9 = 大运序号 |
+| `small_years` | `int` | `0` | 小运年龄列表 |
+| `first_dayun_year` | `int` | `0` | 首个大运起始年 |
+| `selected_year` | `int` | `0` | 当前选中流年 |
+| `dayuns` | `std::vector<DaYunItem>` | — | 大运列表 |
+| `years` | `std::vector<MingLiDayunYear>` | — | 流年列表 |
+
+### `MingLiMonthView`
+
+来源：`libqimen/include/qimen/analysis/mingli_view.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `show_year` | `int` | `0` | 显示年份 |
+| `start_index` | `int` | `0` | 起始索引 |
+| `selected_month` | `int` | `0` | 当前选中流月 |
+| `months` | `std::vector<LiuYueItem>` | — | 流月列表 |
+
+### `MingLiDayView`
+
+来源：`libqimen/include/qimen/analysis/mingli_view.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `selected_day` | `int` | `0` | 当前选中流日 |
+| `days` | `std::vector<LiuRiItem>` | — | 流日列表 |
+
+### `MingLiHourView`
+
+来源：`libqimen/include/qimen/analysis/mingli_view.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `hours` | `std::vector<LiuShiItem>` | — | 流时列表 |
+
+### `MingLiViewData`
+
+来源：`libqimen/include/qimen/analysis/mingli_view.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `dayun` | `MingLiDayunView` | — | 大运视图 |
+| `month` | `std::optional<MingLiMonthView>` | — | 月 |
+| `day` | `std::optional<MingLiDayView>` | — | 日 |
+| `hour` | `std::optional<MingLiHourView>` | — | 时 |
+| `qi_yun_note` | `std::string` | — | 起运说明 |
+
+### `Seat`
+
+来源：`libqimen/include/qimen/constants/tianmendihu.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `moon_general` | `std::string` | — | 月将全名，如「神后子」 |
+| `duty` | `std::string` | — | 建除，如「建」 |
+
+### `GongFull`
+
+来源：`libqimen/include/qimen/content/data.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `name` | `std::string` | — | 名称 |
+| `wx` | `std::string` | — | 五行 |
+| `text` | `std::string` | — | 文本 |
+
+### `TermTip`
+
+来源：`libqimen/include/qimen/content/data.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `c` | `std::string` | — | 概念 |
+| `q` | `std::string` | — | 来源/规则 |
+| `jx` | `std::string` | — | 吉凶 |
+| `g` | `std::string` | — | 古籍原文 |
+
+### `DetailSpan`
+
+来源：`libqimen/include/qimen/content/detail_formatter.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `text` | `std::string` | — | 文本 |
+| `bold` | `bool` | `false` | 是否加粗 |
+
+### `DetailBlock`
+
+来源：`libqimen/include/qimen/content/detail_formatter.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `kind` | `DetailBlockKind` | `DetailBlockKind::Paragraph` | 内容类型 |
+| `spans` | `std::vector<DetailSpan>` | — | Paragraph |
+| `indent` | `bool` | `true` | Paragraph |
+| `number` | `std::string` | — | Numbered |
+| `title` | `std::string` | — | Numbered |
+| `description` | `std::string` | — | Numbered |
+| `height` | `double` | `6.0` | Gap |
+
+### `BaZiRequest`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `year` | `int` | `2000` | 年 |
+| `month` | `int` | `1` | 月 |
+| `day` | `int` | `1` | 日 |
+| `hour` | `int` | `0` | 时 |
+| `minute` | `int` | `0` | 分 |
+| `gender` | `std::string` | `"男"` | 性别 |
+| `name` | `std::string` | — | 名称 |
+| `now_year` | `int` | `2026` | 当前年份 |
+
+### `BaziHideStem`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `gan` | `std::string` | — | 天干 |
+| `shen` | `std::string` | — | 八神 |
+
+### `BaziPillar`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `gz` | `std::string` | — | 干支 |
+| `gan` | `std::string` | — | 天干 |
+| `zhi` | `std::string` | — | 地支 |
+| `shi_shen` | `std::string` | — | 十神 |
+| `cang` | `std::vector<BaziHideStem>` | — | 藏干 |
+| `na_yin` | `std::string` | — | 纳音 |
+| `di_shi` | `std::string` | — | 地势 |
+| `zi_zuo` | `std::string` | — | 自坐 |
+| `kong` | `std::string` | — | 是否空亡 |
+| `sha` | `std::vector<std::string>` | — | 神煞 |
+
+### `BaziJiaoYun`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `y` | `int` | `0` | 年数 |
+| `m` | `int` | `0` | 月数 |
+| `d` | `int` | `0` | 日数 |
+| `year` | `int` | `0` | 年 |
+| `gan` | `std::string` | — | 天干 |
+| `month` | `int` | `0` | 月 |
+| `day` | `int` | `0` | 日 |
+
+### `BaziDaYunStep`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `gz` | `std::string` | — | 干支 |
+| `gan` | `std::string` | — | 天干 |
+| `zhi` | `std::string` | — | 地支 |
+| `year` | `int` | `0` | 年 |
+| `si_shen` | `std::string` | — | 十神 |
+| `liu_nian` | `std::vector<std::string>` | — | 流年列表 |
+
+### `BaziLiuNian`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `year` | `int` | `0` | 年 |
+| `gz` | `std::string` | — | 干支 |
+| `age` | `int` | `0` | 年龄 |
+| `gan` | `std::string` | — | 天干 |
+| `zhi` | `std::string` | — | 地支 |
+| `si_shen` | `std::string` | — | 十神 |
+
+### `BaziChart`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
 
 | 字段 | 类型 | 默认值 | 注释 |
 |---|---|---|---|
 | `name` | `std::string` | — | 名称 |
 | `gender` | `std::string` | — | 性别 |
 | `zodiac` | `std::string` | — | 生肖 |
-| `shen_sha` | `std::vector<std::pair<std::string, std::string>>` | — | 神煞 |
+| `sy` | `int` | `0` | 公历出生年 |
+| `sm` | `int` | `1` | 公历出生月 |
+| `sd` | `int` | `1` | 公历出生日 |
+| `sh` | `int` | `0` | 公历出生时 |
+| `smin` | `int` | `0` | 公历出生分 |
+| `date_text` | `std::string` | — | 日期文本 |
+| `jie_qi` | `std::string` | — | 节气 |
+| `pillars` | `std::vector<BaziPillar>` | — | 四柱/刻柱文本 |
+| `zao` | `std::string` | — | 造 |
 | `tai_yuan` | `std::string` | — | 胎元 |
 | `tai_yuan_na_yin` | `std::string` | — | 胎元纳音 |
 | `ming_gong` | `std::string` | — | 命宫 |
@@ -278,130 +342,154 @@
 | `shen_gong_na_yin` | `std::string` | — | 身宫纳音 |
 | `wang_xiang` | `std::string` | — | 旺相休囚死 |
 | `si_ling` | `std::string` | — | 人元司令 |
-| `birth_year` | `int` | `0` | 出生年 |
-| `qi_yun_desc` | `std::string` | — | 起运描述 |
-| `da_yun` | `std::vector<DaYunItem>` | — | 大运列表 |
-| `liu_nian` | `std::vector<LiuNianItem>` | — | 流年列表 |
+| `birth_gz_year` | `int` | `0` | 出生干支年 |
+| `jiao_yun` | `BaziJiaoYun` | — | 交运信息 |
+| `da_yun` | `std::vector<BaziDaYunStep>` | — | 大运列表 |
+| `cur_yun` | `int` | `0` | 当前大运 |
+| `cur_fortune` | `std::vector<BaziLiuNian>` | — | 当前流年 |
+| `shun` | `std::string` | — | 顺逆 |
+| `qi_yun_year` | `int` | `0` | 起运年 |
 
-### `ChuanRenData`
+### `BaZiDaYunPillar`
 
-来源：`libqimen/include/qimen/model/chart_data.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `gui_ren` | `std::string` | — | 贵人 |
-| `yong_shen` | `std::string` | — | 用神 |
-| `nian_ming` | `std::string` | — | 年命 |
-
-### `ShanXiangData`
-
-来源：`libqimen/include/qimen/model/chart_data.h`
+来源：`libqimen/include/qimen/engine/bazi.h`
 
 | 字段 | 类型 | 默认值 | 注释 |
 |---|---|---|---|
-| `degree` | `int` | `0` | 向角度 |
+| `gz` | `std::string` | — | 干支 |
+| `g` | `std::string` | — | 天干 |
+| `z` | `std::string` | — | 地支 |
+| `g_idx` | `int` | `0` | 天干索引 |
+| `z_idx` | `int` | `0` | 地支索引 |
+
+### `BaZiDaYunEntry`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `gz` | `std::string` | — | 干支 |
+| `g` | `std::string` | — | 天干 |
+| `z` | `std::string` | — | 地支 |
+| `age` | `int` | `0` | 年龄 |
 | `year` | `int` | `0` | 年 |
-| `mountain_name` | `std::string` | — | 山名 |
-| `huang_quan` | `std::string` | — | 黄泉 |
 
-### `ChartData`
+### `BaZiLiuNianEntry`
 
-来源：`libqimen/include/qimen/model/chart_data.h`
+来源：`libqimen/include/qimen/engine/bazi.h`
 
 | 字段 | 类型 | 默认值 | 注释 |
 |---|---|---|---|
+| `year` | `int` | `0` | 年 |
+| `gz` | `std::string` | — | 干支 |
+| `g` | `std::string` | — | 天干 |
+| `z` | `std::string` | — | 地支 |
+
+### `BaZiDaYunResult`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `bz` | `std::vector<BaZiDaYunPillar>` | — | 大运结果 |
+| `shun` | `std::string` | — | 顺逆 |
+| `nayin` | `std::vector<std::string>` | — | 纳音 |
+| `cang_gan` | `std::vector<std::string>` | — | 藏干 |
+| `shi_shen` | `std::vector<std::string>` | — | 十神 |
+| `cg_ss` | `std::vector<std::string>` | — | 藏干十神 |
+| `di_shi` | `std::vector<std::string>` | — | 地势 |
+| `zi_zuo` | `std::vector<std::string>` | — | 自坐 |
+| `xun_kong` | `std::vector<std::string>` | — | 旬空 |
+| `qi_yun_sui` | `int` | `0` | 起运岁数 |
+| `qi_yun_month` | `int` | `0` | 起运月数 |
+| `qi_yun_year` | `int` | `0` | 起运年 |
+| `dayun` | `std::vector<BaZiDaYunEntry>` | — | 大运视图 |
+| `dayun_ss` | `std::vector<std::string>` | — | 大运十神 |
+| `liu_nian` | `std::vector<BaZiLiuNianEntry>` | — | 流年列表 |
+| `cur_dy` | `int` | `0` | 当前大运索引 |
+| `cur_year` | `int` | `0` | 当前年份 |
+| `qi_yun_desc` | `std::string` | — | 起运描述 |
+
+### `LiuYueItem`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `gan` | `std::string` | — | 天干 |
+| `zhi` | `std::string` | — | 地支 |
+| `gz` | `std::string` | — | 干支 |
+| `jie` | `std::string` | — | 节气名 |
+| `jie_y` | `int` | `0` | 节令年 |
+| `jie_m` | `int` | `0` | 节令月 |
+| `jie_d` | `int` | `0` | 节令日 |
+| `solar_y` | `int` | `0` | 公历年 |
+| `solar_m` | `int` | `0` | 公历月 |
+
+### `LiuRiItem`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `gan` | `std::string` | — | 天干 |
+| `zhi` | `std::string` | — | 地支 |
+| `gz` | `std::string` | — | 干支 |
+| `y` | `int` | `0` | 公历年 |
+| `m` | `int` | `0` | 公历月 |
+| `d` | `int` | `0` | 公历日 |
+
+### `LiuShiItem`
+
+来源：`libqimen/include/qimen/engine/bazi.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `gan` | `std::string` | — | 天干 |
+| `zhi` | `std::string` | — | 地支 |
+| `gz` | `std::string` | — | 干支 |
+| `hour` | `int` | `0` | 时 |
+
+### `ChartDataOptions`
+
+来源：`libqimen/include/qimen/engine/chart_data_factory.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `time` | `CivilTime` | — | 民用时间 |
 | `pan_type` | `PanType` | `PanType::Shi` | 盘型 |
-| `solar_text` | `std::string` | — | 用户选择的时刻 |
-| `effective_solar_text` | `std::string` | — | 排盘实际采用的时刻（晚子时进位后） |
-| `lunar_text` | `std::string` | — | 农历简式 |
-| `lunar_text_full` | `std::string` | — | 农历全式 |
-| `yin_yang` | `std::string` | — | 阴阳遁 |
-| `ju_number` | `int` | `0` | 局数（1–9） |
-| `is_custom_ju` | `bool` | `false` | 是否用户自选局 |
-| `jie_qi_text` | `std::string` | — | 节气区间文本 |
-| `moon_general` | `std::string` | — | 月将 |
-| `pillar_labels` | `std::vector<std::string>` | — | 柱标签 |
-| `pillars` | `std::vector<std::string>` | — | 四柱/刻柱文本 |
-| `life_style` | `std::optional<std::string>` | — | 命理风格标记 |
-| `xun_shou` | `std::string` | — | 旬首 |
-| `zhi_fu` | `std::string` | — | 值符 |
-| `zhi_shi` | `std::string` | — | 值使 |
-| `ma_xing` | `std::string` | — | 驿马 |
-| `kong_wang` | `std::string` | — | 空亡 |
-| `palaces` | `std::array<PalaceData, 9>` | — | 九宫数组（1–9） |
-| `background_palaces` | `std::optional<std::array<PalaceData, 9>>` | — | 背景九宫（心盘） |
-| `outer_ring_mode` | `std::string` | — | 外环模式 |
-| `jin_kou` | `std::optional<JinKouPan>` | — | 金口诀数据 |
-| `ming_li` | `std::optional<MingLiData>` | — | 命理数据 |
-| `chuan_ren` | `std::optional<ChuanRenData>` | — | 穿壬数据 |
-| `shan_xiang` | `std::optional<ShanXiangData>` | — | 山向数据 |
+| `custom_ju` | `int` | `0` | 自选局 |
+| `custom_ju_yinyang` | `std::optional<std::string>` | — | 自选局阴阳 |
+| `gender` | `std::string` | `"乾造"` | 性别 |
+| `name` | `std::optional<std::string>` | — | 名称 |
+| `degree` | `int` | `0` | 向角度 |
+| `shanxiang_variant` | `int` | `6` | 山向副盘索引 |
+| `shanxiang_year` | `int` | `0` | 山向年份 |
+| `yong_shen` | `std::optional<std::string>` | — | 用神 |
+| `gui_ren` | `std::string` | `"阳贵"` | 贵人 |
+| `shi_ke` | `std::string` | `"时家"` | 时/刻家 |
+| `zi_ju` | `std::string` | `"自动"` | 自选局 |
+| `jinkou_jiang_mode` | `int` | `1` | 1=交节，0=中气 |
+| `nian_ming` | `std::optional<std::string>` | — | 年命 |
+| `mingli_time` | `std::optional<CivilTime>` | — | 命理出生时间；未设置时退回 time（兼容旧调用）。 |
+| `now_year` | `int` | `2026` | 当前年份（命理 CurYun 等使用；由应用层传入，测试可固定）。 |
 
-### `ShanXiangPalace`
+### `ChuanRenRequest`
 
-来源：`libqimen/include/qimen/engine/shanxiang.h`
+来源：`libqimen/include/qimen/engine/chuanren.h`
 
 | 字段 | 类型 | 默认值 | 注释 |
 |---|---|---|---|
-| `shen` | `std::string` | — | 八神 |
-| `tian` | `std::string` | — | 天盘干 |
-| `di` | `std::string` | — | 地盘干 |
-| `xing` | `std::string` | — | 九星 |
-| `men` | `std::string` | — | 八门 |
-| `an_gan` | `std::string` | — | 暗干 |
-| `is_men_po` | `bool` | `false` | 引擎恒为 false；界面门迫另算 |
-
-### `ShanXiangExpect`
-
-来源：`libqimen/include/qimen/engine/shanxiang.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `shen` | `std::string` | — | 八神 |
-| `tian` | `std::string` | — | 天盘干 |
-| `di` | `std::string` | — | 地盘干 |
-| `xing` | `std::string` | — | 九星 |
-| `men` | `std::string` | — | 八门 |
-
-### `ShanXiangItem`
-
-来源：`libqimen/include/qimen/engine/shanxiang.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `deg` | `int` | `0` | 副盘偏移角度 |
-| `deg_start` | `int` | `0` | 起始角度 |
-| `deg_end` | `int` | `0` | 结束角度 |
-| `sx_name` | `std::string` | — | 山向名称 |
-| `sx_year_gan` | `std::string` | — | 山向年干 |
-| `sx_year_zhi` | `std::string` | — | 山向年支 |
-| `sx_shi_zhu` | `std::string` | — | 山向时柱 |
-| `sx_shi_zhu_parts` | `std::vector<std::string>` | — | 山向时柱分段 |
-| `ju_label` | `std::string` | — | 局名 |
-| `xun_shou_gz` | `std::string` | — | 旬首干支 |
-| `kong_wang_str` | `std::string` | — | 空亡文本 |
-| `ma_str` | `std::string` | — | 驿马文本 |
-| `ma_gong` | `int` | `0` | 驿马宫 |
-| `ma_pos_id` | `std::string` | — | 驿马标记 |
-| `zhi_fu` | `std::string` | — | 值符 |
-| `zhi_shi` | `std::string` | — | 值使 |
-| `sx_hq` | `std::string` | — | 山向黄泉 |
-
-### `MingLiResult`
-
-来源：`libqimen/include/qimen/engine/mingli.h`
-
-| 字段 | 类型 | 默认值 | 注释 |
-|---|---|---|---|
-| `qr` | `std::optional<ChartResult>` | — | 奇门九宫结果 |
-| `bz` | `std::optional<BaZiDaYunResult>` | — | 大运结果 |
-| `bz_full` | `std::optional<BaziChart>` | — | 八字完整结果 |
-| `gender` | `std::string` | — | 性别 |
-| `sheng_xiao` | `std::string` | — | 生肖 |
-| `name` | `std::string` | — | 名称 |
-| `yue_jiang` | `std::string` | — | 月将 |
-| `ju_label` | `std::string` | — | 局名 |
-| `ring_kind` | `std::string` | `"none"` | 外环类型 |
-| `yun_idx` | `int` | `0` | 当前大运索引 |
+| `year` | `int` | `2000` | 年 |
+| `month` | `int` | `1` | 月 |
+| `day` | `int` | `1` | 日 |
+| `hour` | `int` | `0` | 时 |
+| `minute` | `int` | `0` | 分 |
+| `shi_ke` | `std::string` | `"时家"` | 时家 / 刻家 |
+| `zi_ju` | `std::string` | `"自动"` | 自动 / 阴3 / 阳5… |
+| `yong_shen` | `std::optional<std::string>` | — | 用神 |
+| `gui_ren` | `std::string` | `"阳贵"` | 阳贵 / 阴贵 |
+| `nian_ming` | `std::optional<std::string>` | — | 年命 |
 
 ### `MoonGeneralInfo`
 
@@ -473,6 +561,17 @@
 | `is_fu_yin` | `bool` | `false` | 是否伏吟 |
 | `shi_yun_ming` | `ShiYunMing` | — | 时运命 |
 | `custom_ju` | `std::optional<ChuanRenCustomJu>` | — | 自选局 |
+
+### `JinKouParams`
+
+来源：`libqimen/include/qimen/engine/jinkou.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `day_time` | `std::optional<bool>` | — | 昼夜 |
+| `gui_ren` | `int` | `1` | 贵人 |
+| `yue_jiang_zhi` | `std::optional<int>` | — | 月将地支 |
+| `yue_jiang_mode` | `int` | `1` | 月将取法（1=交节，0=中气） |
 
 ### `JinKouCourse`
 
@@ -582,6 +681,99 @@
 | `difen_index` | `int` | `-1` | 地分索引 |
 | `difen_zhi` | `std::string` | — | 地分 |
 
+### `JinKouShenShaResult`
+
+来源：`libqimen/include/qimen/engine/jinkou_shensha.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `shen10` | `std::array<std::string, 10>` | — | 十天干神煞 |
+| `shen12` | `std::array<std::string, 12>` | — | 十二地支神煞 |
+| `shen_shi4` | `std::array<std::string, 5>` | — | 四位神煞 |
+| `si_sh` | `std::string` | — | 四大空亡 |
+
+### `MingLiRequest`
+
+来源：`libqimen/include/qimen/engine/mingli.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `year` | `int` | `2000` | 年 |
+| `month` | `int` | `1` | 月 |
+| `day` | `int` | `1` | 日 |
+| `hour` | `int` | `0` | 时 |
+| `minute` | `int` | `0` | 分 |
+| `gender` | `std::string` | `"男"` | 性别 |
+| `name` | `std::string` | `"未知"` | 名称 |
+| `now_year` | `int` | `2026` | 当前年份 |
+
+### `MingLiResult`
+
+来源：`libqimen/include/qimen/engine/mingli.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `qr` | `std::optional<ChartResult>` | — | 奇门九宫结果 |
+| `bz` | `std::optional<BaZiDaYunResult>` | — | 大运结果 |
+| `bz_full` | `std::optional<BaziChart>` | — | 八字完整结果 |
+| `gender` | `std::string` | — | 性别 |
+| `sheng_xiao` | `std::string` | — | 生肖 |
+| `name` | `std::string` | — | 名称 |
+| `yue_jiang` | `std::string` | — | 月将 |
+| `ju_label` | `std::string` | — | 局名 |
+| `ring_kind` | `std::string` | `"none"` | 外环类型 |
+| `yun_idx` | `int` | `0` | 当前大运索引 |
+
+### `ShanXiangPalace`
+
+来源：`libqimen/include/qimen/engine/shanxiang.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `shen` | `std::string` | — | 八神 |
+| `tian` | `std::string` | — | 天盘干 |
+| `di` | `std::string` | — | 地盘干 |
+| `xing` | `std::string` | — | 九星 |
+| `men` | `std::string` | — | 八门 |
+| `an_gan` | `std::string` | — | 暗干 |
+| `is_men_po` | `bool` | `false` | 引擎恒为 false；界面门迫另算 |
+
+### `ShanXiangExpect`
+
+来源：`libqimen/include/qimen/engine/shanxiang.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `shen` | `std::string` | — | 八神 |
+| `tian` | `std::string` | — | 天盘干 |
+| `di` | `std::string` | — | 地盘干 |
+| `xing` | `std::string` | — | 九星 |
+| `men` | `std::string` | — | 八门 |
+
+### `ShanXiangItem`
+
+来源：`libqimen/include/qimen/engine/shanxiang.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `deg` | `int` | `0` | 副盘偏移角度 |
+| `deg_start` | `int` | `0` | 起始角度 |
+| `deg_end` | `int` | `0` | 结束角度 |
+| `sx_name` | `std::string` | — | 山向名称 |
+| `sx_year_gan` | `std::string` | — | 山向年干 |
+| `sx_year_zhi` | `std::string` | — | 山向年支 |
+| `sx_shi_zhu` | `std::string` | — | 山向时柱 |
+| `sx_shi_zhu_parts` | `std::vector<std::string>` | — | 山向时柱分段 |
+| `ju_label` | `std::string` | — | 局名 |
+| `xun_shou_gz` | `std::string` | — | 旬首干支 |
+| `kong_wang_str` | `std::string` | — | 空亡文本 |
+| `ma_str` | `std::string` | — | 驿马文本 |
+| `ma_gong` | `int` | `0` | 驿马宫 |
+| `ma_pos_id` | `std::string` | — | 驿马标记 |
+| `zhi_fu` | `std::string` | — | 值符 |
+| `zhi_shi` | `std::string` | — | 值使 |
+| `sx_hq` | `std::string` | — | 山向黄泉 |
+
 ### `XinPanCell`
 
 来源：`libqimen/include/qimen/engine/xinpan.h`
@@ -596,6 +788,17 @@
 | `star` | `std::string` | — | 九星 |
 | `gate` | `std::string` | — | 八门 |
 
+### `XinPanFillInput`
+
+来源：`libqimen/include/qimen/engine/xinpan.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `anchor_palace` | `int` | `5` | 锚点宫 |
+| `is_yin` | `bool` | `true` | 是否阴遁 |
+| `si_zhu` | `std::vector<std::string>` | — | 四柱 |
+| `anchor` | `XinPanCell` | — | 锚点宫内容 |
+
 ### `XinPanFillResult`
 
 来源：`libqimen/include/qimen/engine/xinpan.h`
@@ -606,6 +809,320 @@
 | `cells` | `std::array<XinPanCell, 9>` | — | 九宫单元 |
 | `an_gan` | `std::array<std::string, 9>` | — | 暗干 |
 | `error` | `std::string` | — | 错误文本 |
+
+### `DaYunItem`
+
+来源：`libqimen/include/qimen/model/chart_data.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `start_year` | `int` | `0` | 起始年 |
+| `gan_zhi` | `std::string` | — | 干支 |
+| `ten_god` | `std::string` | — | 十神 |
+
+### `LiuNianItem`
+
+来源：`libqimen/include/qimen/model/chart_data.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `year` | `int` | `0` | 年 |
+| `gan_zhi` | `std::string` | — | 干支 |
+| `age` | `int` | `0` | 年龄 |
+| `shen_sha` | `std::vector<std::pair<std::string, std::string>>` | — | 神煞 |
+
+### `MingLiData`
+
+来源：`libqimen/include/qimen/model/chart_data.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `name` | `std::string` | — | 名称 |
+| `gender` | `std::string` | — | 性别 |
+| `zodiac` | `std::string` | — | 生肖 |
+| `shen_sha` | `std::vector<std::pair<std::string, std::string>>` | — | 神煞 |
+| `tai_yuan` | `std::string` | — | 胎元 |
+| `tai_yuan_na_yin` | `std::string` | — | 胎元纳音 |
+| `ming_gong` | `std::string` | — | 命宫 |
+| `ming_gong_na_yin` | `std::string` | — | 命宫纳音 |
+| `shen_gong` | `std::string` | — | 身宫 |
+| `shen_gong_na_yin` | `std::string` | — | 身宫纳音 |
+| `wang_xiang` | `std::string` | — | 旺相休囚死 |
+| `si_ling` | `std::string` | — | 人元司令 |
+| `birth_year` | `int` | `0` | 出生年 |
+| `qi_yun_desc` | `std::string` | — | 起运描述 |
+| `da_yun` | `std::vector<DaYunItem>` | — | 大运列表 |
+| `liu_nian` | `std::vector<LiuNianItem>` | — | 流年列表 |
+
+### `ChuanRenData`
+
+来源：`libqimen/include/qimen/model/chart_data.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `gui_ren` | `std::string` | — | 贵人 |
+| `yong_shen` | `std::string` | — | 用神 |
+| `nian_ming` | `std::string` | — | 年命 |
+
+### `ShanXiangData`
+
+来源：`libqimen/include/qimen/model/chart_data.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `degree` | `int` | `0` | 向角度 |
+| `year` | `int` | `0` | 年 |
+| `mountain_name` | `std::string` | — | 山名 |
+| `huang_quan` | `std::string` | — | 黄泉 |
+
+### `ChartData`
+
+来源：`libqimen/include/qimen/model/chart_data.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `pan_type` | `PanType` | `PanType::Shi` | 盘型 |
+| `solar_text` | `std::string` | — | 用户选择的时刻 |
+| `effective_solar_text` | `std::string` | — | 排盘实际采用的时刻（晚子时进位后） |
+| `lunar_text` | `std::string` | — | 农历简式 |
+| `lunar_text_full` | `std::string` | — | 农历全式 |
+| `yin_yang` | `std::string` | — | 阴阳遁 |
+| `ju_number` | `int` | `0` | 局数（1–9） |
+| `is_custom_ju` | `bool` | `false` | 是否用户自选局 |
+| `jie_qi_text` | `std::string` | — | 节气区间文本 |
+| `moon_general` | `std::string` | — | 月将 |
+| `pillar_labels` | `std::vector<std::string>` | — | 柱标签 |
+| `pillars` | `std::vector<std::string>` | — | 四柱/刻柱文本 |
+| `life_style` | `std::optional<std::string>` | — | 命理风格标记 |
+| `xun_shou` | `std::string` | — | 旬首 |
+| `zhi_fu` | `std::string` | — | 值符 |
+| `zhi_shi` | `std::string` | — | 值使 |
+| `ma_xing` | `std::string` | — | 驿马 |
+| `kong_wang` | `std::string` | — | 空亡 |
+| `palaces` | `std::array<PalaceData, 9>` | — | 九宫数组（1–9） |
+| `background_palaces` | `std::optional<std::array<PalaceData, 9>>` | — | 背景九宫（心盘） |
+| `outer_ring_mode` | `std::string` | — | 外环模式 |
+| `jin_kou` | `std::optional<JinKouPan>` | — | 金口诀数据 |
+| `ming_li` | `std::optional<MingLiData>` | — | 命理数据 |
+| `chuan_ren` | `std::optional<ChuanRenData>` | — | 穿壬数据 |
+| `shan_xiang` | `std::optional<ShanXiangData>` | — | 山向数据 |
+
+### `ChartRequest`
+
+来源：`libqimen/include/qimen/model/chart_request.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `year` | `int` | `2000` | 年 |
+| `month` | `int` | `1` | 月 |
+| `day` | `int` | `1` | 日 |
+| `hour` | `int` | `0` | 时 |
+| `minute` | `int` | `0` | 分 |
+| `pan_type` | `PanType` | `PanType::Shi` | 盘型 |
+| `custom_ju` | `int` | `0` | 自选局数（0 = 自动）。 |
+| `custom_ju_yinyang` | `std::optional<std::string>` | — | 自选局阴阳（"阴"/"阳"）；nullopt 表示按局数推断。 |
+
+### `PillarResult`
+
+来源：`libqimen/include/qimen/model/chart_result.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `gan_zhi` | `std::string` | — | 干支 |
+
+### `SiZhuResult`
+
+来源：`libqimen/include/qimen/model/chart_result.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `year` | `PillarResult` | — | 年 |
+| `month` | `PillarResult` | — | 月 |
+| `day` | `PillarResult` | — | 日 |
+| `hour` | `PillarResult` | — | 时 |
+| `minute` | `std::optional<std::string>` | — | 刻柱（仅刻盘有值；上游历史片段字段）。 |
+
+### `LocatedResult`
+
+来源：`libqimen/include/qimen/model/chart_result.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `name` | `std::string` | — | 全名，如「天蓬星」 |
+| `short_name` | `std::string` | — | 简称，如「蓬」 |
+| `palace` | `int` | `0` | 宫号（1–9） |
+
+### `MaResult`
+
+来源：`libqimen/include/qimen/model/chart_result.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `zhi` | `std::string` | — | 地支 |
+| `palace` | `int` | `0` | 宫号（1–9） |
+| `position_id` | `std::string` | — | ma1–ma4 |
+
+### `PalaceResult`
+
+来源：`libqimen/include/qimen/model/chart_result.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `shen` | `std::string` | — | 八神 |
+| `tian` | `std::string` | — | 天盘干 |
+| `di` | `std::string` | — | 地盘干 |
+| `xing` | `std::string` | — | 九星 |
+| `men` | `std::string` | — | 八门 |
+| `an_gan` | `std::string` | — | 暗干 |
+| `kong` | `bool` | `false` | 是否空亡 |
+| `ma` | `bool` | `false` | 是否驿马 |
+| `tx` | `bool` | `false` | 天盘干击刑 |
+| `tm` | `bool` | `false` | 天盘干入墓 |
+| `dx` | `bool` | `false` | 地盘干击刑 |
+| `dm` | `bool` | `false` | 地盘干入墓 |
+| `mp` | `bool` | `false` | 门迫 |
+
+### `GzResult`
+
+来源：`libqimen/include/qimen/model/chart_result.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `gz` | `std::string` | — | 干支 |
+
+### `ChartResult`
+
+来源：`libqimen/include/qimen/model/chart_result.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `gongli` | `std::string` | — | 公历显示文本 |
+| `nongli` | `std::string` | — | 农历显示文本 |
+| `yin_yang` | `std::string` | — | "阴"/"阳" |
+| `ju_num` | `int` | `0` | 局数 1–9 |
+| `ju_label` | `std::string` | — | 例如「阳遁三局」 |
+| `jieqi` | `std::string` | — | 节气区间 |
+| `yue_jiang` | `std::string` | — | 月将 |
+| `si_zhu` | `SiZhuResult` | — | 年/月/日/时四柱 |
+| `xs` | `GzResult` | — | 旬首干支 |
+| `kw` | `GzResult` | — | 空亡干支 |
+| `ma` | `MaResult` | — | 驿马 |
+| `zf` | `LocatedResult` | — | 值符 |
+| `zs` | `LocatedResult` | — | 值使 |
+| `dgg` | `int` | `0` | 值符定位宫（1–9） |
+| `sgg` | `int` | `0` | 值符落宫（1–9） |
+| `mg` | `int` | `0` | 值使门落宫（1–9） |
+| `is_fu_all` | `bool` | `false` | 是否全局伏吟 |
+| `is_y` | `bool` | `false` | 是否阴遁 |
+
+### `PalaceData`
+
+来源：`libqimen/include/qimen/model/palace_data.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `palace_number` | `int` | `0` | 传统宫号 1–9 |
+| `deity` | `std::optional<std::string>` | — | 八神简称 |
+| `heaven_stem` | `std::optional<std::string>` | — | 天盘干（1–2 字） |
+| `earth_stem` | `std::optional<std::string>` | — | 地盘干（1–2 字） |
+| `star` | `std::optional<std::string>` | — | 九星简称 |
+| `gate` | `std::optional<std::string>` | — | 八门简称 |
+| `hidden_stem` | `std::optional<std::string>` | — | 暗干 |
+| `four_corner_word` | `std::optional<std::string>` | — | 四维字（玄女） |
+| `human_deity` | `std::optional<std::string>` | — | 人八神 |
+| `earth_deity` | `std::optional<std::string>` | — | 地八神 |
+| `is_kong` | `bool` | `false` | 是否空亡 |
+| `is_ma` | `bool` | `false` | 是否驿马 |
+| `heaven_state` | `SiHai` | `SiHai::None` | 天盘干四害 |
+| `heaven_state2` | `SiHai` | `SiHai::None` | 天盘第二干四害 |
+| `earth_state` | `SiHai` | `SiHai::None` | 地盘干四害 |
+| `earth_state2` | `SiHai` | `SiHai::None` | 地盘第二干四害 |
+| `heaven_life_stage` | `std::optional<std::string>` | — | 天盘干十二长生 |
+| `earth_life_stage` | `std::optional<std::string>` | — | 地盘干十二长生 |
+
+### `SolarContext`
+
+来源：`libqimen/include/qimen/time/tyme_bridge.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `effective` | `CivilTime` | — | 晚子时进位后的时间 |
+| `gongli` | `std::string` | — | 「2026年9月23日0时06分」 |
+| `nongli` | `std::string` | — | 「2026年八月十二日」（保留历史 bug） |
+| `year_gz` | `std::string` | — | 年柱干支 |
+| `month_gz` | `std::string` | — | 月柱干支 |
+| `day_gz` | `std::string` | — | 日柱干支 |
+| `hour_gz` | `std::string` | — | 时柱干支 |
+| `year_index` | `int` | `0` | 年索引 |
+| `hour_index` | `int` | `0` | 时支索引 |
+| `hour_branch_index` | `int` | `0` | 时支索引 |
+| `lunar_year` | `int` | `0` | 农历年 |
+| `lunar_month` | `int` | `0` | 农历月 |
+| `lunar_day` | `int` | `0` | 农历日 |
+| `is_leap` | `bool` | `false` | 是否闰月 |
+| `term_index` | `SolarTermIndex` | `SolarTermIndex::WinterSolstice` | 节气索引 |
+| `is_yin` | `bool` | `false` | 是否阴遁 |
+| `yue_jiang` | `std::string` | — | 月将 |
+| `yue_jiang_index` | `int` | `0` | 月将索引 |
+
+### `ChuanRenContext`
+
+来源：`libqimen/include/qimen/time/tyme_bridge.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `effective` | `CivilTime` | — | 有效时间 |
+| `gongli` | `std::string` | — | 「2026年10月19日 19:47」 |
+| `nongli` | `std::string` | — | 农历文本 |
+| `year_gz` | `std::string` | — | 年柱干支 |
+| `month_gz` | `std::string` | — | 月柱干支 |
+| `day_gz` | `std::string` | — | 日柱干支 |
+| `hour_gz` | `std::string` | — | 时柱干支 |
+| `day_stem` | `std::string` | — | 日干 |
+| `day_branch` | `std::string` | — | 日支 |
+| `jieqi_short` | `std::string` | — | 「小雪~大雪」 |
+| `year_index` | `int` | `0` | 年索引 |
+| `hour_index` | `int` | `0` | 时支索引 |
+| `day_stem_index` | `int` | `0` | 日干索引 |
+| `day_branch_index` | `int` | `0` | 日支索引 |
+| `hour_branch_index` | `int` | `0` | 时支索引 |
+| `lunar_year` | `int` | `0` | 农历年 |
+| `lunar_month` | `int` | `0` | 农历月 |
+| `lunar_day` | `int` | `0` | 农历日 |
+| `is_leap` | `bool` | `false` | 是否闰月 |
+| `term_index` | `SolarTermIndex` | `SolarTermIndex::WinterSolstice` | 节气索引 |
+
+### `LunarTexts`
+
+来源：`libqimen/include/qimen/time/tyme_bridge.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `short_text` | `std::string` | — | 农历简式 |
+| `full_text` | `std::string` | — | 农历全式 |
+
+### `CivilTime`
+
+来源：`libqimen/include/qimen/types.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `year` | `int` | `2000` | 公历年 |
+| `month` | `int` | `1` | 1–12 |
+| `day` | `int` | `1` | 1–31，按公历实际月份 |
+| `hour` | `int` | `0` | 0–23 |
+| `minute` | `int` | `0` | 0–59 |
+| `second` | `int` | `0` | 0–59 |
+
+### `Decoded`
+
+来源：`libqimen/include/qimen/utf8.h`
+
+| 字段 | 类型 | 默认值 | 注释 |
+|---|---|---|---|
+| `cp` | `char32_t` | `0` | Unicode 码点 |
+| `length` | `std::size_t` | `0` | 该码点在 UTF-8 中占用的字节数 |
+| `valid` | `bool` | `false` | 是否合法 UTF-8 |
 
 ## 公共入口函数
 

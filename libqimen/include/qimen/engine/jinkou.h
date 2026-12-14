@@ -18,10 +18,10 @@
 namespace qimen {
 
 struct JinKouParams {
-    std::optional<bool> day_time;
-    int gui_ren = 1;
-    std::optional<int> yue_jiang_zhi;
-    int yue_jiang_mode = 1;
+    std::optional<bool> day_time;  ///< 昼夜
+    int gui_ren = 1;  ///< 贵人
+    std::optional<int> yue_jiang_zhi;  ///< 月将地支
+    int yue_jiang_mode = 1;  ///< 月将取法（1=交节，0=中气）
 };
 
 struct JinKouCourse {

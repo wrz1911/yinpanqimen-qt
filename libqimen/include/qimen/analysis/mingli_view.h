@@ -12,43 +12,43 @@ namespace qimen::analysis {
 
 // 大运/流年视图：只含领域数据，不含颜色/字体/布局。
 struct MingLiDayunYear {
-    int year = 0;
-    int age = 0;
-    std::string gan_zhi;
-    std::vector<std::pair<std::string, std::string>> shen_sha;
+    int year = 0;  ///< 年
+    int age = 0;  ///< 年龄
+    std::string gan_zhi;  ///< 干支
+    std::vector<std::pair<std::string, std::string>> shen_sha;  ///< 神煞
 };
 
 struct MingLiDayunView {
     int visual_yun = 0;  // 0 = 小运；1..9 = 大运序号
-    int small_years = 0;
-    int first_dayun_year = 0;
-    int selected_year = 0;
-    std::vector<DaYunItem> dayuns;
-    std::vector<MingLiDayunYear> years;
+    int small_years = 0;  ///< 小运年龄列表
+    int first_dayun_year = 0;  ///< 首个大运起始年
+    int selected_year = 0;  ///< 当前选中流年
+    std::vector<DaYunItem> dayuns;  ///< 大运列表
+    std::vector<MingLiDayunYear> years;  ///< 流年列表
 };
 
 struct MingLiMonthView {
-    int show_year = 0;
-    int start_index = 0;
-    int selected_month = 0;
-    std::vector<LiuYueItem> months;
+    int show_year = 0;  ///< 显示年份
+    int start_index = 0;  ///< 起始索引
+    int selected_month = 0;  ///< 当前选中流月
+    std::vector<LiuYueItem> months;  ///< 流月列表
 };
 
 struct MingLiDayView {
-    int selected_day = 0;
-    std::vector<LiuRiItem> days;
+    int selected_day = 0;  ///< 当前选中流日
+    std::vector<LiuRiItem> days;  ///< 流日列表
 };
 
 struct MingLiHourView {
-    std::vector<LiuShiItem> hours;
+    std::vector<LiuShiItem> hours;  ///< 流时列表
 };
 
 struct MingLiViewData {
-    MingLiDayunView dayun;
-    std::optional<MingLiMonthView> month;
-    std::optional<MingLiDayView> day;
-    std::optional<MingLiHourView> hour;
-    std::string qi_yun_note;
+    MingLiDayunView dayun;  ///< 大运视图
+    std::optional<MingLiMonthView> month;  ///< 月
+    std::optional<MingLiDayView> day;  ///< 日
+    std::optional<MingLiHourView> hour;  ///< 时
+    std::string qi_yun_note;  ///< 起运说明
 };
 
 // current_year 显式传入，领域层不依赖系统时钟。

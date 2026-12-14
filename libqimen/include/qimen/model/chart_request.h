@@ -13,12 +13,12 @@ namespace qimen {
 
 /// 排盘请求。
 struct ChartRequest {
-    int year = 2000;
-    int month = 1;
-    int day = 1;
-    int hour = 0;
-    int minute = 0;
-    PanType pan_type = PanType::Shi;
+    int year = 2000;  ///< 年
+    int month = 1;  ///< 月
+    int day = 1;  ///< 日
+    int hour = 0;  ///< 时
+    int minute = 0;  ///< 分
+    PanType pan_type = PanType::Shi;  ///< 盘型
 
     /// 自选局数（0 = 自动）。
     int custom_ju = 0;

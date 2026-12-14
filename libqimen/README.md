@@ -25,7 +25,8 @@ include/qimen/
 
 - **无 Qt**：不 include 任何 Qt 头文件；字符串统一 UTF-8 `std::string`；
 - **值语义**：模型可拷贝；UI 侧用 `std::shared_ptr<const ChartData>` 共享只读盘；
-- **异常不穿越边界**：非法输入返回 `std::optional` / 预期值，不抛到调用方。
+- **错误可区分**：算法入口返回 `std::expected`；纯查询/构造器仍可能对非法索引抛
+  `std::invalid_argument`，调用前应先校验输入。
 
 ## 构建
 
@@ -49,14 +50,19 @@ ctest --test-dir build --output-on-failure
 
 ## 内置历法库
 
-本库内置的历法源码位于 `libqimen/third_party/tyme4cpp/`，用于农历、节气、干支四柱、
-农历时辰、八字、童限/大运等计算。该目录是基于上游 v1.2.1 的 **fork**，
-已按主项目 C++26 标准演进；上游署名、MIT 许可与变更说明见
-[`third_party/tyme4cpp/FORK.md`](third_party/tyme4cpp/FORK.md)。
+通用历法/节气/农历/干支/八字基础规则位于 `third_party/tyme4cpp/`。
+它是上游 v1.2.1 的 **fork**，已做 C++26、目录分层、节气/农历精度修复和性能优化；
+`libqimen` 只保留奇门产品规则、数据适配与错误包装。
 
-- 版本与提交记录见 `third_party/tyme4cpp/BUNDLED.md`；
-- 上游 `README.md`、`LICENSE`、`CHANGELOG.md` 原样保留；
-- 适配仅限构建层：直接编译源码、避免上游全局 `using namespace std` 污染公开头。
+- 为什么 fork、改了什么、性能与维护边界：
+  [`third_party/tyme4cpp/README.md`](third_party/tyme4cpp/README.md)
+- 共同 API 与 HKO/Zenodo/Swiss/上游对照：
+  [`tyme 回归报告`](third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)
+- 上游原文：[`UPSTREAM-README.md`](third_party/tyme4cpp/UPSTREAM-README.md)
+- 版本/许可/构建约束：[`BUNDLED.md`](third_party/tyme4cpp/BUNDLED.md)
+
+公共 ABI 面、错误契约和审核范围见
+[`../docs/LIBQIMEN-AUDIT.md`](../docs/LIBQIMEN-AUDIT.md)。
 
 ## 许可
 

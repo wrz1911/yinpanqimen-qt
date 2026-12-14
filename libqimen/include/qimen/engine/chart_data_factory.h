@@ -19,24 +19,24 @@ namespace qimen {
 
 /// 排盘选项（界面收集，交给工厂）。
 struct ChartDataOptions {
-    CivilTime time;
-    PanType pan_type = PanType::Shi;
-    int custom_ju = 0;
-    std::optional<std::string> custom_ju_yinyang;
+    CivilTime time;  ///< 民用时间
+    PanType pan_type = PanType::Shi;  ///< 盘型
+    int custom_ju = 0;  ///< 自选局
+    std::optional<std::string> custom_ju_yinyang;  ///< 自选局阴阳
 
-    std::string gender = "乾造";
-    std::optional<std::string> name;
+    std::string gender = "乾造";  ///< 性别
+    std::optional<std::string> name;  ///< 名称
 
-    int degree = 0;
-    int shanxiang_variant = 6;
-    int shanxiang_year = 0;
+    int degree = 0;  ///< 向角度
+    int shanxiang_variant = 6;  ///< 山向副盘索引
+    int shanxiang_year = 0;  ///< 山向年份
 
-    std::optional<std::string> yong_shen;
-    std::string gui_ren = "阳贵";
-    std::string shi_ke = "时家";
-    std::string zi_ju = "自动";
+    std::optional<std::string> yong_shen;  ///< 用神
+    std::string gui_ren = "阳贵";  ///< 贵人
+    std::string shi_ke = "时家";  ///< 时/刻家
+    std::string zi_ju = "自动";  ///< 自选局
     int jinkou_jiang_mode = 1;  // 1=交节，0=中气
-    std::optional<std::string> nian_ming;
+    std::optional<std::string> nian_ming;  ///< 年命
 
     /// 命理出生时间；未设置时退回 time（兼容旧调用）。
     std::optional<CivilTime> mingli_time;

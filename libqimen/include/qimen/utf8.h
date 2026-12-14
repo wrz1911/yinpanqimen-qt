@@ -15,9 +15,9 @@ namespace qimen::utf8 {
 
 /// 解码结果。
 struct Decoded {
-    char32_t cp = 0;
+    char32_t cp = 0;  ///< Unicode 码点
     std::size_t length = 0;  ///< 该码点在 UTF-8 中占用的字节数
-    bool valid = false;
+    bool valid = false;  ///< 是否合法 UTF-8
 };
 
 /// 从 s[pos] 开始解码一个码点。非法字节返回 U+FFFD、length=1、valid=false。

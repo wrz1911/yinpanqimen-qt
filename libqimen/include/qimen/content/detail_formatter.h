@@ -9,14 +9,18 @@
 namespace qimen::content {
 
 struct DetailSpan {
-    std::string text;
-    bool bold = false;
+    std::string text;  ///< 文本
+    bool bold = false;  ///< 是否加粗
 };
 
-enum class DetailBlockKind { Paragraph, Numbered, Gap };
+enum class DetailBlockKind {
+    Paragraph,  ///< 普通段落
+    Numbered,   ///< 编号段落
+    Gap,        ///< 空行/间隔
+};
 
 struct DetailBlock {
-    DetailBlockKind kind = DetailBlockKind::Paragraph;
+    DetailBlockKind kind = DetailBlockKind::Paragraph;  ///< 内容类型
     std::vector<DetailSpan> spans;  // Paragraph
     bool indent = true;             // Paragraph
     std::string number;             // Numbered

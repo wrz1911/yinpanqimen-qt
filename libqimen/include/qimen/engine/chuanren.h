@@ -14,16 +14,16 @@
 namespace qimen {
 
 struct ChuanRenRequest {
-    int year = 2000;
-    int month = 1;
-    int day = 1;
-    int hour = 0;
-    int minute = 0;
+    int year = 2000;  ///< 年
+    int month = 1;  ///< 月
+    int day = 1;  ///< 日
+    int hour = 0;  ///< 时
+    int minute = 0;  ///< 分
     std::string shi_ke = "时家";   // 时家 / 刻家
     std::string zi_ju = "自动";    // 自动 / 阴3 / 阳5…
-    std::optional<std::string> yong_shen;
+    std::optional<std::string> yong_shen;  ///< 用神
     std::string gui_ren = "阳贵";  // 阳贵 / 阴贵
-    std::optional<std::string> nian_ming;
+    std::optional<std::string> nian_ming;  ///< 年命
 };
 
 struct MoonGeneralInfo {

@@ -20,25 +20,25 @@ struct SolarContext {
     std::string gongli;   // 「2026年9月23日0时06分」
     std::string nongli;   // 「2026年八月十二日」（保留历史 bug）
 
-    std::string year_gz;
-    std::string month_gz;
-    std::string day_gz;
-    std::string hour_gz;
+    std::string year_gz;  ///< 年柱干支
+    std::string month_gz;  ///< 月柱干支
+    std::string day_gz;  ///< 日柱干支
+    std::string hour_gz;  ///< 时柱干支
 
-    int year_index = 0;
-    int hour_index = 0;
-    int hour_branch_index = 0;
+    int year_index = 0;  ///< 年索引
+    int hour_index = 0;  ///< 时支索引
+    int hour_branch_index = 0;  ///< 时支索引
 
-    int lunar_year = 0;
-    int lunar_month = 0;
-    int lunar_day = 0;
-    bool is_leap = false;
+    int lunar_year = 0;  ///< 农历年
+    int lunar_month = 0;  ///< 农历月
+    int lunar_day = 0;  ///< 农历日
+    bool is_leap = false;  ///< 是否闰月
 
-    SolarTermIndex term_index = SolarTermIndex::WinterSolstice;
-    bool is_yin = false;
+    SolarTermIndex term_index = SolarTermIndex::WinterSolstice;  ///< 节气索引
+    bool is_yin = false;  ///< 是否阴遁
 
-    std::string yue_jiang;
-    int yue_jiang_index = 0;
+    std::string yue_jiang;  ///< 月将
+    int yue_jiang_index = 0;  ///< 月将索引
 };
 
 /// 解析排盘时间。
@@ -51,26 +51,26 @@ std::expected<SolarContext, std::string> resolve_time(const ChartRequest& reques
 
 /// 穿壬时间上下文：**不做晚子时进位**，与主引擎刻意不同。
 struct ChuanRenContext {
-    CivilTime effective;
+    CivilTime effective;  ///< 有效时间
     std::string gongli;   // 「2026年10月19日 19:47」
-    std::string nongli;
-    std::string year_gz;
-    std::string month_gz;
-    std::string day_gz;
-    std::string hour_gz;
-    std::string day_stem;
-    std::string day_branch;
+    std::string nongli;  ///< 农历文本
+    std::string year_gz;  ///< 年柱干支
+    std::string month_gz;  ///< 月柱干支
+    std::string day_gz;  ///< 日柱干支
+    std::string hour_gz;  ///< 时柱干支
+    std::string day_stem;  ///< 日干
+    std::string day_branch;  ///< 日支
     std::string jieqi_short;  // 「小雪~大雪」
-    int year_index = 0;
-    int hour_index = 0;
-    int day_stem_index = 0;
-    int day_branch_index = 0;
-    int hour_branch_index = 0;
-    int lunar_year = 0;
-    int lunar_month = 0;
-    int lunar_day = 0;
-    bool is_leap = false;
-    SolarTermIndex term_index = SolarTermIndex::WinterSolstice;
+    int year_index = 0;  ///< 年索引
+    int hour_index = 0;  ///< 时支索引
+    int day_stem_index = 0;  ///< 日干索引
+    int day_branch_index = 0;  ///< 日支索引
+    int hour_branch_index = 0;  ///< 时支索引
+    int lunar_year = 0;  ///< 农历年
+    int lunar_month = 0;  ///< 农历月
+    int lunar_day = 0;  ///< 农历日
+    bool is_leap = false;  ///< 是否闰月
+    SolarTermIndex term_index = SolarTermIndex::WinterSolstice;  ///< 节气索引
 };
 
 /// 穿壬专用时间解析；不推晚子时。
@@ -88,8 +88,8 @@ std::string lunar_full(const CivilTime& time);
 
 /// 农历简式/全式一次计算，避免重复构造同一套 tyme 对象。
 struct LunarTexts {
-    std::string short_text;
-    std::string full_text;
+    std::string short_text;  ///< 农历简式
+    std::string full_text;  ///< 农历全式
 };
 /// 一次解析返回农历简式与全式，避免工厂层重复构造历法对象。
 LunarTexts lunar_texts(const CivilTime& time);

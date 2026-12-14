@@ -30,10 +30,10 @@ struct XinPanCell {
 };
 
 struct XinPanFillInput {
-    int anchor_palace = 5;
-    bool is_yin = true;
-    std::vector<std::string> si_zhu;
-    XinPanCell anchor;
+    int anchor_palace = 5;  ///< 锚点宫
+    bool is_yin = true;  ///< 是否阴遁
+    std::vector<std::string> si_zhu;  ///< 四柱
+    XinPanCell anchor;  ///< 锚点宫内容
 };
 
 struct XinPanFillResult {

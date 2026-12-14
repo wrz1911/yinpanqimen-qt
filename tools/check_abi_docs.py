@@ -19,28 +19,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SURFACE = ROOT / "docs" / "ABI-SURFACE.md"
 
-# (header, [enum/struct names])。顺序就是文档顺序。
-TARGETS = [
-    ("libqimen/include/qimen/types.h", ["PanType", "WuXing", "SiHai", "CivilTime",
-                                           "PalaceNumber", "SolarTermIndex"]),
-    ("libqimen/include/qimen/model/chart_result.h",
-     ["PillarResult", "SiZhuResult", "LocatedResult", "MaResult", "GzResult",
-      "PalaceResult", "ChartResult"]),
-    ("libqimen/include/qimen/model/palace_data.h", ["PalaceData"]),
-    ("libqimen/include/qimen/model/chart_data.h",
-     ["DaYunItem", "LiuNianItem", "MingLiData", "ChuanRenData", "ShanXiangData",
-      "ChartData"]),
-    ("libqimen/include/qimen/engine/shanxiang.h",
-     ["ShanXiangPalace", "ShanXiangExpect", "ShanXiangItem"]),
-    ("libqimen/include/qimen/engine/mingli.h", ["PillarSlot", "MingLiResult"]),
-    ("libqimen/include/qimen/engine/chuanren.h",
-     ["MoonGeneralInfo", "NobleInfo", "ChuanRenCustomJu", "ShiYunMing",
-      "ChuanRenResult"]),
-    ("libqimen/include/qimen/engine/jinkou.h",
-     ["JinKouCourse", "JinKouPan", "JinKouDunItem", "JinKouDunResult",
-      "JinKouLiuQinItem", "JinKouYinKeResult", "JinKouXianQiResult"]),
-    ("libqimen/include/qimen/engine/xinpan.h", ["XinPanCell", "XinPanFillResult"]),
-]
+# 自动发现所有公共 struct/enum；按头文件排序、按声明顺序。
+# 新增公共类型若没有字段注释，会直接被 --check 拒绝。
+def discover_targets() -> list[tuple[str, list[str]]]:
+    targets: list[tuple[str, list[str]]] = []
+    base = ROOT / "libqimen" / "include" / "qimen"
+    pattern = re.compile(
+        r"\bstruct\s+(\w+)\s*\{|\benum\s+class\s+(\w+)"
+    )
+    for path in sorted(base.rglob("*.h")):
+        text = re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S)
+        text = re.sub(r"//[^\n]*", "", text)
+        names = [next(x for x in m.groups() if x) for m in pattern.finditer(text)]
+        if names:
+            targets.append((str(path.relative_to(ROOT)), names))
+    return targets
+
+
+TARGETS = discover_targets()
 
 
 FUNCTION_TARGETS = [
@@ -184,16 +180,23 @@ def parse_fields(body: str) -> list[dict[str, str]]:
             continue
         # 顶层逗号多声明（如 int sy = 0, sm = 1）；模板内逗号不拆。
         parts = split_top_level(decl)
-        for part in parts:
-            m = re.match(r"^(.*?)\s+([A-Za-z_]\w*)\s*(?:=\s*(.*))?$", part)
-            if not m:
-                continue
-            typ = re.sub(r"\s+", " ", m.group(1)).strip()
-            name = m.group(2)
-            default = (m.group(3) or "").strip()
-            # 去掉尾部 {} 初始化。
-            if default == "{}":
-                default = "{}"
+        base_type = ""
+        for index, part in enumerate(parts):
+            if index == 0:
+                m = re.match(r"^(.*?)\s+([A-Za-z_]\w*)\s*(?:=\s*(.*))?$", part)
+                if not m:
+                    continue
+                typ = re.sub(r"\s+", " ", m.group(1)).strip()
+                base_type = typ
+                name = m.group(2)
+                default = (m.group(3) or "").strip()
+            else:
+                m = re.match(r"^([A-Za-z_]\w*)\s*(?:=\s*(.*))?$", part)
+                if not m:
+                    continue
+                typ = base_type
+                name = m.group(1)
+                default = (m.group(2) or "").strip()
             comment = inline or " ".join(pending).strip()
             if not typ or not balanced_type(typ) or typ[0].isdigit():
                 raise ValueError(f"struct field type parse failed: {name}: {part!r}")

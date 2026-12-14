@@ -10,10 +10,10 @@
 namespace qimen {
 
 struct JinKouShenShaResult {
-    std::array<std::string, 10> shen10;
-    std::array<std::string, 12> shen12;
-    std::array<std::string, 5> shen_shi4;
-    std::string si_sh;
+    std::array<std::string, 10> shen10;  ///< 十天干神煞
+    std::array<std::string, 12> shen12;  ///< 十二地支神煞
+    std::array<std::string, 5> shen_shi4;  ///< 四位神煞
+    std::string si_sh;  ///< 四大空亡
 };
 
 JinKouShenShaResult compute_jinkou_shensha(int month_branch, int day_gz_index,

@@ -21,17 +21,17 @@ using ContentMap = std::map<std::string, T, std::less<>>;
 
 /// 九宫术语。键为宫号字符串（"1"…"9"）。
 struct GongFull {
-    std::string name;
-    std::string wx;
-    std::string text;
+    std::string name;  ///< 名称
+    std::string wx;  ///< 五行
+    std::string text;  ///< 文本
 };
 
 /// 术语释义。字段分别对应：概念、来源/规则、吉凶、古籍原文。
 struct TermTip {
-    std::string c;
-    std::string q;
-    std::string jx;
-    std::string g;
+    std::string c;  ///< 概念
+    std::string q;  ///< 来源/规则
+    std::string jx;  ///< 吉凶
+    std::string g;  ///< 古籍原文
 };
 
 /// 九宫术语表；只读。

@@ -18,14 +18,14 @@
 namespace qimen {
 
 struct MingLiRequest {
-    int year = 2000;
-    int month = 1;
-    int day = 1;
-    int hour = 0;
-    int minute = 0;
-    std::string gender = "男";
-    std::string name = "未知";
-    int now_year = 2026;
+    int year = 2000;  ///< 年
+    int month = 1;  ///< 月
+    int day = 1;  ///< 日
+    int hour = 0;  ///< 时
+    int minute = 0;  ///< 分
+    std::string gender = "男";  ///< 性别
+    std::string name = "未知";  ///< 名称
+    int now_year = 2026;  ///< 当前年份
 };
 
 /// 四柱槽位；数组顺序固定为年、月、日、时。

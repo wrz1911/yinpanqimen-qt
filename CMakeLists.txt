@@ -10,6 +10,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# 64 位硬门槛：不支持 32 位指针/ILP32 目标，也不提供兼容构建。
+if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+    message(FATAL_ERROR "本项目只支持 64 位目标（当前指针宽度 ${CMAKE_SIZEOF_VOID_P} 字节）")
+endif()
+
 # 只维护最新 Qt 6.12 基线：全局禁用 6.12 及更早的弃用 API。
 add_compile_definitions(QT_DISABLE_DEPRECATED_UP_TO=0x060c00 QT_NO_FOREACH)
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")

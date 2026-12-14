@@ -1,8 +1,8 @@
 #include "qimen/engine/chart_engine.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
-#include <map>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -35,7 +35,7 @@ std::string first_cp(std::string_view s) { return utf8::first(s); }
 
 std::string second_cp(std::string_view s) { return utf8::slice(s, 1, 1); }
 
-void lay_by_anchor(std::map<int, std::string>& hidden, const std::array<int, 10>& liuyi,
+void lay_by_anchor(std::array<std::string, 10>& hidden, const std::array<int, 10>& liuyi,
                    int anchor, bool is_yin) {
     for (int i = 1; i < 10; ++i) {
         int g = is_yin ? anchor - i + 1 : anchor + i - 1;
@@ -45,7 +45,7 @@ void lay_by_anchor(std::map<int, std::string>& hidden, const std::array<int, 10>
     }
 }
 
-void lay_fu_yin(std::map<int, std::string>& hidden, int cycle_index, bool is_yin,
+void lay_fu_yin(std::array<std::string, 10>& hidden, int cycle_index, bool is_yin,
                 std::string_view tian1) {
     static constexpr std::array<int, 10> liuyi = {0, 4, 5, 6, 7, 8, 9, 3, 2, 1};
 
@@ -156,7 +156,7 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
     const std::string ma_branch(names::kEarthBranches[static_cast<std::size_t>(ma_branch_index)]);
     const int ma_palace = names::kBranchToPalaceByIndex[static_cast<std::size_t>(ma_branch_index)];
 
-    std::map<int, std::string> earth;
+    std::array<std::string, 10> earth{};
     int dgg = 0;
     int sgg = 0;
     const int hidden_index = xun_index / 10 % 6 + 4;
@@ -179,9 +179,8 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
         }
     }
 
-    auto kun_it = earth.find(2);
-    if (!center_instrument.empty() && kun_it != earth.end() && !kun_it->second.empty()) {
-        kun_it->second = first_cp(kun_it->second) + center_instrument;
+    if (!center_instrument.empty() && !earth[2].empty()) {
+        earth[2] = first_cp(earth[2]) + center_instrument;
     }
 
     const int zf_ring = names::kPalaceToRingIndex[static_cast<std::size_t>(dgg)];
@@ -194,8 +193,8 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
     if (mg < 1) mg += 9;
     if (mg > 9) mg -= 9;
 
-    std::map<int, std::string> star_map;
-    std::map<int, std::string> heaven;
+    std::array<std::string, 10> star_map{};
+    std::array<std::string, 10> heaven{};
     const int v_s = names::kPalaceToRingIndex[static_cast<std::size_t>(sgg)] -
                     names::kPalaceToRingIndex[static_cast<std::size_t>(dgg)];
     for (int i = 1; i < 9; ++i) {
@@ -203,12 +202,11 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
         const int g = names::kRingToPalaceIndex[static_cast<std::size_t>(i)];
         star_map[g] = std::string(names::kStarAbbr[static_cast<std::size_t>(j)]);
         const int src = names::kRingToPalaceIndex[static_cast<std::size_t>(j)];
-        auto it = earth.find(src);
-        const std::string raw = it == earth.end() ? std::string() : it->second;
+        const std::string& raw = earth[src];
         heaven[g] = utf8::count(raw) > 2 ? utf8::slice(raw, 0, 2) : raw;
     }
 
-    std::map<int, std::string> gate_map;
+    std::array<std::string, 10> gate_map{};
     const int v_m = names::kPalaceToRingIndex[static_cast<std::size_t>(mg)] -
                     names::kPalaceToRingIndex[static_cast<std::size_t>(dgg)];
     for (int i = 1; i < 9; ++i) {
@@ -217,7 +215,7 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
             std::string(names::kGateAbbr[static_cast<std::size_t>(j)]);
     }
 
-    std::map<int, std::string> deity_map;
+    std::array<std::string, 10> deity_map{};
     const int v_sh = names::kPalaceToRingIndex[static_cast<std::size_t>(sgg)] - 1;
     const auto& deity_source = is_yin ? names::kDeityAbbrYin : names::kDeityAbbrYang;
     for (int i = 1; i < 9; ++i) {
@@ -226,15 +224,13 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
             std::string(deity_source[static_cast<std::size_t>(j)]);
     }
 
-    std::map<int, std::string> hidden;
+    std::array<std::string, 10> hidden{};
     const int v_a = names::kPalaceToRingIndex[static_cast<std::size_t>(sgg)] -
                     names::kPalaceToRingIndex[static_cast<std::size_t>(mg)];
     for (int i = 1; i < 9; ++i) {
         const int j = ring_offset(i + v_a);
         const int src = names::kRingToPalaceIndex[static_cast<std::size_t>(j)];
-        auto it = earth.find(src);
-        hidden[names::kRingToPalaceIndex[static_cast<std::size_t>(i)]] =
-            it == earth.end() ? std::string() : it->second;
+        hidden[names::kRingToPalaceIndex[static_cast<std::size_t>(i)]] = earth[src];
     }
     hidden[5].clear();
 
@@ -253,8 +249,8 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
             continue;
         }
 
-        const std::string tian_gan = heaven.count(g) ? heaven[g] : std::string();
-        const std::string di_gan = earth.count(g) ? earth[g] : std::string();
+        const std::string& tian_gan = heaven[g];
+        const std::string& di_gan = earth[g];
 
         const std::string tg = first_cp(tian_gan);
         const std::string dg1 = first_cp(di_gan);
@@ -274,16 +270,16 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
         if (!dg1.empty() && names::mu_palace_of(dg1) == g) dm = true;
         if (!dg2.empty() && names::mu_palace_of(dg2) == g) dm = true;
 
-        const std::string men = gate_map.count(g) ? gate_map[g] : std::string();
+        const std::string& men = gate_map[g];
         const bool mp = !men.empty() && names::is_gate_conflict(men, g);
 
         PalaceResult p;
-        p.shen = deity_map.count(g) ? deity_map[g] : std::string();
+        p.shen = deity_map[g];
         p.tian = tian_gan;
         p.di = di_gan;
-        p.xing = star_map.count(g) ? star_map[g] : std::string();
+        p.xing = star_map[g];
         p.men = men;
-        p.an_gan = hidden.count(g) ? hidden[g] : std::string();
+        p.an_gan = hidden[g];
         p.kong = g == names::kBranchToPalaceByIndex[static_cast<std::size_t>(kong_branch1)] ||
                  g == names::kBranchToPalaceByIndex[static_cast<std::size_t>(kong_branch2)];
         p.ma = g == ma_palace;
@@ -320,7 +316,9 @@ std::expected<ChartResult, std::string> compute_chart(const ChartRequest& reques
     result.zs.short_name = zs_name;
     result.zs.palace = mg;
 
-    result.ag_m = hidden;
+    for (int g = 1; g < 9; ++g) {
+        result.ag_m[g] = hidden[g];
+    }
     result.dgg = dgg;
     result.sgg = sgg;
     result.mg = mg;

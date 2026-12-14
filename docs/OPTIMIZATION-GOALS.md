@@ -43,7 +43,11 @@
 | 路径 | 历史基线 | 当前目标 | 当前实测 |
 |---|---:|---:|---:|
 | `resolve_time` + 农历文本 | 1,077 µs | ≤ 20 µs | **约 14–15 µs** |
-| `compute_bazi` | 5,386 µs | ≤ 250 µs | **约 210 µs** |
+| `compute_chart` | 31.5 µs | 不回退 | **约 19 µs** |
+| `compute_shanxiang` | 67.1 µs | 不回退 | **约 33 µs** |
+| `compute_shensha` | 50.2 µs | 不回退 | **约 30 µs** |
+| `compute_bazi` | 211 µs | ≤ 250 µs | **约 207 µs** |
+| `compute_mingli` | 465 µs | 不回退 | **约 238 µs** |
 
 门槛：
 
@@ -56,6 +60,8 @@
 - C++26 目标；
 - `std::span`、`std::ranges`、`std::bit_cast`、`std::numbers`、`std::format`、
   `std::array`、`std::optional`、`std::expected`；
+- 九宫/十二位热路径用 `std::array` 替代 `std::map`，神煞用向量去重替代 `std::set`；
+- 命理复用已算出的 `BaziChart`，不再重复排八字；
 - Release：`-O3` + LTO + `-march=x86-64-v3`；
 - `-fno-math-errno`；
 - 表驱动 + 线程本地确定性缓存；

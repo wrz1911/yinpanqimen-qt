@@ -43,6 +43,8 @@ Linux 原生 Wayland 优先的阴盘奇门 Qt/C++ 项目，定位为**最新技�
   Linux/Windows ARM64 为 ARMv9-A；Apple Silicon 走 Xcode/Apple Clang 原生 ARM64。
   更老 CPU、32 位、其它架构不支持；构建期 `-march` + 架构守卫，
   启动时执行指令自检，不做运行时回退。
+- **64 位硬门槛**：CMake 与强制 `arch_guard.h` 双重拒绝 32 位/ILP32 目标；
+  没有 32 位构建分支或兼容代码。
 - **工具链**：glibc 2.44；Linux Release 启用 LTO、`_FORTIFY_SOURCE=3`、
   `_GLIBCXX_ASSERTIONS`、`-fno-plt`、`-fzero-call-used-regs=used`、
   `-ftrivial-auto-var-init=zero`、PIE/RELRO/NOW、stack protector/CET。

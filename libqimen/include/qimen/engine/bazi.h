@@ -133,6 +133,9 @@ struct BaZiDaYunResult {
 
 std::expected<BaZiDaYunResult, std::string> compute_dayun(const BaZiRequest& request);
 
+/// 已算出 BaziChart 时复用，避免命理层重复排八字。
+BaZiDaYunResult compute_dayun_from_chart(const BaziChart& chart, const BaZiRequest& request);
+
 /// 小运：自时柱起，阳男阴女顺、阴男阳女逆，一年一位。
 std::vector<std::string> compute_xiaoyun(const std::vector<BaziPillar>& pillars,
                                          const std::string& gender, int count = 10);

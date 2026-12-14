@@ -2,8 +2,6 @@
 
 #include <algorithm>
 #include <array>
-#include <map>
-#include <set>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -91,11 +89,15 @@ std::array<std::vector<std::string>, 6> compute_shensha(
 
     const int top = has_extra ? 5 : 3;
     std::array<std::vector<std::string>, 6> output;
-    std::array<std::set<std::string>, 6> seen;
+    std::array<std::vector<std::string>, 6> seen;
+    for (auto& v : output) v.reserve(16);
+    for (auto& v : seen) v.reserve(16);
 
     auto mark = [&](int pillar_index, const std::string& name) {
         if (pillar_index < 0 || pillar_index > top) return;
-        if (!seen[static_cast<std::size_t>(pillar_index)].insert(name).second) return;
+        auto& names = seen[static_cast<std::size_t>(pillar_index)];
+        if (std::ranges::find(names, name) != names.end()) return;
+        names.push_back(name);
         output[static_cast<std::size_t>(pillar_index)].push_back(name);
     };
 

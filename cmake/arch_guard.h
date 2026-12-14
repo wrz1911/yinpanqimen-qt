@@ -1,5 +1,12 @@
 #pragma once
 
+#include <stdint.h>
+
+// 本项目不支持 32 位/ILP32 目标；编译器不得静默生成 32 位代码。
+#if !defined(UINTPTR_MAX) || UINTPTR_MAX != UINT64_MAX
+#  error "本项目只支持 64 位指针目标"
+#endif
+
 // 架构基线守卫；由 CMake 强制 -include 到每个编译单元。
 #if defined(QIMEN_ARCH_X86_64_V3)
 #  if !defined(__x86_64__) && !defined(_M_X64)

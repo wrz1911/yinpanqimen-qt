@@ -51,10 +51,11 @@ std::expected<MingLiResult, std::string> compute_mingli(const MingLiRequest& req
 
     MingLiResult out;
     out.qr = *qr;
-    const auto bz = compute_dayun(bazi_req);
-    if (bz) out.bz = *bz;
     const auto bz_full = compute_bazi(bazi_req);
-    if (bz_full) out.bz_full = *bz_full;
+    if (bz_full) {
+        out.bz_full = *bz_full;
+        out.bz = compute_dayun_from_chart(*bz_full, bazi_req);
+    }
     out.gender = request.gender.empty() ? "男" : request.gender;
     out.name = request.name.empty() ? "未知" : request.name;
 

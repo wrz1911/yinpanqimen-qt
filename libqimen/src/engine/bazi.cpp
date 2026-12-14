@@ -1,7 +1,5 @@
 #include "qimen/engine/bazi.h"
 
-#include <utility>
-
 #include <cstddef>
 #include <string>
 #include <string_view>
@@ -128,15 +126,18 @@ std::expected<BaziChart, std::string> compute_bazi(const BaZiRequest& request) {
 std::expected<BaZiDaYunResult, std::string> compute_dayun(const BaZiRequest& request) {
     const auto chart = compute_bazi(request);
     if (!chart) return std::unexpected(chart.error());
+    return compute_dayun_from_chart(*chart, request);
+}
 
+BaZiDaYunResult compute_dayun_from_chart(const BaziChart& chart, const BaZiRequest& request) {
     BaZiDaYunResult out;
-    for (const auto& p : chart->pillars) {
+    for (const auto& p : chart.pillars) {
         out.bz.push_back(BaZiDaYunPillar{p.gz, p.gan, p.zhi, names::gan_index(p.gan),
                                          names::zhi_index(p.zhi)});
     }
     const int day_index = out.bz[2].g_idx;
-    out.shun = chart->shun;
-    for (const auto& p : chart->pillars) {
+    out.shun = chart.shun;
+    for (const auto& p : chart.pillars) {
         out.nayin.push_back(p.na_yin);
         std::string cg;
         for (const auto& c : p.cang) cg += c.gan;
@@ -149,16 +150,16 @@ std::expected<BaZiDaYunResult, std::string> compute_dayun(const BaZiRequest& req
         out.zi_zuo.push_back(p.zi_zuo);
         out.xun_kong.push_back(p.kong);
     }
-    out.qi_yun_sui = chart->jiao_yun.y;
-    out.qi_yun_month = chart->jiao_yun.m;
-    out.qi_yun_year = chart->da_yun.size() > 1 ? chart->da_yun[1].year : chart->jiao_yun.year;
+    out.qi_yun_sui = chart.jiao_yun.y;
+    out.qi_yun_month = chart.jiao_yun.m;
+    out.qi_yun_year = chart.da_yun.size() > 1 ? chart.da_yun[1].year : chart.jiao_yun.year;
 
-    const int step = chart->shun == "顺" ? 1 : -1;
-    const std::string last_gz = chart->da_yun.empty() ? std::string() : chart->da_yun.back().gz;
+    const int step = chart.shun == "顺" ? 1 : -1;
+    const std::string last_gz = chart.da_yun.empty() ? std::string() : chart.da_yun.back().gz;
     for (int i = 0; i < 10; ++i) {
         std::string gz;
         if (i < 9) {
-            gz = chart->da_yun[static_cast<std::size_t>(i + 1)].gz;
+            gz = chart.da_yun[static_cast<std::size_t>(i + 1)].gz;
         } else {
             gz = next_gz(last_gz, step);
         }
@@ -182,10 +183,10 @@ std::expected<BaZiDaYunResult, std::string> compute_dayun(const BaZiRequest& req
     }
     out.qi_yun_desc = "出生后" + std::to_string(out.qi_yun_sui) + "年" +
                       (out.qi_yun_month > 0 ? std::to_string(out.qi_yun_month) + "个月" : "") +
-                      (chart->jiao_yun.d > 0 ? std::to_string(chart->jiao_yun.d) + "日" : "") +
-                      "起大运，每逢" + chart->jiao_yun.gan + "年" +
-                      std::to_string(chart->jiao_yun.month) + "月" +
-                      std::to_string(chart->jiao_yun.day) + "日前后交运";
+                      (chart.jiao_yun.d > 0 ? std::to_string(chart.jiao_yun.d) + "日" : "") +
+                      "起大运，每逢" + chart.jiao_yun.gan + "年" +
+                      std::to_string(chart.jiao_yun.month) + "月" +
+                      std::to_string(chart.jiao_yun.day) + "日前后交运";
     return out;
 }
 

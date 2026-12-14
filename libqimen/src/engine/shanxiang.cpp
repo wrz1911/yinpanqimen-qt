@@ -1,5 +1,6 @@
 #include "qimen/engine/shanxiang.h"
 
+#include <array>
 #include <map>
 #include <string>
 #include <string_view>
@@ -28,15 +29,15 @@ int fold_sixty(int v) { return ((v % 60) + 60) % 60; }
 
 std::string first_of(std::string_view s) { return utf8::first(s); }
 
-void lay_by_anchor(std::map<int, std::string>& an_gan, int anchor, bool is_yin) {
+void lay_by_anchor(std::array<std::string, 10>& an_gan, int anchor, bool is_yin) {
     for (int i = 1; i < 10; ++i) {
         const int g = fold_nine(is_yin ? anchor - i + 1 : anchor + i - 1);
         an_gan[i] = std::string(names::kLiuYi[static_cast<std::size_t>(g)]);
     }
 }
 
-void lay_fu_yin_shanxiang(std::map<int, std::string>& an_gan, int hcyl, bool is_yin,
-                          const std::map<int, std::string>& tian_gan) {
+void lay_fu_yin_shanxiang(std::array<std::string, 10>& an_gan, int hcyl, bool is_yin,
+                          const std::array<std::string, 10>& tian_gan) {
     std::string ch;
     if (hcyl % 10 == 0) {
         ch = std::string(names::kLiuYi[static_cast<std::size_t>(hcyl / 10 + 1)]);
@@ -55,11 +56,8 @@ void lay_fu_yin_shanxiang(std::map<int, std::string>& an_gan, int hcyl, bool is_
     int v2 = is_yin ? vj + 4 : vj - 4;
     lay_by_anchor(an_gan, v2, is_yin);
 
-    const auto it1 = an_gan.find(1);
-    const auto t1 = tian_gan.find(1);
-    if (it1 != an_gan.end() && t1 != tian_gan.end() && it1->second == t1->second) {
-        const auto it2 = an_gan.find(2);
-        const std::string gan = it2 != an_gan.end() ? first_of(it2->second) : std::string();
+    if (an_gan[1] == tian_gan[1]) {
+        const std::string gan = first_of(an_gan[2]);
         for (vj = 1; vj < 10; ++vj) {
             if (names::kLiuYi[static_cast<std::size_t>(vj)] == gan) break;
         }
@@ -67,10 +65,8 @@ void lay_fu_yin_shanxiang(std::map<int, std::string>& an_gan, int hcyl, bool is_
         lay_by_anchor(an_gan, v2, is_yin);
     }
 
-    const auto g2 = an_gan.find(2);
-    const auto g5 = an_gan.find(5);
-    if (g2 != an_gan.end() && g5 != an_gan.end() && !g2->second.empty() && !g5->second.empty()) {
-        an_gan[2] = first_of(g2->second) + first_of(g5->second);
+    if (!an_gan[2].empty() && !an_gan[5].empty()) {
+        an_gan[2] = first_of(an_gan[2]) + first_of(an_gan[5]);
     }
     an_gan[5].clear();
 }
@@ -114,7 +110,7 @@ ShanXiangItem compute_one(int sx_deg, int sx_year, int offset) {
     const int ma_zhi_index = names::kHorseStart[static_cast<std::size_t>(h_cyl % 4)];
 
     const int dg = xun_shou / 10 + 1;
-    std::map<int, std::string> di_gan;
+    std::array<std::string, 10> di_gan{};
     int dgg = 0;
     int sgg = 0;
 
@@ -130,10 +126,8 @@ ShanXiangItem compute_one(int sx_deg, int sx_year, int offset) {
     }
     if (sgg == 0) sgg = dgg;
 
-    const auto c5 = di_gan.find(5);
-    const auto c2 = di_gan.find(2);
-    if (c5 != di_gan.end() && c2 != di_gan.end() && !c5->second.empty() && !c2->second.empty()) {
-        c2->second = c2->second + c5->second;
+    if (!di_gan[5].empty() && !di_gan[2].empty()) {
+        di_gan[2] = di_gan[2] + di_gan[5];
     }
 
     const std::string zhi_fu =
@@ -146,8 +140,8 @@ ShanXiangItem compute_one(int sx_deg, int sx_year, int offset) {
     int mgg = is_yin ? dgg - h_cyl % 10 : h_cyl % 10 + dgg;
     mgg = fold_nine(mgg);
 
-    std::map<int, std::string> xin_pan;
-    std::map<int, std::string> tian_gan;
+    std::array<std::string, 10> xin_pan{};
+    std::array<std::string, 10> tian_gan{};
     const int v1 = names::kPalaceToRingIndex[static_cast<std::size_t>(sgg)] -
                    names::kPalaceToRingIndex[static_cast<std::size_t>(dgg)];
     for (int j = 1; j <= 8; ++j) {
@@ -155,11 +149,10 @@ ShanXiangItem compute_one(int sx_deg, int sx_year, int offset) {
         const int g = names::kRingToPalaceIndex[static_cast<std::size_t>(j)];
         xin_pan[g] = std::string(names::kStarAbbr[static_cast<std::size_t>(k)]);
         const int src = names::kRingToPalaceIndex[static_cast<std::size_t>(k)];
-        const auto it = di_gan.find(src);
-        tian_gan[g] = it == di_gan.end() ? std::string() : it->second;
+        tian_gan[g] = di_gan[src];
     }
 
-    std::map<int, std::string> men_pan;
+    std::array<std::string, 10> men_pan{};
     const int v2 = names::kPalaceToRingIndex[static_cast<std::size_t>(mgg)] -
                    names::kPalaceToRingIndex[static_cast<std::size_t>(dgg)];
     for (int j = 1; j <= 8; ++j) {
@@ -168,7 +161,7 @@ ShanXiangItem compute_one(int sx_deg, int sx_year, int offset) {
             std::string(names::kGateAbbr[static_cast<std::size_t>(k)]);
     }
 
-    std::map<int, std::string> shen_pan;
+    std::array<std::string, 10> shen_pan{};
     const int v3 = names::kPalaceToRingIndex[static_cast<std::size_t>(sgg)] - 1;
     const auto& deity_source = is_yin ? names::kDeityAbbrYin : names::kDeityAbbrYang;
     for (int j = 1; j <= 8; ++j) {
@@ -177,22 +170,16 @@ ShanXiangItem compute_one(int sx_deg, int sx_year, int offset) {
             std::string(deity_source[static_cast<std::size_t>(k)]);
     }
 
-    std::map<int, std::string> an_gan;
+    std::array<std::string, 10> an_gan{};
     const int v4 = names::kPalaceToRingIndex[static_cast<std::size_t>(sgg)] -
                    names::kPalaceToRingIndex[static_cast<std::size_t>(mgg)];
     for (int j = 1; j <= 8; ++j) {
         const int k = ring_offset(j + v4);
         const int src = names::kRingToPalaceIndex[static_cast<std::size_t>(k)];
-        const auto it = di_gan.find(src);
-        an_gan[names::kRingToPalaceIndex[static_cast<std::size_t>(j)]] =
-            it == di_gan.end() ? std::string() : it->second;
+        an_gan[names::kRingToPalaceIndex[static_cast<std::size_t>(j)]] = di_gan[src];
     }
 
-    const auto an1 = an_gan.find(1);
-    const auto t1 = tian_gan.find(1);
-    const auto di1 = di_gan.find(1);
-    const bool is_fu_yin = an1 != an_gan.end() && t1 != tian_gan.end() && di1 != di_gan.end() &&
-                           an1->second == t1->second && an1->second == di1->second;
+    const bool is_fu_yin = an_gan[1] == tian_gan[1] && an_gan[1] == di_gan[1];
     if (is_fu_yin) lay_fu_yin_shanxiang(an_gan, h_cyl, is_yin, tian_gan);
 
     ShanXiangItem item;
@@ -202,11 +189,11 @@ ShanXiangItem compute_one(int sx_deg, int sx_year, int offset) {
 
     for (int g = 1; g <= 9; ++g) {
         if (g == 5) continue;
-        const std::string shen = shen_pan.count(g) ? shen_pan[g] : std::string();
-        const std::string tian = tian_gan.count(g) ? tian_gan[g] : std::string();
-        const std::string di = di_gan.count(g) ? di_gan[g] : std::string();
-        const std::string xing = xin_pan.count(g) ? xin_pan[g] : std::string();
-        const std::string men = men_pan.count(g) ? men_pan[g] : std::string();
+        const std::string& shen = shen_pan[g];
+        const std::string& tian = tian_gan[g];
+        const std::string& di = di_gan[g];
+        const std::string& xing = xin_pan[g];
+        const std::string& men = men_pan[g];
 
         ShanXiangPalace p;
         p.shen = shen;
@@ -214,7 +201,7 @@ ShanXiangItem compute_one(int sx_deg, int sx_year, int offset) {
         p.di = di;
         p.xing = xing;
         p.men = men;
-        p.an_gan = an_gan.count(g) ? an_gan[g] : std::string();
+        p.an_gan = an_gan[g];
         p.is_men_po = false;
         item.pals_t["gong" + std::to_string(g)] = p;
 

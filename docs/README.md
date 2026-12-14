@@ -32,7 +32,7 @@
 | [`ABI-AUDIT.md`](ABI-AUDIT.md) | ABI 文档审计范围、门禁与失败示例 |
 | [`LIBQIMEN-AUDIT.md`](LIBQIMEN-AUDIT.md) | libqimen 公共 ABI、错误/tyme 边界与整体审核 |
 | [`APP-AUDIT.md`](APP-AUDIT.md) | APP 顶层分层、状态/错误与持久化审核 |
-| [`QIMEN-MANUAL.md`](QIMEN-MANUAL.md) | 时盘人工排盘：人读版 + LLM/程序版 |
+| [`QIMEN-MANUAL.md`](QIMEN-MANUAL.md) | 六盘型人工排盘：时盘为主线，扩展刻/心/山向/穿壬；人读版 + LLM/程序版 |
 | [`../libqimen/README.md`](../libqimen/README.md) | libqimen 模块、构建与历法 fork 入口 |
 | [`BUILD-FAST.md`](BUILD-FAST.md) | 24 线程 Ninja/ccache/mold 快速循环 |
 | [`CONTENT-DATA.md`](CONTENT-DATA.md) | content 术语表、只读与神煞归属 |

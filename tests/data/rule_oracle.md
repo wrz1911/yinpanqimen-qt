@@ -33,6 +33,9 @@ DAOJIAYINPAN_ROOT=/path/to/daojiayinpan node tools/gen_rule_oracle.cjs
   旬首/空亡/驿马、值符值使、黄泉、八宫星门神干、空亡标记与渲染辅助值。
 - `chuanren`：穿壬四例；覆盖时家/刻家、显式阳贵/阴贵、自选局、用神干支与年命，
   对拍四柱、局名、月将、天盘/天干/天将、贵人位置、建除、三传、刻柱与伏吟。
+- `mingli`：命理三例；对拍顶层四柱/空亡/生肖/局名、`BaziChart` 全字段
+  （除 `name` 与已在 `shensha` 单独覆盖的神煞列表）以及 `BaZiDaYunResult` 全字段
+  （含大运/流年 100 年、起运岁/月/日/年与交运描述）。
 - `shensha`：四例八字神煞；四柱四槽以及显式传入的大运/流年干支槽位。
 - `jinkou`：六例金口诀；覆盖两种换将口径、默认地分与两例显式地分，比较四柱、
   月将、昼夜、贵人、三传动变、空亡、十二宫干支/将神/贵神/人元/五行/用位、
@@ -56,6 +59,16 @@ AGENTS 明确要求的业务规则；oracle 因此显式传入 `gui_ren`（阳�
 - `nongli`：C++ 核心保留十二月月名为空的历史行为，准确文本走 `time::lunar_texts`；
 - 单字 `yong_shen`：旧 JS 假定至少两个字，当前 C++ 按 AGENTS 支持单天干/单地支；
   oracle 使用完整干支组合。
+
+## 命理字段口径
+
+旧 JS `mingliChart` 内部调用 `baziChart` 时没有传 `name`，也没有给
+`computeBaZiDaYun` 传 `minute`，因此 oracle 的 `bz_full.name` 不参与比较，
+且 `mingli` 样例统一使用 `minute = 0`，避免把 JS 内部调用遗漏误当成规则差异。
+`curYun`/`curFortune` 依赖 `new Date()`，生成器固定当前日期为 2026-12-14，
+C++ 用 `now_year = 2026` 对拍。`qiYunDesc` 中的颜色标记在比较前剥离标签，
+保留纯文本（与 C++ 公共契约一致）。神煞列表已由 `shensha` 区段单独覆盖，
+不在 `mingli` 重复保存。
 
 ## 维护
 

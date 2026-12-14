@@ -45,9 +45,20 @@ const el = new Proxy({
     getContext() { return chain; },
 }, { get: (target, key) => (key in target ? target[key] : chain) });
 
+// 旧 JS 的 baziChart 用 new Date() 求当前大运；冻结到 2026-12-14 保证复现。
+const oracleNow = new Date(2026, 11, 14, 12, 0, 0);
+const oracleNowYear = 2026;
+class OracleDate extends Date {
+    constructor(...args) {
+        if (args.length === 0) super(oracleNow.getTime());
+        else super(...args);
+    }
+    static now() { return oracleNow.getTime(); }
+}
+
 const ctx = {
     console, setTimeout, clearTimeout, setInterval, clearInterval,
-    Date, Math, JSON, parseInt, parseFloat, isNaN, isFinite,
+    Date: OracleDate, Math, JSON, parseInt, parseFloat, isNaN, isFinite,
     String, Number, Boolean, Array, Object, RegExp, Error, Promise, Map, Set,
 };
 ctx.window = ctx;
@@ -82,6 +93,7 @@ const engineFiles = [
     'qimen_engine_min.js',
     'qimen_bazi.js',
     'qimen_chuanren.js',
+    'qimen_mingli.js',
     'yinpan_app.js',
 ];
 const load = file => vm.runInContext(
@@ -239,6 +251,99 @@ const chuanren = chuanrenInputs.map(t => {
     };
 });
 
+const mingliInputs = [
+    { id: 'mingli-1990-male', year: 1990, month: 5, day: 12, hour: 8, minute: 0,
+      gender: '男', name: '测试' },
+    { id: 'mingli-2000-female-latezi', year: 2000, month: 1, day: 1, hour: 23, minute: 0,
+      gender: '女', name: '' },
+    { id: 'mingli-2024-female-leap', year: 2024, month: 2, day: 29, hour: 6, minute: 0,
+      gender: '女', name: '闰日' },
+];
+
+function mapBaziPillar(p) {
+    return {
+        gz: p.gz, gan: p.gan, zhi: p.zhi, shi_shen: p.shiShen,
+        cang: p.cang.map(c => ({ gan: c.gan, shen: c.shen })),
+        na_yin: p.naYin, di_shi: p.diShi, zi_zuo: p.ziZuo, kong: p.kong,
+    };
+}
+
+function mapBaziDayunStep(d) {
+    return {
+        gz: d.gz, gan: d.gan, zhi: d.zhi, year: d.year,
+        si_shen: d.siShen, liu_nian: d.liunian || [],
+    };
+}
+
+function mapBaziFortune(f) {
+    return {
+        year: f.year, gz: f.gz, age: f.age, gan: f.gan, zhi: f.zhi,
+        si_shen: f.siShen,
+    };
+}
+
+const mingli = mingliInputs.map(t => {
+    const m = ctx.mingliChart({
+        year: t.year, month: t.month, day: t.day, hour: t.hour, minute: t.minute,
+        gender: t.gender, name: t.name,
+    });
+    const bzFull = m.bzFull ? {
+        gender: m.bzFull.gender, zodiac: m.bzFull.zodiac,
+        sy: m.bzFull.solar.y, sm: m.bzFull.solar.month, sd: m.bzFull.solar.day,
+        sh: m.bzFull.solar.hour, smin: m.bzFull.solar.minute,
+        date_text: m.bzFull.dateText, jie_qi: m.bzFull.jieQi,
+        pillars: m.bzFull.pillars.map(mapBaziPillar),
+        zao: m.bzFull.zao,
+        tai_yuan: m.bzFull.taiYuan, tai_yuan_na_yin: m.bzFull.taiYuanNaYin,
+        ming_gong: m.bzFull.mingGong, ming_gong_na_yin: m.bzFull.mingGongNaYin,
+        shen_gong: m.bzFull.shenGong, shen_gong_na_yin: m.bzFull.shenGongNaYin,
+        wang_xiang: m.bzFull.wangXiang, si_ling: m.bzFull.siLing,
+        birth_gz_year: m.bzFull.birthGZYear,
+        jiao_yun: {
+            y: m.bzFull.jiaoYun.y, m: m.bzFull.jiaoYun.m, d: m.bzFull.jiaoYun.d,
+            year: m.bzFull.jiaoYun.year, gan: m.bzFull.jiaoYun.gan,
+            month: m.bzFull.jiaoYun.month, day: m.bzFull.jiaoYun.day,
+        },
+        da_yun: m.bzFull.dayun.map(mapBaziDayunStep),
+        cur_yun: m.bzFull.curYun,
+        cur_fortune: m.bzFull.curFortune.map(mapBaziFortune),
+        shun: m.bz ? m.bz.shun : '',
+        qi_yun_year: m.bz ? m.bz.qiYunYear : 0,
+    } : null;
+    const bz = m.bz ? {
+        bz: m.bz.bz.map(x => ({
+            gz: x.gz, gan: x.g, zhi: x.z, g_idx: x.gIdx, z_idx: x.zIdx,
+        })),
+        shun: m.bz.shun,
+        nayin: m.bz.nayin, cang_gan: m.bz.cangGan, shi_shen: m.bz.shishen,
+        cg_ss: m.bz.cgSS, di_shi: m.bz.dishi, zi_zuo: m.bz.zizuo,
+        xun_kong: m.bz.xunKong,
+        qi_yun_sui: m.bz.qiYunSui, qi_yun_month: m.bz.qiYunMonth,
+        qi_yun_day: m.bz.qiYunDay, qi_yun_year: m.bz.qiYunYear,
+        dayun: m.bz.dayun.map(d => ({
+            gz: d.gz, gan: d.g, zhi: d.z, age: d.age, year: d.year,
+        })),
+        dayun_ss: m.bz.dayunSS,
+        liu_nian: m.bz.liuNian.map(n => ({
+            year: n.year, gz: n.gz, gan: n.g, zhi: n.z,
+        })),
+        cur_dy: m.bz.curDY, cur_year: m.bz.curYear,
+        qi_yun_desc: plainText(m.bz.qiYunDesc),
+    } : null;
+    return {
+        id: t.id, year: t.year, month: t.month, day: t.day, hour: t.hour,
+        minute: t.minute, gender: t.gender, name: t.name, now_year: oracleNowYear,
+        expect: {
+            sizhu: [m.sizhu.nian, m.sizhu.yue, m.sizhu.ri, m.sizhu.shi],
+            gender: m.gender, sheng_xiao: m.shengXiao, name: m.name,
+            kong: [m.kong.nian, m.kong.yue, m.kong.ri, m.kong.shi],
+            yue_jiang: m.yueJiang, ju_label: m.juLabel,
+            ring_kind: m.ringKind, yun_idx: m.yunIdx,
+            bz_full: bzFull, bz,
+        },
+    };
+});
+
 const shenshaInputs = [
     { id: '1990-male', year: 1990, month: 5, day: 12, hour: 8, minute: 0, gender: '男', yun_gz: '甲子', ln_gz: '乙丑' },
     { id: '1985-female', year: 1985, month: 3, day: 15, hour: 14, minute: 20, gender: '女', yun_gz: '丙寅', ln_gz: '丁卯' },
@@ -315,11 +420,13 @@ const oracle = {
     qimenKe,
     shanxiang,
     chuanren,
+    mingli,
     shensha,
     jinkou,
 };
 fs.writeFileSync(outputPath, JSON.stringify(oracle, null, 2) + '\n');
 console.log('wrote', outputPath, 'qimenShi', qimenShi.length,
     'qimenKe', qimenKe.length, 'shanxiang', shanxiang.length,
-    'chuanren', chuanren.length, 'shensha', shensha.length, 'jinkou', jinkou.length);
+    'chuanren', chuanren.length, 'mingli', mingli.length,
+    'shensha', shensha.length, 'jinkou', jinkou.length);
 console.log('js commit', jsCommit);

@@ -37,6 +37,9 @@
 | 组件 | 最低 |
 |---|---|
 | Qt（qt6-base / qt6-wayland） | 6.12 |
+
+Qt 6.12 起项目在编译期设置 `QT_DISABLE_DEPRECATED_UP_TO=0x060c00`，
+并将弃用声明视为错误；容器统一使用 `QList`，不再使用 `QVector`。
 | systemd / systemd-libs / libsystemd | 262 |
 | KWin / plasma-desktop | 6.8 |
 | Wayland | 1.26 |

@@ -80,6 +80,7 @@ target_include_directories(qimen_app PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/render
     ${CMAKE_CURRENT_SOURCE_DIR}/services
     ${CMAKE_CURRENT_SOURCE_DIR}/theme)
+
 qimen_enable_warnings(qimen_app)
 
 set_target_properties(qimen_app PROPERTIES

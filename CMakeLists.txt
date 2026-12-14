@@ -10,6 +10,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# 只维护最新 Qt 6.12 基线：全局禁用 6.12 及更早的弃用 API。
+add_compile_definitions(QT_DISABLE_DEPRECATED_UP_TO=0x060c00 QT_NO_FOREACH)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Werror=deprecated-declarations>)
+endif()
+
 include(cmake/Warnings.cmake)
 set(CMAKE_AUTORCC ON)
 

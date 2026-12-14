@@ -14,6 +14,8 @@
 - 系统基线：**systemd 262 / libsystemd 262**（本机 262.2）；单实例/Varlink
   使用 `sd-varlink`/`sd-event`；低于 262 不保证兼容，不写非 systemd 回退；
 - 语言：**C++26 强制**；构建：CMake ≥ 3.25 + Ninja；禁止降级到 C++23/20；
+- Qt：只维护 6.12 基线；编译期禁用 6.12 及更早弃用 API，
+  弃用警告视为错误；禁止 `QVector`/`QRegExp`/`QTextCodec`/`Q_FOREACH` 等旧接口；
 - 平台：**Wayland 唯一**；**X11/XWayland 支持已移除**，xcb 正常启动直接拒绝；
 - 渲染：**原生 Wayland Vulkan 是唯一路径**；`WaylandVulkanBackdrop`
   （`wl_subsurface` + Vulkan swapchain）；`QRhiWidget`/`BackdropWidget`/

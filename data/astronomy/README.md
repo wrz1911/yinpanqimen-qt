@@ -21,7 +21,8 @@ python3 tools/verify_astronomy.py
 
 `fetch` 拉取 HKO 1901–2100 农历表、Zenodo 中国历法数据集、NASA/JPL DE440s、
 NASA 日月食目录、NADC 时间频率公报和 IERS 闰秒表；`verify` 编译时间导出器并
-对拍，报告写入 `data/astronomy/reference/report.json`。拉取脚本在 `tools/`。
+对拍；`cross_validate_astronomy.py` 并行合并多来源。报告写入
+`data/astronomy/reference/`。脚本在 `tools/`。
 
 ## 原则
 

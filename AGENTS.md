@@ -176,6 +176,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - 历法差异分析：[`docs/calendar-accuracy.md`](docs/calendar-accuracy.md)
 - 实时天文接口：[`docs/LIVE-APIS.md`](docs/LIVE-APIS.md)
 - Swiss 星历：[`docs/SWISS-EPHEMERIS.md`](docs/SWISS-EPHEMERIS.md)
+- 交叉对拍：[`docs/CROSS-VALIDATION.md`](docs/CROSS-VALIDATION.md)
 - 架构：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - 环境：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - C++26：[`docs/CXX26.md`](docs/CXX26.md)

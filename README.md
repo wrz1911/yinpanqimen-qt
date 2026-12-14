@@ -142,6 +142,7 @@ varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
 实时/按需天文接口清单与综合检查见 [`docs/LIVE-APIS.md`](docs/LIVE-APIS.md)，
 本地运行 `python3 tools/live_astronomy_check.py`。
 Swiss Ephemeris 的精度、AGPL 边界与验收用法见 [`docs/SWISS-EPHEMERIS.md`](docs/SWISS-EPHEMERIS.md)。
+多来源并行交叉对拍见 [`docs/CROSS-VALIDATION.md`](docs/CROSS-VALIDATION.md)，运行 `python3 tools/cross_validate_astronomy.py`。
 
 ## 结构
 

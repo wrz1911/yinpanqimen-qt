@@ -4,6 +4,7 @@
 #include <array>
 #include <cctype>
 #include <charconv>
+#include <expected>
 #include <format>
 #include <optional>
 #include <string>
@@ -124,7 +125,7 @@ int extract_ju_number(std::string_view label) {
     return n > 0 ? n : 1;
 }
 
-ChartData create_shanxiang(const ChartDataOptions& options) {
+std::expected<ChartData, std::string> create_shanxiang(const ChartDataOptions& options) {
     const int year = options.shanxiang_year > 0 ? options.shanxiang_year : options.time.year;
     const auto items = compute_shanxiang(options.degree, year);
     const int idx = std::clamp(options.shanxiang_variant, 0, static_cast<int>(items.size()) - 1);
@@ -189,7 +190,7 @@ ChartData create_shanxiang(const ChartDataOptions& options) {
 }
 
 
-ChartData create_chuanren(const ChartDataOptions& options) {
+std::expected<ChartData, std::string> create_chuanren(const ChartDataOptions& options) {
     ChuanRenRequest cr_req;
     cr_req.year = options.time.year;
     cr_req.month = options.time.month;
@@ -214,7 +215,7 @@ ChartData create_chuanren(const ChartDataOptions& options) {
     cr_req.zi_ju = options.zi_ju;
 
     const auto cr = compute_chuanren(cr_req);
-    if (!cr) return ChartData{};
+    if (!cr) return std::unexpected(cr.error());
 
     ChartRequest base_req;
     base_req.year = options.time.year;
@@ -226,7 +227,7 @@ ChartData create_chuanren(const ChartDataOptions& options) {
     base_req.custom_ju = zi_ju_num;
     base_req.custom_ju_yinyang = zi_ju_yin_yang;
     const auto base = compute_chart(base_req);
-    if (!base) return ChartData{};
+    if (!base) return std::unexpected(base.error());
 
     ChartDataOptions base_options = options;
     base_options.pan_type = PanType::Shi;
@@ -263,7 +264,7 @@ ChartData create_chuanren(const ChartDataOptions& options) {
 }
 
 
-ChartData create_mingli(const ChartDataOptions& options) {
+std::expected<ChartData, std::string> create_mingli(const ChartDataOptions& options) {
     const CivilTime birth = options.mingli_time.value_or(options.time);
     MingLiRequest req;
     req.year = birth.year;
@@ -275,7 +276,7 @@ ChartData create_mingli(const ChartDataOptions& options) {
     req.name = options.name.value_or("未知");
     req.now_year = options.now_year;
     const auto ml = compute_mingli(req);
-    if (!ml) return ChartData{};
+    if (!ml) return std::unexpected(ml.error());
 
     ChartDataOptions base_options = options;
     base_options.pan_type = PanType::Shi;
@@ -438,7 +439,7 @@ ChartData create_chart_data_from_result(const ChartResult& r, const ChartDataOpt
     return chart;
 }
 
-ChartData create_chart_data(const ChartDataOptions& options) {
+std::expected<ChartData, std::string> create_chart_data(const ChartDataOptions& options) {
     switch (options.pan_type) {
         case PanType::Shi:
         case PanType::Ke:
@@ -453,7 +454,7 @@ ChartData create_chart_data(const ChartDataOptions& options) {
             req.custom_ju = options.custom_ju;
             req.custom_ju_yinyang = options.custom_ju_yinyang;
             const auto result = compute_chart(req);
-            if (!result) return ChartData{};
+            if (!result) return std::unexpected(result.error());
             return create_chart_data_from_result(*result, options);
         }
         case PanType::ShanXiang:
@@ -462,21 +463,8 @@ ChartData create_chart_data(const ChartDataOptions& options) {
             return create_chuanren(options);
         case PanType::MingLi:
             return create_mingli(options);
-        default: {
-            // 未知盘型：返回带盘型/时间的空盘。
-            ChartData chart;
-            chart.pan_type = options.pan_type;
-            chart.solar_text = solar_text(options.time);
-            chart.effective_solar_text = chart.solar_text;
-            const auto lunar = time::lunar_texts(options.time);
-            chart.lunar_text = lunar.short_text;
-            chart.lunar_text_full = lunar.full_text;
-            chart.pillar_labels.clear();
-            chart.pillars.clear();
-            chart.yin_yang.clear();
-            chart.ju_number = 0;
-            return chart;
-        }
+        default:
+            return std::unexpected("未知盘型");
     }
 }
 

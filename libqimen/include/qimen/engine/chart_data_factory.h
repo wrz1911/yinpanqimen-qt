@@ -2,9 +2,10 @@
 // 算法结果 → 界面契约（ChartDataFactory）
 #pragma once
 
-// 算法结果 -> 界面/外部数据契约。create_chart_data 无错误通道；非法时间会得到空盘，
-// 调用方应先用 ChartRequest/resolve_time 校验输入。数组下标和可选值见 docs/API-REFERENCE.md。
+// 算法结果 -> 界面/外部数据契约。create_chart_data 失败返回 std::unexpected(error)；
+// 数组下标和可选值见 docs/API-REFERENCE.md。
 
+#include <expected>
 #include <optional>
 #include <string>
 
@@ -43,7 +44,7 @@ struct ChartDataOptions {
 };
 
 /// 排一盘并转成界面数据。
-ChartData create_chart_data(const ChartDataOptions& options);
+std::expected<ChartData, std::string> create_chart_data(const ChartDataOptions& options);
 
 /// 算法结果 → 界面数据（时/刻/心路径；也可供穿壬/命理复用九宫）。
 ChartData create_chart_data_from_result(const ChartResult& result,

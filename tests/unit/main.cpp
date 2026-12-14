@@ -230,18 +230,28 @@ int main() {
     expect(qimen::content::detail_to_plain(blocks).find("概念：测试") != std::string::npos,
            "detail roundtrip");
 
+    {
+        qimen::ChartDataOptions bad;
+        bad.time = {2026, 13, 1, 0, 0, 0};
+        expect(!qimen::create_chart_data(bad).has_value(), "invalid time returns error");
+    }
+
     qimen::ChartDataOptions sx;
     sx.time = {2026, 10, 18, 14, 58, 0};
     sx.pan_type = qimen::PanType::ShanXiang;
     sx.degree = 0;
-    const auto sx_chart = qimen::create_chart_data(sx);
+    const auto sx_result = qimen::create_chart_data(sx);
+    expect(sx_result.has_value(), "shanxiang factory");
+    const auto& sx_chart = *sx_result;
     expect(sx_chart.shan_xiang.has_value(), "shanxiang factory");
     expect(sx_chart.pillars.size() == 2, "shanxiang pillars");
 
     qimen::ChartDataOptions ke;
     ke.time = {2026, 10, 18, 14, 58, 0};
     ke.pan_type = qimen::PanType::Ke;
-    const auto ke_chart = qimen::create_chart_data(ke);
+    const auto ke_result = qimen::create_chart_data(ke);
+    expect(ke_result.has_value(), "ke factory");
+    const auto& ke_chart = *ke_result;
     expect(ke_chart.pillar_count() == 5, "ke pillar count");
     if (ke_chart.pillars.size() == 5) {
         const std::string& ke_pillar = ke_chart.pillars.back();
@@ -253,7 +263,9 @@ int main() {
     qimen::ChartDataOptions cr;
     cr.time = {2026, 10, 18, 14, 58, 0};
     cr.pan_type = qimen::PanType::ChuanRen;
-    const auto cr_chart = qimen::create_chart_data(cr);
+    const auto cr_result = qimen::create_chart_data(cr);
+    expect(cr_result.has_value(), "chuanren factory");
+    const auto& cr_chart = *cr_result;
     expect(cr_chart.chuan_ren.has_value(), "chuanren factory");
     expect(cr_chart.outer_ring_mode == "十二位", "chuanren ring");
 
@@ -261,7 +273,9 @@ int main() {
     ml.time = {1986, 12, 11, 14, 0, 0};
     ml.pan_type = qimen::PanType::MingLi;
     ml.gender = "乾造";
-    const auto ml_chart = qimen::create_chart_data(ml);
+    const auto ml_result = qimen::create_chart_data(ml);
+    expect(ml_result.has_value(), "mingli factory");
+    const auto& ml_chart = *ml_result;
     expect(ml_chart.ming_li.has_value(), "mingli factory");
     expect(ml_chart.ming_li && ml_chart.ming_li->da_yun.size() == 10, "mingli dayun");
     expect(names::ten_god_full("食") == "食神", "ten god abbr -> full");

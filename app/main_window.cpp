@@ -1225,7 +1225,8 @@ void MainWindow::refreshSubcharts() {
             options.shanxiang_variant = static_cast<int>(i);
             options.degree = controller_->shanXiangDegree();
             options.shanxiang_year = year;
-            const auto data = qimen::create_chart_data(options);
+            const auto chart_result = qimen::create_chart_data(options);
+            const qimen::ChartData data = chart_result ? *chart_result : qimen::ChartData{};
 
             BoardWidget preview;
             preview.setPreviewMode(true);

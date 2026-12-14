@@ -178,4 +178,5 @@ optional/
 ## 可选模块解析
 
 - `LegalHoliday` 的固定 13 字符假期记录改为直接扫描，不再构造 regex；
-- `EventManager` 的持久化事件解析仍保留 regex，下一轮继续迁移。
+- `EventManager` 的持久化事件解析也改为 9 字符事件数据 + 名称的显式扫描；
+- 目前 tyme 源码中不再有实际 `std::regex` 使用。

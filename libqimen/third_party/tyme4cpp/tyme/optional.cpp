@@ -1,10 +1,10 @@
 #include "tyme.h"
 
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <format>
 #include <optional>
-#include <regex>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -677,10 +677,31 @@ namespace tyme {
         return {};
     }
 
+    namespace {
+
+    bool is_event_data(const std::string_view data) {
+        if (data.size() != 9 || data[0] != '@') return false;
+        for (std::size_t i = 1; i < data.size(); ++i) {
+            const unsigned char c = static_cast<unsigned char>(data[i]);
+            if (!std::isalnum(c) && c != '_') return false;
+        }
+        return true;
+    }
+
+    std::optional<std::size_t> find_event_record(const std::string_view name) {
+        const std::string_view data = EventManager::DATA;
+        for (std::size_t pos = 0; (pos = data.find('@', pos)) != std::string_view::npos; ++pos) {
+            if (pos + 9 > data.size() || !is_event_data(data.substr(pos, 9))) continue;
+            if (data.substr(pos + 9, name.size()) == name) return pos;
+        }
+        return std::nullopt;
+    }
+
+    }  // namespace
+
     std::optional<Event> Event::from_name(const std::string &name) {
-        const std::regex re(EventManager::REGEX + name);
-        if (std::smatch match; std::regex_search(EventManager::DATA, match, re) && match.size() > 1) {
-            return Event(name, match.str(1));
+        if (const auto pos = find_event_record(name)) {
+            return Event(name, EventManager::DATA.substr(*pos, 9));
         }
         return std::nullopt;
     }
@@ -697,14 +718,16 @@ namespace tyme {
 
     std::vector<Event> Event::all() {
         std::vector<Event> l;
-        const std::regex re(EventManager::REGEX + ".[^@]+");
-        std::smatch match;
-        auto start = EventManager::DATA.cbegin();
-        while (std::regex_search(start, EventManager::DATA.cend(), match, re)) {
-            if (match.size() > 2) {
-                l.emplace_back(match.str(2), match.str(1));
+        const std::string& data = EventManager::DATA;
+        for (std::size_t pos = 0; (pos = data.find('@', pos)) != std::string::npos; ++pos) {
+            if (pos + 9 > data.size() || !is_event_data(std::string_view(data).substr(pos, 9))) continue;
+            const std::size_t name_start = pos + 9;
+            std::size_t end = data.find('@', name_start);
+            if (end == std::string::npos) end = data.size();
+            if (end > name_start) {
+                l.emplace_back(data.substr(name_start, end - name_start), data.substr(pos, 9));
             }
-            start = match[0].second;
+            pos = end == 0 ? 0 : end - 1;
         }
         return l;
     }
@@ -937,13 +960,14 @@ namespace tyme {
     std::string EventManager::DATA;
 
     void EventManager::remove(const std::string &name) {
-        const std::regex re(REGEX + name);
-        DATA = std::regex_replace(DATA, re, "");
+        if (const auto pos = find_event_record(name)) {
+            DATA.erase(*pos, 9 + name.size());
+        }
     }
 
     void EventManager::save_or_update(const std::string &name, const std::string &data) {
-        if (const std::regex re(REGEX + name); std::regex_search(DATA, re)) {
-            DATA = std::regex_replace(DATA, re, data);
+        if (const auto pos = find_event_record(name)) {
+            DATA.replace(*pos, 9 + name.size(), data);
         } else {
             DATA += data;
         }

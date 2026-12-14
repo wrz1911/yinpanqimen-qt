@@ -4,6 +4,7 @@
 
 #include <array>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "calendar.h"
@@ -417,7 +418,39 @@ namespace tyme {
         int index;
     };
 
-    /**
-     * @brief 法定假日（自2001-12-29起）
-     */
+    /// 通用八字辅助规则：节气月界、人元司令、五行王相。
+    namespace bazi {
+
+    struct JieDate {
+        int year = 0;
+        int month = 0;
+        int day = 0;
+        std::string_view name;
+    };
+
+    /// 公历月份对应的「节」序号（1–23 中的十二节）。
+    /// @param month 1–12
+    /// @return 对应节气序号（0=冬至，1=小寒…）
+    int jie_index_for_month(int month) noexcept;
+
+    /// 某公历月的节气时刻（按北京时间，取日期）。
+    /// @return 日期 + 节气名；名称指向静态名称表。
+    JieDate jie_of_month(int year, int month);
+
+    /// 出生日距最近一个不晚于它的十二节的天数（当天记 1）。
+    /// @return 1 表示当天就是节令日；不会返回 0。
+    int jie_days(int year, int month, int day);
+
+    /// 人元司令：按出生日距节的天数返回当令天干。
+    /// @param yue_zhi 出生月地支（如「寅」）
+    /// @return 当令天干；未知月支返回空字符串。
+    std::string si_ling_of(int year, int month, int day, std::string_view yue_zhi);
+
+    /// 月令五行的王相休囚死文本。
+    /// @param month_element 「木/火/土/金/水」
+    /// @return 顺序为 旺、相、休、囚、死；未知输入返回空。
+    std::string wang_xiang_of(std::string_view month_element);
+
+    }  // namespace bazi
+
 }  // namespace tyme

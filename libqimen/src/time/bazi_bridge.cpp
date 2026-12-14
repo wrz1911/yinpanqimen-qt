@@ -19,6 +19,10 @@ std::string ten_abbr(const tyme::HeavenStem& day_gan, const tyme::HeavenStem& ta
     return std::string(names::ten_god_abbr(day_gan.get_ten_star(target).get_name()));
 }
 
+std::string sexagenary_year(int year) {
+    return tyme::SixtyCycleYear::from_year(year).get_sixty_cycle().get_name();
+}
+
 std::string na_yin_fix(const std::string& name) {
     if (name == "霹雳火") return "霹雷火";
     if (name == "砂中金") return "沙中金";
@@ -28,114 +32,12 @@ std::string na_yin_fix(const std::string& name) {
 }
 
 std::string hour_text(int hour) {
-    const int idx = (hour + 1) % 24 / 2;
-    return std::string(names::kEarthBranches[static_cast<std::size_t>(idx)]);
+    return tyme::EarthBranch::from_index((hour + 1) % 24 / 2).get_name();
 }
 
 std::string fmt_span(double days) {
     const long long h = std::llround(days * 24.0);
     return std::to_string(h / 24) + "天" + std::to_string(h % 24) + "小时";
-}
-
-std::string sheng_of(const std::string& w) {
-    if (w == "木") return "火";
-    if (w == "火") return "土";
-    if (w == "土") return "金";
-    if (w == "金") return "水";
-    if (w == "水") return "木";
-    return {};
-}
-std::string ke_of(const std::string& w) {
-    if (w == "木") return "土";
-    if (w == "土") return "水";
-    if (w == "水") return "火";
-    if (w == "火") return "金";
-    if (w == "金") return "木";
-    return {};
-}
-std::string sheng_me(const std::string& w) {
-    for (const auto& [k, v] : std::vector<std::pair<std::string, std::string>>{
-             {"木", "火"}, {"火", "土"}, {"土", "金"}, {"金", "水"}, {"水", "木"}}) {
-        if (v == w) return k;
-    }
-    return {};
-}
-std::string ke_me(const std::string& w) {
-    for (const auto& [k, v] : std::vector<std::pair<std::string, std::string>>{
-             {"木", "土"}, {"土", "水"}, {"水", "火"}, {"火", "金"}, {"金", "木"}}) {
-        if (v == w) return k;
-    }
-    return {};
-}
-
-std::string sexagenary_year(int year) {
-    return tyme::SixtyCycleYear::from_year(year).get_sixty_cycle().get_name();
-}
-
-int jie_index_for_month(int month) {
-    return month == 1 ? 1 : (month - 1) * 2 + 1;
-}
-
-struct JieDate {
-    int y = 0, m = 0, d = 0;
-    std::string name;
-};
-
-JieDate jie_of_month(int year, int month) {
-    const int idx = jie_index_for_month(month);
-    const auto term = tyme::SolarTerm::from_index(year, idx);
-    const auto st = term.get_julian_day().get_solar_time();
-    const auto& names_vec = tyme::SolarTerm::NAMES;
-    std::string name = (idx >= 0 && static_cast<std::size_t>(idx) < names_vec.size())
-                           ? std::string(names_vec[static_cast<std::size_t>(idx)])
-                           : term.get_name();
-    return JieDate{st.get_year(), st.get_month(), st.get_day(), name};
-}
-
-// 人元司令：出生日距最近一个不晚于它的十二节的天数（当天记 1）。
-int jie_days(int year, int month, int day) {
-    const auto birth = tyme::SolarDay::from_ymd(year, month, day);
-    int best_days = -1;
-    for (int yy : {year - 1, year, year + 1}) {
-        for (int k = 0; k < 12; ++k) {
-            const int idx = (k == 11 ? 1 : 3 + k * 2);
-            const auto term = tyme::SolarTerm::from_index(yy, idx);
-            const auto t = term.get_julian_day().get_solar_time();
-            const auto term_day = tyme::SolarDay::from_ymd(t.get_year(), t.get_month(), t.get_day());
-            if (!birth.is_before(term_day)) {
-                const int diff = birth.subtract(term_day);
-                if (best_days < 0 || diff < best_days) best_days = diff;
-            }
-        }
-    }
-    return best_days < 0 ? 1 : best_days + 1;
-}
-
-std::string si_ling_of(int year, int month, int day, const std::string& yue_zhi) {
-    struct Seg { const char* gan; int days; };
-    static const std::map<std::string, std::vector<Seg>> table = {
-        {"寅", {{"戊", 7}, {"丙", 7}, {"甲", 16}}},
-        {"卯", {{"甲", 10}, {"乙", 20}}},
-        {"辰", {{"乙", 9}, {"癸", 3}, {"戊", 18}}},
-        {"巳", {{"戊", 5}, {"庚", 9}, {"丙", 16}}},
-        {"午", {{"丙", 10}, {"己", 9}, {"丁", 11}}},
-        {"未", {{"丁", 9}, {"乙", 3}, {"己", 18}}},
-        {"申", {{"戊", 7}, {"壬", 7}, {"庚", 16}}},
-        {"酉", {{"庚", 10}, {"辛", 20}}},
-        {"戌", {{"辛", 9}, {"丁", 3}, {"戊", 18}}},
-        {"亥", {{"戊", 7}, {"甲", 7}, {"壬", 16}}},
-        {"子", {{"壬", 10}, {"癸", 20}}},
-        {"丑", {{"癸", 9}, {"辛", 3}, {"己", 18}}},
-    };
-    const auto it = table.find(yue_zhi);
-    if (it == table.end()) return {};
-    const int days = jie_days(year, month, day);
-    int acc = 0;
-    for (const auto& seg : it->second) {
-        acc += seg.days;
-        if (days <= acc) return seg.gan;
-    }
-    return it->second.back().gan;
 }
 
 }  // namespace
@@ -187,9 +89,8 @@ std::expected<RawBaziChart, std::string> compute_bazi_raw(int year, int month, i
         }
 
         const std::string yue_wx = sc[1].get_earth_branch().get_element().get_name();
-        out.wang_xiang = yue_wx + sheng_of(yue_wx) + sheng_me(yue_wx) + ke_me(yue_wx) +
-                         ke_of(yue_wx);
-        out.si_ling = si_ling_of(year, month, day, out.pillars[1].zhi);
+        out.wang_xiang = tyme::bazi::wang_xiang_of(yue_wx);
+        out.si_ling = tyme::bazi::si_ling_of(year, month, day, out.pillars[1].zhi);
 
         out.birth_gz_year = year;
         if (sexagenary_year(year) != out.pillars[0].gz) out.birth_gz_year = year - 1;
@@ -327,12 +228,12 @@ std::expected<std::vector<RawLiuYueItem>, std::string> compute_liu_yue(int year)
                 mm -= 12;
                 yy = year + 1;
             }
-            const auto jie = jie_of_month(yy, mm);
+            const auto jie = tyme::bazi::jie_of_month(yy, mm);
             const auto st = tyme::SolarTime::from_ymd_hms(yy, mm, 15, 12, 0, 0);
             const auto m_gz = st.get_lunar_hour().get_eight_char().get_month();
             out.push_back(RawLiuYueItem{m_gz.get_heaven_stem().get_name(),
                                         m_gz.get_earth_branch().get_name(), m_gz.get_name(),
-                                        jie.name, jie.y, jie.m, jie.d, yy, mm});
+                                        std::string(jie.name), jie.year, jie.month, jie.day, yy, mm});
         }
         return out;
     } catch (const std::exception& e) {
@@ -343,12 +244,12 @@ std::expected<std::vector<RawLiuYueItem>, std::string> compute_liu_yue(int year)
 std::expected<std::vector<RawLiuRiItem>, std::string> compute_liu_ri(int year, int month,
                                                                      const std::string& month_gz) {
     try {
-        const auto a = jie_of_month(year, month);
+        const auto a = tyme::bazi::jie_of_month(year, month);
         const int ny = month == 12 ? year + 1 : year;
         const int nm = month == 12 ? 1 : month + 1;
-        const auto b = jie_of_month(ny, nm);
-        auto cur = tyme::SolarDay::from_ymd(a.y, a.m, a.d);
-        const auto end = tyme::SolarDay::from_ymd(b.y, b.m, b.d);
+        const auto b = tyme::bazi::jie_of_month(ny, nm);
+        auto cur = tyme::SolarDay::from_ymd(a.year, a.month, a.day);
+        const auto end = tyme::SolarDay::from_ymd(b.year, b.month, b.day);
         std::vector<RawLiuRiItem> out;
         while (cur.is_before(end)) {
             const auto st = tyme::SolarTime::from_ymd_hms(cur.get_year(), cur.get_month(), cur.get_day(),

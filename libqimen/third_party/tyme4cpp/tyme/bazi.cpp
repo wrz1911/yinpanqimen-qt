@@ -1,7 +1,9 @@
 #include "tyme.h"
 
 #include <cmath>
+#include <map>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace tyme {
@@ -398,5 +400,83 @@ namespace tyme {
 
         return next(birth_time, year, month, day, hour, 0, 0);
     }
+
+    namespace bazi {
+
+    int jie_index_for_month(const int month) noexcept {
+        return month == 1 ? 1 : (month - 1) * 2 + 1;
+    }
+
+    JieDate jie_of_month(const int year, const int month) {
+        const int index = jie_index_for_month(month);
+        const auto term = SolarTerm::from_index(year, index);
+        const auto time = term.get_julian_day().get_solar_time();
+        return JieDate{time.get_year(), time.get_month(), time.get_day(),
+                      SolarTerm::NAMES[static_cast<std::size_t>(index)]};
+    }
+
+    int jie_days(const int year, const int month, const int day) {
+        const auto birth = SolarDay::from_ymd(year, month, day);
+        int best_days = -1;
+        for (const int yy : {year - 1, year, year + 1}) {
+            for (int k = 0; k < 12; ++k) {
+                const int index = (k == 11 ? 1 : 3 + k * 2);
+                const auto term = SolarTerm::from_index(yy, index);
+                const auto t = term.get_julian_day().get_solar_time();
+                const auto term_day = SolarDay::from_ymd(t.get_year(), t.get_month(), t.get_day());
+                if (!birth.is_before(term_day)) {
+                    const int diff = birth.subtract(term_day);
+                    if (best_days < 0 || diff < best_days) best_days = diff;
+                }
+            }
+        }
+        return best_days < 0 ? 1 : best_days + 1;
+    }
+
+    std::string si_ling_of(const int year, const int month, const int day,
+                           const std::string_view yue_zhi) {
+        struct Segment {
+            const char* gan;
+            int days;
+        };
+        static const std::map<std::string, std::vector<Segment>, std::less<>> table = {
+            {"寅", {{"戊", 7}, {"丙", 7}, {"甲", 16}}},
+            {"卯", {{"甲", 10}, {"乙", 20}}},
+            {"辰", {{"乙", 9}, {"癸", 3}, {"戊", 18}}},
+            {"巳", {{"戊", 5}, {"庚", 9}, {"丙", 16}}},
+            {"午", {{"丙", 10}, {"己", 9}, {"丁", 11}}},
+            {"未", {{"丁", 9}, {"乙", 3}, {"己", 18}}},
+            {"申", {{"戊", 7}, {"壬", 7}, {"庚", 16}}},
+            {"酉", {{"庚", 10}, {"辛", 20}}},
+            {"戌", {{"辛", 9}, {"丁", 3}, {"戊", 18}}},
+            {"亥", {{"戊", 7}, {"甲", 7}, {"壬", 16}}},
+            {"子", {{"壬", 10}, {"癸", 20}}},
+            {"丑", {{"癸", 9}, {"辛", 3}, {"己", 18}}},
+        };
+        const auto it = table.find(yue_zhi);
+        if (it == table.end()) return {};
+        const int days = jie_days(year, month, day);
+        int accumulated = 0;
+        for (const auto& segment : it->second) {
+            accumulated += segment.days;
+            if (days <= accumulated) return segment.gan;
+        }
+        return it->second.back().gan;
+    }
+
+    std::string wang_xiang_of(const std::string_view month_element) {
+        try {
+            const auto element = Element::from_name(month_element);
+            return std::string(element.get_name()) +
+                   std::string(element.get_reinforce().get_name()) +
+                   std::string(element.get_reinforced().get_name()) +
+                   std::string(element.get_restrained().get_name()) +
+                   std::string(element.get_restrain().get_name());
+        } catch (const std::exception&) {
+            return {};
+        }
+    }
+
+    }  // namespace bazi
 
 }  // namespace tyme

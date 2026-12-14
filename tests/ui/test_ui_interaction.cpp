@@ -19,6 +19,13 @@
 #include <random>
 #include <utility>
 
+#if defined(QIMEN_HAS_VARLINK)
+#include <atomic>
+#include <thread>
+
+#include "services/instance_server.h"
+#endif
+
 #include "main_window.h"
 #include "panels/jinkou_view.h"
 #include "panels/native_combo_box.h"
@@ -404,6 +411,28 @@ private slots:
         QCOMPARE(loaded.size(), 1);
         QCOMPARE(loaded.first().title, entry.title);
         QCOMPARE(loaded.first().options.degree, 123);
+    }
+
+    void singleInstanceActivation() {
+#if defined(QIMEN_HAS_VARLINK)
+        QVERIFY(!qEnvironmentVariableIsEmpty("XDG_RUNTIME_DIR"));
+        auto window = makeWindow();
+        window->hide();
+        QCoreApplication::processEvents();
+
+        InstanceServer server(window.get());
+        QVERIFY(server.listen());
+        std::atomic<bool> activated{false};
+        std::thread client([&] {
+            activated.store(InstanceServer::activateExisting());
+        });
+        for (int i = 0; i < 500 && !activated.load(); ++i) QTest::qWait(10);
+        client.join();
+        QVERIFY(activated.load());
+        QTRY_VERIFY_WITH_TIMEOUT(window->isVisible(), 3000);
+#else
+        QSKIP("sd-varlink 仅支持 Linux");
+#endif
     }
 };
 

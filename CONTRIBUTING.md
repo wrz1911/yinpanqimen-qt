@@ -39,7 +39,7 @@ cmake -S . -B build-fuzz -G Ninja -DCMAKE_CXX_COMPILER=clang++ \
   公共 API 并发一致性回归（`QIMEN_STRESS_THREADS`/`QIMEN_STRESS_ITERS` 可加压）；
 - `tests/app`：历史/存档、会话状态与 `HistoryEntry::fromJson` 模糊性质测试；
 - `tests/ui`：离屏 QtTest 交互回归（主题、山向角度、心盘弹窗、金口诀、历史保存/加载、
-  文件对话框存档与历史导入导出，以及 `help_text::parse` 性质测试）；
+  文件对话框存档与历史导入导出、单实例激活，以及 `help_text::parse` 性质测试）；
 - `tests/python`：ABI 生成器字段解析回归（`qimen_abi_docs_selftest`）；
 - `tests/oracle`：由旧 JS 独立实现冻结的规则样例对拍（时盘、刻盘、山向、穿壬、
   命理、神煞、金口诀）；

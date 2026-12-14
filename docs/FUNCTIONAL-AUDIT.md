@@ -125,6 +125,13 @@ ASan/UBSan：0 错误
    - 通过文件对话框导入历史/存档的路径已有 UI 往返测试，但该路径的随机输入
      fuzz 仍未覆盖。
 
+9. **单实例**
+   - `qimen_ui_interaction_tests::singleInstanceActivation` 在隔离
+     `XDG_RUNTIME_DIR` 下启动真实 sd-varlink 服务并调用 `activateExisting()`，
+     验证隐藏窗口被激活；
+   - 修复 `SD_VARLINK_SERVER_INHERIT_USERDATA` 缺失导致激活回调拿不到窗口的
+     真实缺陷。
+
 ### 当前补充验证
 
 `tools/run_sanitizers.sh asan-ubsan` 在当前代码上运行 `qimen_unit_tests`、

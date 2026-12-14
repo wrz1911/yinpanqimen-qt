@@ -60,6 +60,9 @@ bool qimen::apply_xinpan_cell(ChartData&, int palace, const XinPanCell&);
 - 自选局索引恢复；
 - 心盘 fill / 单宫 overlay 历史持久化与恢复；
 - APP 年份范围边界校验。
+- 单实例：`qimen_ui_interaction_tests` 在隔离 `XDG_RUNTIME_DIR` 下启动真实
+  sd-varlink 服务并调用 `activateExisting()`，验证隐藏窗口被激活；同时修复了
+  缺少 `SD_VARLINK_SERVER_INHERIT_USERDATA` 导致激活回调拿不到窗口的缺陷。
 
 ### 2.5 时间范围统一
 

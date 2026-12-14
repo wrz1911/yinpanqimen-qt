@@ -87,7 +87,11 @@ struct InstanceServer::Impl {
     }
 
     int listen() {
-        if (sd_varlink_server_new(&server, SD_VARLINK_SERVER_MYSELF_ONLY) < 0) {
+        // INHERIT_USERDATA 让 method 回调收到 server 的 userdata；
+        // 否则 onActivate 收到的 self 为空，只能回复成功而不会激活窗口。
+        const auto flags = static_cast<sd_varlink_server_flags_t>(
+            SD_VARLINK_SERVER_MYSELF_ONLY | SD_VARLINK_SERVER_INHERIT_USERDATA);
+        if (sd_varlink_server_new(&server, flags) < 0) {
             return -1;
         }
         sd_varlink_server_set_info(server, "wrz1911", "YinPanQiMen", "0.1",

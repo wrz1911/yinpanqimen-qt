@@ -40,7 +40,7 @@ struct ShanXiangExpect {
 /// - 中宫 5 不参与山向八宫，默认空对象；
 /// - `kong_palaces[g] == true` 表示该宫空亡。
 struct ShanXiangItem {
-    int deg = 0;  ///< 副盘偏移角度
+    int deg = 0;  ///< 副盘实际角度（0–359）
     int deg_start = 0;  ///< 起始角度
     int deg_end = 0;  ///< 结束角度
     std::string sx_name;  ///< 山向名称

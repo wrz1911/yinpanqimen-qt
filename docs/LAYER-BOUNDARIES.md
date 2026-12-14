@@ -58,8 +58,7 @@
 
 ## 后续可迁项
 
-1. `sexagenary_year` 包装可直接用 `tyme::SixtyCycleYear`；
-2. `names::kHeavenStems/kEarthBranches` 是 tyme 名称表的重复投影，可改成
-   从 tyme 表生成的只读视图；
-3. `wuxing::of(char32_t)` 是通用字 -> 五行映射，可评估迁入 tyme；
-4. 神煞规则保持 libqimen：它们是术数规则集，不是通用历法。
+1. `names::kHeavenStems/kEarthBranches` 是 tyme 名称表的公共只读投影；
+   保持现状，避免 qimen 公共头反向暴露 tyme；
+2. `wuxing::of(char32_t)` 是通用字 -> 五行映射，可评估迁入 tyme；
+3. 神煞规则保持 libqimen：它们是术数规则集，不是通用历法。

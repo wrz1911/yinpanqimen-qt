@@ -19,10 +19,6 @@ std::string ten_abbr(const tyme::HeavenStem& day_gan, const tyme::HeavenStem& ta
     return std::string(names::ten_god_abbr(day_gan.get_ten_star(target).get_name()));
 }
 
-std::string sexagenary_year(int year) {
-    return tyme::SixtyCycleYear::from_year(year).get_sixty_cycle().get_name();
-}
-
 std::string na_yin_fix(const std::string& name) {
     if (name == "霹雳火") return "霹雷火";
     if (name == "砂中金") return "沙中金";
@@ -93,7 +89,7 @@ std::expected<RawBaziChart, std::string> compute_bazi_raw(int year, int month, i
         out.si_ling = tyme::bazi::si_ling_of(year, month, day, out.pillars[1].zhi);
 
         out.birth_gz_year = year;
-        if (sexagenary_year(year) != out.pillars[0].gz) out.birth_gz_year = year - 1;
+        if (tyme::SixtyCycleYear::from_year(year).get_sixty_cycle().get_name() != out.pillars[0].gz) out.birth_gz_year = year - 1;
 
         const auto cl = tyme::ChildLimit::from_solar_time(
             st, gender == "男" ? tyme::Gender::MAN : tyme::Gender::WOMAN);
@@ -112,7 +108,7 @@ std::expected<RawBaziChart, std::string> compute_bazi_raw(int year, int month, i
                 const auto tt = tyme::SolarTime::from_ymd_hms(y, jy_time.get_month(), jy_time.get_day(),
                                                               12, 0, 0);
                 return tt.get_lunar_hour().get_eight_char().get_year().get_name() ==
-                               sexagenary_year(y)
+                               tyme::SixtyCycleYear::from_year(y).get_sixty_cycle().get_name()
                            ? y
                            : y - 1;
             } catch (...) {
@@ -146,12 +142,12 @@ std::expected<RawBaziChart, std::string> compute_bazi_raw(int year, int month, i
             for (int j = 0; j < 10; ++j) {
                 const int yr = out.da_yun[static_cast<std::size_t>(k + 1)].year + j;
                 if (yr < out.qi_yun_year) {
-                    out.da_yun[static_cast<std::size_t>(k + 1)].liu_nian.push_back(sexagenary_year(yr));
+                    out.da_yun[static_cast<std::size_t>(k + 1)].liu_nian.push_back(tyme::SixtyCycleYear::from_year(yr).get_sixty_cycle().get_name());
                 }
             }
         }
         for (int yy = out.birth_gz_year; yy < out.qi_yun_year; ++yy) {
-            out.da_yun[0].liu_nian.push_back(sexagenary_year(yy));
+            out.da_yun[0].liu_nian.push_back(tyme::SixtyCycleYear::from_year(yy).get_sixty_cycle().get_name());
         }
 
         out.cur_yun = 0;
@@ -161,7 +157,7 @@ std::expected<RawBaziChart, std::string> compute_bazi_raw(int year, int month, i
 
         for (int e = 0; e < 10; ++e) {
             const int y2 = out.da_yun[static_cast<std::size_t>(out.cur_yun)].year + e;
-            const std::string gz2 = sexagenary_year(y2);
+            const std::string gz2 = tyme::SixtyCycleYear::from_year(y2).get_sixty_cycle().get_name();
             const auto sc2 = tyme::SixtyCycle::from_name(gz2);
             RawLiuNian ln;
             ln.year = y2;

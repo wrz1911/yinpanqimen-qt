@@ -4,6 +4,8 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
+#include <string_view>
 
 #if __cpp_lib_flat_map
 #include <flat_map>
@@ -37,7 +39,123 @@
 namespace {
 
 int failures = 0;
+void expect(bool condition, const char* message);
 
+std::uint64_t golden_hash = 1469598103934665603ULL;
+
+void golden_mix(std::string_view text) {
+    for (const unsigned char byte : text) {
+        golden_hash ^= byte;
+        golden_hash *= 1099511628211ULL;
+    }
+    golden_hash ^= 0xFF;
+    golden_hash *= 1099511628211ULL;
+}
+
+void golden_mix(int value) { golden_mix(std::to_string(value)); }
+void golden_mix(bool value) { golden_mix(value ? 1 : 0); }
+void golden_mix_optional(const std::optional<std::string>& value) {
+    golden_mix(value ? std::string_view(*value) : std::string_view{});
+}
+
+void golden_chart(const qimen::ChartData& data) {
+    using qimen::PanType;
+    golden_mix(qimen::pan_type_value(data.pan_type));
+    golden_mix(data.solar_text);
+    golden_mix(data.effective_solar_text);
+    golden_mix(data.lunar_text);
+    golden_mix(data.lunar_text_full);
+    golden_mix(data.yin_yang);
+    golden_mix(data.ju_number);
+    golden_mix(data.is_custom_ju);
+    golden_mix(data.jie_qi_text);
+    golden_mix(data.moon_general);
+    for (const auto& value : data.pillar_labels) golden_mix(value);
+    for (const auto& value : data.pillars) golden_mix(value);
+    golden_mix(data.xun_shou);
+    golden_mix(data.zhi_fu);
+    golden_mix(data.zhi_shi);
+    golden_mix(data.ma_xing);
+    golden_mix(data.kong_wang);
+    golden_mix(data.pillars_text());
+    golden_mix(data.to_accessible_summary());
+    for (const auto& palace : data.palaces) {
+        golden_mix(palace.to_accessible_name());
+        golden_mix(palace.is_kong);
+        golden_mix(palace.is_ma);
+        golden_mix(palace.is_gate_po());
+        golden_mix(static_cast<int>(palace.heaven_state));
+        golden_mix(static_cast<int>(palace.earth_state));
+        golden_mix_optional(palace.deity);
+        golden_mix_optional(palace.heaven_stem);
+        golden_mix_optional(palace.earth_stem);
+        golden_mix_optional(palace.star);
+        golden_mix_optional(palace.gate);
+        golden_mix_optional(palace.hidden_stem);
+    }
+    for (const auto& value : data.outer_ring) golden_mix(value);
+    for (const auto& value : data.hidden_stems) golden_mix(value);
+    for (const auto& value : data.ma_markers) golden_mix(value);
+    golden_mix(data.outer_ring_mode);
+    (void)sizeof(PanType);
+}
+
+void test_public_api_golden() {
+    const std::array<qimen::CivilTime, 7> times = {{
+        {1900, 1, 1, 0, 0, 0}, {1950, 6, 15, 23, 59, 0},
+        {2000, 2, 29, 23, 59, 0}, {2023, 3, 22, 12, 30, 0},
+        {2033, 12, 22, 0, 0, 0}, {2050, 6, 1, 12, 0, 0},
+        {2100, 12, 31, 23, 59, 0},
+    }};
+    for (const auto& time : times) {
+        qimen::ChartRequest request;
+        request.year = time.year;
+        request.month = time.month;
+        request.day = time.day;
+        request.hour = time.hour;
+        request.minute = time.minute;
+        const auto context = qimen::time::resolve_time(request);
+        golden_mix(context.has_value());
+        if (context) {
+            golden_mix(context->gongli);
+            golden_mix(context->nongli);
+            golden_mix(context->year_gz);
+            golden_mix(context->month_gz);
+            golden_mix(context->day_gz);
+            golden_mix(context->hour_gz);
+            golden_mix(context->lunar_year);
+            golden_mix(context->lunar_month);
+            golden_mix(context->lunar_day);
+            golden_mix(context->is_leap);
+            golden_mix(context->term_index);
+            golden_mix(context->yue_jiang);
+        }
+        for (const auto type : {qimen::PanType::Shi, qimen::PanType::Ke,
+                                qimen::PanType::Xin, qimen::PanType::ShanXiang,
+                                qimen::PanType::ChuanRen, qimen::PanType::MingLi}) {
+            qimen::ChartDataOptions options;
+            options.time = time;
+            options.pan_type = type;
+            options.degree = (time.day * 7) % 360;
+            options.shanxiang_year = time.year;
+            options.gender = "乾造";
+            options.now_year = 2026;
+            const auto chart = qimen::create_chart_data(options);
+            golden_mix(chart.has_value());
+            if (chart) golden_chart(*chart);
+            else golden_mix(chart.error());
+        }
+        qimen::ChartDataOptions options;
+        options.time = time;
+        const auto jinkou = qimen::create_jinkou_panel(options);
+        golden_mix(jinkou.has_value());
+        if (jinkou) {
+            golden_mix(jinkou->to_accessible_summary());
+            golden_mix(jinkou->jin_kou.has_value());
+        }
+    }
+    expect(golden_hash == 17621965798515939739ULL, "public API golden hash");
+}
 void expect(bool condition, const char* message) {
     if (!condition) {
         std::cerr << "FAIL: " << message << "\n";
@@ -303,6 +421,7 @@ int main() {
         if (holiday) expect(holiday->get_name() == "元旦", "legal holiday name");
     }
 
+    test_public_api_golden();
     test_tyme_lunar_year_months();
     test_tyme_regression();
 

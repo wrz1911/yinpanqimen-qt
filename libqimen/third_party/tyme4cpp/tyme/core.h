@@ -10,6 +10,51 @@
 #include <vector>
 
 namespace tyme {
+    /**
+     * @brief 性别
+     */
+    enum class Gender {
+        WOMAN = 0,
+        MAN = 1
+    };
+
+    /**
+     * @brief 藏干类型
+     */
+    enum class HideHeavenStemType {
+        RESIDUAL = 0,
+        MIDDLE = 1,
+        MAIN = 2
+    };
+
+    /**
+     * @brief 内外
+     */
+    enum class Side {
+        IN = 0,
+        OUT = 1
+    };
+
+    /**
+     * @brief 阴阳
+     */
+    enum class YinYang {
+        YIN = 0,
+        YANG = 1
+    };
+
+    /**
+     * @brief 事件类型
+     */
+    enum class EventType {
+        SOLAR_DAY = 0,
+        SOLAR_WEEK = 1,
+        LUNAR_DAY = 2,
+        TERM_DAY = 3,
+        TERM_HS = 4,
+        TERM_EB = 5
+    };
+
     class Culture {
     public:
         virtual ~Culture() = default;

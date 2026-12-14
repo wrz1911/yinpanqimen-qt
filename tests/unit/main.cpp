@@ -32,6 +32,7 @@
 #include "qimen/content/detail_formatter.h"
 #include "qimen/engine/bazi.h"
 #include "qimen/engine/chart_data_factory.h"
+#include "qimen/engine/chart_engine.h"
 #include "qimen/engine/xinpan.h"
 #include "qimen/time/tyme_bridge.h"
 #include "qimen/reflect.h"
@@ -144,6 +145,77 @@ void golden_chart(const qimen::ChartData& data) {
         golden_mix(j.current().jiang_shen); golden_mix(j.current().di_fen_zhi);
     }
     (void)sizeof(PanType);
+}
+
+void test_manual_examples() {
+    const auto make = [](int y, int m, int d, int h, int mi) {
+        qimen::ChartRequest r;
+        r.year = y;
+        r.month = m;
+        r.day = d;
+        r.hour = h;
+        r.minute = mi;
+        return qimen::compute_chart(r);
+    };
+
+    {
+        const auto c = make(2026, 5, 23, 15, 0);
+        expect(c.has_value(), "manual A computes");
+        if (c) {
+            expect(c->ju_label == "阳遁9局", "manual A ju");
+            expect(c->xs.gz == "甲辰" && c->kw.gz == "寅卯" && c->ma.zhi == "寅",
+                   "manual A xun/kong/ma");
+            expect(c->zf.name == "天辅星" && c->zf.palace == 9 &&
+                       c->zs.name == "杜门" && c->zs.palace == 8,
+                   "manual A zhi fu/zhi shi");
+            expect(c->dgg == 4 && c->sgg == 9 && c->mg == 8, "manual A dgg/sgg/mg");
+            expect(c->palaces[9] && c->palaces[9]->xing == "辅" &&
+                       c->palaces[9]->shen == "符",
+                   "manual A palace 9");
+            expect(c->palaces[2] && c->palaces[2]->di == "庚癸",
+                   "manual A qian earth");
+            expect(c->palaces[3] && c->palaces[3]->an_gan == "庚癸",
+                   "manual A hidden stem");
+            expect(c->hidden_stems[9] == "丁", "manual A hidden stems palace 9");
+        }
+    }
+    {
+        const auto c = make(2026, 7, 23, 19, 0);
+        expect(c.has_value(), "manual B computes");
+        if (c) {
+            expect(c->ju_label == "阴遁7局", "manual B ju");
+            expect(c->zf.name == "天芮星" && c->zf.palace == 3 &&
+                       c->zs.name == "死门" && c->zs.palace == 3,
+                   "manual B zhi fu/zhi shi");
+            expect(c->dgg == 2 && c->sgg == 3 && c->mg == 3, "manual B dgg/sgg/mg");
+        }
+    }
+    {
+        const auto c = make(2026, 5, 23, 7, 30);
+        expect(c.has_value(), "manual C computes");
+        if (c) {
+            expect(c->ju_label == "阳遁5局" && c->is_fu_all, "manual C full fu");
+            expect(c->zf.name == "天英星" && c->zs.name == "景门", "manual C names");
+            expect(c->dgg == 9 && c->sgg == 9 && c->mg == 9, "manual C dgg/sgg/mg");
+            expect(c->palaces[1] && c->palaces[1]->an_gan == "戊" &&
+                       c->palaces[2] && c->palaces[2]->an_gan == "己壬",
+                   "manual C fu hidden stems");
+        }
+    }
+    {
+        const auto c = make(2026, 5, 23, 13, 0);
+        expect(c.has_value(), "manual D computes");
+        if (c) {
+            expect(c->ju_label == "阳遁8局", "manual D ju");
+            expect(c->zf.name == "天冲星" && c->zf.palace == 5 &&
+                       c->zs.name == "伤门" && c->zs.palace == 6,
+                   "manual D center rule");
+            expect(c->dgg == 3 && c->sgg == 5 && c->mg == 6, "manual D dgg/sgg/mg");
+            expect(c->palaces[2] && c->palaces[2]->shen == "符" &&
+                       c->palaces[2]->xing == "冲",
+                   "manual D center displayed at kun 2");
+        }
+    }
 }
 
 void test_public_api_golden() {
@@ -567,6 +639,7 @@ int main() {
         if (holiday) expect(holiday->get_name() == "元旦", "legal holiday name");
     }
 
+    test_manual_examples();
     test_public_api_golden();
     {
         qimen::ChartData data;

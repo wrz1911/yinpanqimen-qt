@@ -52,3 +52,7 @@ CMakeUserPresets.json
 # 天文验收原始/生成数据（体积大，按 scripts/README 自行拉取）
 /data/astronomy/raw/
 /data/astronomy/reference/
+
+# Python 缓存
+__pycache__/
+*.pyc

@@ -353,8 +353,8 @@ std::expected<ChartData, std::string> create_mingli(const ChartDataOptions& opti
 }
 
 
-ChartData create_jinkou_panel(const ChartDataOptions& options, int yue_jiang_mode,
-                              std::optional<int> difen) {
+std::expected<ChartData, std::string> create_jinkou_panel(
+    const ChartDataOptions& options, int yue_jiang_mode, std::optional<int> difen) {
     ChartRequest req;
     req.year = options.time.year;
     req.month = options.time.month;
@@ -365,7 +365,7 @@ ChartData create_jinkou_panel(const ChartDataOptions& options, int yue_jiang_mod
     req.custom_ju = options.custom_ju;
     req.custom_ju_yinyang = options.custom_ju_yinyang;
     const auto result = compute_chart(req);
-    if (!result) return ChartData{};
+    if (!result) return std::unexpected(result.error());
     ChartData chart = create_chart_data_from_result(*result, options);
     JinKouParams params;
     params.yue_jiang_mode = yue_jiang_mode;

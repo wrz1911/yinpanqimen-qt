@@ -25,6 +25,7 @@ qimen/constants/ 名称、神煞、五行、长生等表
 | `compute_mingli` | `std::expected` |
 | `compute_chuanren` | `std::expected` |
 | `compute_jinkou` | `std::expected` |
+| `create_jinkou_panel` | `std::expected<ChartData, std::string>` |
 | `create_chart_data` | `std::expected<ChartData, std::string>` |
 | `compute_xinpan_fill` | 返回结果对象内的 `error` 字段，不抛异常 |
 

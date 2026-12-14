@@ -51,8 +51,9 @@ ChartData create_chart_data_from_result(const ChartResult& result,
                                         const ChartDataOptions& options);
 
 /// 起一盘金口诀，并挂到 ChartData.jin_kou（UI 面板用）。
-ChartData create_jinkou_panel(const ChartDataOptions& options, int yue_jiang_mode = 1,
-                              std::optional<int> difen = std::nullopt);
+std::expected<ChartData, std::string> create_jinkou_panel(
+    const ChartDataOptions& options, int yue_jiang_mode = 1,
+    std::optional<int> difen = std::nullopt);
 
 /// 解析算法层公历文本「2026年9月23日0时06分」→「2026-09-23 00:06:00」。
 std::optional<std::string> parse_gongli(std::string_view gongli);

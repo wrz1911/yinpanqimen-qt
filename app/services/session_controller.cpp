@@ -258,18 +258,19 @@ void SessionController::rebuild() {
         options_.mingli_time.reset();
     }
     if (options_.pan_type == qimen::PanType::Shi) {
-        chart_ = qimen::create_jinkou_panel(
+        const auto panel = qimen::create_jinkou_panel(
             options_, options_.jinkou_jiang_mode,
             jin_kou_di_fen_ >= 0 ? std::optional<int>(jin_kou_di_fen_) : std::nullopt);
+        chart_ = panel ? *panel : qimen::ChartData{};
     } else {
         const auto chart = qimen::create_chart_data(options_);
         chart_ = chart ? *chart : qimen::ChartData{};
         if (options_.pan_type == qimen::PanType::Xin) {
             // 心盘也能起金口诀：只借用它的 jin_kou 数据，九宫保留心盘背景。
-            auto jk = qimen::create_jinkou_panel(
+            const auto jk = qimen::create_jinkou_panel(
                 options_, options_.jinkou_jiang_mode,
                 jin_kou_di_fen_ >= 0 ? std::optional<int>(jin_kou_di_fen_) : std::nullopt);
-            if (jk.jin_kou) chart_.jin_kou = jk.jin_kou;
+            if (jk && jk->jin_kou) chart_.jin_kou = jk->jin_kou;
         }
     }
 

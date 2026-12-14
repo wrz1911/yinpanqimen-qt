@@ -292,7 +292,9 @@ int main() {
 
     qimen::ChartDataOptions jk;
     jk.time = {2026, 10, 18, 14, 58, 0};
-    const auto jk_chart = qimen::create_jinkou_panel(jk);
+    const auto jk_result = qimen::create_jinkou_panel(jk);
+    expect(jk_result.has_value(), "jinkou panel");
+    const auto& jk_chart = *jk_result;
     expect(jk_chart.jin_kou.has_value(), "jinkou panel");
 
     test_tyme_lunar_year_months();

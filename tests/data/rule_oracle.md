@@ -31,6 +31,8 @@ DAOJIAYINPAN_ROOT=/path/to/daojiayinpan node tools/gen_rule_oracle.cjs
 - `qimenKe`：刻盘三例，字段集与时盘相同并额外对拍刻柱 `minute`；含晚子时。
 - `shanxiang`：山向三例（0°/123°/359°），各 13 张副盘，对拍角度、山向名、局名、
   旬首/空亡/驿马、值符值使、黄泉、八宫星门神干、空亡标记与渲染辅助值。
+- `chuanren`：穿壬四例；覆盖时家/刻家、显式阳贵/阴贵、自选局、用神干支与年命，
+  对拍四柱、局名、月将、天盘/天干/天将、贵人位置、建除、三传、刻柱与伏吟。
 - `shensha`：四例八字神煞；四柱四槽以及显式传入的大运/流年干支槽位。
 - `jinkou`：六例金口诀；覆盖两种换将口径、默认地分与两例显式地分，比较四柱、
   月将、昼夜、贵人、三传动变、空亡、十二宫干支/将神/贵神/人元/五行/用位、
@@ -42,6 +44,18 @@ DAOJIAYINPAN_ROOT=/path/to/daojiayinpan node tools/gen_rule_oracle.cjs
 确定旺五行，并把当前课四位的旺衰标签复制到十二宫；`wang_wu_xing` 也按当前课。
 `ren_wang_shuai` / `gui_wang_shuai` / `jiang_wang_shuai` / `di_fen_wang_shuai`
 已全部纳入 oracle 对拍。
+
+## 穿壬字段口径
+
+旧 JS 的 `chuanRenChart` 默认贵人为“阳贵”，当前 C++ 默认按占时昼夜取贵人，这是
+AGENTS 明确要求的业务规则；oracle 因此显式传入 `gui_ren`（阳贵/阴贵），默认规则
+由 `qimen_unit_tests` 覆盖。以下字段或输入不参与对拍：
+
+- `gui_ren.sun`：旧 JS 表示天将顺逆，当前 C++ 的 `NobleInfo.sun` 表示占时昼夜
+  （AGENTS 规定两者不可混用）；`zhi`/`pos` 仍参与；
+- `nongli`：C++ 核心保留十二月月名为空的历史行为，准确文本走 `time::lunar_texts`；
+- 单字 `yong_shen`：旧 JS 假定至少两个字，当前 C++ 按 AGENTS 支持单天干/单地支；
+  oracle 使用完整干支组合。
 
 ## 维护
 

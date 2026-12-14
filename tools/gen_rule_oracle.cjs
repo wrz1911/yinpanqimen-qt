@@ -192,6 +192,53 @@ const shanxiang = shanxiangInputs.map(t => {
     };
 });
 
+const chuanrenInputs = [
+    { id: 'chuanren-2026-05-23-1500', year: 2026, month: 5, day: 23, hour: 15, minute: 0,
+      shi_ke: '时家', zi_ju: '自动', gui_ren: '阳贵' },
+    { id: 'chuanren-2026-05-23-1500-ke', year: 2026, month: 5, day: 23, hour: 15, minute: 0,
+      shi_ke: '刻家', zi_ju: '自动', gui_ren: '阴贵' },
+    { id: 'chuanren-2026-05-23-1500-zi', year: 2026, month: 5, day: 23, hour: 15, minute: 0,
+      shi_ke: '时家', zi_ju: '阴3', gui_ren: '阳贵' },
+    { id: 'chuanren-2025-01-01-2330-ys', year: 2025, month: 1, day: 1, hour: 23, minute: 30,
+      shi_ke: '时家', zi_ju: '自动', gui_ren: '阴贵', yong_shen: '甲子', nian_ming: '甲子' },
+];
+const chuanren = chuanrenInputs.map(t => {
+    const options = {
+        year: t.year, month: t.month, day: t.day, hour: t.hour, minute: t.minute,
+        shiKe: t.shi_ke, ziJu: t.zi_ju, guiRen: t.gui_ren,
+    };
+    if (t.yong_shen !== undefined) options.yongShen = t.yong_shen;
+    if (t.nian_ming !== undefined) options.nianMing = t.nian_ming;
+    const r = ctx.chuanRenChart(options);
+    const duty = [];
+    for (const zhi of ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥']) {
+        duty.push(r.dutyMap[zhi]);
+    }
+    const textArray = arr => arr.slice(1).map(value => value == null ? '' : value);
+    return {
+        id: t.id, year: t.year, month: t.month, day: t.day, hour: t.hour, minute: t.minute,
+        shi_ke: t.shi_ke, zi_ju: t.zi_ju, gui_ren: t.gui_ren,
+        yong_shen: t.yong_shen === undefined ? null : t.yong_shen,
+        nian_ming: t.nian_ming === undefined ? null : t.nian_ming,
+        expect: {
+            gongli: r.gongli, sizhu: r.sizhu, jieqi: r.jieqi,
+            ju_label: r.juLabel, zhi_fu: r.zhiFu, zhi_shi: r.zhiShi,
+            xun_shou: r.xunShou, kong_wang: r.kongWang, ma_xing: r.maXing,
+            ri_gz: r.riGz,
+            yue_jiang: { idx: r.yueJiang.idx, name: r.yueJiang.name, zhi: r.yueJiang.zhi },
+            tian_pan: r.tianPan.slice(1), tian_gans: r.tianGans.slice(1),
+            gui_ren: { zhi: r.guiRen.zhi, pos: r.guiRen.pos },
+            tian_jiangs: r.tianJiangs.slice(1), duty,
+            shi_zhi: r.shiZhi, shi_zhi_name: r.shiZhiName, shi_ke: r.shiKe,
+            ke_gz_str: r.keGzStr, tgsz: textArray(r.tgsz), dzsz: textArray(r.dzsz),
+            is_fu_yin: r.isFuYin,
+            shi_yun_ming: { shi: r.shiYunMing.shi, yun: r.shiYunMing.yun, ming: r.shiYunMing.ming },
+            custom_ju: r.customJu
+                ? { yin_yang: r.customJu.yinYang, number: r.customJu.number } : null,
+        },
+    };
+});
+
 const shenshaInputs = [
     { id: '1990-male', year: 1990, month: 5, day: 12, hour: 8, minute: 0, gender: '男', yun_gz: '甲子', ln_gz: '乙丑' },
     { id: '1985-female', year: 1985, month: 3, day: 15, hour: 14, minute: 20, gender: '女', yun_gz: '丙寅', ln_gz: '丁卯' },
@@ -267,11 +314,12 @@ const oracle = {
     qimenShi,
     qimenKe,
     shanxiang,
+    chuanren,
     shensha,
     jinkou,
 };
 fs.writeFileSync(outputPath, JSON.stringify(oracle, null, 2) + '\n');
 console.log('wrote', outputPath, 'qimenShi', qimenShi.length,
     'qimenKe', qimenKe.length, 'shanxiang', shanxiang.length,
-    'shensha', shensha.length, 'jinkou', jinkou.length);
+    'chuanren', chuanren.length, 'shensha', shensha.length, 'jinkou', jinkou.length);
 console.log('js commit', jsCommit);

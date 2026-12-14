@@ -15,6 +15,7 @@
 #include "qimen/engine/bazi.h"
 #include "qimen/engine/chart_data_factory.h"
 #include "qimen/engine/chart_engine.h"
+#include "qimen/engine/chuanren.h"
 #include "qimen/engine/jinkou.h"
 #include "qimen/engine/shanxiang.h"
 #include "qimen/engine/shensha.h"
@@ -68,6 +69,25 @@ void checkStrings(const Container& actual, const QJsonArray& expected, const QSt
         if (index >= expected.size()) break;
         checkString(value, expected.at(index), where + QStringLiteral("/") + QString::number(index));
         ++index;
+    }
+}
+
+void checkOptionalSlots(const std::array<std::optional<std::string>, 13>& actual,
+                        const QJsonArray& expected, const QString& where) {
+    expect(expected.size() == 12, where.toStdString() + "/size");
+    for (int i = 0; i < 12 && i < expected.size(); ++i) {
+        const QString path = where + QStringLiteral("/%1").arg(i + 1);
+        const QJsonValue value = expected.at(i);
+        if (value.isNull()) {
+            expect(!actual[static_cast<std::size_t>(i + 1)].has_value(),
+                   path.toStdString() + ": expected absent");
+        } else {
+            expect(actual[static_cast<std::size_t>(i + 1)].has_value(),
+                   path.toStdString() + ": expected present");
+            if (actual[static_cast<std::size_t>(i + 1)]) {
+                checkString(*actual[static_cast<std::size_t>(i + 1)], value, path);
+            }
+        }
     }
 }
 
@@ -465,6 +485,128 @@ void testShanxiang(const QJsonObject& root) {
     }
 }
 
+void testChuanren(const QJsonObject& root) {
+    for (const QJsonValue& value : root.value(QStringLiteral("chuanren")).toArray()) {
+        const QJsonObject item = value.toObject();
+        const QString id = item.value(QStringLiteral("id")).toString();
+        qimen::ChuanRenRequest request;
+        request.year = item.value(QStringLiteral("year")).toInt();
+        request.month = item.value(QStringLiteral("month")).toInt();
+        request.day = item.value(QStringLiteral("day")).toInt();
+        request.hour = item.value(QStringLiteral("hour")).toInt();
+        request.minute = item.value(QStringLiteral("minute")).toInt();
+        request.shi_ke = item.value(QStringLiteral("shi_ke")).toString().toStdString();
+        request.zi_ju = item.value(QStringLiteral("zi_ju")).toString().toStdString();
+        request.gui_ren = item.value(QStringLiteral("gui_ren")).toString().toStdString();
+        if (item.value(QStringLiteral("yong_shen")).isString()) {
+            request.yong_shen = item.value(QStringLiteral("yong_shen")).toString().toStdString();
+        }
+        if (item.value(QStringLiteral("nian_ming")).isString()) {
+            request.nian_ming = item.value(QStringLiteral("nian_ming")).toString().toStdString();
+        }
+        const auto result = qimen::compute_chuanren(request);
+        expect(result.has_value(),
+               field(id, QStringLiteral("compute_chuanren")).toStdString());
+        if (!result) continue;
+        const QJsonObject expected = item.value(QStringLiteral("expect")).toObject();
+        checkString(result->gongli, expected.value(QStringLiteral("gongli")),
+                    field(id, QStringLiteral("gongli")));
+        checkString(result->sizhu, expected.value(QStringLiteral("sizhu")),
+                    field(id, QStringLiteral("sizhu")));
+        checkString(result->jieqi, expected.value(QStringLiteral("jieqi")),
+                    field(id, QStringLiteral("jieqi")));
+        checkString(result->ju_label, expected.value(QStringLiteral("ju_label")),
+                    field(id, QStringLiteral("ju_label")));
+        checkString(result->zhi_fu, expected.value(QStringLiteral("zhi_fu")),
+                    field(id, QStringLiteral("zhi_fu")));
+        checkString(result->zhi_shi, expected.value(QStringLiteral("zhi_shi")),
+                    field(id, QStringLiteral("zhi_shi")));
+        checkString(result->xun_shou, expected.value(QStringLiteral("xun_shou")),
+                    field(id, QStringLiteral("xun_shou")));
+        checkString(result->kong_wang, expected.value(QStringLiteral("kong_wang")),
+                    field(id, QStringLiteral("kong_wang")));
+        checkString(result->ma_xing, expected.value(QStringLiteral("ma_xing")),
+                    field(id, QStringLiteral("ma_xing")));
+        checkString(result->ri_gz, expected.value(QStringLiteral("ri_gz")),
+                    field(id, QStringLiteral("ri_gz")));
+
+        const QJsonObject yue_jiang = expected.value(QStringLiteral("yue_jiang")).toObject();
+        checkInt(result->yue_jiang.idx, yue_jiang.value(QStringLiteral("idx")),
+                 field(id, QStringLiteral("yue_jiang/idx")));
+        checkString(result->yue_jiang.name, yue_jiang.value(QStringLiteral("name")),
+                    field(id, QStringLiteral("yue_jiang/name")));
+        checkString(result->yue_jiang.zhi, yue_jiang.value(QStringLiteral("zhi")),
+                    field(id, QStringLiteral("yue_jiang/zhi")));
+        checkOptionalSlots(result->tian_pan,
+                           expected.value(QStringLiteral("tian_pan")).toArray(),
+                           field(id, QStringLiteral("tian_pan")));
+        checkOptionalSlots(result->tian_gans,
+                           expected.value(QStringLiteral("tian_gans")).toArray(),
+                           field(id, QStringLiteral("tian_gans")));
+
+        const QJsonObject gui_ren = expected.value(QStringLiteral("gui_ren")).toObject();
+        checkString(result->gui_ren.zhi, gui_ren.value(QStringLiteral("zhi")),
+                    field(id, QStringLiteral("gui_ren/zhi")));
+        checkInt(result->gui_ren.pos, gui_ren.value(QStringLiteral("pos")),
+                 field(id, QStringLiteral("gui_ren/pos")));
+        checkOptionalSlots(result->tian_jiangs,
+                           expected.value(QStringLiteral("tian_jiangs")).toArray(),
+                           field(id, QStringLiteral("tian_jiangs")));
+        checkStrings(result->duty_by_branch, expected.value(QStringLiteral("duty")).toArray(),
+                     field(id, QStringLiteral("duty")));
+
+        checkInt(result->shi_zhi, expected.value(QStringLiteral("shi_zhi")),
+                 field(id, QStringLiteral("shi_zhi")));
+        checkString(result->shi_zhi_name, expected.value(QStringLiteral("shi_zhi_name")),
+                    field(id, QStringLiteral("shi_zhi_name")));
+        checkString(result->shi_ke, expected.value(QStringLiteral("shi_ke")),
+                    field(id, QStringLiteral("shi_ke")));
+        checkString(result->ke_gz_str, expected.value(QStringLiteral("ke_gz_str")),
+                    field(id, QStringLiteral("ke_gz_str")));
+        const QJsonArray tgsz = expected.value(QStringLiteral("tgsz")).toArray();
+        const QJsonArray dzsz = expected.value(QStringLiteral("dzsz")).toArray();
+        expect(tgsz.size() == 4 && dzsz.size() == 4,
+               field(id, QStringLiteral("tgsz/dzsz/size")).toStdString());
+        for (int i = 0; i < 4; ++i) {
+            if (i < tgsz.size()) {
+                checkString(result->tgsz[static_cast<std::size_t>(i + 1)], tgsz.at(i),
+                            field(id, QStringLiteral("tgsz/%1").arg(i + 1)));
+            }
+            if (i < dzsz.size()) {
+                checkString(result->dzsz[static_cast<std::size_t>(i + 1)], dzsz.at(i),
+                            field(id, QStringLiteral("dzsz/%1").arg(i + 1)));
+            }
+        }
+        checkBool(result->is_fu_yin, expected.value(QStringLiteral("is_fu_yin")),
+                  field(id, QStringLiteral("is_fu_yin")));
+        const QJsonObject shi_yun_ming =
+            expected.value(QStringLiteral("shi_yun_ming")).toObject();
+        checkString(result->shi_yun_ming.shi, shi_yun_ming.value(QStringLiteral("shi")),
+                    field(id, QStringLiteral("shi_yun_ming/shi")));
+        checkString(result->shi_yun_ming.yun, shi_yun_ming.value(QStringLiteral("yun")),
+                    field(id, QStringLiteral("shi_yun_ming/yun")));
+        checkString(result->shi_yun_ming.ming, shi_yun_ming.value(QStringLiteral("ming")),
+                    field(id, QStringLiteral("shi_yun_ming/ming")));
+        const QJsonValue custom_ju = expected.value(QStringLiteral("custom_ju"));
+        if (custom_ju.isNull()) {
+            expect(!result->custom_ju.has_value(),
+                   field(id, QStringLiteral("custom_ju/absent")).toStdString());
+        } else {
+            expect(result->custom_ju.has_value(),
+                   field(id, QStringLiteral("custom_ju/present")).toStdString());
+            if (result->custom_ju) {
+                const QJsonObject expected_ju = custom_ju.toObject();
+                checkString(result->custom_ju->yin_yang,
+                            expected_ju.value(QStringLiteral("yin_yang")),
+                            field(id, QStringLiteral("custom_ju/yin_yang")));
+                checkInt(result->custom_ju->number,
+                         expected_ju.value(QStringLiteral("number")),
+                         field(id, QStringLiteral("custom_ju/number")));
+            }
+        }
+    }
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -474,6 +616,7 @@ int main(int argc, char** argv) {
         testQimenSection(root, QStringLiteral("qimenShi"), qimen::PanType::Shi);
         testQimenSection(root, QStringLiteral("qimenKe"), qimen::PanType::Ke);
         testShanxiang(root);
+        testChuanren(root);
         testShensha(root);
         testJinkou(root);
     }

@@ -15,6 +15,7 @@
 | [`CXX26.md`](CXX26.md) | C++26、编译器/库能力、工具链加固 |
 | [`rendering/WAYLAND-VULKAN.md`](rendering/WAYLAND-VULKAN.md) | 当前原生 Wayland/Vulkan 背景实现 |
 | [`date-core-research.md`](date-core-research.md) | 日期核心、表驱动与性能路线调研 |
+| [`ALGORITHMS.md`](ALGORITHMS.md) | 算法清单、验收边界与权威数据分级 |
 
 ## 项目外材料
 

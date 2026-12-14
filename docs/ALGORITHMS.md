@@ -1,0 +1,59 @@
+# 算法与验收范围
+
+> 本文说明项目实际支持的日期/时间与术数算法，以及哪些内容可以数值验收。
+> 外部参考数据不随源码分发，需运行 `tools/fetch_astronomy_data.py` 自行拉取。
+
+## 1. 日期/时间核心
+
+- `CivilTime`：本地民用时间，不依赖系统时区；
+- `qimen::time::resolve_time`：公历 → 干支四柱、农历、节气、月将；
+- `qimen::time::resolve_chuanren_time`：穿壬时间口径，不做晚子时进位；
+- `jie_qi_text`：节气区间文本；
+- `lunar_texts`：农历简式/全式；
+- 晚子时：23:00 起按次日日柱处理（主引擎），穿壬刻意不同；
+- 农历范围：界面 1900–2200；快速表 1890–2210；表外回退 tyme 天文算法。
+
+**可数值验收**：节气时刻、节气日期、农历月首/日序、干支日、闰月位置。
+
+## 2. 支持的盘型与算法
+
+| 盘型 | 核心引擎 | 主要输出 |
+|---|---|---|
+| 时盘 | `compute_chart` | 九宫、八门、九星、八神、值符值使、驿马空亡 |
+| 刻盘 | `compute_chart` | 刻柱起局、刻家参数 |
+| 心盘 | `compute_xinpan` / `compute_chart` | 手动布宫、飞布顺序、坤二选项 |
+| 山向 | `compute_shanxiang` | 24 山、360°、逐度副盘 |
+| 穿壬 | `compute_chuanren` | 奇门 + 六壬十二位、天地盘、将神 |
+| 命理 | `compute_mingli` / `compute_bazi` | 四柱、十神、藏干、大运、流年、流月、流日、流时 |
+
+辅助：
+
+- `compute_jinkou` / `compute_jinkou_dun` / `compute_jinkou_liu_qin` 等金口诀；
+- `compute_shensha`、`compute_yun_shensha` 神煞；
+- `analysis::build_mingli_view` 命理视图选择；
+- `earth_deities`、`human_deities`、`xuan_nv_*` 辅助盘。
+
+## 3. 权威数据与验收分级
+
+| 级别 | 数据 | 用途 |
+|---|---|---|
+| A 数值 | Zenodo 中国历法数据集（JPL DE421 复算，CC BY 4.0） | 节气秒级时刻、干支日 |
+| A 数值 | 香港天文台 1901–2100 公历农历对照表 | 农历日序、月首、节气日期 |
+| A 原始 | NASA/JPL DE440s、NASA 日月食目录 | 星历/天象原始参考 |
+| B 时间 | NADC 时间频率公报、IERS Leap_Second.dat | UTC/闰秒参考 |
+| C 规则 | 紫金山天文台历法资料、GB/T 33661-2017 | 农历编算规则来源 |
+| D 文献 | 奇门/八字/六壬经典文本 | 规则来源，不作数值真值 |
+
+### 当前验收结果
+
+- HKO 1901–2100：73,049 天、2,474 个月首、4,800 个节气日期，全部一致；
+- Zenodo 干支：55,883 天，全部一致；
+- Zenodo 节气：3,672 条，最大偏差 46 秒，全部在 60 秒内；
+- 说明：HKO 日期级是官方民用历；Zenodo 秒级是独立复算，不能把“日期一致”和“秒级一致”混为一个结论。
+
+## 4. 边界
+
+- **不包含**原始星历、HKO 表、Zenodo 数据或经典文献；由 `tools/fetch_astronomy_data.py` 拉取；
+- `data/astronomy/raw/`、`reference/` 不进入 Git；
+- 奇门/八字/六壬没有外部科学真值，不能伪造“精度通过”；
+- 历法验收只证明日期/时间口径，不证明术数判断的有效性。

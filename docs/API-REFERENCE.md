@@ -108,3 +108,24 @@ auto bazi = qimen::compute_bazi(request);
 - 返回值如果可能破坏 ABI，必须同步 `ABI-MODERNIZATION.md`；
 - 算法不变量写在模块头；UI 字符串拼接只放在工厂/渲染层；
 - 改动必须通过：HKO 日期、Zenodo 干支、ASan/UBSan、ctest、GCC/Clang。
+
+## 6. Public API golden
+
+`tests/unit/main.cpp` 的 `test_public_api_golden()` 对以下内容做 FNV-1a 哈希：
+
+- 7 个固定日期/时刻；
+- `resolve_time` 的历法/四柱/农历/节气字段；
+- 六种盘型 `create_chart_data` 的字段、九宫、环、摘要；
+- `create_jinkou_panel` 的摘要与金口诀存在性。
+
+当前基线：
+
+```text
+golden_hash = 17621965798515939739
+```
+
+这是**输出兼容性门禁**，不是数学真值。若有意修改公共输出：
+
+1. 先确认 HKO/Zenodo/Swiss 对拍仍通过；
+2. 再更新 golden 常量；
+3. 在 ABI/行为变更说明中记录原因。

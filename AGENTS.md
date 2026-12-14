@@ -177,6 +177,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 
 ## 7. 文档
 
+- 正式文档、README、手册使用中文，不维护英文镜像；技术专名可保留原文。
 - 文档总索引：[`docs/README.md`](docs/README.md)
 - 日期核心调研：[`docs/date-core-research.md`](docs/date-core-research.md)
 - 算法与验收：[`docs/ALGORITHMS.md`](docs/ALGORITHMS.md)

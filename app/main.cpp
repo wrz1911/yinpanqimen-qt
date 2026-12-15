@@ -26,11 +26,17 @@
 #endif
 #include "arch/cpu_features.h"
 #include "app_paths.h"
+#include "headless.h"
 #include "main_window.h"
 #include "theme.h"
 
 int main(int argc, char** argv) {
     try {
+    // 无头引擎调试：必须在创建 QApplication / 初始化 Qt 之前分流；
+    // 与 --screenshot 的离屏/软件背景路径无关。
+    if (qimen::headless::is_invocation(argc, argv)) {
+        return qimen::headless::run(argc, argv);
+    }
     qimen::arch::verify_cpu_features();
     // X11/xcb 支持已移除；在 QApplication 初始化前直接拒绝强制 xcb。
     if (qEnvironmentVariable("QT_QPA_PLATFORM") == QLatin1String("xcb")) {

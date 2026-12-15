@@ -13,6 +13,25 @@ if(Python3_Interpreter_FOUND)
     set_tests_properties(qimen_abi_docs_selftest PROPERTIES
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
         LABELS abi)
+
+    if(TARGET qimen_headless)
+        add_test(NAME qimen_headless_cli
+                 COMMAND ${Python3_EXECUTABLE}
+                         ${CMAKE_SOURCE_DIR}/tests/python/test_headless_cli.py
+                         $<TARGET_FILE:qimen_headless>)
+        set_tests_properties(qimen_headless_cli PROPERTIES
+            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+            LABELS headless)
+        if(UNIX AND TARGET qimen_app)
+            add_test(NAME qimen_app_headless_cli
+                     COMMAND ${Python3_EXECUTABLE}
+                             ${CMAKE_SOURCE_DIR}/tests/python/test_headless_cli.py
+                             --app $<TARGET_FILE:qimen_app>)
+            set_tests_properties(qimen_app_headless_cli PROPERTIES
+                WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+                LABELS headless)
+        endif()
+    endif()
 endif()
 
 if(TARGET qimen_app)

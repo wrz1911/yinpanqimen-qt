@@ -27,17 +27,21 @@
 ./tools/test_on_demand.sh abi
 ./tools/test_on_demand.sh core
 ./tools/test_on_demand.sh app
+./tools/test_on_demand.sh headless
 ./tools/test_on_demand.sh desktop [--only screens|input|qt|layout]
 ```
 
 | scope | 何时触发 | 内容 |
 |---|---|---|
-| `abi` | `libqimen` 公共头、类型、枚举、公共 ABI 变化 | ABI 门禁（`qimen_abi_docs`、`qimen_abi_docs_selftest`）+ `core` + `app` 回归 |
+| `abi` | `libqimen` 公共头、类型、枚举、公共 ABI 变化 | ABI 门禁（`qimen_abi_docs`、`qimen_abi_docs_selftest`）+ `core` + `app` + `headless` 回归 |
 | `core` | `libqimen` 内部算法/历法实现变化 | `qimen_unit_tests`、`qimen_rule_oracle_tests` |
 | `app` | 应用服务、持久化、会话状态变化 | `qimen_app_tests` |
+| `headless` | 无头引擎调试入口、原始数据 schema 或 `libqimen` 公共结果变化 | `qimen_headless_cli`、`qimen_app_headless_cli`（不需要显示会话） |
 | `desktop` | UI、视觉、交互变化 | 真实 KDE Wayland 会话：Qt UI 交互测试 + 实机截图 + 真实键盘注入 + 紧凑窗口布局检查 |
 
 - scope 之外不跑测试（例如纯文档、脚本、注释改动）；用户明确要求时可以单独运行。
+- `headless` 不创建 Qt/QApplication，不走桌面/离屏路径；独立二进制
+  `qimen_headless` 不链接 Qt。其边界见 [`HEADLESS-RAW.md`](HEADLESS-RAW.md)。
 - 非 desktop scope 走 CTest 标签（`ctest -L <label>`），由
   `tools/test_on_demand.sh` 包装；不要直接假设需要全量 `ctest`。
 - 构建目录默认 `build/`，可用 `QIMEN_TEST_BUILD_DIR` 覆盖。
@@ -124,7 +128,7 @@ DSH 以系统服务运行时不在桌面会话里：`test_on_demand.sh desktop` 
   Spectacle 链路替代。
 - `qimen_ui_interaction_tests` 不再注册进 CTest，也不再带 offscreen 环境；
   由 `test_on_demand.sh desktop` 在真实会话里运行。
-- CTest 只保留 5 个非 GUI 测试，标签为 `abi`、`core`、`app`。
+- CTest 只保留非 GUI 测试，标签包括 `abi`、`core`、`app`、`headless`。
 - 应用 `--screenshot` / `--theme-dump` 只保留为开发期离屏预览便利参数，
   明确不是测试/验收手段，任何测试不得依赖它们。
 

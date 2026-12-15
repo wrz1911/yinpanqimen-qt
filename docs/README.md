@@ -10,6 +10,7 @@
 | [`../README.md`](../README.md) | 项目入口、能力概览、快速开始 |
 | [`../AGENTS.md`](../AGENTS.md) | 会话必读、硬约束、构建验证、核心坑 |
 | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | 开发流程、测试、提交规则 |
+| [`HEADLESS-RAW.md`](HEADLESS-RAW.md) | 无头引擎调试：纯 C++ 原始请求/结果、入口、schema 与无 GUI 边界 |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | 分层、模块、数据流、UI/领域边界 |
 | [`ENVIRONMENT.md`](ENVIRONMENT.md) | 版本基线、开发前检查、已知例外 |
 | [`CXX26.md`](CXX26.md) | C++26、编译器/库能力、工具链加固 |

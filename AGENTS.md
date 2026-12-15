@@ -88,6 +88,8 @@ libqimen/                    纯 C++ 核心
 ├── third_party/tyme4cpp/    内置历法库（保留 LICENSE）
 └── README.md
 
+headless/                    无头引擎调试：纯 C++ 原始请求/结果 CLI
+
 app/                         Qt 6 Widgets
 ├── main.cpp / win_main.cpp
 ├── main_window.{h,cpp}
@@ -100,6 +102,7 @@ app/                         Qt 6 Widgets
 └── theme/                   主题/NativeStyle/调色板
 
 tests/unit/                  核心单测
+tests/python/                无头引擎与 ABI 文档测试脚本
 tests/ui/                    真实 Wayland Qt 交互测试（按需，不注册 CTest）
 data/linux/                  桌面/AppStream/MIME/systemd units/Varlink IDL
 docs/                        文档，入口 docs/README.md
@@ -122,7 +125,8 @@ cmake --build build -j8
 ```bash
 ./tools/test_on_demand.sh core      # libqimen 内部算法：单测 + 对拍
 ./tools/test_on_demand.sh app       # 应用服务/持久化
-./tools/test_on_demand.sh abi       # 仅 libqimen 公共 ABI 变化：ABI 门禁 + core + app
+./tools/test_on_demand.sh headless  # 无头引擎调试：原始输出与无 GUI 入口
+./tools/test_on_demand.sh abi       # 仅 libqimen 公共 ABI 变化：ABI 门禁 + core + app + headless
 ./tools/test_on_demand.sh desktop   # UI/视觉/交互：真实 KDE Wayland 会话
 ```
 
@@ -253,6 +257,14 @@ cmake --build build -j8
     天盘干 → 地盘干；选择按钮用 `choice` 属性（整行等分、淡强调选中态），
     不要退回旧的天盘干/地盘干夹在中间和默认小方块排列。底部操作区「关闭」在左、
     「以此宫推算全盘」主操作在右；对话框保持紧凑。
+29. **无头引擎调试**：`qimen_headless` 独立可执行文件是纯 C++/libqimen，不链接
+    Qt；`qimen_app --headless` 必须在创建任何 Qt 对象之前早期分流到同一实现。
+    无头模式只记录 libqimen 公共引擎调用及其完整原始请求/结果，不调用或输出
+    `ChartData`，也不得实现成 `--screenshot`/离屏/软件背景。输出 JSON schema
+    版本化，步骤含实际函数名、完整 request/result，失败时保留原始错误；无头层
+    不重算算法，也不猜测引擎私有局部变量。非显式指定时正常 GUI 路径不得产生
+    日志或调试开销。黑盒测试用 `./tools/test_on_demand.sh headless`，且不依赖
+    显示会话。详见 [`docs/HEADLESS-RAW.md`](docs/HEADLESS-RAW.md)。
 
 ## 7. 文档
 
@@ -277,6 +289,7 @@ cmake --build build -j8
 - 人排时盘手册：[`docs/QIMEN-MANUAL.md`](docs/QIMEN-MANUAL.md)
 - APP 审核：[`docs/APP-AUDIT.md`](docs/APP-AUDIT.md)
 - 快速构建：`QIMEN_JOBS=24 ./tools/fast_cycle.sh`（[`docs/BUILD-FAST.md`](docs/BUILD-FAST.md)）
+- 无头引擎调试：[`docs/HEADLESS-RAW.md`](docs/HEADLESS-RAW.md)
 - 测试 scopes 与真实桌面验收：[`docs/TESTING.md`](docs/TESTING.md)
 - 内容表契约：[`docs/CONTENT-DATA.md`](docs/CONTENT-DATA.md)
 - 神煞归属：[`docs/SHENSHA-BOUNDARIES.md`](docs/SHENSHA-BOUNDARIES.md)

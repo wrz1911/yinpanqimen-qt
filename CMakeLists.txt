@@ -81,6 +81,7 @@ if(QIMEN_WARNINGS_AS_ERRORS)
 endif()
 
 add_subdirectory(libqimen)
+add_subdirectory(headless)
 
 if(QIMEN_BUILD_APP)
     find_package(Qt6 REQUIRED COMPONENTS Widgets)

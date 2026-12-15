@@ -9,6 +9,7 @@ qt_add_executable(qimen_app
 
 target_link_libraries(qimen_app PRIVATE
     Qt6::Widgets
+    qimen_headless_core
     qimen)
 
 # GCC/Clang libstdc++ 的 std::stacktrace 实现位于 libstdc++exp。

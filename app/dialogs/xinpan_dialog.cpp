@@ -5,6 +5,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QSizePolicy>
 #include <QVBoxLayout>
 
 #include "qimen/constants/names.h"
@@ -43,25 +44,30 @@ XinPanDialog::XinPanDialog(const qimen::ChartData& chart, int palace, QWidget* p
 
 void XinPanDialog::buildUi(const qimen::ChartData& chart) {
     auto* outer = new QVBoxLayout(this);
-    outer->setContentsMargins(18, 14, 18, 12);
-    outer->setSpacing(10);
-
-    auto* title = new QLabel(QStringLiteral("布置宫位符号"), this);
-    title->setFont(Theme::instance().uiFont(20, QFont::DemiBold));
-    outer->addWidget(title);
+    outer->setContentsMargins(20, 16, 20, 14);
+    outer->setSpacing(8);
 
     const auto& p = chart[palace_];
     const QString trigram = QString::fromStdString(
         std::string(qimen::names::palace_trigram(palace_)));
     const QString element = QString::fromStdString(
         std::string(qimen::names::palace_element(palace_)));
-    auto* palace_label = new QLabel(QStringLiteral("%1宫  %2卦 · %3")
+
+    auto* header = new QHBoxLayout;
+    auto* title = new QLabel(QStringLiteral("布置宫位符号"), this);
+    title->setFont(Theme::instance().uiFont(20, QFont::DemiBold));
+    header->addWidget(title);
+    header->addStretch(1);
+    auto* palace_label = new QLabel(QStringLiteral("%1宫 · %2卦 · %3 · %4遁")
                                         .arg(palace_)
-                                        .arg(trigram, element),
+                                        .arg(trigram, element,
+                                             is_yin_ ? QStringLiteral("阴")
+                                                      : QStringLiteral("阳")),
                                     this);
     palace_label->setProperty("role", "muted");
-    palace_label->setFont(Theme::instance().uiFont(13));
-    outer->addWidget(palace_label);
+    palace_label->setFont(Theme::instance().uiFont(12));
+    header->addWidget(palace_label, 0, Qt::AlignVCenter);
+    outer->addLayout(header);
 
     // 空宫不预选任何符号；已有符号的宫位仍回显当前值。
     deity_ = p.deity.value_or(std::string());
@@ -77,7 +83,7 @@ void XinPanDialog::buildUi(const qimen::ChartData& chart) {
         row.value = value;
 
         auto* line = new QHBoxLayout;
-        line->setSpacing(8);
+        line->setSpacing(6);
         auto* caption = new QLabel(label, this);
         caption->setFixedWidth(58);
         caption->setProperty("role", "muted");
@@ -86,8 +92,10 @@ void XinPanDialog::buildUi(const qimen::ChartData& chart) {
 
         for (const QString& text : values) {
             auto* chip = new QPushButton(text, this);
-            chip->setFixedHeight(32);
-            chip->setMinimumWidth(44);
+            chip->setProperty("choice", true);
+            chip->setFixedHeight(34);
+            chip->setMinimumWidth(36);
+            chip->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
             chip->setAccessibleName(label + QStringLiteral(" · ") + text);
             chip->setCursor(Qt::PointingHandCursor);
             const QString captured = text;
@@ -100,21 +108,23 @@ void XinPanDialog::buildUi(const qimen::ChartData& chart) {
                 }
             });
             row.buttons.push_back(chip);
-            line->addWidget(chip);
+            line->addWidget(chip, 1);
         }
-        line->addStretch(1);
         outer->addLayout(line);
         rows_.push_back(row);
     };
 
+    // 与排盘阅读顺序一致：神 → 星 → 门 → 天盘干 → 地盘干。
     add_row(QStringLiteral("八神"), kDeities, &deity_);
-    add_row(QStringLiteral("天盘干"), kStems, &heaven_);
-    add_row(QStringLiteral("地盘干"), kStems, &earth_);
     add_row(QStringLiteral("九星"), kStars, &star_);
     add_row(QStringLiteral("八门"), kGates, &gate_);
+    outer->addSpacing(4);
+    add_row(QStringLiteral("天盘干"), kStems, &heaven_);
+    add_row(QStringLiteral("地盘干"), kStems, &earth_);
 
     auto* hint = new QLabel(
-        QStringLiteral("「以此宫推算全盘」按本宫地盘干反推局数，再铺满八神/九星/八门/天地盘干与暗干。"),
+        QStringLiteral("选好本宫符号后，点「以此宫推算全盘」自动铺满全盘；"
+                       "直接关闭则只保留本宫修改。"),
         this);
     hint->setProperty("role", "muted");
     hint->setWordWrap(true);
@@ -127,15 +137,15 @@ void XinPanDialog::buildUi(const qimen::ChartData& chart) {
     outer->addWidget(status_);
 
     auto* buttons = new NativeButtonRow(this);
+    auto* close = buttons->addButton(QStringLiteral("关闭"));
     auto* compute = buttons->addButton(QStringLiteral("以此宫推算全盘"),
                                        NativeButtonRow::Role::Primary);
-    auto* close = buttons->addButton(QStringLiteral("关闭"));
     connect(compute, &QPushButton::clicked, this, &XinPanDialog::computeFill);
     connect(close, &QPushButton::clicked, this, &QDialog::reject);
     outer->addWidget(buttons);
 
     refreshChips();
-    qimen::ui::fit_dialog_to_screen(this, QSize(640, 590));
+    qimen::ui::fit_dialog_to_screen(this, QSize(680, 360));
 }
 
 void XinPanDialog::showKun2JuSelect() {

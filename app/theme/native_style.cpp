@@ -111,15 +111,25 @@ void NativeStyle::drawControl(ControlElement element, const QStyleOption* option
                 const bool primary = widget && widget->property("role").toString() ==
                                                   QStringLiteral("primary");
                 const bool selected = widget && widget->property("selected").toBool();
-                const bool accent = primary || selected;
+                const bool choice = widget && widget->property("choice").toBool();
+                const bool accent = primary || (selected && !choice);
                 const bool hover = button->state & State_MouseOver;
                 const bool down = button->state & State_Sunken;
-                QColor fill = accent ? theme.theme() : theme.surface();
-                if (hover) fill = accent ? theme.theme().lighter(112) : theme.surfaceSubtle();
-                if (down) fill = accent ? theme.theme().darker(112) : theme.surfaceSubtle();
+                QColor fill;
+                QColor border;
+                if (choice) {
+                    fill = selected ? with_alpha(theme.theme(), 0.12)
+                                    : (hover || down ? theme.surfaceSubtle() : theme.surface());
+                    border = selected ? theme.theme() : theme.border();
+                } else {
+                    fill = accent ? theme.theme() : theme.surface();
+                    if (hover) fill = accent ? theme.theme().lighter(112) : theme.surfaceSubtle();
+                    if (down) fill = accent ? theme.theme().darker(112) : theme.surfaceSubtle();
+                    border = accent ? theme.theme() : theme.border();
+                }
                 painter->save();
                 painter->setRenderHint(QPainter::Antialiasing, true);
-                painter->setPen(QPen(accent ? theme.theme() : theme.border(), 1.0));
+                painter->setPen(QPen(border, 1.0));
                 painter->setBrush(fill);
                 painter->drawRoundedRect(field_rect(button->rect), 8, 8);
                 painter->restore();
@@ -131,9 +141,15 @@ void NativeStyle::drawControl(ControlElement element, const QStyleOption* option
                 const bool primary = widget && widget->property("role").toString() ==
                                                   QStringLiteral("primary");
                 const bool selected = widget && widget->property("selected").toBool();
+                const bool choice = widget && widget->property("choice").toBool();
+                QFont font = widget ? widget->font() : QApplication::font();
+                if (choice && selected) font.setWeight(QFont::DemiBold);
                 painter->save();
-                painter->setPen(primary || selected ? QColor("#FFFFFF") : theme.textPrimary());
-                painter->setFont(widget ? widget->font() : QApplication::font());
+                QColor text = theme.textPrimary();
+                if (primary || (selected && !choice)) text = QColor("#FFFFFF");
+                else if (selected && choice) text = theme.theme();
+                painter->setPen(text);
+                painter->setFont(font);
                 painter->drawText(button->rect, Qt::AlignCenter, button->text);
                 painter->restore();
             }

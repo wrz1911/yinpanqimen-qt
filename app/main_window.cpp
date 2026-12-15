@@ -1539,6 +1539,7 @@ void MainWindow::openHistory() {
     auto* filter_label = new QLabel(QStringLiteral("盘型"), &dialog);
     filter_label->setProperty("role", "muted");
     auto* filter = new NativeComboBox(&dialog);
+    filter->setAccessibleName(QStringLiteral("历史盘型筛选"));
     filter->addItem(QStringLiteral("全部"), 0);
     const std::array<std::pair<const char*, qimen::PanType>, 6> modes = {{
         {"时盘", qimen::PanType::Shi}, {"刻盘", qimen::PanType::Ke},
@@ -1559,6 +1560,21 @@ void MainWindow::openHistory() {
     layout->addWidget(list, 1);
     QList<int> visible_indices;
 
+    auto* buttons = new QHBoxLayout;
+    auto* open = new QPushButton(QStringLiteral("打开"), &dialog);
+    auto* favorite = new QPushButton(QStringLiteral("收藏"), &dialog);
+    auto* note = new QPushButton(QStringLiteral("备注"), &dialog);
+    auto* remove = new QPushButton(QStringLiteral("删除"), &dialog);
+    auto* clear = new QPushButton(QStringLiteral("清空全部"), &dialog);
+    clear->setAccessibleName(QStringLiteral("清空历史"));
+    auto* export_button = new QPushButton(QStringLiteral("导出历史"), &dialog);
+    auto* import_button = new QPushButton(QStringLiteral("导入历史"), &dialog);
+    auto* close = new QPushButton(QStringLiteral("关闭"), &dialog);
+    for (auto* b : {open, favorite, note, remove, clear, export_button, import_button, close}) {
+        buttons->addWidget(b);
+    }
+    layout->addLayout(buttons);
+
     auto rebuild = [&] {
         list->clear();
         visible_indices.clear();
@@ -1573,22 +1589,12 @@ void MainWindow::openHistory() {
                 (entry.note.isEmpty() ? QString() : QStringLiteral("  ·  ") + entry.note));
             list->setItemToolTip(row, entry.note);
         }
+        // PC 逻辑：清空作用域跟随盘型筛选；按钮文字显式给出范围。
+        clear->setText(mode == 0 ? QStringLiteral("清空全部")
+                                 : QStringLiteral("清空") + filter->currentText());
+        clear->setEnabled(!visible_indices.isEmpty());
     };
     rebuild();
-
-    auto* buttons = new QHBoxLayout;
-    auto* open = new QPushButton(QStringLiteral("打开"), &dialog);
-    auto* favorite = new QPushButton(QStringLiteral("收藏"), &dialog);
-    auto* note = new QPushButton(QStringLiteral("备注"), &dialog);
-    auto* remove = new QPushButton(QStringLiteral("删除"), &dialog);
-    auto* clear = new QPushButton(QStringLiteral("清空"), &dialog);
-    auto* export_button = new QPushButton(QStringLiteral("导出历史"), &dialog);
-    auto* import_button = new QPushButton(QStringLiteral("导入历史"), &dialog);
-    auto* close = new QPushButton(QStringLiteral("关闭"), &dialog);
-    for (auto* b : {open, favorite, note, remove, clear, export_button, import_button, close}) {
-        buttons->addWidget(b);
-    }
-    layout->addLayout(buttons);
 
     auto currentIndex = [&]() {
         const int row = list->currentRow();
@@ -1629,10 +1635,23 @@ void MainWindow::openHistory() {
         rebuild();
     });
     connect(clear, &QPushButton::clicked, &dialog, [&] {
-        if (!MessageDialog::question(&dialog, QStringLiteral("清空历史"),
-                                     QStringLiteral("确定清空全部历史记录？")))
-            return;
-        history_.clear();
+        const int mode = filter->currentData().toInt();
+        const int count = static_cast<int>(visible_indices.size());
+        if (count == 0) return;
+        const QString body =
+            mode == 0
+                ? QStringLiteral("确定清空全部 %1 条历史记录？").arg(count)
+                : QStringLiteral("确定清空「%1」的 %2 条历史记录？其他盘型保留。")
+                      .arg(filter->currentText())
+                      .arg(count);
+        if (!MessageDialog::question(&dialog, QStringLiteral("清空历史"), body)) return;
+        if (mode == 0) {
+            history_.clear();
+        } else {
+            history_.removeIf([mode](const HistoryEntry& entry) {
+                return std::to_underlying(entry.options.pan_type) == mode;
+            });
+        }
         HistoryStore::save(history_);
         rebuild();
     });

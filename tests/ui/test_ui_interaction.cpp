@@ -417,6 +417,77 @@ private slots:
         QCOMPARE(loaded.first().options.degree, 123);
     }
 
+    void historyClearFollowsPanFilter() {
+        HistoryEntry shi;
+        shi.title = QStringLiteral("时盘一");
+        shi.options.pan_type = qimen::PanType::Shi;
+        shi.options.time = {2026, 5, 23, 15, 0, 0};
+        HistoryEntry shi2 = shi;
+        shi2.title = QStringLiteral("时盘二");
+        shi2.options.time = {2026, 5, 23, 17, 0, 0};
+        HistoryEntry shan;
+        shan.title = QStringLiteral("山向一");
+        shan.options.pan_type = qimen::PanType::ShanXiang;
+        shan.options.time = {2026, 5, 23, 15, 0, 0};
+        shan.options.degree = 123;
+        HistoryStore::save({shi, shi2, shan});
+
+        auto window = makeWindow();
+        QPushButton* history =
+            findByAccessibleName<QPushButton>(*window, QStringLiteral("历史记录"));
+        QVERIFY(history);
+        const auto confirm = [](QWidget* modal) {
+            QPushButton* ok = findButtonByText(*modal, QStringLiteral("确定"));
+            if (ok) {
+                QTest::mouseClick(ok, Qt::LeftButton);
+            } else if (auto* dialog = qobject_cast<QDialog*>(modal)) {
+                dialog->reject();
+            }
+        };
+        whenNextModal([&](QWidget* modal) {
+            auto* filter = findByAccessibleName<NativeComboBox>(
+                *modal, QStringLiteral("历史盘型筛选"));
+            auto* list = findByAccessibleName<NativeList>(
+                *modal, QStringLiteral("历史记录列表"));
+            auto* clear = findByAccessibleName<QPushButton>(
+                *modal, QStringLiteral("清空历史"));
+            QVERIFY(filter);
+            QVERIFY(list);
+            QVERIFY(clear);
+            QCOMPARE(list->count(), 3);
+            QCOMPARE(clear->text(), QStringLiteral("清空全部"));
+            QVERIFY(clear->isEnabled());
+
+            filter->setCurrentText(QStringLiteral("刻盘"));
+            QCOMPARE(list->count(), 0);
+            QVERIFY(!clear->isEnabled());
+
+            filter->setCurrentText(QStringLiteral("时盘"));
+            QCOMPARE(list->count(), 2);
+            QCOMPARE(clear->text(), QStringLiteral("清空时盘"));
+            QVERIFY(clear->isEnabled());
+            whenNextModal(confirm);
+            QTest::mouseClick(clear, Qt::LeftButton);
+            QCOMPARE(list->count(), 0);
+            QVERIFY(!clear->isEnabled());
+            QCOMPARE(clear->text(), QStringLiteral("清空时盘"));
+
+            filter->setCurrentText(QStringLiteral("全部"));
+            QCOMPARE(list->count(), 1);
+            QCOMPARE(clear->text(), QStringLiteral("清空全部"));
+            QVERIFY(clear->isEnabled());
+            whenNextModal(confirm);
+            QTest::mouseClick(clear, Qt::LeftButton);
+            QCOMPARE(list->count(), 0);
+            QVERIFY(!clear->isEnabled());
+
+            if (auto* dialog = qobject_cast<QDialog*>(modal)) dialog->reject();
+        });
+        QTest::mouseClick(history, Qt::LeftButton);
+
+        QCOMPARE(HistoryStore::load().size(), 0);
+    }
+
     void mingliTableLinkClick() {
         const auto cell = [](const QString& text, const QString& link = {}) {
             MingLiCell result;

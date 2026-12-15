@@ -154,17 +154,6 @@ cmake --build build -j8
 - `--screenshot out.png`：离屏截图（软件背景，开发用）；
 - `--toggle-full`：配合 `--mini --screenshot`，先 Mini 后完整模式抓图。
 
-无头引擎调试（不创建 Qt、不使用离屏，只输出 `libqimen` 原始请求/结果）：
-
-```bash
-./build/headless/qimen_headless --pan shi --time "2026-12-15 19:00:00"
-./build/app/qimen_app --headless --pan mingli --birth "1990-05-06 07:08:00"
-```
-
-详见 [`docs/HEADLESS-RAW.md`](docs/HEADLESS-RAW.md)。默认输出完整 JSON 原始数据，
-`--compact` 为单行，`--output <path>` 写文件；它和 `--screenshot`/离屏预览是
-两条互不混用的路径。
-
 systemd user socket（可选）：
 
 ```bash
@@ -277,7 +266,6 @@ Swiss Ephemeris 的精度、AGPL 边界与验收用法见 [`docs/SWISS-EPHEMERIS
 libqimen/         纯 C++ 领域核心（零 Qt）
   include/qimen/  types / model / constants / time / engine / analysis / content
   src/            实现
-headless/         无头引擎调试（纯 C++、libqimen 原始请求/结果 JSON）
 app/              Qt 6 Widgets 前端
   arch/           CPU 基线自检
   dialogs/        术语、详解、帮助、心盘、穿壬、消息框、文本输入
@@ -299,7 +287,6 @@ docs/             文档（入口见 docs/README.md）
 - 环境/版本：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - C++26/工具链：[`docs/CXX26.md`](docs/CXX26.md)
 - Wayland/Vulkan 渲染：[`docs/rendering/WAYLAND-VULKAN.md`](docs/rendering/WAYLAND-VULKAN.md)
-- 无头引擎调试：[`docs/HEADLESS-RAW.md`](docs/HEADLESS-RAW.md)
 - 测试 scopes 与真实桌面验收：[`docs/TESTING.md`](docs/TESTING.md)
 - 开发约束：[`AGENTS.md`](AGENTS.md)
 - 贡献：[`CONTRIBUTING.md`](CONTRIBUTING.md)

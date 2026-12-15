@@ -14,6 +14,13 @@
 > 7. [`docs/TESTING.md`](docs/TESTING.md)：按需测试 scopes、真实桌面验收；
 > 8. [`CONTRIBUTING.md`](CONTRIBUTING.md)：开发与验证流程。
 
+> **无头模式归属（Agent 自维护，用户默认忽略）**
+> 无头模式是 Agent 自维护、自我排错、自我迭代的内部调试接口；用户不参与，默认
+> 忽略它，只关心 GUI 排盘。CLI 下的排盘只是附带用途，核心是可信赖的原始调试
+> 数据。Agent 可自主决定其 CLI、schema、测试与迭代，不为它增加 GUI 入口，也不
+> 要请用户运行或验收；除非用户明确询问，用户文档/README 不主动曝光它。边界见
+> [`docs/HEADLESS-RAW.md`](docs/HEADLESS-RAW.md)。
+
 ## 1. 定位
 
 Linux 原生 Wayland 优先的阴盘奇门 Qt/C++ 项目，定位为**最新技术实验项目**。
@@ -265,6 +272,12 @@ cmake --build build -j8
     不重算算法，也不猜测引擎私有局部变量。非显式指定时正常 GUI 路径不得产生
     日志或调试开销。黑盒测试用 `./tools/test_on_demand.sh headless`，且不依赖
     显示会话。详见 [`docs/HEADLESS-RAW.md`](docs/HEADLESS-RAW.md)。
+30. **无头模式归属与 Agent 友好性**：无头模式完全由 Agent 自主维护；它是内部
+    调试工具，不是用户功能，默认忽略。CLI 排盘只是附带用途，不要围绕人类操作
+    习惯设计；心盘宫位编辑等复杂能力优先提供稳定、机器可读的输入/输出和可
+    复现的原始数据。修改后 Agent 自行运行 `./tools/test_on_demand.sh headless`
+    并更新 schema/文档；破坏性变化递增 `schema_version`。不得要求用户参与
+    无头模式，也不得把它混入 GUI、离屏截图或用户验收流程。
 
 ## 7. 文档
 

@@ -42,6 +42,7 @@
 - scope 之外不跑测试（例如纯文档、脚本、注释改动）；用户明确要求时可以单独运行。
 - `headless` 不创建 Qt/QApplication，不走桌面/离屏路径；独立二进制
   `qimen_headless` 不链接 Qt。其边界见 [`HEADLESS-RAW.md`](HEADLESS-RAW.md)。
+  `headless` 是 Agent 自维护接口，用户默认不参与；不要要求用户运行或验收它。
 - 非 desktop scope 走 CTest 标签（`ctest -L <label>`），由
   `tools/test_on_demand.sh` 包装；不要直接假设需要全量 `ctest`。
 - 构建目录默认 `build/`，可用 `QIMEN_TEST_BUILD_DIR` 覆盖。

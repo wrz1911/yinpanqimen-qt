@@ -10,7 +10,6 @@
 | [`../README.md`](../README.md) | 项目入口、能力概览、快速开始 |
 | [`../AGENTS.md`](../AGENTS.md) | 会话必读、硬约束、构建验证、核心坑 |
 | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | 开发流程、测试、提交规则 |
-| [`HEADLESS-RAW.md`](HEADLESS-RAW.md) | 无头引擎调试：纯 C++ 原始请求/结果、入口、schema 与无 GUI 边界 |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | 分层、模块、数据流、UI/领域边界 |
 | [`ENVIRONMENT.md`](ENVIRONMENT.md) | 版本基线、开发前检查、已知例外 |
 | [`CXX26.md`](CXX26.md) | C++26、编译器/库能力、工具链加固 |
@@ -44,6 +43,15 @@
 | [`XDG-DESKTOP-TESTING.md`](XDG-DESKTOP-TESTING.md) | XDG 真实桌面测试调研：会话接入、截图/输入注入工具（已实施，规范见 TESTING.md） |
 | [`TESTING.md`](TESTING.md) | 当前测试规范：按需 scopes、真实 KDE Wayland 桌面验收与旧测试迁移 |
 | [`HIDPI-SCALING.md`](HIDPI-SCALING.md) | 150% Wayland 分数缩放：实测 DPR、风险清单、修复与验证 |
+
+## Agent 维护接口（用户不参与）
+
+无头引擎调试接口由 Agent 自主维护、自我排错、自我迭代；用户默认忽略它，
+只关心 GUI 排盘。此接口不提供 GUI 入口，也不应要求用户运行或验收。
+
+| 文档 | 负责内容 |
+|---|---|
+| [`HEADLESS-RAW.md`](HEADLESS-RAW.md) | Agent 自维护的无头原始调试接口：纯 C++ 原始请求/结果、入口、schema 与无 GUI 边界 |
 
 ## 项目外材料
 

@@ -1,4 +1,5 @@
 # 无头模式：纯 C++/libqimen，不链接 Qt，也不使用离屏或软件渲染。
+# Agent 自维护选项；用户不参与其文档、功能特性、注释与评审。
 add_library(qimen_headless_core STATIC
     headless.cpp
     json.cpp

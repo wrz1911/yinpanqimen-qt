@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""无头引擎调试验收：只验证 libqimen 原始输出与无 GUI 入口。"""
+"""无头引擎调试验收：只验证 libqimen 原始输出与无 GUI 入口。
+
+Agent 自维护接口；文档、功能特性、注释与测试由 Agent 自主决定，用户不参与。
+"""
 
 from __future__ import annotations
 

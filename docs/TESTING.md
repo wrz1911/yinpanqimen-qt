@@ -109,8 +109,8 @@ DSH 以系统服务运行时不在桌面会话里：`test_on_demand.sh desktop` 
 
 - `--only screens`：只跑真实截图（六盘型、深色、Mini、mini→full）；
 - `--only input`：只跑 ydotoold 真实注入验证；
-- `--only qt`：只跑真实 Wayland 下的 Qt UI 交互测试（18 项，含几何适配、
-  帮助对话框缩小、最小窗口碰撞与信息条四柱居中测试）；
+- `--only qt`：只跑真实 Wayland 下的 Qt UI 交互测试（19 项，含几何适配、
+  帮助对话框缩小、最小窗口碰撞、信息条四柱居中、心盘交互与文案测试）；
 - `--only layout`：只跑 1200×700 / 1256×672 的紧凑布局截图检查（含 Mini）；
 - 默认四部分全跑，互不阻断汇总失败；任何一项失败退出码非 0。
 - 目前只做键盘注入（`Ctrl+S`/`Esc`）；尚未加入鼠标绝对坐标注入和 XDG portal

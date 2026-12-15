@@ -212,7 +212,10 @@ cmake --build build -j8
 23. **顶栏控件尺寸**：顶栏编辑控件统一 30px 高与 `uiFont(13)`；`QSpinBox`、
     `QLineEdit` 的默认字体和 sizeHint 来自系统，必须显式设字体并固定高度，
     否则会比 `NativeComboBox` 更高。时间选择器最小宽度取 `sizeHint()`，
-    不要再写死 360，否则末尾多出空白、与相邻控件间距失衡。
+    不要再写死 360，否则末尾多出空白、与相邻控件间距失衡。`QSpinBox` 内层
+    `QLineEdit` 必须隐藏 frame，`NativeStyle` 跳过 `QAbstractSpinBox` 子
+    `QLineEdit` 的面板，并设 `setTextMargins(9,0,2,0)`，否则会出现双重圆角
+    边框，风格与 `NativeComboBox` 不一致。
 24. **导航图标**：用 `panIconPixmap(..., dpr)` 按 `devicePixelRatioF()` 光栅化，
     选中态图标颜色不同，须在主题切换与选中变化时调用 `refreshNavIcons()`；
     直接用固定 20px 位图会在 HiDPI/分数缩放下发虚。
@@ -240,6 +243,12 @@ cmake --build build -j8
     `infoStripCentersPillarsAndAvoidsOverlap` 覆盖居中和不重叠；`InfoRows::sizeHint`
     向上取整并留 1 逻辑像素，`InfoStrip::minimumWidthForNoCollision()` 是碰撞
     最小宽度的一部分，避免“节气”等最长值被裁。
+27. **心盘交互与说明**：左键点击宫位打开单宫编辑器（点「以此宫推算全盘」铺盘），
+    右键点击宫位显示/收起先后天三宫；顶栏不再放「布盘」按钮，也不再显示那条
+    常驻操作提示；操作说明只放在右侧详情栏（空选时的提示和选中宫位后的底部
+    提示），按真实左右键行为描述，不要写宫位双击（中宫双击仍是 Mini 切换）。
+    「清除布盘」按钮在右侧
+    「盘面工具」列，仅心盘可见，不再放顶栏。
 
 ## 7. 文档
 

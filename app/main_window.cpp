@@ -112,6 +112,16 @@ void set_panel_color(QWidget* widget, const QColor& color) {
     widget->setPalette(palette);
 }
 
+void unify_spin_box(QSpinBox* spin) {
+    if (!spin) return;
+    if (auto* edit = spin->findChild<QLineEdit*>()) {
+        edit->setFrame(false);
+        edit->setAutoFillBackground(false);
+        // 与 NativeComboBox 的左侧文字缩进对齐；右侧由箭头区自然让出。
+        edit->setTextMargins(9, 0, 2, 0);
+    }
+}
+
 class CardFrame : public QFrame {
 public:
     using QFrame::QFrame;
@@ -633,6 +643,7 @@ QWidget* MainWindow::buildTopBar() {
     degree_spin_->setFixedSize(78, 30);
     degree_spin_->setToolTip(QStringLiteral("山向：向角度"));
     pan_options->addWidget(degree_spin_);
+    unify_spin_box(degree_spin_);
 
     sx_year_label_ = new QLabel(QStringLiteral("年份"), pan_options_);
     sx_year_label_->setProperty("role", "muted");
@@ -647,6 +658,7 @@ QWidget* MainWindow::buildTopBar() {
     sx_year_spin_->setFixedSize(76, 30);
     sx_year_spin_->setToolTip(QStringLiteral("山向：年份（决定虚拟时柱）"));
     pan_options->addWidget(sx_year_spin_);
+    unify_spin_box(sx_year_spin_);
 
     sx_summary_ = new QLabel(pan_options_);
     sx_summary_->setFont(Theme::instance().uiFont(13));
@@ -740,15 +752,9 @@ QWidget* MainWindow::buildTopBar() {
     step_forward_ = addButton(QStringLiteral("下局"), &MainWindow::onStepForward);
     now_button_ = addButton(QStringLiteral("此刻"), &MainWindow::onNow);
     now_button_->setProperty("role", "primary");  // 主操作：朱砂实心
-    reset_button_ = addButton(QStringLiteral("重置布盘"), &MainWindow::onResetXin);
-    reset_button_->setVisible(false);
-    xin_edit_ = addButton(QStringLiteral("布盘"), &MainWindow::openXinPanDialog);
-    xin_edit_->setVisible(false);
     step_back_->setAccessibleName(QStringLiteral("上局"));
     step_forward_->setAccessibleName(QStringLiteral("下局"));
     now_button_->setAccessibleName(QStringLiteral("此刻"));
-    reset_button_->setAccessibleName(QStringLiteral("重置布盘"));
-    xin_edit_->setAccessibleName(QStringLiteral("布盘"));
 
     // 右侧固定操作组：保存 / 导出 / 导入 / 历史；主题切换移到左下用户菜单。
     layout->addStretch(1);
@@ -905,6 +911,14 @@ QWidget* MainWindow::buildToolColumn() {
     connect(life_button_, &QToolButton::toggled, this, [this](bool on) {
         board_->setShowLifeStage(on);
     });
+
+    xin_reset_button_ = new ToolButton(QStringLiteral("清除布盘"), tool_column_);
+    xin_reset_button_->setAccessibleName(QStringLiteral("清除布盘"));
+    xin_reset_button_->setToolTip(QStringLiteral("清除心盘的手工布盘与推算结果"));
+    xin_reset_button_->setFixedSize(100, 30);
+    xin_reset_button_->setVisible(false);
+    layout->addWidget(xin_reset_button_);
+    connect(xin_reset_button_, &QAbstractButton::clicked, this, &MainWindow::onResetXin);
 
     general_section_ = addSection(QStringLiteral("神将"));
     general_grid_ = new QWidget(tool_column_);
@@ -2049,11 +2063,7 @@ void MainWindow::onPanTypeChanged(int row) {
         }
     }
 
-    if (type == qimen::PanType::Xin) {
-        onNotice(QStringLiteral("心盘：点击宫位打开单宫编辑器，点「推算并应用」。"));
-    } else {
-        onNotice(QString());
-    }
+    onNotice(QString());
 
     refreshChart();
     applyCollisionMinimumSize();
@@ -2198,8 +2208,9 @@ void MainWindow::syncPanUi() {
     step_back_->setVisible(show_steps);
     step_forward_->setVisible(show_steps);
     now_button_->setVisible(show_steps);
-    reset_button_->setVisible(type == qimen::PanType::Xin);
-    xin_edit_->setVisible(type == qimen::PanType::Xin);
+    if (xin_reset_button_) {
+        xin_reset_button_->setVisible(type == qimen::PanType::Xin);
+    }
     if (board_) board_->animateContentIn();
     updateResponsiveNav();
     applyCollisionMinimumSize();

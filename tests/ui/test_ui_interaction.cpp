@@ -1,3 +1,4 @@
+#include <QAbstractButton>
 #include <QApplication>
 #include <QDialog>
 #include <QDir>
@@ -8,6 +9,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QPalette>
+#include <QPoint>
 #include <QPushButton>
 #include <QScopeGuard>
 #include <QSignalSpy>
@@ -38,6 +40,8 @@
 #include "panels/native_combo_box.h"
 #include "panels/native_list.h"
 #include "panels/time_selector.h"
+#include "render/board_widget.h"
+#include "render/detail_documents.h"
 #include "render/help_parser.h"
 #include "render/mingli_view.h"
 #include "services/history_store.h"
@@ -60,6 +64,14 @@ QPushButton* findButtonByText(QWidget& root, const QString& text) {
         if (button->text() == text) return button;
     }
     return nullptr;
+}
+
+QString documentText(const UiDocument& document) {
+    QString text;
+    for (const UiBlock& block : document.blocks) {
+        for (const UiRun& run : block.runs) text += run.text;
+    }
+    return text;
 }
 
 QWidget* activeDialog() {
@@ -323,10 +335,7 @@ private slots:
         QVERIFY(controller);
         QVERIFY(clickNavRow(*window, 2));
         QTRY_VERIFY(controller->panType() == qimen::PanType::Xin);
-        window->selectPalace(4);
-        QPushButton* edit = findByAccessibleName<QPushButton>(*window, QStringLiteral("布盘"));
-        QVERIFY(edit);
-        QTRY_VERIFY(edit->isVisible());
+        QVERIFY(findButtonByText(*window, QStringLiteral("布盘")) == nullptr);
 
         whenNextModal([](QWidget* modal) {
             for (const QString& name : {QStringLiteral("八神 · 地"),
@@ -346,9 +355,51 @@ private slots:
                 dialog->reject();
             }
         });
-        QTest::mouseClick(edit, Qt::LeftButton);
+        // 左键点击宫位打开单宫编辑器。
+        QVERIFY(QMetaObject::invokeMethod(window.get(), "onPalaceClicked",
+                                          Qt::DirectConnection, Q_ARG(int, 4)));
         QTRY_VERIFY(controller->xinPanFill().has_value());
         QVERIFY(controller->chartError().isEmpty());
+    }
+
+    void xinPanHintAndToolActions() {
+        auto window = makeWindow();
+        auto* controller = window->findChild<SessionController*>();
+        QVERIFY(controller);
+        QVERIFY(clickNavRow(*window, 2));
+        QTRY_VERIFY(controller->panType() == qimen::PanType::Xin);
+
+        QLabel* notice = window->findChild<QLabel*>(QStringLiteral("notice"));
+        QVERIFY(notice);
+        QVERIFY(!notice->isVisible());
+
+        BoardWidget* board = window->findChild<BoardWidget*>();
+        QVERIFY(board);
+        board->setShowThreePalaces(false);
+        QVERIFY(!board->showThreePalaces());
+        QVERIFY(QMetaObject::invokeMethod(window.get(), "onPalaceRightClicked",
+                                          Qt::DirectConnection, Q_ARG(int, 4),
+                                          Q_ARG(QPoint, QPoint())));
+        QVERIFY(board->showThreePalaces());
+        QCOMPARE(controller->selectedPalace(), 4);
+        QVERIFY(QMetaObject::invokeMethod(window.get(), "onPalaceRightClicked",
+                                          Qt::DirectConnection, Q_ARG(int, 4),
+                                          Q_ARG(QPoint, QPoint())));
+        QVERIFY(!board->showThreePalaces());
+
+        QAbstractButton* clear = findByAccessibleName<QAbstractButton>(
+            *window, QStringLiteral("清除布盘"));
+        QVERIFY(clear);
+        QVERIFY(clear->isVisible());
+
+        const QString idle = documentText(build_palace_detail(controller->chart(), 0));
+        QVERIFY(idle.contains(QStringLiteral("左键点击宫位打开单宫编辑器")));
+        QVERIFY(idle.contains(QStringLiteral("以此宫推算全盘")));
+        QVERIFY(idle.contains(QStringLiteral("右键点击宫位显示/收起先后天三宫")));
+        QVERIFY(!idle.contains(QStringLiteral("双击")));
+        const QString selected = documentText(build_palace_detail(controller->chart(), 4));
+        QVERIFY(selected.contains(QStringLiteral("左键点击宫位打开单宫编辑器")));
+        QVERIFY(!selected.contains(QStringLiteral("双击")));
     }
 
     void jinkouInputsUpdateSession() {

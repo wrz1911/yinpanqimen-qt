@@ -16,7 +16,10 @@ UiDocument build_palace_detail(const qimen::ChartData& chart, int palace) {
     if (palace < 1 || palace > 9 || palace == 5) {
         UiBlock block;
         UiRun run;
-        run.text = QStringLiteral("点击盘面任意宫位查看详情；双击打开完整详解。");
+        run.text = chart.pan_type == qimen::PanType::Xin
+                       ? QStringLiteral("左键点击宫位打开单宫编辑器，点「以此宫推算全盘」可推算全盘；"
+                                        "右键点击宫位显示/收起先后天三宫。")
+                       : QStringLiteral("左键点击宫位查看详情；右键点击宫位打开完整详解。");
         run.color = theme.textTertiary();
         run.font_px = 13;
         block.runs.append(run);
@@ -138,7 +141,10 @@ UiDocument build_palace_detail(const qimen::ChartData& chart, int palace) {
     UiBlock footer;
     footer.spacing_before = 12;
     add_run(footer,
-            QStringLiteral("双击打开完整详解（宫/八神/九星/八门/干支/格局六页签）。"),
+            chart.pan_type == qimen::PanType::Xin
+                ? QStringLiteral("左键点击宫位打开单宫编辑器；"
+                                 "右键点击宫位显示/收起先后天三宫。")
+                : QStringLiteral("右键点击宫位打开完整详解（宫/八神/九星/八门/干支/格局六页签）。"),
             theme.textTertiary(), 12);
     document.blocks.append(footer);
     return document;
@@ -180,4 +186,3 @@ UiDocument build_legend_document() {
     document.blocks.append(note);
     return document;
 }
-

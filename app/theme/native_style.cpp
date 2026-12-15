@@ -3,6 +3,7 @@
 #include "theme.h"
 
 #include <QApplication>
+#include <QAbstractSpinBox>
 #include <QPainter>
 #include <QStyleFactory>
 #include <QStyleOption>
@@ -58,6 +59,11 @@ void NativeStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* op
     switch (element) {
         case PE_PanelLineEdit:
         case PE_FrameLineEdit: {
+            // QSpinBox 内部的 QLineEdit 不再画第二层圆角面板：
+            // 外层 CC_SpinBox 已经画出与 NativeComboBox 相同的字段。
+            if (widget && qobject_cast<const QAbstractSpinBox*>(widget->parentWidget())) {
+                return;
+            }
             painter->save();
             painter->setRenderHint(QPainter::Antialiasing, true);
             painter->setPen(QPen(option->state & State_HasFocus ? theme.theme() : theme.border(),

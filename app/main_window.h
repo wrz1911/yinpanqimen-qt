@@ -193,6 +193,7 @@ private:
     QWidget* general_grid_ = nullptr;
     QLabel* deity_section_ = nullptr;
     ToolButton* life_button_ = nullptr;
+    ToolButton* xin_reset_button_ = nullptr;
     NativeList* nav_ = nullptr;
     QSplitter* splitter_ = nullptr;
     QList<HistoryEntry> history_;
@@ -219,8 +220,6 @@ private:
     QPushButton* step_back_ = nullptr;
     QPushButton* step_forward_ = nullptr;
     QPushButton* now_button_ = nullptr;
-    QPushButton* reset_button_ = nullptr;
-    QPushButton* xin_edit_ = nullptr;
     QPushButton* cr_params_ = nullptr;
     QPushButton* jinkou_help_ = nullptr;
     QPushButton* save_button_ = nullptr;

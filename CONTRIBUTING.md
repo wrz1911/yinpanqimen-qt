@@ -23,34 +23,55 @@
 ```bash
 cmake -S . -B build -G Ninja
 cmake --build build -j8
-ctest --test-dir build --output-on-failure
 ./tools/check_pure_cpp.sh
 ./tools/check_core_no_qt.sh
 ./tools/check_versions.sh --strict
-./tools/run_sanitizers.sh tsan          # TSan；默认 8 线程 × 200 轮
-./tools/run_sanitizers.sh asan-ubsan    # ASan+UBSan；--full 可跑全部 ctest
-cmake -S . -B build-fuzz -G Ninja -DCMAKE_CXX_COMPILER=clang++ \
-  -DQIMEN_BUILD_APP=OFF -DQIMEN_BUILD_TESTS=OFF -DQIMEN_BUILD_FUZZERS=ON
-python3 tools/eop_astronomy_check.py    # 需先拉取 EOP/闰秒数据
-python3 tools/swiss_precision_check.py --swiss-src /tmp/swisseph-src  # 外部 Swiss 验收
 ```
+
+测试按需启动，规则与完整选项见 [`docs/TESTING.md`](TESTING.md)：
+
+```bash
+./tools/test_on_demand.sh core        # libqimen 内部算法变化：单测 + 对拍
+./tools/test_on_demand.sh app         # 应用服务/持久化变化
+./tools/test_on_demand.sh abi         # 仅 libqimen 公共 ABI 变化：ABI 门禁 + core + app
+./tools/test_on_demand.sh desktop     # UI/视觉/交互：真实 KDE Wayland 会话，按需启动
+```
+
+- 不在每次改动后自动跑全量回归；只有公共 ABI 变化触发 `abi` 回归组；
+- 不用 `QT_QPA_PLATFORM=offscreen`、应用 `--screenshot` 或离屏 smoke 作为
+  UI 测试/验收；`desktop` 需要活动 KDE Plasma 6 Wayland 会话、`spectacle`、
+  `ydotool`/`ydotoold`、`python-gobject` 与可写 `/dev/uinput`，缺一失败不回退；
+- `desktop` 运行期间测试窗口会短暂出现在用户桌面上，生成的真实截图/日志在
+  `.tmp/desktop/<时间戳>/`（不提交）。
 
 测试范围：
 
 - `tests/unit`：核心单测、C++26 库特性、`parse_gongli` 随机/变异性质测试与
   公共 API 并发一致性回归（`QIMEN_STRESS_THREADS`/`QIMEN_STRESS_ITERS` 可加压）；
 - `tests/app`：历史/存档、会话状态与 `HistoryEntry::fromJson` 模糊性质测试；
-- `tests/ui`：离屏 QtTest 交互回归（主题、山向角度、心盘弹窗、金口诀、历史保存/加载、
-  文件对话框存档与历史导入导出、单实例激活，以及 `help_text::parse` 性质测试）；
+- `tests/ui`：真实 Wayland QPA 下的 QtTest 交互回归（主题、山向角度、心盘弹窗、
+  金口诀、历史保存/加载、文件对话框存档与历史导入导出、单实例激活，以及
+  `help_text::parse` 性质测试）；由 `desktop` scope 按需启动，不注册进 CTest；
 - `tests/python`：ABI 生成器字段解析回归（`qimen_abi_docs_selftest`）；
 - `tests/oracle`：由旧 JS 独立实现冻结的规则样例对拍（时盘、刻盘、山向、穿壬、
   命理、神煞、金口诀）；
 - `tests/fuzz`：Clang/libFuzzer 目标（`parse_gongli`、`HistoryEntry::fromJson`），
   需显式开启 `QIMEN_BUILD_FUZZERS` 并关闭 APP/TESTS；
-- `qimen_ui_smoke_*`：六盘型离屏截图；
-- `qimen_ui_smoke_mini_full`：mini → 完整模式切换回归；
-- 原生 Wayland 验收：真实会话运行主程序；xcb 启动必须失败；
-- 原生背景颜色用活动窗口截图采样，不用 `--screenshot` 代替。
+- `desktop` scope：真实会话中按需运行六盘型/深色/mini→full 的 Spectacle
+  活动窗口截图、`ydotool` 注入 `Ctrl+S`/`Esc` 验证，以及 Qt UI 交互测试；
+- 原生 Wayland 人工验收：用户从 XDG `.desktop` 图标启动安装版应用；
+  xcb 启动必须失败；原生背景颜色用真实桌面截图采样，不用 `--screenshot` 代替。
+
+可选按需检查（不属于每次改动的默认流程）：
+
+```bash
+./tools/run_sanitizers.sh tsan          # TSan；默认 8 线程 × 200 轮
+./tools/run_sanitizers.sh asan-ubsan    # ASan+UBSan；--full 可跑全部非 GUI 测试
+cmake -S . -B build-fuzz -G Ninja -DCMAKE_CXX_COMPILER=clang++ \
+  -DQIMEN_BUILD_APP=OFF -DQIMEN_BUILD_TESTS=OFF -DQIMEN_BUILD_FUZZERS=ON
+python3 tools/eop_astronomy_check.py    # 需先拉取 EOP/闰秒数据
+python3 tools/swiss_precision_check.py --swiss-src /tmp/swisseph-src  # 外部 Swiss 验收
+```
 
 ## 提交
 

@@ -78,7 +78,7 @@
 
 ```bash
 cmake --build build -j8
-ctest --test-dir build --output-on-failure
+./tools/test_on_demand.sh core          # 需要时按需运行；ABI 变化跑 abi
 python3 tools/verify_astronomy.py       # 项目 vs HKO/Zenodo
 python3 tools/cross_validate_astronomy.py  # 多来源交叉
 ```

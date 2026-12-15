@@ -35,10 +35,6 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     target_compile_definitions(qimen_ui_interaction_tests PRIVATE QIMEN_HAS_VARLINK=1)
 endif()
 
-add_test(NAME qimen_ui_interaction_tests COMMAND qimen_ui_interaction_tests)
-set(QIMEN_UI_TEST_HOME "${CMAKE_CURRENT_BINARY_DIR}/test-home")
-file(MAKE_DIRECTORY "${QIMEN_UI_TEST_HOME}/home" "${QIMEN_UI_TEST_HOME}/data"
-                    "${QIMEN_UI_TEST_HOME}/config" "${QIMEN_UI_TEST_HOME}/runtime")
-set_tests_properties(qimen_ui_interaction_tests PROPERTIES
-    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;HOME=${QIMEN_UI_TEST_HOME}/home;XDG_DATA_HOME=${QIMEN_UI_TEST_HOME}/data;XDG_CONFIG_HOME=${QIMEN_UI_TEST_HOME}/config;XDG_RUNTIME_DIR=${QIMEN_UI_TEST_HOME}/runtime"
-    TIMEOUT 120)
+# 不注册为 CTest：该测试必须在真实 Wayland 会话中按需运行，
+# 由 tools/test_on_demand.sh desktop（tools/desktop_test.py）启动并负责
+# 隔离 HOME/XDG 环境。离屏环境已删除，避免用 offscreen 代替用户桌面。

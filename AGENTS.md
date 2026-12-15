@@ -11,7 +11,8 @@
 > 4. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)：分层、模块、数据流；
 > 5. [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)：版本基线；
 > 6. [`docs/CXX26.md`](docs/CXX26.md)：C++26/编译器能力；
-> 7. [`CONTRIBUTING.md`](CONTRIBUTING.md)：开发与验证流程。
+> 7. [`docs/TESTING.md`](docs/TESTING.md)：按需测试 scopes、真实桌面验收；
+> 8. [`CONTRIBUTING.md`](CONTRIBUTING.md)：开发与验证流程。
 
 ## 1. 定位
 
@@ -97,7 +98,7 @@ app/                         Qt 6 Widgets
 └── theme/                   主题/NativeStyle/调色板
 
 tests/unit/                  核心单测
-tests/CMakeLists.txt         UI smoke（含 mini→full）
+tests/ui/                    真实 Wayland Qt 交互测试（按需，不注册 CTest）
 data/linux/                  桌面/AppStream/MIME/systemd units/Varlink IDL
 docs/                        文档，入口 docs/README.md
 licenses/                    运行时第三方许可
@@ -108,21 +109,31 @@ licenses/                    运行时第三方许可
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build build -j8
-ctest --test-dir build --output-on-failure      # 核心单测 + UI smoke
 ./tools/check_pure_cpp.sh
 ./tools/check_core_no_qt.sh
 ./tools/check_versions.sh --strict
 ```
 
-运行/截图：
+测试按需启动，不每次改动后跑全量回归；详细规则见
+[`docs/TESTING.md`](docs/TESTING.md)：
 
 ```bash
-./build/app/qimen_app
-QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --pan 1 --screenshot .tmp/ui.png
-QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --theme dark --screenshot .tmp/ui-dark.png
-QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screenshot .tmp/mini-full.png
+./tools/test_on_demand.sh core      # libqimen 内部算法：单测 + 对拍
+./tools/test_on_demand.sh app       # 应用服务/持久化
+./tools/test_on_demand.sh abi       # 仅 libqimen 公共 ABI 变化：ABI 门禁 + core + app
+./tools/test_on_demand.sh desktop   # UI/视觉/交互：真实 KDE Wayland 会话
 ```
 
+- 只有 `libqimen` 公共头/ABI 变化才触发上述 `abi` 回归组；其余按改动范围按需跑。
+- UI 验收必须走 `desktop` scope：真实 Wayland 会话 + KWin 脚本查找/激活 +
+  Spectacle 截图 + 私有 ydotoold 注入 + 真实 Wayland QPA 下的 Qt 交互测试。
+  禁止用 `QT_QPA_PLATFORM=offscreen`、应用 `--screenshot` 或 `QWidget::grab()`
+  作为测试/验收；`--screenshot`/`--theme-dump` 只是开发期离屏预览。`desktop`
+  运行期间测试窗口会短暂出现在用户桌面上，需按需启动，缺工具/会话即失败、
+  不回退离屏。
+- `desktop` 前置：活动的 KDE Plasma 6 Wayland 会话、`spectacle`、`ydotool`/`ydotoold`、
+  `python-gobject`、当前用户可写 `/dev/uinput`；需要时由脚本经
+  `systemd-run --user` 进入用户会话（DSH 系统服务本身不在桌面会话里）。
 - Arch Linux 为第一平台；其他 Linux 发行版不提供兼容兜底。
 - Windows/macOS 当前暂不构建、不验证；平台代码分支保留，后续仍需预编译发布；
   GCC 16 / Clang 23；Qt 跟随系统最新 Qt 6。
@@ -135,7 +146,8 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - `cmake --install` 的安装清单必须与 Pacman 包一致，包含 README、docs、LICENSE
   与 `licenses/`；PKGBUILD 的 `package()` 只调用 `cmake --install`。
 - 真实桌面验收由用户从 XDG `.desktop` 图标启动应用，覆盖原生 Wayland/Vulkan、
-  窗口激活、单实例与桌面集成；离屏测试或 `--screenshot` 不能替代该验收。
+  窗口激活、单实例与桌面集成；自动化 `desktop` scope 与离屏测试/`--screenshot`
+  都不能替代这项人工验收。
 - 当前暂不添加 CI；需要写入 `/usr` 时由用户提供 sudo 授权，密码不得写入仓库或
   项目文档。
 
@@ -226,6 +238,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - 人排时盘手册：[`docs/QIMEN-MANUAL.md`](docs/QIMEN-MANUAL.md)
 - APP 审核：[`docs/APP-AUDIT.md`](docs/APP-AUDIT.md)
 - 快速构建：`QIMEN_JOBS=24 ./tools/fast_cycle.sh`（[`docs/BUILD-FAST.md`](docs/BUILD-FAST.md)）
+- 测试 scopes 与真实桌面验收：[`docs/TESTING.md`](docs/TESTING.md)
 - 内容表契约：[`docs/CONTENT-DATA.md`](docs/CONTENT-DATA.md)
 - 神煞归属：[`docs/SHENSHA-BOUNDARIES.md`](docs/SHENSHA-BOUNDARIES.md)
 - 三层边界：[`docs/LAYER-BOUNDARIES.md`](docs/LAYER-BOUNDARIES.md)

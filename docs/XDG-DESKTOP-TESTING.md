@@ -1,8 +1,9 @@
 # XDG 真实桌面测试调研
 
-> 状态：调研完成，测试流程改造方案待用户确认（2026-12-15）。
+> 状态：已确认并实施（2026-12-15）：Spectacle 截图 + KWin 脚本激活 +
+> 私有 ydotoold 注入 + 按需 scopes。当前规范见 [`TESTING.md`](TESTING.md)。
 >
-> 对应项目现象：现有 UI 测试依赖 `QT_QPA_PLATFORM=offscreen` 与应用的
+> 对应项目现象（改造前）：UI 测试依赖 `QT_QPA_PLATFORM=offscreen` 与应用的
 > `--screenshot`（`QWidget::grab()` + 软件背景），而本机真实输出是
 > 2560×1440、缩放 1.5（逻辑 1707×960）。离屏渲染是逻辑尺寸、1x、软件背景，
 > 不能反映用户实际看到的字体与分数缩放、原生 Wayland/Vulkan 背景、窗口激活
@@ -174,54 +175,31 @@
 - 结论：用 KWin 脚本工具（可自己写最小助手，或安装 kdotool）查找/激活
   被测窗口；输入注入与截图由上面的工具负责。
 
-## 3. 测试流程改造建议（待确认）
+## 3. 测试流程改造（已确认并实施）
 
-### 3.1 规则
+用户已确认路线：**Spectacle 截图 + KWin 脚本激活 + 私有 ydotoold 注入 +
+按需 scopes**。当前规则、前置条件与命令以 [`TESTING.md`](TESTING.md) 为准；
+这里只记决策与实现落点：
 
-- 不再把 `ctest` 全量当每次改动的默认步骤；`tools/fast_cycle.sh` 目前会
-  无条件跑 `ctest`，应改为只构建或提供显式开关。
-- 按改动范围按需启动：
-  - `abi`：仅当 `libqimen` 公共头/类型/枚举/ABI 变化时跑 ABI 文档门禁与
-    回归组；
-  - `core`：`libqimen` 内部算法变化时跑相关单测/对拍；
-  - `app`：应用服务、持久化、会话状态变化时跑 `qimen_app_tests`；
-  - `desktop`：UI/视觉/交互变化时，在真实 Wayland 会话中按需运行；
-  - 仅文档/脚本改动：不跑测试。
-- UI 验收不再使用 `QT_QPA_PLATFORM=offscreen`、`--screenshot`、`QWidget::grab()`；
-  改为用户桌面上的真实窗口 + 合成器输出截图。
-
-### 3.2 现有测试的对应改造
-
-- 删除或停用 6 个 `qimen_ui_smoke_*` 与 `qimen_ui_smoke_mini_full` CTest
-  （`tests/CMakeLists.txt` 中显式 `QT_QPA_PLATFORM=offscreen` + `--screenshot`）。
-- `qimen_ui_interaction_tests` 去掉离屏环境，按需在真实 Wayland 会话中运行；
-  内部 QTest 事件注入只能验证应用行为，不能替代系统级真实输入注入，
-  需要另加一条外部注入链路（或用户确认这部分需求）。
-- 新增按需桌面脚本（示例，待确认）：
-  1. 检测并连接用户会话（`XDG_RUNTIME_DIR`、用户总线、wayland、KDE）；
-  2. 用 `systemd-run --user` 在真实会话中启动被测应用/测试；
-  3. KWin 脚本查找并激活目标窗口；
-  4. Spectacle 后台或 XDG portal 截图；
-  5. 需要时启动私有 `ydotoold`，用 ydotool 注入真实输入后停止；
-  6. 清理临时脚本、实例、进程、socket，输出截图/日志到 `.tmp/`。
-- 测试实例要与用户正在运行的应用隔离：当前单实例 socket 位于
-  `$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink`，且配置/历史在用户文档目录。
-  可考虑临时 `HOME`/配置目录 + 应用测试开关（如跳过单实例）或临时
-  `XDG_RUNTIME_DIR` 配合绝对路径 `WAYLAND_DISPLAY`（后者需实测 libwayland
-  是否接受绝对路径）。这一项是实现前必须确认的边界。
-
-### 3.3 需要用户决定
-
-1. 截图路线选哪条：Spectacle 后台模式（无授权弹窗、KDE 专用）／XDG portal
-   Screenshot（标准、首次 Ask Once、本机 v2 无活动窗口目标）／受限接口的
-   KWin ScreenShot2 助手（最精确但要新增权限声明）？
-2. 输入注入选哪条：ydotool（真实、无弹窗、绕过 compositor 权限模型）／
-   XDG portal RemoteDesktop（标准、需授权/预授权、实现更重）／不做系统级
-   输入注入、仅保留应用内 QTest 交互？
-3. 测试启动形式：CTest 标签 + 按 scope 的显式命令，还是新增一个
-   `tools/test_on_demand.sh <scope>` 统一入口？
-4. 现有离屏 UI smoke 是删除并由真实桌面截图脚本替代，还是保留为不默认运行
-   的开发工具？
+- scopes：`abi`（仅 `libqimen` 公共 ABI 变化触发）、`core`、`app`、`desktop`；
+  `tools/fast_cycle.sh` 已改为只构建；`tools/test_on_demand.sh` 是统一入口。
+- 删除 CTest 中的 6 个 `qimen_ui_smoke_*` 与 `qimen_ui_smoke_mini_full`；
+  `qimen_ui_interaction_tests` 不注册 CTest、不再带 offscreen 环境，由
+  `desktop` scope 在真实 Wayland QPA 下运行；测试进程禁用原生文件对话框
+  （`AA_DontUseNativeDialogs`）以便接管 `QFileDialog`。
+- 实现文件：`tools/test_on_demand.sh`（scope 入口、`systemd-run --user`
+  会话引导）、`tools/desktop_test.py`（隔离、截图、注入、Qt 测试）、
+  `tools/kwin_window.py`（KWin `/Scripting` 查找/激活窗口）。
+- 隔离采用实测可行的方案：临时 `HOME`/`XDG_*_HOME` + 临时
+  `XDG_RUNTIME_DIR`（内含指向真实 Wayland socket 的符号链接）+ 真实会话
+  DBus；不需要 libwayland 绝对路径，应用的单实例 socket 随临时 runtime 隔离。
+- 实机验证（2026-12-15，DP-3 2560×1440 @1.5）：`desktop` scope 通过；六盘型/
+  深色/mini→full 的 Spectacle 活动窗口截图为 2160×1340 像素；
+  `ydotool` 注入 `Ctrl+S` 打开保存对话框、`Esc` 关闭的窗口断言通过；
+  真实 Wayland 下 Qt UI 交互测试 14 项通过。
+- 尚未实现：鼠标坐标注入、XDG portal RemoteDesktop 注入、XDG portal
+  Screenshot 路线；目前真实输入注入仅键盘。KWin 6 不支持 `wtype`
+  （无 `zwp_virtual_keyboard_v1`），`xdotool` 只适用于 X11。
 
 ## 4. 关键来源
 

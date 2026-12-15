@@ -118,7 +118,8 @@ int main(int argc, char** argv) {
     if (!screenshot_mode) instance_server.listen();
 #endif
 
-    // 开发期离屏验收：--screenshot <path> 抓一张窗口图后退出
+    // 开发期离屏预览：--screenshot <path> 抓一张窗口图后退出；不是验收/测试手段，
+    // 真实桌面验收见 tools/test_on_demand.sh desktop。
     QString screenshot;
     QSize window_size;
     int pan_index = 0;

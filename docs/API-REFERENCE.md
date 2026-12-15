@@ -121,7 +121,9 @@ auto bazi = qimen::compute_bazi(request);
 - 公共字段必须说明下标范围、0 值语义、可空语义；
 - 返回值如果可能破坏 ABI，必须同步 `ABI-MODERNIZATION.md`；
 - 算法不变量写在模块头；UI 字符串拼接只放在工厂/渲染层；
-- 改动必须通过：HKO 日期、Zenodo 干支、ASan/UBSan、ctest、GCC/Clang。
+- 公共 ABI 变更时运行 `./tools/test_on_demand.sh abi`（ABI 门禁 + core + app），
+  并按需补跑 HKO 日期、Zenodo 干支、ASan/UBSan、GCC/Clang；不要求每次改动后
+  全量回归（见 [`TESTING.md`](TESTING.md)）。
 
 ## 6. Public API golden
 

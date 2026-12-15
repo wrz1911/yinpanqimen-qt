@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# 快速构建 + 并行测试；不修改默认 build 目录。
+# 快速构建；不修改默认 build 目录。测试按需启动：
+#   ./tools/test_on_demand.sh abi|core|app|desktop
 # 用法：./tools/fast_cycle.sh [--configure]
 # 环境：QIMEN_JOBS（默认 nproc）、QIMEN_FAST_BUILD_DIR（默认 build-fast）
 set -euo pipefail
@@ -26,6 +27,4 @@ fi
 
 echo "== build: $jobs jobs =="
 cmake --build "$build_dir" -j "$jobs"
-
-echo "== test: $jobs jobs =="
-ctest --test-dir "$build_dir" --output-on-failure -j "$jobs"
+echo "== 构建完成；测试按需运行：./tools/test_on_demand.sh <abi|core|app|desktop> =="

@@ -600,6 +600,13 @@ private slots:
     }
 };
 
-QTEST_MAIN(UiInteractionTests)
+int main(int argc, char** argv) {
+    // 这个测试套件按 Qt 控件方式接管文件对话框；真实桌面上避免走 KDE
+    // 门户的原生文件对话框，否则测试无法对 QFileDialog 做断言。
+    QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
+    QApplication app(argc, argv);
+    UiInteractionTests tests;
+    return QTest::qExec(&tests, argc, argv);
+}
 
 #include "test_ui_interaction.moc"

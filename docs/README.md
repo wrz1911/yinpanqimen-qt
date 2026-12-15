@@ -40,7 +40,8 @@
 | [`LAYER-BOUNDARIES.md`](LAYER-BOUNDARIES.md) | tyme/libqimen/app 三层职责与迁移记录 |
 | [`FUNCTION-INDEX.md`](FUNCTION-INDEX.md) | 公共函数、返回值、错误和下标速查 |
 | [`FINAL-AUDIT.md`](FINAL-AUDIT.md) | 收尾边界、保留设计与验证证据 |
-| [`XDG-DESKTOP-TESTING.md`](XDG-DESKTOP-TESTING.md) | XDG 真实桌面测试调研：会话接入、截图/输入注入工具与按需测试流程（方案待确认） |
+| [`XDG-DESKTOP-TESTING.md`](XDG-DESKTOP-TESTING.md) | XDG 真实桌面测试调研：会话接入、截图/输入注入工具（已实施，规范见 TESTING.md） |
+| [`TESTING.md`](TESTING.md) | 当前测试规范：按需 scopes、真实 KDE Wayland 桌面验收与旧测试迁移 |
 
 ## 项目外材料
 
@@ -61,8 +62,10 @@
 - **架构与模块**：只在 `ARCHITECTURE.md` 维护。
 - **历史材料**：不放进项目目录；需要时放 data 分区，不提交。
 - **截图**：放在 `docs/screenshots/`；开发期临时截图放 `.tmp/`，不提交。
-- **验证数字**：测试项以 `tests/CMakeLists.txt` 和实际 `ctest` 为准，文档不复制
-  易变的测试总数；节气/农历精度、范围与误差方向以
+- **测试入口**：按需 scopes 与真实桌面验收以 [`TESTING.md`](TESTING.md) 为准；
+  历史审计文档中的 `ctest`/UI smoke 记录是当时快照。测试项与标签以
+  `tests/CMakeLists.txt` 和各测试注册为准，文档不复制易变的测试总数；
+  节气/农历精度、范围与误差方向以
   [`REGRESSION-TEST-REPORT.md`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)
   为准（秒级残差统一按 project−oracle）；性能数据以
   [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md) 为准。摘要只引用这些

@@ -202,7 +202,7 @@ sudo cmake --install build-install
 | 系统 | systemd 262 + sd-varlink；systemd user socket |
 | 构建 | CMake + Ninja；Release LTO 与 Linux 工具链加固 |
 | 历法 | [tyme4cpp](https://github.com/6tail/tyme4cpp)（MIT，内置） |
-| 测试 | CTest、核心单测、六盘型 UI smoke |
+| 测试 | 按需 scopes（`abi`/`core`/`app`/`desktop`）；真实 KDE Wayland 桌面验收 |
 
 版本与编译器细节见 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) 与
 [`docs/CXX26.md`](docs/CXX26.md)。
@@ -269,7 +269,7 @@ app/              Qt 6 Widgets 前端
   render/         盘面、文本、命理表、Wayland/Vulkan 背景
   services/       历史、会话、单实例、路径
   theme/          主题、NativeStyle、调色板
-tests/            核心单测与 UI smoke
+tests/            核心单测、对拍、ABI 门禁与真实桌面 UI 测试源码
 data/linux/       desktop / AppStream / MIME / systemd units / Varlink IDL
 docs/             文档（入口见 docs/README.md）
 ```
@@ -283,6 +283,7 @@ docs/             文档（入口见 docs/README.md）
 - 环境/版本：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - C++26/工具链：[`docs/CXX26.md`](docs/CXX26.md)
 - Wayland/Vulkan 渲染：[`docs/rendering/WAYLAND-VULKAN.md`](docs/rendering/WAYLAND-VULKAN.md)
+- 测试 scopes 与真实桌面验收：[`docs/TESTING.md`](docs/TESTING.md)
 - 开发约束：[`AGENTS.md`](AGENTS.md)
 - 贡献：[`CONTRIBUTING.md`](CONTRIBUTING.md)
 

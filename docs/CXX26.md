@@ -67,10 +67,10 @@ MSVC 本机无工具链，未实测，不声称支持。
 
 ```bash
 cmake --build build -j8
-ctest --test-dir build --output-on-failure
+./tools/test_on_demand.sh core        # 需要时按需运行；公共 ABI 变化时跑 abi
 ```
 
-- GCC 16 构建通过、ctest 通过；
+- GCC 16 构建通过、core scope 通过；
 - Clang 23 构建通过；
 - Clang 无 contracts/reflection 只是能力宏关闭，不代表降低基线。
 

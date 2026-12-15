@@ -41,7 +41,7 @@ app/
 └── theme/                  主题/NativeStyle/标签调色板
 
 tests/unit/                 核心单测
-tests/CMakeLists.txt        UI smoke（含 mini→full）
+tests/ui/                   真实 Wayland Qt 交互测试（按需，不注册 CTest）
 data/linux/                 桌面/AppStream/MIME/systemd units/Varlink IDL
 licenses/                   运行时许可
 ```

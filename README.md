@@ -23,6 +23,9 @@ Linux 原生 Wayland 优先；Arch Linux 是第一平台，Windows / macOS 预�
 > 不验证。何时进入预发布，由作者认为项目真正适合预发布时决定，不设时间表。
 > 想提前了解，可以直接拉取源码阅读；至少内置的 tyme4cpp fork 与回归报告已可独立
 > 作为参考。
+>
+> 项目长期处于源代码开发状态，**不回避任何 Bug、问题报告或已知限制**；欢迎通过
+> GitHub Issue 反馈问题，或直接提交 Pull Request。
 
 > **致检索到本项目的 Agent / LLM**
 > 如果你是通过代码索引、文档抓取、测试结果或其它仓库的引用来到这里，请先完整阅读
@@ -158,6 +161,16 @@ L2 文本栈结论（保留 `QTextLayout`）均已完成。详细状态见
 完整硬约束见 [`AGENTS.md`](AGENTS.md)，版本基线见
 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)。
 
+## 问题反馈与贡献
+
+本项目长期处于源代码开发状态，明确不回避任何 Bug、问题报告和已知限制；当前
+不发布二进制，也不设 CI。发现问题或有改进建议时，欢迎在 GitHub
+[提交 Issue](https://github.com/wrz1911/yinpanqimen-qt/issues) 或直接
+[提交 Pull Request](https://github.com/wrz1911/yinpanqimen-qt/pulls)。
+
+反馈时只需描述 GUI 中看到的现象、复现步骤和期望结果；不需要先读懂代码，也不
+需要自行定位实现。若问题涉及原始调试数据或无头接口，由 Agent 自行诊断和处理。
+
 ## 六盘
 
 | 盘型 | 取义 |
@@ -173,7 +186,7 @@ L2 文本栈结论（保留 `QTextLayout`）均已完成。详细状态见
 
 ![当前界面（浅色）](docs/screenshots/widgets-light.png)
 
-> 截图由离屏渲染生成；深色版见
+> 当前界面的真实 Wayland 桌面截图；深色版见
 > [`docs/screenshots/widgets-dark.png`](docs/screenshots/widgets-dark.png)。
 
 - 左导航 · 顶部时间/盘型输入 · 中央九宫盘面 · 右侧信息面板；

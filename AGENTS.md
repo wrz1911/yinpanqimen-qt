@@ -128,6 +128,16 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
   GCC 16 / Clang 23；Qt 跟随系统最新 Qt 6。
 - Linux 发布物为 Arch Pacman 包（`packaging/arch/PKGBUILD`）；Mac/Windows 后续
   预编译发布使用 zip 等格式，当前暂未制作。
+- 本机迭代以已安装 Pacman 包的文件清单为基准：普通代码修改用配置为
+  `-DCMAKE_INSTALL_PREFIX=/usr` 的独立构建目录（建议 `build-install`）执行
+  `cmake --build` + `sudo cmake --install` 覆盖测试，不逐次重打/重装
+  `.pkg.tar.zst`；只有安装路径或安装文件数量发生重大变化时才更新 Pacman 包。
+- `cmake --install` 的安装清单必须与 Pacman 包一致，包含 README、docs、LICENSE
+  与 `licenses/`；PKGBUILD 的 `package()` 只调用 `cmake --install`。
+- 真实桌面验收由用户从 XDG `.desktop` 图标启动应用，覆盖原生 Wayland/Vulkan、
+  窗口激活、单实例与桌面集成；离屏测试或 `--screenshot` 不能替代该验收。
+- 当前暂不添加 CI；需要写入 `/usr` 时由用户提供 sudo 授权，密码不得写入仓库或
+  项目文档。
 
 ## 5. 环境与偏好
 

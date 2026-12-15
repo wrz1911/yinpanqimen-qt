@@ -189,6 +189,8 @@ sudo cmake --install build-install
 ```
 
 只有安装位置或安装文件数量发生重大变化时，才需要重新构建/更新 Pacman 包。
+`cmake --install` 当前会同时安装 README、docs、LICENSE 和 `licenses/`，安装文件
+清单与 Pacman 包一致。
 
 ## 技术栈
 

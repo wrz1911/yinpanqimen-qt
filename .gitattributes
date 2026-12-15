@@ -9,5 +9,3 @@
 *.woff binary
 *.woff2 binary
 
-# 第三方参考保持抓取时的原始字节（部分文件是 CRLF），不做换行转换
-docs/reference/third-party-rebu/** -text

@@ -23,7 +23,7 @@ void PillarStrip::setCompact(bool compact) {
 }
 
 QSize PillarStrip::sizeHint() const {
-    return {qMax(160, int(pillars_.size()) * 48), compact_ ? 60 : 84};
+    return {qMax(160, int(pillars_.size()) * 48), compact_ ? 80 : 84};
 }
 
 void PillarStrip::paintEvent(QPaintEvent*) {
@@ -33,11 +33,11 @@ void PillarStrip::paintEvent(QPaintEvent*) {
     painter.setRenderHint(QPainter::Antialiasing, true);
     painter.setRenderHint(QPainter::TextAntialiasing, true);
 
-    const int header_px = compact_ ? 10 : 12;
+    const int header_px = 12;
     const int chars = 2;
     const qreal header_h = QFontMetricsF(Theme::instance().uiFont(header_px)).height();
     const qreal avail = qMax(0.0, height() - header_h - (compact_ ? 2.0 : 4.0));
-    const int char_px = qBound(10, int(avail / (chars * 1.35)), compact_ ? 16 : 21);
+    const int char_px = qBound(10, int(avail / (chars * 1.35)), 21);
     const qreal char_h = QFontMetricsF(Theme::instance().uiFont(char_px)).height();
     const qreal content_h = header_h + char_h * chars + (compact_ ? 2 : 4);
     const qreal col_w = width() / qreal(pillars_.size());

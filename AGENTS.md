@@ -230,8 +230,9 @@ cmake --build build -j8
 26. **顶部信息条**：`InfoStrip` 是左右 `InfoRows` 与中央 `PillarStrip` 的自适应
     容器，不再用 HBoxLayout。左右信息按自然宽度贴边，四柱组以信息条中心线居中；
     宽度变窄时先分档收紧左右边距/间距/四柱列宽，仍放不下才退到左右信息之间。
-    全尺寸高 92（标签 11 / 值 12 / 柱标 12 / 干支 21），Mini 高 64；改字号或高度
-    要同时同步这三个组件。真实桌面重拍用 `desktop` scope；Qt 交互测试
+    全尺寸高 92（标签 11 / 值 12 / 柱标 12 / 干支 21）；Mini 不缩小字号，
+    只用更紧的上下边距（高 84）。改字号或高度要同时同步这三个组件。真实桌面
+    重拍用 `desktop` scope（含 Mini 截图）；Qt 交互测试
     `infoStripCentersPillarsAndAvoidsOverlap` 覆盖居中和不重叠。
 
 ## 7. 文档

@@ -2456,7 +2456,7 @@ void MainWindow::applyMiniMode(bool on) {
     // 盘面固定 MINI 渲染：元素按 600 基准放大，外圈与符号更紧凑。
     board_->setPreviewMode(on);
 
-    // 信息栏在 Mini 下压缩行距、字号与外边距，并重新排四柱比例。
+    // 信息栏在 Mini 下保持字号，只压缩上下边距并重新排四柱比例。
     if (info_strip_) info_strip_->setCompact(on);
     // 融合：顶栏底边线去掉，两块共用同一底色，视觉上成为一整条信息带。
     for (QWidget* frame : {top_bar_, static_cast<QWidget*>(info_strip_)}) {

@@ -11,7 +11,8 @@
 namespace {
 
 constexpr int kFullHeight = 92;
-constexpr int kCompactHeight = 64;
+// Mini 不再缩小字符：字号与全尺寸一致，只把上下边距从 4 收紧到 2。
+constexpr int kCompactHeight = 84;
 constexpr int kFullMinColumn = 36;
 constexpr int kFullMaxColumn = 72;
 constexpr int kCompactMinColumn = 38;

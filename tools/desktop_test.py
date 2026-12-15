@@ -140,7 +140,7 @@ def wait_main_window(pid: int, timeout: float) -> dict[str, Any]:
     deadline = time.monotonic() + timeout
     while True:
         for window in kwin_window.list_windows(pid=pid):
-            if window.get("caption") == APP_CAPTION:
+            if window.get("caption", "").startswith(APP_CAPTION):
                 return window
         if time.monotonic() >= deadline:
             raise DesktopError(f"等待应用主窗口超时（pid={pid}）")
@@ -151,7 +151,7 @@ def wait_main_active(pid: int, timeout: float = 4.0) -> dict[str, Any]:
     deadline = time.monotonic() + timeout
     while True:
         for window in kwin_window.list_windows(pid=pid):
-            if window.get("caption") == APP_CAPTION and window.get("active"):
+            if window.get("caption", "").startswith(APP_CAPTION) and window.get("active"):
                 return window
         if time.monotonic() >= deadline:
             raise DesktopError(f"应用主窗口未被激活（pid={pid}）")
@@ -268,7 +268,7 @@ def run_input_scenario(isolation: Isolation, binary: Path, out_dir: Path) -> dic
                 pid=app.proc.pid, caption=SAVE_DIALOG_CAPTION, timeout=4.0, absent=True)
         except kwin_window.KWinError as error:
             raise DesktopError(f"Esc 未能关闭保存对话框：{error}") from error
-        if not any(w.get("caption") == APP_CAPTION and w.get("active")
+        if not any(w.get("caption", "").startswith(APP_CAPTION) and w.get("active")
                    for w in kwin_window.list_windows(pid=app.proc.pid)):
             activate_app(app.proc.pid)
 
@@ -315,6 +315,8 @@ def run_layout_scenarios(isolation: Isolation, binary: Path,
         ("layout-1256x672-mingli",
          ["--full", "--theme", "light", "--pan", "6",
           "--birth", "1992-12-06 08:00"], 1260, 704),
+        ("layout-1256x672-mini-shi",
+         ["--mini", "--theme", "light", "--pan", "1"], 1260, 704),
     ]
     sizes: dict[str, tuple[int, int]] = {}
     for name, app_args, width, height in scenarios:
@@ -413,6 +415,8 @@ def main(argv: list[str]) -> int:
                     ["--full", "--theme", "light", "--pan", str(pan), *extra], 0.5))
             scenarios.append(("dark-pan-1",
                               ["--full", "--theme", "dark", "--pan", "1"], 0.5))
+            scenarios.append(("mini",
+                              ["--mini", "--theme", "light", "--pan", "1"], 0.6))
             scenarios.append(("mini-full",
                               ["--mini", "--toggle-full", "--theme", "light",
                                "--pan", "1"], 1.6))

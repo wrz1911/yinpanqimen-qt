@@ -219,7 +219,7 @@ private slots:
         }
 
         strip.setCompact(true);
-        strip.resize(688, 64);
+        strip.resize(688, 84);
         strip.relayout();
         QVERIFY(qAbs(strip.pillars()->geometry().center().x() - 688 / 2) <= 1);
     }

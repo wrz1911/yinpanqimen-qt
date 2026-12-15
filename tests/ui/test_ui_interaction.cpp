@@ -31,6 +31,9 @@
 
 #include "main_window.h"
 #include "dialogs/help_dialog.h"
+#include "panels/info_rows.h"
+#include "panels/info_strip.h"
+#include "panels/pillar_strip.h"
 #include "panels/jinkou_view.h"
 #include "panels/native_combo_box.h"
 #include "panels/native_list.h"
@@ -180,6 +183,45 @@ private slots:
                                            QRect(0, 0, 1280, 720));
         QCOMPARE(dialog.size(), QSize(920, 672));
         QVERIFY(dialog.minimumSizeHint().height() <= 672);
+    }
+
+    void infoStripCentersPillarsAndAvoidsOverlap() {
+        InfoStrip strip;
+        QList<InfoItem> left;
+        left << InfoItem{QStringLiteral("甲"), QStringLiteral("1"), {}, {}}
+             << InfoItem{QStringLiteral("乙"), QStringLiteral("2"), {}, {}};
+        QList<InfoItem> right;
+        right << InfoItem{QStringLiteral("丙"), QStringLiteral("3"), {}, {}};
+        QList<PillarData> pillars;
+        for (int i = 0; i < 4; ++i) {
+            pillars << PillarData{QStringLiteral("柱"), QStringLiteral("甲子"), {}};
+        }
+        strip.leftRows()->setItems(left);
+        strip.rightRows()->setItems(right);
+        strip.pillars()->setPillars(pillars);
+
+        for (const int width : {872, 688, 260}) {
+            strip.resize(width, 92);
+            strip.relayout();
+            const QRect leftRect = strip.leftRows()->geometry();
+            const QRect pillarRect = strip.pillars()->geometry();
+            const QRect rightRect = strip.rightRows()->geometry();
+            QVERIFY2(leftRect.right() < pillarRect.left(),
+                     qPrintable(QStringLiteral("width %1: 左信息与四柱重叠").arg(width)));
+            QVERIFY2(pillarRect.right() < rightRect.left(),
+                     qPrintable(QStringLiteral("width %1: 四柱与右信息重叠").arg(width)));
+            QVERIFY(pillarRect.left() >= 0);
+            QVERIFY(pillarRect.right() < width);
+            if (width >= 688) {
+                QVERIFY2(qAbs(pillarRect.center().x() - width / 2) <= 1,
+                         qPrintable(QStringLiteral("width %1: 四柱未居中").arg(width)));
+            }
+        }
+
+        strip.setCompact(true);
+        strip.resize(688, 64);
+        strip.relayout();
+        QVERIFY(qAbs(strip.pillars()->geometry().center().x() - 688 / 2) <= 1);
     }
 
     void themeCycleRefreshesPanels() {

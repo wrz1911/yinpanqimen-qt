@@ -18,6 +18,7 @@ public:
 
     void setPillars(const QList<PillarData>& pillars);
     void setCompact(bool compact);
+    int pillarCount() const { return pillars_.size(); }
 
     QSize sizeHint() const override;
 

@@ -8,6 +8,7 @@
 #include "mingli_tables.h"
 #include "pillar_strip.h"
 #include "info_rows.h"
+#include "info_strip.h"
 #include "native_text_view.h"
 #include "jinkou_view.h"
 #include "tool_button.h"
@@ -915,26 +916,13 @@ QWidget* MainWindow::buildToolColumn() {
 }
 
 QWidget* MainWindow::buildInfoStrip() {
-    auto* strip = new QFrame(this);
-    strip->setFrameShape(QFrame::NoFrame);
+    auto* strip = new InfoStrip(this);
     strip->setObjectName(QStringLiteral("infoStrip"));
     info_strip_ = strip;
     set_panel_color(strip, Theme::instance().window());
-    strip->setMinimumHeight(84);
-
-    auto* layout = new QHBoxLayout(strip);
-    layout->setContentsMargins(16, 6, 16, 6);
-    layout->setSpacing(18);
-
-    info_left_rows_ = new InfoRows(strip);
-    layout->addWidget(info_left_rows_);
-
-    pillar_strip_ = new PillarStrip(strip);
-    pillar_strip_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
-    layout->addWidget(pillar_strip_, 1);
-
-    info_right_rows_ = new InfoRows(strip);
-    layout->addWidget(info_right_rows_);
+    info_left_rows_ = strip->leftRows();
+    pillar_strip_ = strip->pillars();
+    info_right_rows_ = strip->rightRows();
 
     return strip;
 }
@@ -1379,6 +1367,7 @@ void MainWindow::refreshInfoStrip() {
     }
 
     refreshPillars();
+    if (info_strip_) info_strip_->relayout();
 }
 
 void MainWindow::refreshPillars() {
@@ -2467,26 +2456,15 @@ void MainWindow::applyMiniMode(bool on) {
     // 盘面固定 MINI 渲染：元素按 600 基准放大，外圈与符号更紧凑。
     board_->setPreviewMode(on);
 
-    // 信息栏在 Mini 下压缩行距与外边距。
-    if (info_strip_) info_strip_->setMinimumHeight(on ? 64 : 84);
-    if (info_strip_) {
-        if (auto* layout = qobject_cast<QHBoxLayout*>(info_strip_->layout())) {
-            layout->setContentsMargins(on ? 10 : 16, on ? 2 : 6, on ? 10 : 16, on ? 6 : 6);
-            layout->setSpacing(on ? 8 : 18);
-        }
-    }
-    if (info_left_rows_) info_left_rows_->setCompact(on);
-    if (info_right_rows_) info_right_rows_->setCompact(on);
+    // 信息栏在 Mini 下压缩行距、字号与外边距，并重新排四柱比例。
+    if (info_strip_) info_strip_->setCompact(on);
     // 融合：顶栏底边线去掉，两块共用同一底色，视觉上成为一整条信息带。
-    for (auto* frame : {top_bar_, info_strip_}) {
+    for (QWidget* frame : {top_bar_, static_cast<QWidget*>(info_strip_)}) {
         if (frame == nullptr) continue;
         frame->setProperty("mini", on ? QStringLiteral("true") : QStringLiteral("false"));
         frame->style()->unpolish(frame);
         frame->style()->polish(frame);
     }
-    // 四柱在 Mini 下与两侧信息同一基线对齐，标签与值之间收紧。
-    if (pillar_strip_) pillar_strip_->setCompact(on);
-
     // Mini 下顶栏只保留日期输入：隐藏标题与盘型名、压缩高度，
     // 时间选择器放宽最小宽度（否则分钟/自选局被挤掉）。
     for (auto* selector : {time_selector_, ml_time_selector_}) {

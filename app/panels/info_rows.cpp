@@ -24,8 +24,8 @@ void InfoRows::setCompact(bool compact) {
 }
 
 QSize InfoRows::sizeHint() const {
-    const int name_px = compact_ ? 9 : 10;
-    const int value_px = compact_ ? 10 : 11;
+    const int name_px = compact_ ? 9 : 11;
+    const int value_px = compact_ ? 10 : 12;
     const QFontMetricsF name_fm(Theme::instance().uiFont(name_px));
     const QFontMetricsF value_fm(Theme::instance().uiFont(value_px));
     qreal name_w = 0;
@@ -34,7 +34,7 @@ QSize InfoRows::sizeHint() const {
         name_w = qMax(name_w, name_fm.horizontalAdvance(item.name));
         value_w = qMax(value_w, value_fm.horizontalAdvance(item.value));
     }
-    const qreal row_h = compact_ ? 11.0 : 13.0;
+    const qreal row_h = compact_ ? 12.0 : 16.8;
     return {int(name_w + 10 + value_w), int(row_h * items_.size())};
 }
 
@@ -47,8 +47,8 @@ void InfoRows::paintEvent(QPaintEvent*) {
 
     // 行高跟随容器实际高度压缩，保证 5 行都能放下。
     const qreal row_h = height() / qMax(1, items_.size());
-    const int name_px = qBound(7, int(row_h * 0.72), compact_ ? 9 : 10);
-    const int value_px = qBound(8, int(row_h * 0.78), compact_ ? 10 : 11);
+    const int name_px = qBound(7, int(row_h * 0.72), compact_ ? 9 : 11);
+    const int value_px = qBound(8, int(row_h * 0.78), compact_ ? 10 : 12);
     const QFont name_font = Theme::instance().uiFont(name_px);
     const QFont value_font = Theme::instance().uiFont(value_px);
     const QFontMetricsF name_fm(name_font);

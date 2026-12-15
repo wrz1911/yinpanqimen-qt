@@ -34,6 +34,7 @@ class NativeTabView;
 class MingLiView;
 class PillarStrip;
 class InfoRows;
+class InfoStrip;
 class NativeTextView;
 class JinKouView;
 class QPushButton;
@@ -161,7 +162,7 @@ private:
     QWidget* side_panel_ = nullptr;
     QWidget* nav_panel_ = nullptr;
     QWidget* board_host_ = nullptr;
-    QWidget* info_strip_ = nullptr;
+    InfoStrip* info_strip_ = nullptr;
     QWidget* top_bar_ = nullptr;
     NavIndicator* nav_indicator_ = nullptr;
     bool theme_refresh_pending_ = false;

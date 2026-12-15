@@ -23,7 +23,7 @@ void PillarStrip::setCompact(bool compact) {
 }
 
 QSize PillarStrip::sizeHint() const {
-    return {qMax(220, int(pillars_.size()) * 64), compact_ ? 56 : 72};
+    return {qMax(160, int(pillars_.size()) * 48), compact_ ? 60 : 84};
 }
 
 void PillarStrip::paintEvent(QPaintEvent*) {
@@ -33,21 +33,19 @@ void PillarStrip::paintEvent(QPaintEvent*) {
     painter.setRenderHint(QPainter::Antialiasing, true);
     painter.setRenderHint(QPainter::TextAntialiasing, true);
 
-    const int header_px = compact_ ? 10 : 11;
+    const int header_px = compact_ ? 10 : 12;
     const int chars = 2;
     const qreal header_h = QFontMetricsF(Theme::instance().uiFont(header_px)).height();
     const qreal avail = qMax(0.0, height() - header_h - (compact_ ? 2.0 : 4.0));
-    const int char_px = qBound(10, int(avail / (chars * 1.35)), compact_ ? 16 : 20);
+    const int char_px = qBound(10, int(avail / (chars * 1.35)), compact_ ? 16 : 21);
     const qreal char_h = QFontMetricsF(Theme::instance().uiFont(char_px)).height();
     const qreal content_h = header_h + char_h * chars + (compact_ ? 2 : 4);
-    const qreal col_w = 64.0;
-    const qreal group_w = col_w * pillars_.size();
-    const qreal start_x = (width() - group_w) / 2.0;
+    const qreal col_w = width() / qreal(pillars_.size());
     const qreal start_y = qMax(0.0, (height() - content_h) / 2.0);
 
     for (int i = 0; i < pillars_.size(); ++i) {
         const auto& p = pillars_[i];
-        const qreal cx = start_x + col_w * (i + 0.5);
+        const qreal cx = col_w * (i + 0.5);
 
         QFont header_font = Theme::instance().uiFont(header_px);
         painter.setFont(header_font);

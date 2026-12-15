@@ -227,6 +227,12 @@ cmake --build build -j8
     重新 `fitToScreen`；新增的 DPR 位图/缓存必须接入这条刷新链或使用现有
     DPR 感知接口。真实桌面截图是物理像素、KWin 几何是逻辑像素且可能带小数。
     细节与验证见 [`docs/HIDPI-SCALING.md`](docs/HIDPI-SCALING.md)。
+26. **顶部信息条**：`InfoStrip` 是左右 `InfoRows` 与中央 `PillarStrip` 的自适应
+    容器，不再用 HBoxLayout。左右信息按自然宽度贴边，四柱组以信息条中心线居中；
+    宽度变窄时先分档收紧左右边距/间距/四柱列宽，仍放不下才退到左右信息之间。
+    全尺寸高 92（标签 11 / 值 12 / 柱标 12 / 干支 21），Mini 高 64；改字号或高度
+    要同时同步这三个组件。真实桌面重拍用 `desktop` scope；Qt 交互测试
+    `infoStripCentersPillarsAndAvoidsOverlap` 覆盖居中和不重叠。
 
 ## 7. 文档
 

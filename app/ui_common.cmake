@@ -60,6 +60,8 @@ set(QIMEN_UI_COMMON_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/panels/pillar_strip.h"
     "${CMAKE_CURRENT_LIST_DIR}/panels/info_rows.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/panels/info_rows.h"
+    "${CMAKE_CURRENT_LIST_DIR}/panels/info_strip.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/panels/info_strip.h"
     "${CMAKE_CURRENT_LIST_DIR}/render/native_text_view.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/render/native_text_view.h"
     "${CMAKE_CURRENT_LIST_DIR}/theme/native_style.cpp"

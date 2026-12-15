@@ -10,7 +10,7 @@
 # 当前没有预编译二进制或已发布安装包；这是未来 Linux 发布的源码打包入口。
 
 pkgname=yinpanqimen-qt-git
-pkgver=0.1.0.r337.gbec4b86
+pkgver=0.1.0
 pkgrel=1
 pkgdesc="Qt/C++ Yinpan QiMen charting application"
 arch=('x86_64')

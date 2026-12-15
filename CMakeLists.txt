@@ -56,6 +56,9 @@ option(QIMEN_BUILD_FUZZERS "Build Clang libFuzzer harnesses (requires APP/TESTS 
 option(QIMEN_BUILD_TEXT_PROBE "Build the HarfBuzz/FreeType text probe (development)" OFF)
 option(QIMEN_BUILD_WAYLAND_VULKAN_PROBE "Build the native Wayland/Vulkan probe (development)" OFF)
 option(QIMEN_WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
+# 文档/许可证安装目录名；保持与当前 Arch 包文件清单一致，打包器可覆盖。
+set(QIMEN_INSTALL_PACKAGE_NAME "yinpanqimen-qt-git" CACHE STRING
+    "Package name used for share/doc and share/licenses install directories")
 # 交叉编译到较新 mingw-w64（CRT 不再导出 __imp___argc）时，Qt6EntryPoint
 # 无法链接；打开此项改用控制台入口（Windows 上会附带控制台窗口）。
 option(QIMEN_CONSOLE_EXECUTABLE "Build qimen_app as a console executable" OFF)
@@ -109,3 +112,9 @@ if(UNIX AND NOT APPLE)
             data/linux/icons/hicolor/256x256/apps/com.wrz1911.yinpanqimen.png
             DESTINATION share/icons/hicolor/256x256/apps)
 endif()
+
+# 文档与许可证也由 CMake 安装，确保 cmake --install 与包文件清单一致。
+install(FILES README.md DESTINATION share/doc/${QIMEN_INSTALL_PACKAGE_NAME})
+install(DIRECTORY docs/ DESTINATION share/doc/${QIMEN_INSTALL_PACKAGE_NAME}/docs)
+install(FILES LICENSE DESTINATION share/licenses/${QIMEN_INSTALL_PACKAGE_NAME})
+install(DIRECTORY licenses/ DESTINATION share/licenses/${QIMEN_INSTALL_PACKAGE_NAME})

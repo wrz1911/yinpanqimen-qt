@@ -69,6 +69,7 @@ build() {
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DCMAKE_INSTALL_LIBDIR=lib \
+        -DQIMEN_INSTALL_PACKAGE_NAME="${pkgname}" \
         -DQIMEN_BUILD_APP=ON \
         -DQIMEN_BUILD_TESTS=ON
     cmake --build build -j"$(nproc)"
@@ -82,12 +83,4 @@ check() {
 package() {
     cd "${srcdir}/${pkgname}"
     DESTDIR="${pkgdir}" cmake --install build
-
-    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-    install -Dm644 licenses/erfa-BSD-3-Clause.txt \
-        "${pkgdir}/usr/share/licenses/${pkgname}/erfa-BSD-3-Clause.txt"
-    install -Dm644 licenses/tyme4cpp-MIT.txt \
-        "${pkgdir}/usr/share/licenses/${pkgname}/tyme4cpp-MIT.txt"
-    install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
-    cp -a docs "${pkgdir}/usr/share/doc/${pkgname}/"
 }

@@ -178,6 +178,18 @@ sudo pacman -U yinpanqimen-qt-git-*.pkg.tar.zst
 产物为 `.pkg.tar.zst`。Mac/Windows 当前不制作发布包；后续会提供预编译发布包，
 zip 是候选格式之一，不是 Linux 发布格式。
 
+已用 Pacman 安装同包时，普通本机迭代可以直接覆盖 `/usr` 下的文件，无需每次重打/
+重装 `.pkg.tar.zst`：
+
+```bash
+cmake -S . -B build-install -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build-install -j
+sudo cmake --install build-install
+```
+
+只有安装位置或安装文件数量发生重大变化时，才需要重新构建/更新 Pacman 包。
+
 ## 技术栈
 
 | 项 | 选择 |

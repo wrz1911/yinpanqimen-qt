@@ -43,6 +43,10 @@
 - `headless` 不创建 Qt/QApplication，不走桌面/离屏路径；独立二进制
   `qimen_headless` 不链接 Qt。其边界见 [`HEADLESS-RAW.md`](HEADLESS-RAW.md)。
   `headless` 是 Agent 自维护接口，用户默认不参与；不要要求用户运行或验收它。
+- 只要 `libqimen` 的行为或 API 变化，Agent 除对应的 `core`/`abi` 外还要运行
+  `headless` 并同步其字段、schema 与测试；公共头/字段变化时 `abi` 已包含
+  `headless`，内部行为变化则自行补跑 `headless`，确保 Agent 调试通道与引擎
+  保持一致。
 - 非 desktop scope 走 CTest 标签（`ctest -L <label>`），由
   `tools/test_on_demand.sh` 包装；不要直接假设需要全量 `ctest`。
 - 构建目录默认 `build/`，可用 `QIMEN_TEST_BUILD_DIR` 覆盖。

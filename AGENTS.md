@@ -294,6 +294,15 @@ cmake --build build -j8
     `headless`，应用服务 `app`，算法 `core`，UI/交互 `desktop`），用无头原始
     数据和失败的检查定位问题；发现逻辑错误直接修复并补齐回归测试，再提交、
     构建和安装。只有 GUI 产品取舍/视觉方向需要用户决定。
+32. **API 行为变更驱动无头自更新**：用户的新需求只要改变了 `libqimen` 的 API
+    行为、字段、错误语义或盘型流程，Agent 必须主动评估并同步更新无头模式；
+    不等用户提醒，也不询问是否要更新。检查范围至少包括：`headless/headless.cpp`
+    的请求构造与步骤编排、`headless/raw_json.*` 的原始字段映射、
+    `tests/python/test_headless_cli.py` 的字段/步骤断言、`docs/HEADLESS-RAW.md`
+    的 schema 与步骤说明；影响既有 JSON 结构的破坏性变更要递增
+    `kSchemaVersion`。更新后自行构建并运行
+    `./tools/test_on_demand.sh headless`；公共头/ABI 变化时同时运行 `abi`。
+    无头模式必须始终反映当前真实引擎行为，不能停留在旧快照或等待用户发现。
 
 ## 7. 文档
 

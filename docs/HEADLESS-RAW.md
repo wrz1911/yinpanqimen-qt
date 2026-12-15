@@ -181,3 +181,19 @@ qimen_headless --pan shi --time "2026-12-15 19:00:00" --compact \
 - `--headless`：引擎原始数据，无 Qt、无截图、无渲染；
 - `--screenshot` / Qt 离屏：开发期 UI 预览，**不是**无头模式，也不是测试/验收手段；
 - 真实桌面 UI 验收仍走 `./tools/test_on_demand.sh desktop`。
+
+## 6. API 行为变更时由 Agent 自同步
+
+用户提出新需求后，只要 `libqimen` 的 API 行为、字段、错误语义或盘型流程发生
+变化，Agent 就主动更新本接口，不等待用户提醒，也不询问用户是否更新：
+
+1. 检查 `headless/headless.cpp`：请求构造、调用顺序、盘型分支、校验和退出码；
+2. 检查 `headless/raw_json.h` / `raw_json.cpp`：新增/删除/改名字段的完整映射；
+3. 更新 `tests/python/test_headless_cli.py`：步骤断言、字段断言、错误路径；
+4. 更新本文档的 schema、步骤表、下标约定和示例；
+5. 若现有 JSON 结构被破坏，递增 `headless/headless.cpp` 的 `kSchemaVersion`；
+6. 自建并运行 `./tools/test_on_demand.sh headless`；公共头/ABI 变化时再跑
+   `./tools/test_on_demand.sh abi`；必要时由 Agent 自行运行真实桌面验证；
+7. 无头模式始终输出当前引擎的原始真实数据，不能停留在旧字段或旧行为快照。
+
+这是 Agent 的维护责任：用户只关心 GUI 需求与结果，不需要参与上述决定或验收。

@@ -14,7 +14,7 @@
 TimeSelector::TimeSelector(QWidget* parent) : QWidget(parent) {
     auto* layout = new QHBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
-    layout->setSpacing(4);
+    layout->setSpacing(3);
 
     // 宽度按字体实际度量计算，而不是写死像素：Windows 的微软雅黑与
     // Linux 的苹方/Noto 数字宽度、行高不同，固定宽度会在窄窗口里被
@@ -39,19 +39,19 @@ TimeSelector::TimeSelector(QWidget* parent) : QWidget(parent) {
         return box;
     };
 
-    year_ = makeBox(app::limits::kMinYear, app::limits::kMaxYear, 4, false, 88);
-    month_ = makeBox(1, 12, 2, false, 58);
+    year_ = makeBox(app::limits::kMinYear, app::limits::kMaxYear, 4, false, 76);
+    month_ = makeBox(1, 12, 2, true, 56);
     day_ = new NativeComboBox(this);
     day_->setFont(combo_font);
-    day_->setFixedWidth(qMax(58, qCeil(metrics.horizontalAdvance(QStringLiteral("88"))) + chrome));
+    day_->setFixedWidth(qMax(56, qCeil(metrics.horizontalAdvance(QStringLiteral("88"))) + chrome));
     day_->setFixedHeight(box_h);
     connect(day_, &NativeComboBox::currentIndexChanged, this, &TimeSelector::onPartChanged);
-    hour_ = makeBox(0, 23, 2, true, 58);
-    minute_ = makeBox(0, 59, 2, true, 58);
+    hour_ = makeBox(0, 23, 2, true, 56);
+    minute_ = makeBox(0, 59, 2, true, 56);
 
     auto addSeparator = [&](const QString& text) {
         auto* label = new QLabel(text, this);
-        label->setFixedWidth(6);
+        label->setFixedWidth(8);
         label->setAlignment(Qt::AlignCenter);
         label->setFont(Theme::instance().uiFont(13));
         label->setProperty("role", "muted");
@@ -102,7 +102,7 @@ void TimeSelector::rebuildDays(int year, int month, int keepDay) {
     const QSignalBlocker blocker(day_);
     const int days = QDate(year, month, 1).daysInMonth();
     day_->clear();
-    for (int d = 1; d <= days; ++d) day_->addItem(QString::number(d));
+    for (int d = 1; d <= days; ++d) day_->addItem(QStringLiteral("%1").arg(d, 2, 10, QChar('0')));
     day_->setCurrentIndex(qBound(1, keepDay, days) - 1);
 }
 

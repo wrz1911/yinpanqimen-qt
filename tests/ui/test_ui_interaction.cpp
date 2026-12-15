@@ -33,6 +33,7 @@
 #include "panels/jinkou_view.h"
 #include "panels/native_combo_box.h"
 #include "panels/native_list.h"
+#include "panels/time_selector.h"
 #include "render/help_parser.h"
 #include "render/mingli_view.h"
 #include "services/history_store.h"
@@ -189,6 +190,38 @@ private slots:
         QCoreApplication::processEvents();
         QCOMPARE(controller->shanXiangDegree(), 123);
         QTRY_VERIFY(summary->text() != before);
+    }
+
+    void topBarEditorHeightsStayUniform() {
+        auto window = makeWindow();
+        auto* controller = window->findChild<SessionController*>();
+        QVERIFY(controller);
+        QWidget* top_bar = window->findChild<QWidget*>(QStringLiteral("topBar"));
+        QVERIFY(top_bar);
+        for (NativeComboBox* combo : top_bar->findChildren<NativeComboBox*>()) {
+            QCOMPARE(combo->height(), 30);
+        }
+
+        QVERIFY(clickNavRow(*window, 3));
+        QTRY_VERIFY(controller->panType() == qimen::PanType::ShanXiang);
+        QSpinBox* degree = findByAccessibleName<QSpinBox>(*window, QStringLiteral("山向角度"));
+        QSpinBox* year = findByAccessibleName<QSpinBox>(*window, QStringLiteral("山向年份"));
+        QVERIFY(degree);
+        QVERIFY(year);
+        QCOMPARE(degree->height(), 30);
+        QCOMPARE(year->height(), 30);
+
+        QVERIFY(clickNavRow(*window, 5));
+        QTRY_VERIFY(controller->panType() == qimen::PanType::MingLi);
+        QLineEdit* name = findByAccessibleName<QLineEdit>(*window, QStringLiteral("姓名"));
+        QVERIFY(name);
+        QCOMPARE(name->height(), 30);
+        auto* selector =
+            findByAccessibleName<TimeSelector>(*window, QStringLiteral("出生时间"));
+        QVERIFY(selector);
+        for (NativeComboBox* combo : selector->findChildren<NativeComboBox*>()) {
+            QCOMPARE(combo->height(), 30);
+        }
     }
 
     void xinpanDialogAppliesFill() {

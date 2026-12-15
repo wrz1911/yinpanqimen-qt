@@ -195,6 +195,13 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 22. **穿壬贵人**：默认按占时昼夜取（昼用阳贵、夜用阴贵），用神干起贵人；并保持
     `NobleInfo.sun`=昼夜、天将顺逆另按贵人临地盘。不要加冬至/夏至分阴阳贵的
     模式；请求里的阳贵/阴贵仅作为手动覆盖。
+23. **顶栏控件尺寸**：顶栏编辑控件统一 30px 高与 `uiFont(13)`；`QSpinBox`、
+    `QLineEdit` 的默认字体和 sizeHint 来自系统，必须显式设字体并固定高度，
+    否则会比 `NativeComboBox` 更高。时间选择器最小宽度取 `sizeHint()`，
+    不要再写死 360，否则末尾多出空白、与相邻控件间距失衡。
+24. **导航图标**：用 `panIconPixmap(..., dpr)` 按 `devicePixelRatioF()` 光栅化，
+    选中态图标颜色不同，须在主题切换与选中变化时调用 `refreshNavIcons()`；
+    直接用固定 20px 位图会在 HiDPI/分数缩放下发虚。
 
 ## 7. 文档
 

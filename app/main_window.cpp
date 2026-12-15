@@ -198,44 +198,63 @@ private:
     QFont font_;
 };
 
-QIcon panIcon(qimen::PanType type) {
-    QPixmap pm(20, 20);
+// 导航图标：20pt 逻辑网格、统一线宽与圆头笔触，按设备像素比光栅化，
+// 避免 HiDPI/Wayland 分数缩放下 20px 位图被放大发虚。
+QPixmap panIconPixmap(qimen::PanType type, bool selected, qreal dpr) {
+    const qreal scale = dpr > 0.0 ? dpr : 1.0;
+    const int pixels = qRound(20.0 * scale);
+    QPixmap pm(pixels, pixels);
     pm.fill(Qt::transparent);
     QPainter p(&pm);
     p.setRenderHint(QPainter::Antialiasing, true);
-    p.setPen(QPen(Theme::instance().textSecondary(), 1.6));
+    p.scale(scale, scale);
+    const QColor color =
+        selected ? Theme::instance().textPrimary() : Theme::instance().textSecondary();
+    p.setPen(QPen(color, 1.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
     p.setBrush(Qt::NoBrush);
     switch (type) {
         case qimen::PanType::Shi:
-            p.drawEllipse(QRectF(3, 3, 14, 14));
-            p.drawLine(QPointF(10, 10), QPointF(10, 6));
-            p.drawLine(QPointF(10, 10), QPointF(13, 11));
+            p.drawEllipse(QRectF(3.5, 3.5, 13.0, 13.0));
+            p.drawLine(QPointF(10.0, 10.0), QPointF(10.0, 6.4));
+            p.drawLine(QPointF(10.0, 10.0), QPointF(13.1, 11.4));
+            p.setPen(Qt::NoPen);
+            p.setBrush(color);
+            p.drawEllipse(QPointF(10.0, 10.0), 1.1, 1.1);
             break;
         case qimen::PanType::Ke:
-            p.drawEllipse(QRectF(3, 3, 14, 14));
-            p.drawLine(QPointF(10, 10), QPointF(7, 8));
-            p.drawLine(QPointF(10, 10), QPointF(12, 14));
+            p.drawLine(QPointF(5.2, 4.0), QPointF(14.8, 4.0));
+            p.drawLine(QPointF(5.2, 16.0), QPointF(14.8, 16.0));
+            p.drawPolyline(QPolygonF{QPointF(5.8, 4.6), QPointF(10.0, 10.0),
+                                     QPointF(5.8, 15.4)});
+            p.drawPolyline(QPolygonF{QPointF(14.2, 4.6), QPointF(10.0, 10.0),
+                                     QPointF(14.2, 15.4)});
             break;
         case qimen::PanType::Xin:
-            p.drawLine(QPointF(5, 15), QPointF(15, 5));
-            p.drawLine(QPointF(5, 15), QPointF(4, 16));
-            p.drawLine(QPointF(15, 5), QPointF(16, 4));
+            p.drawRoundedRect(QRectF(4.0, 4.0, 12.0, 12.0), 2.6, 2.6);
+            p.drawLine(QPointF(4.0, 10.0), QPointF(16.0, 10.0));
+            p.drawLine(QPointF(10.0, 4.0), QPointF(10.0, 16.0));
+            p.setPen(Qt::NoPen);
+            p.setBrush(color);
+            p.drawEllipse(QPointF(10.0, 10.0), 1.2, 1.2);
             break;
         case qimen::PanType::ShanXiang:
-            p.drawPolyline(QPolygonF{QPointF(2, 16), QPointF(8, 7), QPointF(12, 12),
-                                      QPointF(15, 8), QPointF(18, 16)});
+            p.drawPolyline(QPolygonF{QPointF(3.0, 16.0), QPointF(7.4, 6.6),
+                                     QPointF(10.8, 11.0), QPointF(13.2, 7.4),
+                                     QPointF(17.0, 16.0)});
+            p.drawLine(QPointF(4.6, 16.0), QPointF(15.4, 16.0));
             break;
         case qimen::PanType::ChuanRen:
-            for (int i = 0; i < 3; ++i) {
-                p.drawLine(QPointF(4, 6 + i * 4), QPointF(16, 6 + i * 4));
-            }
+            p.drawLine(QPointF(4.0, 5.4), QPointF(16.0, 5.4));
+            p.drawEllipse(QPointF(10.0, 10.0), 2.2, 2.2);
+            p.drawLine(QPointF(4.0, 14.6), QPointF(16.0, 14.6));
             break;
         case qimen::PanType::MingLi:
-            p.drawEllipse(QRectF(8, 2.5, 4, 4));
-            p.drawArc(QRectF(4, 8, 12, 12), 0, 180 * 16);
+            p.drawEllipse(QRectF(7.8, 3.4, 4.4, 4.4));
+            p.drawArc(QRectF(4.6, 9.6, 10.8, 10.0), 25 * 16, 130 * 16);
             break;
     }
-    return QIcon(pm);
+    pm.setDevicePixelRatio(scale);
+    return pm;
 }
 
 QString panTypeName(qimen::PanType type) {
@@ -473,11 +492,7 @@ void MainWindow::buildUi() {
             if (side_panel_) set_panel_color(side_panel_, Theme::instance().window());
             if (board_host_) set_panel_color(board_host_, Theme::instance().surface());
             if (nav_) {
-                for (int i = 0; i < nav_->count(); ++i) {
-                    const int pan = nav_->itemData(i, Qt::UserRole).toInt();
-                    nav_->setItemIcon(
-                        i, panIcon(static_cast<qimen::PanType>(pan)).pixmap(20, 20));
-                }
+                refreshNavIcons();
                 nav_->viewport()->update();
             }
             applyToolButtonStyles();
@@ -530,14 +545,14 @@ QWidget* MainWindow::buildTopBar() {
     time_selector_ = new TimeSelector(bar);
     time_selector_->setAccessibleName(QStringLiteral("排盘时间"));
     time_selector_->setDateTime(controller_->time());
-    time_selector_->setMinimumWidth(qMax(360, time_selector_->sizeHint().width()));
+    time_selector_->setMinimumWidth(time_selector_->sizeHint().width());
     connect(time_selector_, &TimeSelector::dateTimeChanged, this, &MainWindow::onTimeChanged);
     layout->addWidget(time_selector_);
 
     ml_time_selector_ = new TimeSelector(bar);
     ml_time_selector_->setAccessibleName(QStringLiteral("出生时间"));
     ml_time_selector_->setDateTime(controller_->mingLiTime());
-    ml_time_selector_->setMinimumWidth(qMax(360, ml_time_selector_->sizeHint().width()));
+    ml_time_selector_->setMinimumWidth(ml_time_selector_->sizeHint().width());
     ml_time_selector_->setVisible(false);
     connect(ml_time_selector_, &TimeSelector::dateTimeChanged, this, [this] {
         controller_->setMingLiTime(ml_time_selector_->dateTime());
@@ -550,7 +565,8 @@ QWidget* MainWindow::buildTopBar() {
         custom_ju_->addItem(QString::fromUtf8(option.data(), static_cast<int>(option.size())));
     }
     custom_ju_->setAccessibleName(QStringLiteral("自选局"));
-    custom_ju_->setFixedWidth(82);
+    custom_ju_->setToolTip(QStringLiteral("自选局：自动或指定局数"));
+    custom_ju_->setFixedSize(76, 30);
     connect(custom_ju_, &NativeComboBox::currentIndexChanged, this, &MainWindow::onCustomJuChanged);
     layout->addWidget(custom_ju_);
 
@@ -566,9 +582,10 @@ QWidget* MainWindow::buildTopBar() {
 
     degree_spin_ = new QSpinBox(pan_options_);
     degree_spin_->setAccessibleName(QStringLiteral("山向角度"));
+    degree_spin_->setFont(Theme::instance().uiFont(13));
     degree_spin_->setRange(0, 359);
     degree_spin_->setSuffix(QStringLiteral("°"));
-    degree_spin_->setFixedWidth(78);
+    degree_spin_->setFixedSize(78, 30);
     degree_spin_->setToolTip(QStringLiteral("山向：向角度"));
     pan_options->addWidget(degree_spin_);
 
@@ -579,9 +596,10 @@ QWidget* MainWindow::buildTopBar() {
 
     sx_year_spin_ = new QSpinBox(pan_options_);
     sx_year_spin_->setAccessibleName(QStringLiteral("山向年份"));
+    sx_year_spin_->setFont(Theme::instance().uiFont(13));
     sx_year_spin_->setRange(app::limits::kMinYear, app::limits::kMaxYear);
     sx_year_spin_->setValue(QDate::currentDate().year());
-    sx_year_spin_->setFixedWidth(84);
+    sx_year_spin_->setFixedSize(76, 30);
     sx_year_spin_->setToolTip(QStringLiteral("山向：年份（决定虚拟时柱）"));
     pan_options->addWidget(sx_year_spin_);
 
@@ -594,14 +612,14 @@ QWidget* MainWindow::buildTopBar() {
     shi_ke_combo_ = new NativeComboBox(pan_options_);
     shi_ke_combo_->setAccessibleName(QStringLiteral("穿壬起课类型"));
     shi_ke_combo_->addItems({QStringLiteral("时家"), QStringLiteral("刻家")});
-    shi_ke_combo_->setFixedWidth(76);
+    shi_ke_combo_->setFixedSize(76, 30);
     shi_ke_combo_->setToolTip(QStringLiteral("穿壬：时家 / 刻家"));
     pan_options->addWidget(shi_ke_combo_);
 
     gui_ren_combo_ = new NativeComboBox(pan_options_);
     gui_ren_combo_->setAccessibleName(QStringLiteral("穿壬贵人"));
     gui_ren_combo_->addItems({QStringLiteral("阳贵"), QStringLiteral("阴贵")});
-    gui_ren_combo_->setFixedWidth(76);
+    gui_ren_combo_->setFixedSize(76, 30);
     gui_ren_combo_->setToolTip(QStringLiteral("穿壬：贵人求法"));
     pan_options->addWidget(gui_ren_combo_);
 
@@ -610,21 +628,22 @@ QWidget* MainWindow::buildTopBar() {
     for (const auto& option : qimen::names::kCustomJuOptions) {
         zi_ju_combo_->addItem(QString::fromUtf8(option.data(), static_cast<int>(option.size())));
     }
-    zi_ju_combo_->setFixedWidth(82);
+    zi_ju_combo_->setFixedSize(76, 30);
     zi_ju_combo_->setToolTip(QStringLiteral("穿壬：自选局"));
     pan_options->addWidget(zi_ju_combo_);
 
     gender_combo_ = new NativeComboBox(pan_options_);
     gender_combo_->setAccessibleName(QStringLiteral("命理性别"));
     gender_combo_->addItems({QStringLiteral("乾造"), QStringLiteral("坤造")});
-    gender_combo_->setFixedWidth(76);
+    gender_combo_->setFixedSize(76, 30);
     gender_combo_->setToolTip(QStringLiteral("命理：性别"));
     pan_options->addWidget(gender_combo_);
 
     name_edit_ = new QLineEdit(pan_options_);
     name_edit_->setAccessibleName(QStringLiteral("姓名"));
+    name_edit_->setFont(Theme::instance().uiFont(13));
     name_edit_->setPlaceholderText(QStringLiteral("姓名（可空）"));
-    name_edit_->setFixedWidth(112);
+    name_edit_->setFixedSize(112, 30);
     pan_options->addWidget(name_edit_);
 
     cr_params_ = new QPushButton(QStringLiteral("起课参数"), pan_options_);
@@ -704,7 +723,7 @@ QWidget* MainWindow::buildNav() {
     nav_ = new NativeList(this);
     nav_->setAccessibleName(QStringLiteral("盘型导航"));
     nav_->setIconSize(QSize(20, 20));
-    nav_->setRowHeight(40);
+    nav_->setRowHeight(44);
     nav_->setFixedWidth(184);
     nav_->setSelectionPill(false);
 
@@ -725,7 +744,7 @@ QWidget* MainWindow::buildNav() {
         const QString full = QString::fromUtf8(item.text);
         const int row = nav_->addItem(
             full + QStringLiteral("  %1").arg(std::to_underlying(item.type)),
-            panIcon(item.type).pixmap(20, 20));
+            panIconPixmap(item.type, false, nav_->devicePixelRatioF()));
         nav_->setItemData(row, Qt::UserRole, std::to_underlying(item.type));
         nav_->setItemData(row, Qt::UserRole + 1, full);
         nav_->setItemToolTip(row, full + QStringLiteral("（快捷键 %1）")
@@ -737,7 +756,10 @@ QWidget* MainWindow::buildNav() {
     nav_indicator_ = new NavIndicator(nav_->viewport());
     nav_indicator_->setGeometry(nav_->viewport()->rect());
     nav_indicator_->raise();
-    connect(nav_, &NativeList::currentRowChanged, this, [this](int) { updateNavIndicator(); });
+    connect(nav_, &NativeList::currentRowChanged, this, [this](int) {
+        updateNavIndicator();
+        refreshNavIcons();
+    });
     connect(nav_->verticalScrollBar(), &QScrollBar::valueChanged, this,
             [this](int) { updateNavIndicator(); });
     QTimer::singleShot(0, this, &MainWindow::updateNavIndicator);
@@ -1831,9 +1853,20 @@ void MainWindow::updateNavIndicator() {
         return;
     }
     nav_indicator_->show();
-    nav_indicator_->setTarget(r.center().y(), qMin(20, qMax(10, r.height() - 10)),
+    nav_indicator_->setTarget(r.center().y(), qMin(18, qMax(10, r.height() - 12)),
                               r.height() - 8, nav_->viewport()->width());
     nav_indicator_->raise();
+}
+
+void MainWindow::refreshNavIcons() {
+    if (!nav_) return;
+    const int current = nav_->currentRow();
+    const qreal dpr = nav_->devicePixelRatioF();
+    for (int i = 0; i < nav_->count(); ++i) {
+        const int pan = nav_->itemData(i, Qt::UserRole).toInt();
+        nav_->setItemIcon(
+            i, panIconPixmap(static_cast<qimen::PanType>(pan), i == current, dpr));
+    }
 }
 
 void MainWindow::updateResponsiveNav() {
@@ -2018,7 +2051,7 @@ void MainWindow::syncPanUi() {
     const bool sx = type == qimen::PanType::ShanXiang;
     const bool cr = type == qimen::PanType::ChuanRen;
     const bool ml = type == qimen::PanType::MingLi;
-    pan_options_->setVisible(sx || cr || ml || type == qimen::PanType::Shi);
+    pan_options_->setVisible(sx || cr || ml);
     if (jinkou_jiang_) {
         jinkou_jiang_->setVisible(type == qimen::PanType::Shi ||
                                   type == qimen::PanType::Xin);
@@ -2396,7 +2429,7 @@ void MainWindow::applyMiniMode(bool on) {
     for (auto* selector : {time_selector_, ml_time_selector_}) {
         if (!selector) continue;
         // Mini 下也不能压到内部固定宽度以下，否则年/月/日/时/分会互相挤。
-        selector->setMinimumWidth(qMax(360, selector->sizeHint().width()));
+        selector->setMinimumWidth(selector->sizeHint().width());
     }
     if (app_title_) app_title_->setVisible(!on);
     if (pan_title_) pan_title_->setVisible(!on);

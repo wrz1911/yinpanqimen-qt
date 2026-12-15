@@ -126,6 +126,7 @@ private:
     void resetViewForPanType();
     void syncPanUi();
     void updateResponsiveNav();
+    void refreshNavIcons();
     void applyTabOrder(qimen::PanType type);
     void applyToolButtonStyles();
     void clearRingButtons();

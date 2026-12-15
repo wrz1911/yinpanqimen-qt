@@ -59,7 +59,8 @@ void NativeStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* op
         case PE_FrameLineEdit: {
             painter->save();
             painter->setRenderHint(QPainter::Antialiasing, true);
-            painter->setPen(QPen(theme.border(), 1.0));
+            painter->setPen(QPen(option->state & State_HasFocus ? theme.theme() : theme.border(),
+                                 1.0));
             painter->setBrush(theme.surface());
             painter->drawRoundedRect(field_rect(option->rect), 8, 8);
             painter->restore();
@@ -233,11 +234,14 @@ void NativeStyle::drawComplexControl(ComplexControl control, const QStyleOptionC
             if (!spin) return;
             painter->save();
             painter->setRenderHint(QPainter::Antialiasing, true);
-            painter->setPen(QPen(theme.border(), 1.0));
+            painter->setPen(QPen(spin->state & State_HasFocus ? theme.theme() : theme.border(),
+                                 1.0));
             painter->setBrush(theme.surface());
             painter->drawRoundedRect(field_rect(spin->rect), 8, 8);
-            const QRectF up(spin->rect.right() - 17, spin->rect.top() + 4, 13, 9);
-            const QRectF down(spin->rect.right() - 17, spin->rect.top() + 15, 13, 9);
+            // 上下箭头按控件高度居中，30px 与 36px 等高度下都保持平衡。
+            const qreal center_y = spin->rect.center().y();
+            const QRectF up(spin->rect.right() - 17, center_y - 8.0, 13, 7);
+            const QRectF down(spin->rect.right() - 17, center_y + 1.0, 13, 7);
             painter->setPen(Qt::NoPen);
             painter->setBrush(theme.textSecondary());
             QPolygonF up_arrow;

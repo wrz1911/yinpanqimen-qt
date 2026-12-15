@@ -51,14 +51,14 @@ void NavIndicator::paintEvent(QPaintEvent*) {
     painter.setPen(Qt::NoPen);
 
     // 选中行的淡主题药丸背景，随指示条一起弹簧滑动。
-    if (row_h_ > 0 && width_ > 8) {
+    if (row_h_ > 0 && width_ > 16) {
         QColor wash = Theme::instance().theme();
-        wash.setAlphaF(0.07);
+        wash.setAlphaF(Theme::instance().isDark() ? 0.11 : 0.065);
         painter.setBrush(wash);
         painter.drawRoundedRect(
-            QRectF(4.0, spring_.value - row_h_ / 2.0, width_ - 8.0, row_h_), 8.0, 8.0);
+            QRectF(8.0, spring_.value - row_h_ / 2.0, width_ - 16.0, row_h_), 10.0, 10.0);
     }
 
     painter.setBrush(Theme::instance().theme());
-    painter.drawRoundedRect(QRectF(0.0, spring_.value - bar_h_ / 2.0, 3.0, bar_h_), 1.5, 1.5);
+    painter.drawRoundedRect(QRectF(2.0, spring_.value - bar_h_ / 2.0, 3.0, bar_h_), 1.5, 1.5);
 }

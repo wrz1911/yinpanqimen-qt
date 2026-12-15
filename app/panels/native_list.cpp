@@ -264,14 +264,14 @@ void NativeList::paintItem(QPainter& painter, int index, const QRect& rect) cons
         wash.setAlphaF(0.75);
         painter.setPen(Qt::NoPen);
         painter.setBrush(wash);
-        painter.drawRoundedRect(QRectF(rect).adjusted(4, 4, -4, -4), 8, 8);
+        painter.drawRoundedRect(QRectF(rect).adjusted(8, 4, -8, -4), 10, 10);
     }
     if (selected && selection_pill_) {
         QColor wash = theme.theme();
         wash.setAlphaF(0.07);
         painter.setPen(Qt::NoPen);
         painter.setBrush(wash);
-        painter.drawRoundedRect(QRectF(rect).adjusted(4, 4, -4, -4), 8, 8);
+        painter.drawRoundedRect(QRectF(rect).adjusted(8, 4, -8, -4), 10, 10);
     }
 
     if (!item.icon.isNull()) {
@@ -283,9 +283,9 @@ void NativeList::paintItem(QPainter& painter, int index, const QRect& rect) cons
         pixmap.setDevicePixelRatio(dpr);
         const qreal logical_width = pixmap.width() / dpr;
         const qreal logical_height = pixmap.height() / dpr;
-        const qreal x = compact_ ? rect.center().x() - logical_width / 2.0
-                                 : rect.left() + 12.0;
-        const qreal y = rect.center().y() - logical_height / 2.0;
+        const QPointF center = QRectF(rect).center();
+        const qreal x = compact_ ? center.x() - logical_width / 2.0 : rect.left() + 16.0;
+        const qreal y = center.y() - logical_height / 2.0;
         painter.drawPixmap(QPointF(x, y), pixmap);
     }
     if (compact_) return;
@@ -310,19 +310,25 @@ void NativeList::paintItem(QPainter& painter, int index, const QRect& rect) cons
     const QFont font = theme.uiFont(13, selected ? QFont::DemiBold : QFont::Normal);
     painter.setFont(font);
     painter.setPen(theme.textPrimary());
-    const qreal text_left = rect.left() + (item.icon.isNull() ? 16.0 : 40.0);
-    const qreal text_width = rect.right() - 12.0 - text_left;
+    const qreal text_left = rect.left() + (item.icon.isNull() ? 16.0 : 44.0);
+    // 窄列表右侧留给快捷键键帽，正文与键帽之间保持 6px 间距。
+    const qreal text_width = rect.right() - (number.isEmpty() ? 12.0 : 36.0) - text_left;
     const QString elided =
         QFontMetricsF(font).elidedText(label, Qt::ElideRight, qMax(0, int(text_width)));
     painter.drawText(QRectF(text_left, rect.top(), text_width, rect.height()),
                      Qt::AlignLeft | Qt::AlignVCenter, elided);
 
     if (!number.isEmpty()) {
-        const QFont number_font = theme.uiFont(11);
+        const QRectF key(rect.right() - 30.0, QRectF(rect).center().y() - 9.0, 18.0, 18.0);
+        QColor key_fill = selected ? theme.theme() : theme.surfaceSubtle();
+        key_fill.setAlphaF(selected ? 0.12 : 0.70);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(key_fill);
+        painter.drawRoundedRect(key, 5.0, 5.0);
+        const QFont number_font = theme.uiFont(10, selected ? QFont::DemiBold : QFont::Normal);
         painter.setFont(number_font);
-        painter.setPen(theme.textTertiary());
-        painter.drawText(QRectF(rect.left(), rect.top(), rect.width() - 12.0, rect.height()),
-                         Qt::AlignRight | Qt::AlignVCenter, number);
+        painter.setPen(selected ? theme.theme() : theme.textTertiary());
+        painter.drawText(key, Qt::AlignCenter, number);
     }
 }
 

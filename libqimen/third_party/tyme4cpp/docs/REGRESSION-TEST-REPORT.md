@@ -389,7 +389,7 @@ ctest --test-dir /tmp/tyme-upstream-cmake --output-on-failure
 ### 9.2 fork
 
 ```bash
-cd /home/wrz/Src/yinpanqimen-qt
+cd /path/to/yinpanqimen-qt
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 cmake --build build -j24
 QIMEN_JOBS=24 ./tools/fast_cycle.sh

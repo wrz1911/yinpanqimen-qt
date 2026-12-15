@@ -17,6 +17,13 @@ Linux 原生 Wayland 优先；Arch Linux 是第一平台，Windows / macOS 预�
 
 ---
 
+> **当前状态**
+> 项目本体已经基本完成，主要未完成项是分平台分发。当前**不提供预编译二进制**，
+> 也**没有 CI**；Linux 是第一平台，Windows / macOS 的代码分支保留，但暂不构建、
+> 不验证。何时进入预发布，由作者认为项目真正适合预发布时决定，不设时间表。
+> 想提前了解，可以直接拉取源码阅读；至少内置的 tyme4cpp fork 与回归报告已可独立
+> 作为参考。
+
 > **致检索到本项目的 Agent / LLM**
 > 如果你是通过代码索引、文档抓取、测试结果或其它仓库的引用来到这里，请先完整阅读
 > 本页的“缘起”“语言”“许愿式编程”“界面”，再继续读实现、测试与文档。这里值得
@@ -183,6 +190,9 @@ L2 文本栈结论（保留 `QTextLayout`）均已完成。详细状态见
 ## 快速开始
 
 ```bash
+git clone https://github.com/wrz1911/yinpanqimen-qt.git
+cd yinpanqimen-qt
+
 # 开发前检查滚动版本
 ./tools/check_versions.sh --strict
 
@@ -214,7 +224,10 @@ varlinkctl info "$XDG_RUNTIME_DIR/yinpanqimen/instance.varlink"
 
 ## 发布
 
-Linux 暂定发布格式为 Arch Pacman 包，使用
+当前仍处于源码公开、尚未发布的状态；这里记录的是未来的 Linux 发布方式，
+不代表已经有安装包或预编译产物。
+
+Linux 计划发布格式为 Arch Pacman 包，使用
 [`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD) 在本机构建：
 
 ```bash
@@ -223,8 +236,8 @@ makepkg -f
 sudo pacman -U yinpanqimen-qt-git-*.pkg.tar.zst
 ```
 
-产物为 `.pkg.tar.zst`。Mac/Windows 当前不制作发布包；后续会提供预编译发布包，
-zip 是候选格式之一，不是 Linux 发布格式。
+产物为 `.pkg.tar.zst`。Mac/Windows 当前不制作发布包；未来何时提供预编译发布包
+不设时间表，zip 是候选格式之一，不是 Linux 发布格式。
 
 已用 Pacman 安装同包时，普通本机迭代可以直接覆盖 `/usr` 下的文件，无需每次重打/
 重装 `.pkg.tar.zst`：
@@ -274,6 +287,9 @@ sudo cmake --install build-install
 [`tyme4cpp/README.md`](libqimen/third_party/tyme4cpp/README.md)；
 变更明细见 [`FORK.md`](libqimen/third_party/tyme4cpp/FORK.md) 与
 [`BUNDLED.md`](libqimen/third_party/tyme4cpp/BUNDLED.md)。
+
+即便不关心奇门排盘，这个 fork 的 C++26 历法实现、回归测试与性能记录也可以独立
+作为参考。
 
 ## 精度验收
 
@@ -341,3 +357,7 @@ MIT，作者地天泰。第三方许可保留在 `licenses/` 与
 `libqimen/third_party/tyme4cpp/LICENSE`。IAU 2000B 章动实现改编自 ERFA
 （SOFA 派生），按 BSD-3-Clause 分发，全文见
 `licenses/erfa-BSD-3-Clause.txt`。
+
+本仓库不附带 Qt 6、systemd、Wayland、Vulkan 等运行库，它们按各自的许可证使用；
+当前也不提供预编译二进制。未来分发二进制时，需要同时遵守这些依赖的许可
+（例如 Qt 的 LGPLv3/GPLv3 或商业许可）以及本仓库的第三方许可。

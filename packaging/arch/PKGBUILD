@@ -1,13 +1,13 @@
 # Maintainer: 地天泰 <https://github.com/wrz1911>
 #
-# 本机临时 VCS 打包：默认从本地 Git 仓库读取已提交的 main 分支。
-# 可在命令行用 QIMEN_REPO=/path/to/repo 覆盖源码目录。
+# 公开仓库 VCS 打包预备：默认从 GitHub 读取已提交的 main 分支。
+# 可在命令行用 QIMEN_REPO=<git URL 或 file:// 路径> 覆盖源码来源。
 # 用法：
 #   cd packaging/arch
 #   makepkg -f
 #   sudo pacman -U yinpanqimen-qt-git-*.pkg.tar.zst
 #
-# 正式发布时再改为带版本标签的源码包或 GitHub 仓库地址。
+# 当前没有预编译二进制或已发布安装包；这是未来 Linux 发布的源码打包入口。
 
 pkgname=yinpanqimen-qt-git
 pkgver=0.1.0.r337.gbec4b86
@@ -45,8 +45,8 @@ optdepends=(
 provides=('yinpanqimen-qt')
 conflicts=('yinpanqimen-qt')
 
-_repo="${QIMEN_REPO:-/home/wrz/Src/yinpanqimen-qt}"
-source=("${pkgname}::git+file://${_repo}#branch=main")
+_repo="${QIMEN_REPO:-https://github.com/wrz1911/yinpanqimen-qt}"
+source=("${pkgname}::git+${_repo}#branch=main")
 sha256sums=('SKIP')
 
 pkgver() {

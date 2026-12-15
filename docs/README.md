@@ -58,13 +58,7 @@
 
 ## 项目外材料
 
-历史审核、POC、ADR 与开发笔记不进入本仓库，统一放在本机 data 分区：
-
-```text
-/mnt/data/Src/yinpanqimen-dev/docs-archive/
-/mnt/data/Src/yinpanqimen-dev/dev-notes/
-```
-
+历史审核、POC、ADR 与开发笔记不进入本仓库，由维护者在项目外私有归档；
 这些材料只作开发参考，不参与构建，也不出现在 GitHub 提交中。
 
 ## 约定

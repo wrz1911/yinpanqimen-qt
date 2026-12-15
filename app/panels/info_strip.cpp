@@ -59,7 +59,18 @@ QSize InfoStrip::sizeHint() const {
 }
 
 QSize InfoStrip::minimumSizeHint() const {
-    return {480, compact_ ? kCompactHeight : kFullHeight};
+    return {minimumWidthForNoCollision(), compact_ ? kCompactHeight : kFullHeight};
+}
+
+int InfoStrip::minimumWidthForNoCollision() const {
+    if (!left_ || !pillars_ || !right_) return 0;
+    const int count = qMax(1, pillars_->pillarCount());
+    const int margin = compact_ ? 10 : 8;
+    const int gap = compact_ ? 8 : 4;
+    const int column = compact_ ? kCompactMinColumn : kFullMinColumn;
+    return margin * 2 + gap * 2 +
+           left_->sizeHint().width() + right_->sizeHint().width() +
+           count * column;
 }
 
 void InfoStrip::resizeEvent(QResizeEvent* event) {

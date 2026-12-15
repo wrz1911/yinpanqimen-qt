@@ -224,6 +224,30 @@ private slots:
         QVERIFY(qAbs(strip.pillars()->geometry().center().x() - 688 / 2) <= 1);
     }
 
+    void minimumWindowWidthFollowsCollisionFreeLayout() {
+        auto window = makeWindow();
+        auto* controller = window->findChild<SessionController*>();
+        QVERIFY(controller);
+        QWidget* top_bar = window->findChild<QWidget*>(QStringLiteral("topBar"));
+        QVERIFY(top_bar);
+        QVERIFY(top_bar->layout());
+
+        QVERIFY(clickNavRow(*window, 5));
+        QTRY_VERIFY(controller->panType() == qimen::PanType::MingLi);
+        QCoreApplication::processEvents();
+
+        const int top_need = top_bar->layout()->minimumSize().width();
+        const int central_need =
+            window->centralWidget()->layout()->minimumSize().width();
+        QVERIFY2(window->minimumWidth() >= top_need,
+                 qPrintable(QStringLiteral("最小宽度 %1 小于顶栏碰撞下限 %2")
+                                .arg(window->minimumWidth()).arg(top_need)));
+        QVERIFY2(window->minimumWidth() >= central_need,
+                 qPrintable(QStringLiteral("最小宽度 %1 小于中央布局碰撞下限 %2")
+                                .arg(window->minimumWidth()).arg(central_need)));
+        QVERIFY(window->width() >= window->minimumWidth());
+    }
+
     void themeCycleRefreshesPanels() {
         auto window = makeWindow();
         Theme& theme = Theme::instance();

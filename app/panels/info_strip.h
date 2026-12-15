@@ -21,6 +21,8 @@ public:
     void setCompact(bool compact);
     bool isCompact() const { return compact_; }
     void relayout();
+    // 左右信息 + 四柱都按最小列宽排布、互不碰撞所需的宽度。
+    int minimumWidthForNoCollision() const;
 
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;

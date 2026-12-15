@@ -284,7 +284,8 @@ MainWindow::MainWindow(bool software_backdrop, QWidget* parent)
     connect(save_shortcut, &QShortcut::activated, this, &MainWindow::saveHistory);
 
     resize(1440, 920);
-    setMinimumSize(1200, 700);
+    const QSize collision_minimum = collisionFreeMinimumSize();
+    if (!collision_minimum.isEmpty()) setMinimumSize(collision_minimum);
     setWindowTitle(QStringLiteral("阴盘奇门遁甲"));
 
     QSettings settings(qimen::paths::settingsFile(), QSettings::IniFormat);
@@ -318,7 +319,6 @@ void MainWindow::fitToScreen() {
     if (available.width() <= 0 || available.height() <= 0) return;
 
     QSize current = size();
-    QSize desired_minimum(1200, 700);
     if (mini_mode_) {
         // Mini 的宽度由顶栏内容决定；高度给 680，屏幕逻辑高不足时按 cap 收缩。
         int needed = 720;
@@ -327,7 +327,12 @@ void MainWindow::fitToScreen() {
             needed = qMax(needed, top_bar_->layout()->sizeHint().width() + 24);
         }
         current = QSize(needed, 680);
-        desired_minimum = QSize(qMax(600, needed), 560);
+    }
+    // 元素碰撞检测：顶栏、信息条、侧栏与盘面容器的 layout 最小尺寸，
+    // 就是所有可见元素互不重叠所需的尺寸；不再写死 1200×700。
+    QSize desired_minimum = collisionFreeMinimumSize();
+    if (desired_minimum.isEmpty()) {
+        desired_minimum = mini_mode_ ? QSize(600, 560) : QSize(1200, 700);
     }
 
     // 给标题栏与任务栏留余量，避免 125%/150% 缩放下逻辑分辨率不足时溢出。
@@ -344,6 +349,47 @@ void MainWindow::fitToScreen() {
         frame.right() > available.right() || frame.bottom() > available.bottom()) {
         move(available.center() - rect().center());
     }
+}
+
+QSize MainWindow::collisionFreeMinimumSize() const {
+    QSize required;
+    // 顶栏直接参与碰撞检测：分钟下拉与命理性别框曾在 1200 宽时被压到重叠。
+    if (top_bar_ && top_bar_->layout()) {
+        required.setWidth(qMax(required.width(),
+                               top_bar_->layout()->minimumSize().width()));
+    }
+    if (centralWidget() && centralWidget()->layout()) {
+        const QSize central = centralWidget()->layout()->minimumSize();
+        required.setWidth(qMax(required.width(), central.width()));
+        required.setHeight(qMax(required.height(), central.height()));
+    }
+    if (info_strip_) {
+        required.setWidth(qMax(required.width(),
+                               info_strip_->minimumWidthForNoCollision()));
+    }
+    return required;
+}
+
+void MainWindow::applyCollisionMinimumSize() {
+    const QSize required = collisionFreeMinimumSize();
+    if (required.isEmpty()) return;
+
+    QSize minimum = required;
+    QScreen* screen = QGuiApplication::screenAt(geometry().center());
+    if (screen == nullptr) screen = QGuiApplication::primaryScreen();
+    if (screen) {
+        const QRect available = screen->availableGeometry();
+        if (available.width() > 0 && available.height() > 0) {
+            // 与 fitToScreen 相同：屏幕不够大时不能让最小尺寸越出可用区。
+            minimum = qimen::ui::fit_window_to_available(
+                          size(), required, available).minimum;
+        }
+    }
+    if (minimumSize() != minimum) setMinimumSize(minimum);
+    if (windowState() & (Qt::WindowMaximized | Qt::WindowFullScreen)) return;
+    const QSize target(qMax(width(), minimum.width()),
+                       qMax(height(), minimum.height()));
+    if (target != size()) resize(target);
 }
 
 void MainWindow::selectPanType(int index) {
@@ -540,19 +586,6 @@ QWidget* MainWindow::buildTopBar() {
     auto* layout = new QHBoxLayout(bar);
     layout->setContentsMargins(16, 8, 12, 8);
     layout->setSpacing(8);
-
-    auto* title = new QLabel(QStringLiteral("☯ 阴盘奇门遁甲"), bar);
-    title->setFont(Theme::instance().titleFont(16, QFont::DemiBold));
-    layout->addWidget(title);
-    app_title_ = title;
-
-    auto* subtitle = new QLabel(panTypeName(controller_->panType()), bar);
-    subtitle->setObjectName("panTypeLabel");
-    subtitle->setFont(Theme::instance().uiFont(13));
-    subtitle->setProperty("role", "accent");
-    layout->addWidget(subtitle);
-    pan_title_ = subtitle;
-    layout->addSpacing(12);
 
     time_selector_ = new TimeSelector(bar);
     time_selector_->setAccessibleName(QStringLiteral("排盘时间"));
@@ -1923,27 +1956,6 @@ void MainWindow::updateResponsiveNav() {
         }
     }
 
-    if (mini_mode_) {
-        updateNavIndicator();
-        return;
-    }
-    // 顶栏优先保证时间选择器完整：宽度不够时先折叠标题/盘型名，而不是让
-    // 固定宽度的下拉框被压缩、裁切（1.5 倍缩放会把逻辑宽度进一步收紧）。
-    bool show_titles = true;
-    if (top_bar_ && top_bar_->layout() && (app_title_ || pan_title_)) {
-        if (app_title_) app_title_->setVisible(true);
-        if (pan_title_) pan_title_->setVisible(true);
-        top_bar_->layout()->activate();
-        const int available = top_bar_->width();
-        if (available > 0 && top_bar_->layout()->minimumSize().width() > available) {
-            show_titles = false;
-        }
-        if (app_title_) app_title_->setVisible(show_titles);
-        if (pan_title_) pan_title_->setVisible(show_titles);
-    } else {
-        if (app_title_) app_title_->setVisible(true);
-        if (pan_title_) pan_title_->setVisible(true);
-    }
     updateNavIndicator();
 }
 
@@ -2044,6 +2056,7 @@ void MainWindow::onPanTypeChanged(int row) {
     }
 
     refreshChart();
+    applyCollisionMinimumSize();
 }
 
 void MainWindow::clearRingButtons() {
@@ -2181,10 +2194,6 @@ void MainWindow::syncPanUi() {
     gender_combo_->setVisible(ml);
     name_edit_->setVisible(ml);
 
-    if (auto* subtitle = findChild<QLabel*>("panTypeLabel")) {
-        subtitle->setText(panTypeName(type));
-    }
-
     const bool show_steps = type != qimen::PanType::Xin && type != qimen::PanType::ShanXiang;
     step_back_->setVisible(show_steps);
     step_forward_->setVisible(show_steps);
@@ -2193,6 +2202,7 @@ void MainWindow::syncPanUi() {
     xin_edit_->setVisible(type == qimen::PanType::Xin);
     if (board_) board_->animateContentIn();
     updateResponsiveNav();
+    applyCollisionMinimumSize();
 }
 
 void MainWindow::resetViewForPanType() {
@@ -2472,8 +2482,6 @@ void MainWindow::applyMiniMode(bool on) {
         // Mini 下也不能压到内部固定宽度以下，否则年/月/日/时/分会互相挤。
         selector->setMinimumWidth(selector->sizeHint().width());
     }
-    if (app_title_) app_title_->setVisible(!on);
-    if (pan_title_) pan_title_->setVisible(!on);
     if (top_bar_) top_bar_->setFixedHeight(on ? 44 : 56);
     if (top_bar_) {
         if (auto* layout = qobject_cast<QHBoxLayout*>(top_bar_->layout())) {
@@ -2517,6 +2525,7 @@ void MainWindow::applyMiniMode(bool on) {
         const int nav = narrow ? 56 : 184;
         splitter_->setSizes({nav, qMax(320, total - nav - 380), 380});
     }
+    applyCollisionMinimumSize();
     // 提示放到窗口标题，不占布局空间（小窗里每一行都宝贵）。
     onNotice(QString());
     setWindowTitle(on ? QStringLiteral("阴盘奇门遁甲 · 双击中宫启用完整模式，或按 Esc")

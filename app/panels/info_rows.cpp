@@ -4,6 +4,7 @@
 
 #include <QFontMetricsF>
 #include <QPainter>
+#include <QtMath>
 
 InfoRows::InfoRows(QWidget* parent) : QWidget(parent) {
     setAttribute(Qt::WA_TransparentForMouseEvents);
@@ -35,7 +36,8 @@ QSize InfoRows::sizeHint() const {
         value_w = qMax(value_w, value_fm.horizontalAdvance(item.value));
     }
     const qreal row_h = compact_ ? 16.0 : 16.8;
-    return {int(name_w + 10 + value_w), int(row_h * items_.size())};
+    // 向上取整再多留 1 逻辑像素，避免最长值（如节气时间）最后 1 个字被裁掉。
+    return {int(qCeil(name_w + 10 + value_w)) + 1, int(row_h * items_.size())};
 }
 
 void InfoRows::paintEvent(QPaintEvent*) {

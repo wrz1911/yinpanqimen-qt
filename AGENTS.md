@@ -221,8 +221,12 @@ cmake --build build -j8
     窗口/控件的 DPR，不要用 QScreen 的。顶层窗口与对话框尺寸统一走
     `app/screen_fit.h`（`fit_window_to_available` / `fit_dialog_to_screen`），
     不要再写死 `setMinimumSize(1200,700)` 或固定对话框 `resize`；支持下限
-    1920×1080，150% 时最低逻辑工作区为 1280×720。顶栏标题按顶栏布局最小宽度
-    动态折叠，不要按固定 1200 判断。`MainWindow` 经 `scheduleScreenRefresh()`
+    1920×1080，150% 时最低逻辑工作区为 1280×720。完整模式顶栏不显示应用标题/
+    盘型名（已删除）。最小窗口尺寸由元素碰撞检测得出：取顶栏与中央布局（含
+    信息条）的 `minimumSize()`（各可见元素、间距、边距不重叠所需），不再按
+    固定 1200 判断；`fitToScreen` 用其结果作为最小值，盘型切换或可见性变化后
+    `applyCollisionMinimumSize()` 重算，当前窗口小于新最小值时自动放大（屏幕
+    可用区不足时仍由 `fit_window_to_available` 钳制）。`MainWindow` 经 `scheduleScreenRefresh()`
     响应 `DevicePixelRatioChange` / `screenChanged`，重建导航图标、副盘预览并
     重新 `fitToScreen`；新增的 DPR 位图/缓存必须接入这条刷新链或使用现有
     DPR 感知接口。真实桌面截图是物理像素、KWin 几何是逻辑像素且可能带小数。
@@ -233,7 +237,9 @@ cmake --build build -j8
     全尺寸高 92（标签 11 / 值 12 / 柱标 12 / 干支 21）；Mini 不缩小字号，
     只用更紧的上下边距（高 84）。改字号或高度要同时同步这三个组件。真实桌面
     重拍用 `desktop` scope（含 Mini 截图）；Qt 交互测试
-    `infoStripCentersPillarsAndAvoidsOverlap` 覆盖居中和不重叠。
+    `infoStripCentersPillarsAndAvoidsOverlap` 覆盖居中和不重叠；`InfoRows::sizeHint`
+    向上取整并留 1 逻辑像素，`InfoStrip::minimumWidthForNoCollision()` 是碰撞
+    最小宽度的一部分，避免“节气”等最长值被裁。
 
 ## 7. 文档
 

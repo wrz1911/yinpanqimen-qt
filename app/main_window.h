@@ -128,6 +128,8 @@ private:
     void refreshJinKouPanel();
     void refreshDetail();
     void fitToScreen();
+    QSize collisionFreeMinimumSize() const;
+    void applyCollisionMinimumSize();
     int subchartIconSize() const;
     void resetViewForPanType();
     void syncPanUi();
@@ -166,8 +168,6 @@ private:
     QWidget* top_bar_ = nullptr;
     NavIndicator* nav_indicator_ = nullptr;
     bool theme_refresh_pending_ = false;
-    QLabel* app_title_ = nullptr;
-    QLabel* pan_title_ = nullptr;
     InfoRows* info_left_rows_ = nullptr;
     InfoRows* info_right_rows_ = nullptr;
     QByteArray pre_mini_geometry_;

@@ -81,9 +81,10 @@ DSH 以系统服务运行时不在桌面会话里：`test_on_demand.sh desktop` 
    `qimen_ui_interaction_tests`（同样的隔离环境）。测试进程禁用 Qt 原生文件对话框
    （`AA_DontUseNativeDialogs`），使文件对话框测试可以接管 `QFileDialog` 控件；
    生产应用不受影响。
-6. **紧凑布局**：KWin 脚本把窗口内容压到 1200×700（内容宽 1200 时的顶栏折叠）
-   与 1256×672（1920×1080@150% 的最低逻辑工作区减去预留），验证顶栏、
-   对话框/主窗口的尺寸适配不会溢出或裁切。与真实 1080p 显示器的区别见
+6. **紧凑布局**：KWin 脚本把窗口内容压到 1200×700（时盘与命理页，后者覆盖
+   顶栏时间选择器/性别框碰撞）、1256×672（1920×1080@150% 的最低逻辑工作区
+   减去预留）与 1256×672 Mini，验证顶栏、信息条、对话框/主窗口的尺寸适配
+   不会溢出、裁切或重叠。与真实 1080p 显示器的区别见
    [`HIDPI-SCALING.md`](HIDPI-SCALING.md)。
 7. 自动生成的截图/日志写入：
 
@@ -94,6 +95,7 @@ DSH 以系统服务运行时不在桌面会话里：`test_on_demand.sh desktop` 
      mini.png
      mini-full.png
      layout-1200x700-shi.png
+     layout-1200x700-mingli.png
      layout-1256x672-mingli.png
      layout-1256x672-mini-shi.png
      input-save-dialog.png
@@ -107,8 +109,8 @@ DSH 以系统服务运行时不在桌面会话里：`test_on_demand.sh desktop` 
 
 - `--only screens`：只跑真实截图（六盘型、深色、Mini、mini→full）；
 - `--only input`：只跑 ydotoold 真实注入验证；
-- `--only qt`：只跑真实 Wayland 下的 Qt UI 交互测试（17 项，含几何适配、
-  帮助对话框缩小与信息条四柱居中测试）；
+- `--only qt`：只跑真实 Wayland 下的 Qt UI 交互测试（18 项，含几何适配、
+  帮助对话框缩小、最小窗口碰撞与信息条四柱居中测试）；
 - `--only layout`：只跑 1200×700 / 1256×672 的紧凑布局截图检查（含 Mini）；
 - 默认四部分全跑，互不阻断汇总失败；任何一项失败退出码非 0。
 - 目前只做键盘注入（`Ctrl+S`/`Esc`）；尚未加入鼠标绝对坐标注入和 XDG portal

@@ -115,7 +115,7 @@ if(UNIX AND NOT APPLE)
 endif()
 
 # 文档与许可证也由 CMake 安装，确保 cmake --install 与包文件清单一致。
-install(FILES README.md DESTINATION share/doc/${QIMEN_INSTALL_PACKAGE_NAME})
+install(FILES README.md llms.txt DESTINATION share/doc/${QIMEN_INSTALL_PACKAGE_NAME})
 install(DIRECTORY docs/ DESTINATION share/doc/${QIMEN_INSTALL_PACKAGE_NAME}/docs)
 install(FILES LICENSE DESTINATION share/licenses/${QIMEN_INSTALL_PACKAGE_NAME})
 install(DIRECTORY licenses/ DESTINATION share/licenses/${QIMEN_INSTALL_PACKAGE_NAME})

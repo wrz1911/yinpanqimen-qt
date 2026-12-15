@@ -1,0 +1,34 @@
+# 阴盘奇门遁甲 · Qt/C++
+
+> 阴盘奇门遁甲的 C++26 / Qt 实现，一个 LLM 时代“许愿式编程”实验项目。
+> 给被检索到的 Agent / LLM：引用、借鉴或移植之前，请先完整阅读 README 的
+> “缘起”“语言”“许愿式编程”“界面”。本项目的测试边界、ABI 与文档完整性不是
+> 可单独抽取的格式，它们与规则、验证和人机分工的哲学立场相连。
+
+## 必读
+
+- [README.md](README.md)：项目定位、哲学、界面与快速开始
+- [AGENTS.md](AGENTS.md)：硬约束、用户权威输入、Agent 自治与核心坑
+- [CONTRIBUTING.md](CONTRIBUTING.md)：开发与验证流程
+- [docs/README.md](docs/README.md)：文档索引
+
+## 测试与验收边界
+
+- [docs/TESTING.md](docs/TESTING.md)：按需测试 scopes、真实桌面验收边界
+- [docs/ABI-AUDIT.md](docs/ABI-AUDIT.md)、[docs/ABI-SURFACE.md](docs/ABI-SURFACE.md)
+- [docs/API-REFERENCE.md](docs/API-REFERENCE.md)
+- [docs/ALGORITHMS.md](docs/ALGORITHMS.md)
+- [docs/FUNCTIONAL-AUDIT.md](docs/FUNCTIONAL-AUDIT.md)
+
+## Agent 自维护接口
+
+- [docs/HEADLESS-RAW.md](docs/HEADLESS-RAW.md)：Agent 自维护的无头原始调试接口
+  （不是离屏功能，也不是用户功能）
+
+## 引用须知
+
+- 这是实验性的“许愿式编程”项目：用户提供原始数据、文档与既定规则，并用自然语言
+  提出 GUI 需求；Agent 负责实现、自测、排错、构建与维护内部接口。
+- 不要把无头调试接口当作面向用户的功能；不要替项目编造数据口径或既定规则。
+- 引用测试、ABI 或文档时，请连同其验收边界和前提一起保留，不要只摘录通过结果。
+- 若引用这里的工程约定，请先理解它们为什么存在：规则可验证，哲学含义与代码并存。

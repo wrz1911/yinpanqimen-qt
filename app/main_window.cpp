@@ -1,6 +1,7 @@
 #include "main_window.h"
 
 #include "app_paths.h"
+#include "screen_fit.h"
 #include "detail_documents.h"
 #include "services/app_limits.h"
 #include "mingli_view.h"
@@ -47,6 +48,7 @@
 #include <QSettings>
 #include <QShortcut>
 #include <QResizeEvent>
+#include <QShowEvent>
 #include <QDialog>
 #include <QFormLayout>
 #include <QFrame>
@@ -76,6 +78,7 @@
 #include <QUrl>
 #include <QVBoxLayout>
 #include <QWidget>
+#include <QWindow>
 
 #include <array>
 #include <string>
@@ -313,18 +316,26 @@ void MainWindow::fitToScreen() {
     const QRect available = screen->availableGeometry();
     if (available.width() <= 0 || available.height() <= 0) return;
 
-    // 屏幕比设计最小值还小时，先降低最小尺寸，保证窗口放得下。
-    setMinimumSize(qMin(1200, available.width()), qMin(700, available.height()));
-
-    if (windowState() & (Qt::WindowMaximized | Qt::WindowFullScreen)) return;
+    QSize current = size();
+    QSize desired_minimum(1200, 700);
+    if (mini_mode_) {
+        // Mini 的宽度由顶栏内容决定；高度给 680，屏幕逻辑高不足时按 cap 收缩。
+        int needed = 720;
+        if (top_bar_ && top_bar_->layout()) {
+            top_bar_->layout()->activate();
+            needed = qMax(needed, top_bar_->layout()->sizeHint().width() + 24);
+        }
+        current = QSize(needed, 680);
+        desired_minimum = QSize(qMax(600, needed), 560);
+    }
 
     // 给标题栏与任务栏留余量，避免 125%/150% 缩放下逻辑分辨率不足时溢出。
-    const QSize cap(qMax(320, available.width() - 24), qMax(240, available.height() - 48));
-    QSize target = size();
-    target.setWidth(qMin(target.width(), cap.width()));
-    target.setHeight(qMin(target.height(), cap.height()));
-    target = target.expandedTo(minimumSize());
-    if (target != size()) resize(target);
+    // 最小尺寸也被 cap 钳住，避免 target.expandedTo(minimumSize()) 又把窗口顶出屏幕。
+    const qimen::ui::WindowFit fit =
+        qimen::ui::fit_window_to_available(current, desired_minimum, available);
+    setMinimumSize(fit.minimum);
+    if (windowState() & (Qt::WindowMaximized | Qt::WindowFullScreen)) return;
+    if (fit.size != size()) resize(fit.size);
 
     // 记忆尺寸/位置可能来自更大的屏幕；越界时重新居中。
     const QRect frame = geometry();
@@ -1682,6 +1693,7 @@ void MainWindow::openHistory() {
         if (importHistory()) rebuild();
     });
     connect(close, &QPushButton::clicked, &dialog, &QDialog::accept);
+    qimen::ui::fit_dialog_to_screen(&dialog, QSize(560, 600));
     fadeInDialog(&dialog);
     dialog.exec();
 }
@@ -1784,6 +1796,7 @@ void MainWindow::openSettings() {
     connect(cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
     layout->addWidget(buttons);
 
+    qimen::ui::fit_dialog_to_screen(&dialog, QSize(460, 240));
     fadeInDialog(&dialog);
     if (dialog.exec() == QDialog::Accepted) {
         setUpdatesEnabled(false);
@@ -1843,6 +1856,39 @@ void MainWindow::resizeEvent(QResizeEvent* event) {
     if (mini_mode_) applyMiniMargins();  // 留白随窗口宽度变化
 }
 
+void MainWindow::showEvent(QShowEvent* event) {
+    QMainWindow::showEvent(event);
+    QWindow* handle = windowHandle();
+    if (!handle || window_screen_filter_installed_) return;
+    window_screen_filter_installed_ = true;
+    handle->installEventFilter(this);
+    connect(handle, &QWindow::screenChanged, this, [this](QScreen*) {
+        scheduleScreenRefresh();
+    });
+}
+
+bool MainWindow::eventFilter(QObject* watched, QEvent* event) {
+    if (watched == windowHandle() &&
+        (event->type() == QEvent::DevicePixelRatioChange ||
+         event->type() == QEvent::ScreenChangeInternal)) {
+        scheduleScreenRefresh();
+    }
+    return QMainWindow::eventFilter(watched, event);
+}
+
+void MainWindow::scheduleScreenRefresh() {
+    if (screen_refresh_pending_) return;
+    screen_refresh_pending_ = true;
+    QTimer::singleShot(0, this, [this] {
+        screen_refresh_pending_ = false;
+        // 跨屏或改缩放后，按新 DPR 重建位图缓存并重新适配窗口。
+        refreshNavIcons();
+        refreshSubcharts();
+        fitToScreen();
+        updateResponsiveNav();
+    });
+}
+
 void MainWindow::updateNavIndicator() {
     if (!nav_ || !nav_indicator_) return;
     nav_indicator_->setGeometry(nav_->viewport()->rect());
@@ -1888,11 +1934,27 @@ void MainWindow::updateResponsiveNav() {
         }
     }
 
-    // 窄窗口顶栏优先保证时间选择器完整：标题与上/下局折叠。
-    // 否则固定宽度的时间框会被布局压缩，出现分钟框被裁、文字切断。
-    if (mini_mode_) return;
-    if (app_title_) app_title_->setVisible(!collapsed);
-    if (pan_title_) pan_title_->setVisible(!collapsed);
+    if (mini_mode_) {
+        updateNavIndicator();
+        return;
+    }
+    // 顶栏优先保证时间选择器完整：宽度不够时先折叠标题/盘型名，而不是让
+    // 固定宽度的下拉框被压缩、裁切（1.5 倍缩放会把逻辑宽度进一步收紧）。
+    bool show_titles = true;
+    if (top_bar_ && top_bar_->layout() && (app_title_ || pan_title_)) {
+        if (app_title_) app_title_->setVisible(true);
+        if (pan_title_) pan_title_->setVisible(true);
+        top_bar_->layout()->activate();
+        const int available = top_bar_->width();
+        if (available > 0 && top_bar_->layout()->minimumSize().width() > available) {
+            show_titles = false;
+        }
+        if (app_title_) app_title_->setVisible(show_titles);
+        if (pan_title_) pan_title_->setVisible(show_titles);
+    } else {
+        if (app_title_) app_title_->setVisible(true);
+        if (pan_title_) pan_title_->setVisible(true);
+    }
     updateNavIndicator();
 }
 
@@ -2141,6 +2203,7 @@ void MainWindow::syncPanUi() {
     reset_button_->setVisible(type == qimen::PanType::Xin);
     xin_edit_->setVisible(type == qimen::PanType::Xin);
     if (board_) board_->animateContentIn();
+    updateResponsiveNav();
 }
 
 void MainWindow::resetViewForPanType() {
@@ -2460,37 +2523,22 @@ void MainWindow::applyMiniMode(bool on) {
 
     if (on) {
         pre_mini_geometry_ = saveGeometry();
-        // 窗口宽度自适应：至少容纳顶栏（时间选择器 + 自选局 + 上/下局/此刻），
-        // 屏幕不够时退回可用宽度，避免时间选择器被压到重叠。
-        int needed = 720;
-        if (top_bar_ && top_bar_->layout()) {
-            top_bar_->layout()->activate();
-            needed = qMax(needed, top_bar_->layout()->sizeHint().width() + 24);
-        }
-        int screen_width = 0;
-        if (const QScreen* screen = QGuiApplication::screenAt(mapToGlobal(rect().center()))) {
-            screen_width = screen->availableGeometry().width();
-        } else if (const QScreen* screen = QGuiApplication::primaryScreen()) {
-            screen_width = screen->availableGeometry().width();
-        }
-        const int width = screen_width > 0 ? qMin(needed, screen_width) : needed;
-        // 放宽最小尺寸（默认 1200×700），但保证顶栏完整。
-        setMinimumSize(qMax(600, width), 560);
-        // 小窗：容纳「顶栏 + 紧凑信息栏 + 盘面 + 工具列」。
-        resize(width, 680);
     } else if (!pre_mini_geometry_.isEmpty()) {
-        setMinimumSize(1200, 700);
         restoreGeometry(pre_mini_geometry_);
         pre_mini_geometry_.clear();
-        if (splitter_) {
-            const int total = splitter_->width();
-            const bool narrow = width() < 1200;
-            const int nav = narrow ? 56 : 184;
-            splitter_->setSizes({nav, qMax(320, total - nav - 380), 380});
-        }
     }
     refreshPillars();  // 四柱字号随模式变化，需重建
     applyMiniMargins();
+    // Mini/全窗尺寸都由当前屏幕的可用逻辑区域决定：1.5 倍缩放时逻辑高可能只有
+    // 720（1080p），最小窗口与顶栏必须随屏幕收缩，而不是写死 1200×700/680 高。
+    fitToScreen();
+    updateResponsiveNav();
+    if (!on && splitter_) {
+        const int total = splitter_->width();
+        const bool narrow = width() < 1200;
+        const int nav = narrow ? 56 : 184;
+        splitter_->setSizes({nav, qMax(320, total - nav - 380), 380});
+    }
     // 提示放到窗口标题，不占布局空间（小窗里每一行都宝贵）。
     onNotice(QString());
     setWindowTitle(on ? QStringLiteral("阴盘奇门遁甲 · 双击中宫启用完整模式，或按 Esc")

@@ -30,6 +30,7 @@
 #endif
 
 #include "main_window.h"
+#include "dialogs/help_dialog.h"
 #include "panels/jinkou_view.h"
 #include "panels/native_combo_box.h"
 #include "panels/native_list.h"
@@ -39,6 +40,7 @@
 #include "services/history_store.h"
 #include "services/session_controller.h"
 #include "theme/theme.h"
+#include "screen_fit.h"
 
 namespace {
 
@@ -153,6 +155,31 @@ private slots:
         const QString long_line = QStringLiteral("## ") + QString(20000, QChar(0x7532));
         const UiDocument huge = help_text::parse(long_line);
         QCOMPARE(static_cast<int>(huge.blocks.size()), 1);
+    }
+
+    void uiGeometryFitsSupportedScreens() {
+        const QRect small(0, 0, 1280, 720);
+        const auto full = qimen::ui::fit_window_to_available(
+            QSize(1440, 920), QSize(1200, 700), small);
+        QCOMPARE(full.minimum, QSize(1200, 672));
+        QCOMPARE(full.size, QSize(1256, 672));
+        QCOMPARE(qimen::ui::fit_dialog_size(QSize(920, 820), small), QSize(920, 672));
+        QCOMPARE(qimen::ui::fit_dialog_size(QSize(960, 800), small), QSize(960, 672));
+
+        const QRect current(0, 0, 1707, 960);
+        const auto at_current = qimen::ui::fit_window_to_available(
+            QSize(1440, 920), QSize(1200, 700), current);
+        QCOMPARE(at_current.size, QSize(1440, 912));
+        QCOMPARE(qimen::ui::fit_dialog_size(QSize(920, 820), current),
+                 QSize(920, 820));
+    }
+
+    void helpDialogFitsSmallLogicalScreen() {
+        HelpDialog dialog(QStringLiteral("测试"), QStringLiteral(":/help/jinkou.txt"));
+        qimen::ui::fit_dialog_to_available(&dialog, QSize(920, 820),
+                                           QRect(0, 0, 1280, 720));
+        QCOMPARE(dialog.size(), QSize(920, 672));
+        QVERIFY(dialog.minimumSizeHint().height() <= 672);
     }
 
     void themeCycleRefreshesPanels() {

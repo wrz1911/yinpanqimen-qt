@@ -27,7 +27,7 @@
 ./tools/test_on_demand.sh abi
 ./tools/test_on_demand.sh core
 ./tools/test_on_demand.sh app
-./tools/test_on_demand.sh desktop [--only screens|input|qt]
+./tools/test_on_demand.sh desktop [--only screens|input|qt|layout]
 ```
 
 | scope | 何时触发 | 内容 |
@@ -35,7 +35,7 @@
 | `abi` | `libqimen` 公共头、类型、枚举、公共 ABI 变化 | ABI 门禁（`qimen_abi_docs`、`qimen_abi_docs_selftest`）+ `core` + `app` 回归 |
 | `core` | `libqimen` 内部算法/历法实现变化 | `qimen_unit_tests`、`qimen_rule_oracle_tests` |
 | `app` | 应用服务、持久化、会话状态变化 | `qimen_app_tests` |
-| `desktop` | UI、视觉、交互变化 | 真实 KDE Wayland 会话：Qt UI 交互测试 + 实机截图 + 真实键盘注入 |
+| `desktop` | UI、视觉、交互变化 | 真实 KDE Wayland 会话：Qt UI 交互测试 + 实机截图 + 真实键盘注入 + 紧凑窗口布局检查 |
 
 - scope 之外不跑测试（例如纯文档、脚本、注释改动）；用户明确要求时可以单独运行。
 - 非 desktop scope 走 CTest 标签（`ctest -L <label>`），由
@@ -81,16 +81,22 @@ DSH 以系统服务运行时不在桌面会话里：`test_on_demand.sh desktop` 
    `qimen_ui_interaction_tests`（同样的隔离环境）。测试进程禁用 Qt 原生文件对话框
    （`AA_DontUseNativeDialogs`），使文件对话框测试可以接管 `QFileDialog` 控件；
    生产应用不受影响。
-6. 自动生成的截图/日志写入：
+6. **紧凑布局**：KWin 脚本把窗口内容压到 1200×700（内容宽 1200 时的顶栏折叠）
+   与 1256×672（1920×1080@150% 的最低逻辑工作区减去预留），验证顶栏、
+   对话框/主窗口的尺寸适配不会溢出或裁切。与真实 1080p 显示器的区别见
+   [`HIDPI-SCALING.md`](HIDPI-SCALING.md)。
+7. 自动生成的截图/日志写入：
 
    ```text
    .tmp/desktop/<YYYYMMDD-HHMMSS>/
      pan-1-shi.png ... pan-6-mingli.png
      dark-pan-1.png
      mini-full.png
+     layout-1200x700-shi.png
+     layout-1256x672-mingli.png
      input-save-dialog.png
      qt-ui-interaction.log
-     pan-*.log / ydotoold.log / input.log
+     pan-*.log / layout-*.log / ydotoold.log / input.log
    ```
 
    `.tmp/` 不提交；需要留档的截图由维护者挑选。
@@ -99,8 +105,10 @@ DSH 以系统服务运行时不在桌面会话里：`test_on_demand.sh desktop` 
 
 - `--only screens`：只跑真实截图（六盘型、深色、mini→full）；
 - `--only input`：只跑 ydotoold 真实注入验证；
-- `--only qt`：只跑真实 Wayland 下的 Qt UI 交互测试（14 项）；
-- 默认三部分全跑，互不阻断汇总失败；任何一项失败退出码非 0。
+- `--only qt`：只跑真实 Wayland 下的 Qt UI 交互测试（16 项，含几何适配与
+  帮助对话框缩小测试）；
+- `--only layout`：只跑 1200×700 / 1256×672 的紧凑布局截图检查；
+- 默认四部分全跑，互不阻断汇总失败；任何一项失败退出码非 0。
 - 目前只做键盘注入（`Ctrl+S`/`Esc`）；尚未加入鼠标绝对坐标注入和 XDG portal
   RemoteDesktop 注入。KWin 6 的 Wayland 会话不支持 `wtype`（无
   `zwp_virtual_keyboard_v1`），`xdotool` 只适用于 X11。
@@ -121,4 +129,5 @@ DSH 以系统服务运行时不在桌面会话里：`test_on_demand.sh desktop` 
 - [`tools/test_on_demand.sh`](../tools/test_on_demand.sh)：scope 入口与会话引导；
 - [`tools/desktop_test.py`](../tools/desktop_test.py)：真实桌面验收编排；
 - [`tools/kwin_window.py`](../tools/kwin_window.py)：KWin 窗口查找/激活；
+- [`app/screen_fit.h`](../app/screen_fit.h)：顶层窗口/对话框的逻辑屏幕适配；
 - [`docs/XDG-DESKTOP-TESTING.md`](XDG-DESKTOP-TESTING.md)：调研记录、工具对比与来源。

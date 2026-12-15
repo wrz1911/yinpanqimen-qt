@@ -9,11 +9,11 @@
 #include "native_text_view.h"
 #include "help_parser.h"
 #include "theme.h"
+#include "screen_fit.h"
 
 HelpDialog::HelpDialog(const QString& title, const QString& resource, QWidget* parent)
     : QDialog(parent) {
     setWindowTitle(title);
-    resize(920, 820);
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(14, 14, 14, 14);
     layout->setSpacing(10);
@@ -40,4 +40,5 @@ HelpDialog::HelpDialog(const QString& title, const QString& resource, QWidget* p
     auto* close = buttons->addButton(QStringLiteral("关闭"));
     connect(close, &QPushButton::clicked, this, &QDialog::reject);
     layout->addWidget(buttons);
+    qimen::ui::fit_dialog_to_screen(this, QSize(920, 820));
 }

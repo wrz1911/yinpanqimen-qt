@@ -4,8 +4,9 @@
 
 #include <QEnterEvent>
 #include <QPropertyAnimation>
-#include <QFontMetrics>
+#include <QFontMetricsF>
 #include <QPainter>
+#include <QtMath>
 
 ToolButton::ToolButton(const QString& text, QWidget* parent) : QAbstractButton(parent) {
     setText(text);
@@ -38,8 +39,8 @@ void ToolButton::updatePhase() {
 }
 
 QSize ToolButton::sizeHint() const {
-    const QFontMetrics metrics(font());
-    return {metrics.horizontalAdvance(text()) + 28, 30};
+    const QFontMetricsF metrics(font());
+    return {qCeil(metrics.horizontalAdvance(text())) + 28, 30};
 }
 
 void ToolButton::enterEvent(QEnterEvent* event) {

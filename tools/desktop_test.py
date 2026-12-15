@@ -5,7 +5,8 @@
   * 窗口查找/激活：KWin Scripting D-Bus（tools/kwin_window.py）；
   * 截图：Spectacle 后台模式抓活动窗口（真实合成器输出、真实缩放）；
   * 真实键盘注入：私有 ydotoold + ydotool（按需启动，用完即停）；
-  * Qt 交互测试：qimen_ui_interaction_tests 在真实 Wayland QPA 下运行。
+  * Qt 交互测试：qimen_ui_interaction_tests 在真实 Wayland QPA 下运行；
+  * 紧凑布局：KWin 脚本把窗口压到 1200×700 / 1256×672 验证自缩放自适应。
 
 必须通过 tools/test_on_demand.sh desktop 在用户会话里运行；本脚本要求
 WAYLAND_DISPLAY / XDG_RUNTIME_DIR / DBUS_SESSION_BUS_ADDRESS 已存在。
@@ -305,6 +306,36 @@ def run_qt_ui_tests(isolation: Isolation, build_dir: Path, out_dir: Path) -> flo
     return time.monotonic() - started
 
 
+def run_layout_scenarios(isolation: Isolation, binary: Path,
+                         out_dir: Path) -> dict[str, tuple[int, int]]:
+    """模拟 1080p@150% 的最低逻辑工作区（内容约 1256×672）与 1200 宽窗口。"""
+    scenarios = [
+        ("layout-1200x700-shi",
+         ["--full", "--theme", "light", "--pan", "1"], 1204, 732),
+        ("layout-1256x672-mingli",
+         ["--full", "--theme", "light", "--pan", "6",
+          "--birth", "1992-12-06 08:00"], 1260, 704),
+    ]
+    sizes: dict[str, tuple[int, int]] = {}
+    for name, app_args, width, height in scenarios:
+        app = AppProcess(binary, app_args, isolation.env, out_dir / f"{name}.log")
+        try:
+            wait_main_window(app.proc.pid, timeout=10.0)
+            activate_app(app.proc.pid)
+            try:
+                kwin_window.resize_window(
+                    app.proc.pid, width, height, x=80, y=40, caption=APP_CAPTION)
+            except kwin_window.KWinError as error:
+                raise DesktopError(str(error)) from error
+            time.sleep(0.8)
+            kwin_window.activate_window(pid=app.proc.pid, caption=None, timeout=3.0)
+            time.sleep(0.35)
+            sizes[name] = capture_active_window(out_dir / f"{name}.png")
+        finally:
+            app.close()
+    return sizes
+
+
 def preflight(wanted: set[str], build_dir: Path, app_binary: Path) -> None:
     missing_env = [name for name in ("WAYLAND_DISPLAY", "XDG_RUNTIME_DIR",
                                      "DBUS_SESSION_BUS_ADDRESS")
@@ -317,7 +348,7 @@ def preflight(wanted: set[str], build_dir: Path, app_binary: Path) -> None:
     if os.environ.get("XDG_SESSION_TYPE") != "wayland":
         raise DesktopError("桌面验收只支持真实 Wayland 会话")
     tools: list[str] = []
-    if "screens" in wanted:
+    if wanted & {"screens", "layout"}:
         tools += ["spectacle"]
     if "input" in wanted:
         tools += ["ydotool", "ydotoold"]
@@ -326,12 +357,12 @@ def preflight(wanted: set[str], build_dir: Path, app_binary: Path) -> None:
             raise DesktopError(f"缺少必需工具：{tool}")
     if "input" in wanted and not os.access("/dev/uinput", os.W_OK):
         raise DesktopError("/dev/uinput 不可写：需要 input 组或 ACL 写入权限")
-    if wanted & {"screens", "input"} and not app_binary.is_file():
+    if wanted & {"screens", "input", "layout"} and not app_binary.is_file():
         raise DesktopError(f"缺少应用二进制：{app_binary}（先构建 build 目录）")
     if "qt" in wanted and not (
             build_dir / "tests" / "ui" / "qimen_ui_interaction_tests").is_file():
         raise DesktopError("缺少 qimen_ui_interaction_tests（先构建 build 目录）")
-    if wanted & {"screens", "input"}:
+    if wanted & {"screens", "input", "layout"}:
         try:
             kwin_window.list_windows(pid=-1)
         except kwin_window.KWinError as error:
@@ -343,7 +374,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--build-dir", default=str(ROOT / "build"))
     parser.add_argument("--app", dest="app_binary", default=None)
     parser.add_argument("--out-dir", default=None)
-    parser.add_argument("--only", action="append", choices=["screens", "input", "qt"],
+    parser.add_argument("--only", action="append",
+                        choices=["screens", "input", "qt", "layout"],
                         help="只跑指定部分（可重复；默认全部）")
     return parser.parse_args(argv)
 
@@ -353,7 +385,7 @@ def main(argv: list[str]) -> int:
     build_dir = Path(args.build_dir).resolve()
     app_binary = (Path(args.app_binary).resolve() if args.app_binary
                   else build_dir / "app" / "qimen_app")
-    wanted = set(args.only) if args.only else {"screens", "input", "qt"}
+    wanted = set(args.only) if args.only else {"screens", "input", "qt", "layout"}
     out_dir = (Path(args.out_dir).resolve() if args.out_dir else
                ROOT / ".tmp" / "desktop" / datetime.now().strftime("%Y%m%d-%H%M%S"))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -404,6 +436,15 @@ def main(argv: list[str]) -> int:
             except Exception as error:  # noqa: BLE001
                 failures.append(f"input: {error}")
                 log(f"  [fail] input: {error}")
+
+        if "layout" in wanted:
+            try:
+                sizes = run_layout_scenarios(isolation, app_binary, out_dir)
+                for name, (width, height) in sizes.items():
+                    log(f"  [ok] {name}: {width}x{height} 像素")
+            except Exception as error:  # noqa: BLE001
+                failures.append(f"layout: {error}")
+                log(f"  [fail] layout: {error}")
 
         if "qt" in wanted:
             try:

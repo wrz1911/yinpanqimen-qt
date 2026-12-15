@@ -8,6 +8,7 @@
 #include "native_document.h"
 #include "native_text_view.h"
 #include "typography.h"
+#include "screen_fit.h"
 
 MessageDialog::MessageDialog(QWidget* parent, const QString& title, const QString& text, Kind kind)
     : QDialog(parent) {
@@ -43,7 +44,8 @@ MessageDialog::MessageDialog(QWidget* parent, const QString& title, const QStrin
     layout->addWidget(buttons);
 
     const int rows = qMax(1, static_cast<int>(lines.size()));
-    resize(480, qBound(180, 120 + rows * 26, 440));
+    qimen::ui::fit_dialog_to_screen(
+        this, QSize(480, qBound(180, 120 + rows * 26, 440)));
 }
 
 void MessageDialog::about(QWidget* parent, const QString& title, const QString& text) {

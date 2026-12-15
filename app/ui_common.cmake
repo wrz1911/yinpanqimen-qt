@@ -37,6 +37,8 @@ set(QIMEN_UI_COMMON_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/render/board_widget.h"
     "${CMAKE_CURRENT_LIST_DIR}/main_window.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/main_window.h"
+    "${CMAKE_CURRENT_LIST_DIR}/screen_fit.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/screen_fit.h"
     "${CMAKE_CURRENT_LIST_DIR}/services/app_paths.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/services/app_limits.h"
     "${CMAKE_CURRENT_LIST_DIR}/services/app_paths.h"

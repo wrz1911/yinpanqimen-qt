@@ -14,6 +14,7 @@
 #include "native_text_view.h"
 #include "typography.h"
 #include "theme.h"
+#include "screen_fit.h"
 
 namespace {
 
@@ -98,7 +99,6 @@ UiDocument tip_document(const qimen::content::TermTip& tip) {
 
 TermTipDialog::TermTipDialog(const QString& name, QWidget* parent) : QDialog(parent) {
     setWindowTitle(QStringLiteral("术语 · ") + name);
-    resize(620, 560);
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(14, 14, 14, 14);
     layout->setSpacing(10);
@@ -161,4 +161,5 @@ TermTipDialog::TermTipDialog(const QString& name, QWidget* parent) : QDialog(par
     auto* close = buttons->addButton(QStringLiteral("关闭"));
     connect(close, &QPushButton::clicked, this, &QDialog::reject);
     layout->addWidget(buttons);
+    qimen::ui::fit_dialog_to_screen(this, QSize(620, 560));
 }

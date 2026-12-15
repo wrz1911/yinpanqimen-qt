@@ -20,5 +20,6 @@ private:
     void rebuild();
 
     QPixmap cache_;
+    qreal cache_dpr_ = 0.0;
     bool paint_enabled_ = true;
 };

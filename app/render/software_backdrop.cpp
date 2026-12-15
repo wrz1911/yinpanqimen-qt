@@ -11,6 +11,7 @@ SoftwareBackdrop::SoftwareBackdrop(QWidget* parent) : QWidget(parent) {
     setAutoFillBackground(false);
     connect(&Theme::instance(), &Theme::changed, this, [this] {
         cache_ = QPixmap();
+        cache_dpr_ = 0.0;
         update();
     });
 }
@@ -18,19 +19,24 @@ SoftwareBackdrop::SoftwareBackdrop(QWidget* parent) : QWidget(parent) {
 void SoftwareBackdrop::resizeEvent(QResizeEvent* event) {
     QWidget::resizeEvent(event);
     cache_ = QPixmap();
+    cache_dpr_ = 0.0;
 }
 
 void SoftwareBackdrop::rebuild() {
     const QSize size = this->size();
     if (size.isEmpty()) return;
-    const int scale = qMax(1, qRound(devicePixelRatioF()));
-    cache_ = QPixmap::fromImage(render_backdrop_image(size, scale));
-    cache_.setDevicePixelRatio(scale);
+    const qreal dpr = qMax<qreal>(1.0, devicePixelRatioF());
+    const QSize pixels(qMax(1, qRound(size.width() * dpr)),
+                       qMax(1, qRound(size.height() * dpr)));
+    cache_ = QPixmap::fromImage(render_backdrop_image(size, pixels));
+    cache_.setDevicePixelRatio(dpr);
+    cache_dpr_ = dpr;
 }
 
 void SoftwareBackdrop::paintEvent(QPaintEvent*) {
     if (!paint_enabled_) return;
-    if (cache_.isNull()) rebuild();
+    const qreal dpr = qMax<qreal>(1.0, devicePixelRatioF());
+    if (cache_.isNull() || !qFuzzyCompare(cache_dpr_, dpr)) rebuild();
     QPainter painter(this);
     painter.drawPixmap(0, 0, cache_);
 }
@@ -41,6 +47,9 @@ void SoftwareBackdrop::setPaintEnabled(bool enabled) {
     setAttribute(Qt::WA_OpaquePaintEvent, enabled);
     setAttribute(Qt::WA_TranslucentBackground, !enabled);
     setAutoFillBackground(false);
-    if (enabled) cache_ = QPixmap();
+    if (enabled) {
+        cache_ = QPixmap();
+        cache_dpr_ = 0.0;
+    }
     update();
 }

@@ -7,6 +7,7 @@
 #include "qimen/constants/names.h"
 #include "native_button_row.h"
 #include "native_combo_box.h"
+#include "screen_fit.h"
 
 namespace {
 
@@ -20,7 +21,6 @@ void selectText(NativeComboBox* combo, const std::string& text) {
 ChuanRenDialog::ChuanRenDialog(const qimen::ChartDataOptions& options, QWidget* parent)
     : QDialog(parent) {
     setWindowTitle(QStringLiteral("穿壬 · 起课参数"));
-    resize(360, 300);
     auto* outer = new QVBoxLayout(this);
     outer->setContentsMargins(16, 14, 16, 12);
     outer->setSpacing(10);
@@ -72,6 +72,7 @@ ChuanRenDialog::ChuanRenDialog(const qimen::ChartDataOptions& options, QWidget* 
     connect(ok, &QPushButton::clicked, this, &QDialog::accept);
     connect(cancel, &QPushButton::clicked, this, &QDialog::reject);
     outer->addWidget(buttons);
+    qimen::ui::fit_dialog_to_screen(this, QSize(360, 300));
 }
 
 std::string ChuanRenDialog::yongShen() const {

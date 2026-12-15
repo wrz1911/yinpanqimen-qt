@@ -8,6 +8,7 @@
 命令行：
   kwin_window.py list [--pid PID] [--caption TEXT]
   kwin_window.py activate [--pid PID] [--caption TEXT] [--wait 秒]
+  kwin_window.py resize --pid PID --width W --height H [--x X --y Y]
   kwin_window.py wait-gone [--pid PID] [--caption TEXT] [--wait 秒]
 """
 
@@ -96,6 +97,20 @@ if (target === null) {
     if (target.minimized) target.minimized = false;
     workspace.activeWindow = target;
     if (typeof workspace.raiseWindow === "function") workspace.raiseWindow(target);
+    qimen_report(JSON.stringify({ok: true, found: true, window: qimen_info(target)}));
+}
+""".strip()
+
+SCRIPT_RESIZE = """
+var target = null;
+var windows = qimen_windows();
+for (var i = 0; i < windows.length; ++i) {
+    if (qimen_match(windows[i], %s, %s)) { target = windows[i]; break; }
+}
+if (target === null) {
+    qimen_report(JSON.stringify({ok: true, found: false, window: null}));
+} else {
+    target.frameGeometry = {x: %d, y: %d, width: %d, height: %d};
     qimen_report(JSON.stringify({ok: true, found: true, window: qimen_info(target)}));
 }
 """.strip()
@@ -236,6 +251,20 @@ def activate_window(pid: int | None = None, caption: str | None = None,
         time.sleep(0.15)
 
 
+def resize_window(pid: int | None, width: int, height: int, x: int = 80, y: int = 40,
+                  caption: str | None = None, timeout: float = 5.0) -> dict[str, Any]:
+    """用 KWin 脚本把窗口 frameGeometry 设为逻辑像素尺寸（测试自适应布局用）。"""
+    body = SCRIPT_RESIZE % (_arg(pid), _arg(caption), x, y, width, height)
+    deadline = time.monotonic() + max(0.0, timeout)
+    while True:
+        result = _run_script(body)
+        if result.get("found"):
+            return result["window"]
+        if time.monotonic() >= deadline:
+            raise KWinError(f"未找到窗口（pid={pid}, caption={caption!r}）")
+        time.sleep(0.15)
+
+
 def wait_for_window(pid: int | None = None, caption: str | None = None,
                     timeout: float = 5.0, absent: bool = False) -> list[dict[str, Any]]:
     deadline = time.monotonic() + max(0.0, timeout)
@@ -259,6 +288,14 @@ def main(argv: list[str]) -> int:
         command.add_argument("--caption")
         if name != "list":
             command.add_argument("--wait", type=float, default=5.0)
+    resize = sub.add_parser("resize")
+    resize.add_argument("--pid", type=int)
+    resize.add_argument("--caption")
+    resize.add_argument("--width", type=int, required=True)
+    resize.add_argument("--height", type=int, required=True)
+    resize.add_argument("--x", type=int, default=80)
+    resize.add_argument("--y", type=int, default=40)
+    resize.add_argument("--wait", type=float, default=5.0)
     args = parser.parse_args(argv)
     try:
         if args.command == "list":
@@ -266,6 +303,10 @@ def main(argv: list[str]) -> int:
                              ensure_ascii=False, indent=2))
         elif args.command == "activate":
             window = activate_window(args.pid, args.caption, args.wait)
+            print(json.dumps(window, ensure_ascii=False, indent=2))
+        elif args.command == "resize":
+            window = resize_window(args.pid, args.width, args.height,
+                                   args.x, args.y, args.caption, args.wait)
             print(json.dumps(window, ensure_ascii=False, indent=2))
         else:
             wait_for_window(args.pid, args.caption, args.wait, absent=True)

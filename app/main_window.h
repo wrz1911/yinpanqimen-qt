@@ -21,7 +21,9 @@ class QButtonGroup;
 class NativeComboBox;
 class QFrame;
 class QCloseEvent;
+class QEvent;
 class QKeyEvent;
+class QShowEvent;
 class QDateTime;
 class QSplitter;
 class QLineEdit;
@@ -36,6 +38,7 @@ class NativeTextView;
 class JinKouView;
 class QPushButton;
 class QToolButton;
+class QWindow;
 class QUrl;
 class QHBoxLayout;
 class SessionController;
@@ -105,6 +108,8 @@ protected:
     void closeEvent(QCloseEvent* event) override;
     void keyPressEvent(QKeyEvent* event) override;
     void resizeEvent(QResizeEvent* event) override;
+    void showEvent(QShowEvent* event) override;
+    bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:
     void buildUi();
@@ -127,6 +132,7 @@ private:
     void syncPanUi();
     void updateResponsiveNav();
     void refreshNavIcons();
+    void scheduleScreenRefresh();
     void applyTabOrder(qimen::PanType type);
     void applyToolButtonStyles();
     void clearRingButtons();
@@ -170,6 +176,8 @@ private:
     bool mode_transitions_ready_ = false;
     bool mode_switch_animating_ = false;
     int mode_fade_pending_ = 0;
+    bool screen_refresh_pending_ = false;
+    bool window_screen_filter_installed_ = false;
     QButtonGroup* ring_group_ = nullptr;
 
     ToolButton* ring_tianmen_ = nullptr;

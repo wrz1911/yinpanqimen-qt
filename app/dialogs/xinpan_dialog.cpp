@@ -10,6 +10,7 @@
 #include "qimen/constants/names.h"
 #include "native_button_row.h"
 #include "theme.h"
+#include "screen_fit.h"
 
 namespace {
 
@@ -37,7 +38,6 @@ XinPanDialog::XinPanDialog(const qimen::ChartData& chart, int palace, QWidget* p
       is_yin_(chart.yin_yang != "阳") {
     for (const auto& p : chart.pillars) si_zhu_.push_back(p);
     setWindowTitle(QStringLiteral("布置宫位符号"));
-    resize(640, 590);
     buildUi(chart);
 }
 
@@ -135,6 +135,7 @@ void XinPanDialog::buildUi(const qimen::ChartData& chart) {
     outer->addWidget(buttons);
 
     refreshChips();
+    qimen::ui::fit_dialog_to_screen(this, QSize(640, 590));
 }
 
 void XinPanDialog::showKun2JuSelect() {

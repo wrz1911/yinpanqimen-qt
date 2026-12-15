@@ -13,6 +13,7 @@
 #include <QStyleOptionTab>
 #include <QStyleOptionToolButton>
 #include <QToolButton>
+#include <QtMath>
 
 namespace {
 QColor with_alpha(QColor color, qreal alpha) {
@@ -168,13 +169,19 @@ void NativeStyle::drawControl(ControlElement element, const QStyleOption* option
             QRect content = tool->rect;
             if (flat) content.adjust(4, 0, -4, 0);
             if (!tool->icon.isNull()) {
-                const QPixmap pixmap = tool->icon.pixmap(20, 20);
+                const qreal dpr = painter->device()
+                                      ? painter->device()->devicePixelRatioF()
+                                      : 1.0;
+                const QPixmap pixmap = tool->icon.pixmap(QSize(20, 20), dpr);
+                const QSizeF icon_size = pixmap.deviceIndependentSize();
                 const int text_width = tool->text.isEmpty() ? 0
                                                             : QFontMetrics(font).horizontalAdvance(tool->text);
-                const int total = pixmap.width() + (text_width > 0 ? 6 + text_width : 0);
+                const int total = qCeil(icon_size.width()) +
+                                  (text_width > 0 ? 6 + text_width : 0);
                 int x = content.center().x() - total / 2;
-                painter->drawPixmap(QPoint(x, content.center().y() - pixmap.height() / 2), pixmap);
-                x += pixmap.width() + 6;
+                painter->drawPixmap(
+                    QPointF(x, content.center().y() - icon_size.height() / 2.0), pixmap);
+                x += qCeil(icon_size.width()) + 6;
                 if (!tool->text.isEmpty()) {
                     painter->drawText(QRect(x, content.top(), text_width + 4, content.height()),
                                       Qt::AlignLeft | Qt::AlignVCenter, tool->text);

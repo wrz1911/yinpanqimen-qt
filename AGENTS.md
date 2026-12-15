@@ -216,13 +216,17 @@ cmake --build build -j8
 24. **导航图标**：用 `panIconPixmap(..., dpr)` 按 `devicePixelRatioF()` 光栅化，
     选中态图标颜色不同，须在主题切换与选中变化时调用 `refreshNavIcons()`；
     直接用固定 20px 位图会在 HiDPI/分数缩放下发虚。
-25. **150% 缩放**：KWin 1.5 下 `QWidget/QWindow` 的 DPR 是 1.5，但
+25. **150% 缩放/自适应**：KWin 1.5 下 `QWidget/QWindow` 的 DPR 是 1.5，但
     `QScreen::devicePixelRatio()` 实测是 2；窗口内容、位图和坐标换算一律用
-    窗口/控件的 DPR。真实桌面截图是物理像素、KWin 几何是逻辑像素且可能带小数。
-    `fitToScreen()` 只在构造时调用；`MainWindow` 尚未处理
-    `QEvent::DevicePixelRatioChange`（跨屏/改缩放时导航图标、副盘预览与窗口
-    自适应会过期）；顶栏在内容宽 1200 逻辑像素时会挤掉分钟下拉（1252 正常）。
-    细节与修复顺序见 [`docs/HIDPI-SCALING.md`](docs/HIDPI-SCALING.md)。
+    窗口/控件的 DPR，不要用 QScreen 的。顶层窗口与对话框尺寸统一走
+    `app/screen_fit.h`（`fit_window_to_available` / `fit_dialog_to_screen`），
+    不要再写死 `setMinimumSize(1200,700)` 或固定对话框 `resize`；支持下限
+    1920×1080，150% 时最低逻辑工作区为 1280×720。顶栏标题按顶栏布局最小宽度
+    动态折叠，不要按固定 1200 判断。`MainWindow` 经 `scheduleScreenRefresh()`
+    响应 `DevicePixelRatioChange` / `screenChanged`，重建导航图标、副盘预览并
+    重新 `fitToScreen`；新增的 DPR 位图/缓存必须接入这条刷新链或使用现有
+    DPR 感知接口。真实桌面截图是物理像素、KWin 几何是逻辑像素且可能带小数。
+    细节与验证见 [`docs/HIDPI-SCALING.md`](docs/HIDPI-SCALING.md)。
 
 ## 7. 文档
 
@@ -257,6 +261,7 @@ cmake --build build -j8
 - 环境：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - C++26：[`docs/CXX26.md`](docs/CXX26.md)
 - 渲染：[`docs/rendering/WAYLAND-VULKAN.md`](docs/rendering/WAYLAND-VULKAN.md)
+- 150% 缩放与自适应：[`docs/HIDPI-SCALING.md`](docs/HIDPI-SCALING.md)
 - XDG 真实桌面测试调研：[`docs/XDG-DESKTOP-TESTING.md`](docs/XDG-DESKTOP-TESTING.md)
 - 历史审核/ADR/文本 POC/开发笔记：项目外 data 归档，不提交。
 

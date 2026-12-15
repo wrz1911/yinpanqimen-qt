@@ -42,7 +42,7 @@
 | [`FINAL-AUDIT.md`](FINAL-AUDIT.md) | 收尾边界、保留设计与验证证据 |
 | [`XDG-DESKTOP-TESTING.md`](XDG-DESKTOP-TESTING.md) | XDG 真实桌面测试调研：会话接入、截图/输入注入工具（已实施，规范见 TESTING.md） |
 | [`TESTING.md`](TESTING.md) | 当前测试规范：按需 scopes、真实 KDE Wayland 桌面验收与旧测试迁移 |
-| [`HIDPI-SCALING.md`](HIDPI-SCALING.md) | 150% Wayland 分数缩放分析：实测 DPR、风险清单与修复顺序 |
+| [`HIDPI-SCALING.md`](HIDPI-SCALING.md) | 150% Wayland 分数缩放：实测 DPR、风险清单、修复与验证 |
 
 ## 项目外材料
 

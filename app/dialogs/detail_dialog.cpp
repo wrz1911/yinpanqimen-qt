@@ -17,6 +17,7 @@
 #include "native_text_view.h"
 #include "typography.h"
 #include "theme.h"
+#include "screen_fit.h"
 
 namespace {
 
@@ -82,7 +83,6 @@ void append_content(UiDocument& document, const std::string& text) {
 DetailDialog::DetailDialog(const qimen::ChartData& chart, int palace, QWidget* parent)
     : QDialog(parent) {
     setWindowTitle(QStringLiteral("宫位完整详解"));
-    resize(960, 800);
 
     auto* outer = new QVBoxLayout(this);
     outer->setContentsMargins(12, 12, 12, 12);
@@ -180,6 +180,7 @@ DetailDialog::DetailDialog(const qimen::ChartData& chart, int palace, QWidget* p
     auto* close = buttons->addButton(QStringLiteral("关闭"));
     connect(close, &QPushButton::clicked, this, &QDialog::reject);
     outer->addWidget(buttons);
+    qimen::ui::fit_dialog_to_screen(this, QSize(960, 800));
 }
 
 QWidget* DetailDialog::makeTextPage(const QString& title, const std::string& text) {

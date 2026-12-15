@@ -1,7 +1,8 @@
 # 150% 缩放（Wayland 分数缩放）分析
 
 > 记录日期：2026-12-15。环境：Arch Linux、KWin 6.8.4、Qt 6.12.1、真实 Wayland
-> 会话，输出 DP-3 2560×1440、缩放 1.5。本文只分析，不代表已完成下面的修复建议。
+> 会话，输出 DP-3 2560×1440、缩放 1.5。本文发现的问题已在 2026-12-15 修复，
+> 风险条目保留作回归说明；实施与验证见第 5 节。
 >
 > 分辨率口径：只考虑物理 1920×1080 及以上，低于 1080p 不在支持范围。150% 下
 > 1080p = 1280×720 逻辑像素（支持范围内最低的逻辑工作区），1440p = 1707×960。
@@ -34,8 +35,8 @@ Qt 6 在 Wayland 分数缩放下使用**逻辑坐标**：`QWidget` 的尺寸/布
   即默认的 1440×920 窗口在当前 150% 桌面上已被可用空间约束压缩了高度。
   窗口几何出现小数、截图物理像素与逻辑像素不是整数倍，都是分数缩放的正常结果。
 - 真实 150% 截图：六盘型、深色、mini→full 均无重叠/截断/缺字；导航图标、副盘
-  缩略图、文字阴影使用 DPR 生成，清晰；Vulkan 子表面背景无缝。Qt UI 交互测试
-  14 项在真实 Wayland 通过。
+  缩略图、文字阴影使用 DPR 生成，清晰；Vulkan 子表面背景无缝。修复后 Qt UI
+  交互测试 16 项在真实 Wayland 通过。
 - 把真实窗口用 KWin 脚本压到内容宽 1200（窗口 1204×732 逻辑边框，1.5 下截图
   1800×1050）：顶栏会挤掉「分钟」下拉，「:」与「自动」附近出现重叠。压到
   内容宽 1252（窗口 1256×760）时顶栏正常；临界值在两者之间。
@@ -60,30 +61,30 @@ Qt 6 在 Wayland 分数缩放下使用**逻辑坐标**：`QWidget` 的尺寸/布
 
 ## 4. 风险清单（按优先级）
 
-### R1 运行时 DPR 变化/多屏混合缩放（代码检查发现，未实跑）
+### R1 运行时 DPR 变化/多屏混合缩放（已修复，待跨屏实跑）
 
-`MainWindow` 没有处理 `QEvent::DevicePixelRatioChange`；只有 Vulkan 背景在
-eventFilter 里响应它。导航图标由 `refreshNavIcons()` 在构造、主题切换、选中行
-变化时生成；副盘缩略图由 `refreshSubcharts()` 在图表刷新/主题切换时生成；
-`fitToScreen()` 只在构造时调用。若窗口从 100% 屏拖到 150% 屏、或运行中修改
-显示缩放：
+修复前只有 Vulkan 背景在 eventFilter 里响应 `QEvent::DevicePixelRatioChange`；
+导航图标、副盘缩略图和 `fitToScreen()` 都不会随 DPR/屏幕变化刷新。若窗口从
+100% 屏拖到 150% 屏、或运行中修改显示缩放：旧 DPR 位图被放大发虚；逻辑屏幕
+变小后窗口没有重新 fit。
 
-- 旧 DPR（如 1.0）生成的导航图标/副盘缩略图没有重建 → 在 1.5 屏幕上被放大，
-  发虚；
-- 逻辑屏幕变小后窗口没有重新 fit → 可能超出新的可用区域；
-- 需要重建的子表面/缓存之外，2D 位图缓存不会自动重新生成。
+**已实施**：`MainWindow::showEvent()` 在 `QWindow` 上装事件过滤器并连接
+`QWindow::screenChanged`；`DevicePixelRatioChange` / `ScreenChangeInternal`
+统一调度 `scheduleScreenRefresh()`，下一轮事件循环里依次执行
+`refreshNavIcons()`、`refreshSubcharts()`、`fitToScreen()`、
+`updateResponsiveNav()`。Vulkan 背景继续由自己的 eventFilter 处理
+`DevicePixelRatioChange`；软件背景缓存按实际分数 DPR 重建。
 
-这是 150% 场景最值得先修的代码缺口。建议在窗口事件过滤器中监听
-`DevicePixelRatioChange`（背景已这样做），触发 `refreshNavIcons()`、
-`refreshSubcharts()`、`fitToScreen()`，并检查软件背景（开发预览路径）的缓存。
+尚未在真实双屏混合缩放或运行中改显示缩放下验证（会改动用户桌面会话，列为
+按需人工验证项）。
 
-### R2 逻辑屏幕空间变小 + 固定逻辑尺寸（150% 下的实际风险）
+### R2 逻辑屏幕空间变小 + 固定逻辑尺寸（已修复，1080p@150% 用等效尺寸验证）
 
 150% 把可用逻辑空间缩小为原来的 2/3。按支持的 1080p 下限，最低逻辑工作区是
 1280×720。当前 2560×1440@150%（1707×960 逻辑）实测正常；1920×1080@100%
-是 1920×1080 逻辑，现有固定尺寸都在范围内。**1080p@150% 则仍在支持范围内，
-但当前实现有三处空间不足**（未在真实 1080p 显示器上实跑；数字来自代码与
-KWin 实测，KWin 窗口帧比内容约多 32 逻辑像素高、4 逻辑像素宽）：
+是 1920×1080 逻辑，现有固定尺寸都在范围内。修复前 **1080p@150%** 有三处
+空间不足（数字来自代码与 KWin 实测，KWin 窗口帧比内容约多 32 逻辑像素高、
+4 逻辑像素宽）：
 
 - 主窗口最小内容 1200×700。逻辑高 720 时，内容 700 + 标题栏/边框约 732 >
   720；`fitToScreen()` 的 cap 是 `available.height() - 48`，但随后
@@ -94,13 +95,26 @@ KWin 实测，KWin 窗口帧比内容约多 32 逻辑像素高、4 逻辑像素�
 - 固定尺寸对话框：帮助 920×820、详解 960×800、心盘 640×590、历史 560×600
   等没有按可用逻辑屏高钳制或滚动；720 逻辑高下帮助/详解会超出屏幕。
 
-顶栏宽度：实测内容宽 1200 时会挤掉分钟下拉，内容宽 1252 正常。`fitToScreen()`
-在 1080p@150% 下把窗口内容宽限制在约 1256（`available.width() - 24`），默认宽度
-正常；但窗口最小尺寸仍允许用户拖到 1200，顶栏会再次挤压，因此折叠阈值/最小宽度
-也要修。
+顶栏宽度：修复前实测内容宽 1200 时挤掉分钟下拉、内容宽 1252 正常。
 
-这个类别与 DPR 本身无关，但 150% 让逻辑空间变小，因此在 1080p@150% 这一档是
-必须处理的问题。
+**已实施**：
+
+- `app/screen_fit.h/.cpp` 提供 `fit_window_to_available`、
+  `fit_dialog_size`、`fit_dialog_to_screen`；预留 24 逻辑像素宽、48 逻辑像素高。
+  `fitToScreen()` 用其计算 min 和 target（1080p@150%：可用 1280×720 →
+  最小 1200×672、目标 1256×672）；`applyMiniMode` 不再写死 1200×700/680 高；
+- 所有固定尺寸对话框（帮助 920×820、详解 960×800、术语、心盘、穿壬、文本输入、
+  消息框、历史、设置）在布局完成后调用 `fit_dialog_to_screen` 钳制到可用逻辑屏；
+- 顶栏标题/盘型名不再按固定 1200 宽折叠，而是按顶栏布局最小宽度动态决定：
+  1200 宽时所有盘型都不再裁切（时/刻/穿壬折叠标题，心/山向保留标题）；
+  1256 宽命理折叠标题；1280 宽刻盘可保留标题；
+- `MainWindow` 处理 `DevicePixelRatioChange`/`screenChanged`，见 R1。
+
+**验证**：真实 1.5 会话里用 KWin 脚本强制窗口内容 1200×700、1256×672、1256×728
+等尺寸截图检查（等效 1080p@150% 的最低逻辑工作区）；`qimen_ui_interaction_tests`
+新增 `uiGeometryFitsSupportedScreens`、`helpDialogFitsSmallLogicalScreen`；
+`./tools/test_on_demand.sh desktop --only layout` 常驻执行 1200×700 与
+1256×672 截图检查。未在真实 1920×1080 显示器上实跑（用等效窗口尺寸验证）。
 
 ### R3 1px 线/描边的亚像素观感（较低，视觉层）
 
@@ -125,10 +139,9 @@ DPR。**
 ### R5 字体度量取整（低）
 
 字体度量随 DPR 有亚像素级变化（本机 13px 高度 18.0 → 18.172，宽度不变）。
-`QFontMetricsF` 用于绝大多数布局，`QFontMetrics` 整型只在
-`ToolButton::sizeHint()` 一处；可能偶发 1 逻辑像素的宽度/高度取整差异或省略
-号触发变化。当前 DPR 1.5 的六盘型截图中未观察到截断；需要在更大字体、更多
-语言文本下留意。
+`ToolButton::sizeHint()` 已从整型 `QFontMetrics` 改为 `QFontMetricsF` + `qCeil`；
+其余布局本来就用 `QFontMetricsF`。仍可能偶发 1 逻辑像素的取整差异；当前
+1.5 的六盘型/命理截图中未观察到截断。
 
 ### R6 测试与基准（工程层）
 
@@ -141,7 +154,8 @@ DPR。**
   取整）。
 - 未在 1.5 下验证的路径：鼠标坐标注入（尚未实现）、IME 候选窗位置、
   拖拽/光标图形；键盘注入已验证。
-- 目前 1.5 是固定显示配置；缺失的动态缩放测试见 R1。
+- 1080p@150% 的验证是用 KWin 强制窗口到等效逻辑尺寸，而不是真实切换显示器；
+  动态缩放测试见 R1。
 
 ### R7 性能/内存（低）
 
@@ -152,34 +166,38 @@ DPR。**
 
 ### R8 少数未来路径
 
-- `NativeStyle` 的 `QToolButton` 图标绘制用 `tool->icon.pixmap(20, 20)`，
-  未显式传 DPR；当前没有带图标的 QToolButton（该分支未使用），以后加图标时
-  需要按窗口 DPR 取图。
-- 软件背景（`--screenshot`/测试的 `MainWindow(true)`）用取整后的 DPR
-  （1.5 → 2）生成缓存；这是开发预览路径，不属于正常 GUI。
+- `NativeStyle` 的 `QToolButton` 图标绘制已改为
+  `QIcon::pixmap(QSize(20,20), painter->device()->devicePixelRatioF())`；
+  当前没有带图标的 QToolButton。
+- 软件背景（`--screenshot`/测试的 `MainWindow(true)`）已按实际分数 DPR
+  （1.5 而不是取整 2）生成缓存并标记 DPR；这是开发预览路径，不属于正常 GUI。
 - 应用图标资源是单张 256×256 PNG；窗口管理器/任务栏会缩放，目前没有观察到问题。
 
-## 5. 建议的修复顺序
+## 5. 修复实施（2026-12-15）
 
-1. **处理运行时 DPR 变化**（R1）：在 `MainWindow` 上监听
-   `QEvent::DevicePixelRatioChange` → 重建导航图标、副盘缩略图，重新
-   `fitToScreen()`；验证跨屏幕/修改缩放后的画面。
-2. **1080p@150% 的空间约束**（R2）：把主窗口最小高度/全窗模式在 720 逻辑高下
-   压到可用空间内；把响应式折叠阈值与顶栏真实所需宽度对齐（当前 1200 宽会挤
-   掉分钟框）；对固定尺寸对话框加可用屏幕钳制/滚动；在 1080p@150% 真实会话
-   验证 1200/1256 宽和 720 高。
-3. **可选锐度**（R3）：评估 1px 线按物理像素对齐或改用 2 物理像素线宽；
-   在 100% 与 150% 都对比再决定，避免只修 50%。
-4. **测试补充**：真实桌面下的 1200 宽场景、DPR 变化场景（改显示缩放会改动
-   用户会话，必须按需并征得同意）；1.5 鼠标/IME 人工检查。
-5. 文档截图：README 的界面截图仍是离屏 1x；如果要让文档反映真实观感，应在
+1. **运行时 DPR/屏幕变化**：`MainWindow::showEvent/eventFilter/
+   scheduleScreenRefresh` 已实现；跨屏或改缩放后重建导航图标、副盘缩略图并
+   重新 `fitToScreen`。
+2. **1080p@150% 空间约束**：新增 `app/screen_fit.h/.cpp`，主窗口最小/目标尺寸
+   都不再越过可用逻辑区域；Mini 同样自适应；对话框统一钳制；顶栏标题动态折叠。
+3. **HiDPI 位图路径**：导航图标/副盘/文字阴影原有 DPR 生成；补上工具按钮图标
+   DPR、`ToolButton` 字体度量取整、软件背景分数 DPR。
+4. **按需验证**：`desktop --only layout` 在真实 1.5 会话强制 1200×700 与
+   1256×672 内容尺寸截图；`desktop --only qt` 覆盖新几何测试与帮助窗口缩小测试；
+   完整 `desktop` scope 通过（2026-12-15）。
+5. **仍需人工/按需验证**：真实跨屏/改缩放切换、真实 1920×1080 显示器
+   1080p@150%、1.5 下的鼠标坐标注入与 IME 候选窗；1px 描边锐度是否接受
+   （R3，设计取舍，未做物理像素对齐）。
+6. **文档截图**：README 的界面截图仍是离屏 1x；如要反映真实观感，应在
    150% 真实桌面重新采集（不要与测试基线混用）。
 
 ## 6. 相关代码
 
 - 字体：`app/theme/theme.cpp` 的 `Theme::uiFont/titleFont`（`setPixelSize`）；
+- 屏幕适配：`app/screen_fit.h/.cpp`，以及各对话框构造结尾的
+  `fit_dialog_to_screen` 调用；
 - 主窗口：`app/main_window.cpp` 的 `fitToScreen()`、`refreshNavIcons()`、
-  `refreshSubcharts()`、`updateResponsiveNav()`；
+  `refreshSubcharts()`、`updateResponsiveNav()`、`scheduleScreenRefresh()`；
 - 位图/阴影：`app/panels/native_list.cpp`、`app/render/text_shadow.h`；
 - 原生背景：`app/render/wayland_vulkan_backdrop.cpp`（fractional scale /
   viewport / `DevicePixelRatioChange`）；

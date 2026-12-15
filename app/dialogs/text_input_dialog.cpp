@@ -7,13 +7,13 @@
 #include <QVBoxLayout>
 
 #include "native_button_row.h"
+#include "screen_fit.h"
 
 TextInputDialog::TextInputDialog(QWidget* parent, const QString& title, const QString& label,
                                  const QString& text)
     : QDialog(parent) {
     setWindowTitle(title);
     setModal(true);
-    resize(520, 360);
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(18, 18, 18, 14);
@@ -37,6 +37,7 @@ TextInputDialog::TextInputDialog(QWidget* parent, const QString& title, const QS
     layout->addWidget(buttons);
 
     edit_->setFocus();
+    qimen::ui::fit_dialog_to_screen(this, QSize(520, 360));
 }
 
 std::optional<QString> TextInputDialog::getMultiLineText(QWidget* parent, const QString& title,

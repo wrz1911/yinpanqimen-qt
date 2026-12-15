@@ -85,7 +85,7 @@ ctest -j24                全量通过
   qimen_unit_tests        核心单测 + golden
   qimen_app_tests         APP 服务状态/持久化
   qimen_ui_interaction_tests UI 交互回归（离屏 QtTest）
-  qimen_rule_oracle_tests 独立 JS 规则样例对拍（时盘/神煞/金口诀）
+  qimen_rule_oracle_tests 独立 JS 规则样例对拍（时盘/刻盘/山向/穿壬/命理/神煞/金口诀）
   6 × UI smoke            六盘
   mini/full smoke
 HKO 1901–2100             日期级 0 差异
@@ -95,6 +95,9 @@ GCC 16 / Clang 23         构建通过
 check_core_no_qt          OK
 check_pure_cpp            OK
 ```
+
+> 上面的全日期/全功能 ASan/UBSan 为收尾阶段历史快照；当前验证结果见
+> [`FUNCTIONAL-AUDIT.md`](FUNCTIONAL-AUDIT.md)。
 
 ## 5. 仍明确保留的取舍
 

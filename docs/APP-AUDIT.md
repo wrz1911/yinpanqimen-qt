@@ -98,3 +98,6 @@ ASan/UBSan               全日期 + 全功能矩阵
 GCC/Clang                构建通过
 check_pure_cpp / NoQt    通过
 ```
+
+> 上面的 ASan/UBSan 全日期/全功能矩阵为历史快照；当前验证结果见
+> [`FUNCTIONAL-AUDIT.md`](FUNCTIONAL-AUDIT.md)。

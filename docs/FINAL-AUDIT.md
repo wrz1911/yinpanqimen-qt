@@ -76,13 +76,18 @@ liu_yue / liu_ri / liu_shi
 
 ### 验证门禁
 
-- 全 API golden：`golden_hash = 12368793008998682678`；
+- 全 API golden：`golden_hash = 1261282922915940287`；
 - 24 线程快速循环：`QIMEN_JOBS=24 ./tools/fast_cycle.sh`；
 - HKO 日期级对拍；
 - Zenodo 干支对拍；
 - 全日期 ASan/UBSan 扫描；
 - GCC/Clang 构建；
 - `ctest -j24`。
+
+> 本文件的 ASan/UBSan 全日期扫描与检查数属于收尾阶段历史快照；当前代码验证以
+> [`FUNCTIONAL-AUDIT.md`](FUNCTIONAL-AUDIT.md) 和
+> [`tyme 回归报告`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)
+> 为准。
 
 ## 2. 明确保留的设计
 

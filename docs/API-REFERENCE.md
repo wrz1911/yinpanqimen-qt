@@ -135,7 +135,7 @@ auto bazi = qimen::compute_bazi(request);
 当前基线：
 
 ```text
-golden_hash = 12368793008998682678
+golden_hash = 1261282922915940287
 ```
 
 这是**输出兼容性门禁**，不是数学真值。若有意修改公共输出：

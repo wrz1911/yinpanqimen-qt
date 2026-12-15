@@ -87,6 +87,8 @@ LLM 可以直接阅读中文原文；愿意走深入的远方读者，也不妨�
 - `app`：Qt 6 Widgets 前端，纯 C++ 自绘，不使用 HTML/QSS/QML/WebEngine；
 - 盘面、文本、表格、按钮、信息栏均由 `QPainter` / `QTextLayout` 绘制；
 - 算法、数据与 UI 全部在本仓库维护。
+- 开发方式：LLM 时代的“许愿式编程”实验；用户以自然语言提出 GUI 排盘需求，
+  Agent 负责实现、自测、排错、构建与安装，用户不直接修改代码。
 
 当前状态：六盘型、八字/大运/神煞、心盘、金口诀已完成；纯 C++ UI、L1 自绘控件、
 L2 文本栈结论（保留 `QTextLayout`）均已完成。详细状态见
@@ -96,7 +98,7 @@ L2 文本栈结论（保留 `QTextLayout`）均已完成。详细状态见
 
 **本项目是最新技术验证项目，不是面向大众的兼容性产品。**
 
-- 目标用户：使用最新滚动 Arch + Wayland 的开发者；
+- 目标用户：在最新滚动 Arch + Wayland 上使用本 GUI 的用户；
 - 平台：Linux 原生 Wayland 唯一；X11/XWayland 不支持；
 - CPU：x86-64-v3；Linux/Windows ARM64 为 ARMv9-A；Apple Silicon 走原生 ARM64；
 - 分辨率：物理 1920×1080 起；更低分辨率不在支持范围（150% 下 1080p 为

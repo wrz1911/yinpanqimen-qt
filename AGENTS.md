@@ -14,20 +14,25 @@
 > 7. [`docs/TESTING.md`](docs/TESTING.md)：按需测试 scopes、真实桌面验收；
 > 8. [`CONTRIBUTING.md`](CONTRIBUTING.md)：开发与验证流程。
 
-> **无头模式归属（Agent 自维护，用户默认忽略）**
-> 无头模式是 Agent 自维护、自我排错、自我迭代的内部调试接口；用户不参与，默认
-> 忽略它，只关心 GUI 排盘。CLI 下的排盘只是附带用途，核心是可信赖的原始调试
-> 数据。Agent 可自主决定其 CLI、schema、测试与迭代，不为它增加 GUI 入口，也不
-> 要请用户运行或验收；除非用户明确询问，用户文档/README 不主动曝光它。边界见
-> [`docs/HEADLESS-RAW.md`](docs/HEADLESS-RAW.md)。
+> **项目性质与无头模式归属（许愿式编程 / Agent 自维护）**
+> 本项目是 LLM 时代的实验性“许愿式编程”项目：用户不直接写代码，只用自然语言
+> 提出 GUI 排盘需求并查看 GUI 结果；实现、自测、排错、构建、提交与安装由 Agent
+> 自主完成。无头调试接口是 Agent 获取可信引擎原始数据、避免盲调的必要观察
+> 通道，不是离屏功能，也不是用户功能；用户不参与、默认忽略，只关心 GUI 排盘。
+> CLI 排盘只是附带用途。Agent 可自主决定其 CLI、schema、测试与迭代，不为它增加
+> GUI 入口，也不要请用户运行或验收；除非用户明确询问，用户文档/README 不主动
+> 曝光它。边界见 [`docs/HEADLESS-RAW.md`](docs/HEADLESS-RAW.md)。
 
 ## 1. 定位
 
-Linux 原生 Wayland 优先的阴盘奇门 Qt/C++ 项目，定位为**最新技术实验项目**。
+Linux 原生 Wayland 优先的阴盘奇门 Qt/C++ 项目，定位为 LLM 时代的
+**“许愿式编程”实验项目**。
 
 - `libqimen`：纯 C++ 领域核心，零 Qt，可复用；
 - `app`：Qt 6 Widgets 前端，纯 C++ 自绘；
 - 六盘型：时盘 / 刻盘 / 心盘 / 山向 / 穿壬 / 命理；
+- 开发方式：用户以自然语言提出 GUI 需求，Agent 负责实现、自测、排错与维护；
+  用户不直接写代码；
 - 许可：MIT，作者地天泰。
 
 ## 2. 硬约束
@@ -47,8 +52,9 @@ Linux 原生 Wayland 优先的阴盘奇门 Qt/C++ 项目，定位为**最新技�
   systemd 必须为仓库最新；开发前运行 `./tools/check_versions.sh --strict`。
 - **实验项目边界**：纯实验项目，不是大众兼容产品；过旧发行版、LTS、stable、
   固定版本一概不支持。旧环境只能自行用虚拟机/容器运行受支持的滚动环境。
-- **目标用户**：使用最新滚动 Arch + Wayland 的开发者，不是普通用户；
-  X11/XWayland、旧图形栈、旧特性不维护。
+- **目标用户**：在最新滚动 Arch + Wayland 上使用 GUI 的用户；项目实现与内部
+  验证由 Agent 自主承担，用户不直接写代码；X11/XWayland、旧图形栈、旧特性
+  不维护。
 - **CPU 基线**：x86-64-v3（AVX2/BMI1/BMI2/FMA/LZCNT/POPCNT）；
   Linux/Windows ARM64 为 ARMv9-A；Apple Silicon 走 Xcode/Apple Clang 原生 ARM64。
   更老 CPU、32 位、其它架构不支持；构建期 `-march` + 架构守卫，
@@ -277,7 +283,8 @@ cmake --build build -j8
     习惯设计；心盘宫位编辑等复杂能力优先提供稳定、机器可读的输入/输出和可
     复现的原始数据。修改后 Agent 自行运行 `./tools/test_on_demand.sh headless`
     并更新 schema/文档；破坏性变化递增 `schema_version`。不得要求用户参与
-    无头模式，也不得把它混入 GUI、离屏截图或用户验收流程。
+    无头模式，也不得把它混入 GUI、离屏截图或用户验收流程。排错时优先使用无头
+    原始数据通道，不要把内部验证或排障转嫁给用户。
 
 ## 7. 文档
 

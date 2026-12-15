@@ -99,6 +99,8 @@ L2 文本栈结论（保留 `QTextLayout`）均已完成。详细状态见
 - 目标用户：使用最新滚动 Arch + Wayland 的开发者；
 - 平台：Linux 原生 Wayland 唯一；X11/XWayland 不支持；
 - CPU：x86-64-v3；Linux/Windows ARM64 为 ARMv9-A；Apple Silicon 走原生 ARM64；
+- 分辨率：物理 1920×1080 起；更低分辨率不在支持范围（150% 下 1080p 为
+  1280×720 逻辑像素）；
 - 系统：Linux 只支持 Arch Linux rolling；其他 Linux 发行版不提供安装包、兼容或
   兜底，由用户自行决定是否移植；
 - Windows/macOS：平台代码分支保留；当前暂不构建、不验证，后续仍需制作预编译

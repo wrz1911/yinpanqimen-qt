@@ -69,6 +69,8 @@ Linux 原生 Wayland 优先的阴盘奇门 Qt/C++ 项目，定位为**最新技�
 
 - **UI 纯 C++**：不使用 HTML、QSS/CSS、QML、WebEngine、`.ui`、`.html`；
   禁止新增 `setStyleSheet`、`setHtml`、HTML 字符串生成。
+- **分辨率下限**：物理 1920×1080；低于 1080p 的分辨率不在支持范围，不做兼容。
+  150% 缩放下 1080p 对应逻辑 1280×720，是必须覆盖的最低逻辑工作区。
 - **对话框**：消息框用 `dialogs/message_dialog.*`，多行输入用
   `dialogs/text_input_dialog.*`；不新增 `QMessageBox`/`QInputDialog`。
 - **libqimen 无 Qt/UI 类型**：不 include Qt，不使用 `QString/QColor/UiDocument`。
@@ -214,6 +216,13 @@ cmake --build build -j8
 24. **导航图标**：用 `panIconPixmap(..., dpr)` 按 `devicePixelRatioF()` 光栅化，
     选中态图标颜色不同，须在主题切换与选中变化时调用 `refreshNavIcons()`；
     直接用固定 20px 位图会在 HiDPI/分数缩放下发虚。
+25. **150% 缩放**：KWin 1.5 下 `QWidget/QWindow` 的 DPR 是 1.5，但
+    `QScreen::devicePixelRatio()` 实测是 2；窗口内容、位图和坐标换算一律用
+    窗口/控件的 DPR。真实桌面截图是物理像素、KWin 几何是逻辑像素且可能带小数。
+    `fitToScreen()` 只在构造时调用；`MainWindow` 尚未处理
+    `QEvent::DevicePixelRatioChange`（跨屏/改缩放时导航图标、副盘预览与窗口
+    自适应会过期）；顶栏在内容宽 1200 逻辑像素时会挤掉分钟下拉（1252 正常）。
+    细节与修复顺序见 [`docs/HIDPI-SCALING.md`](docs/HIDPI-SCALING.md)。
 
 ## 7. 文档
 

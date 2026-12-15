@@ -235,6 +235,7 @@ QT_QPA_PLATFORM=offscreen ./build/app/qimen_app --mini --toggle-full --screensho
 - 环境：[`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)
 - C++26：[`docs/CXX26.md`](docs/CXX26.md)
 - 渲染：[`docs/rendering/WAYLAND-VULKAN.md`](docs/rendering/WAYLAND-VULKAN.md)
+- XDG 真实桌面测试调研：[`docs/XDG-DESKTOP-TESTING.md`](docs/XDG-DESKTOP-TESTING.md)
 - 历史审核/ADR/文本 POC/开发笔记：项目外 data 归档，不提交。
 
 ## 8. 许可

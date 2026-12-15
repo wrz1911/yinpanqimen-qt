@@ -40,6 +40,7 @@
 | [`LAYER-BOUNDARIES.md`](LAYER-BOUNDARIES.md) | tyme/libqimen/app 三层职责与迁移记录 |
 | [`FUNCTION-INDEX.md`](FUNCTION-INDEX.md) | 公共函数、返回值、错误和下标速查 |
 | [`FINAL-AUDIT.md`](FINAL-AUDIT.md) | 收尾边界、保留设计与验证证据 |
+| [`XDG-DESKTOP-TESTING.md`](XDG-DESKTOP-TESTING.md) | XDG 真实桌面测试调研：会话接入、截图/输入注入工具与按需测试流程（方案待确认） |
 
 ## 项目外材料
 

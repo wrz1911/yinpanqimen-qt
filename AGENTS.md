@@ -366,11 +366,11 @@ cmake --build build -j8
 - 交叉对拍：[`docs/CROSS-VALIDATION.md`](docs/CROSS-VALIDATION.md)
 - 优化目标：[`docs/OPTIMIZATION-GOALS.md`](docs/OPTIMIZATION-GOALS.md)
 - 算法精度：[`docs/ALGORITHM-ACCURACY.md`](docs/ALGORITHM-ACCURACY.md)
-- tyme 回归报告：[`libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md`](libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)
+- tyme 回归报告：[`tyme 回归测试报告`](https://github.com/wrz1911/tyme4cpp/blob/main/docs/REGRESSION-TEST-REPORT.md)
 - 性能实验：[`docs/PERFORMANCE-EXPERIMENTS.md`](docs/PERFORMANCE-EXPERIMENTS.md)
 - 功能审计：[`docs/FUNCTIONAL-AUDIT.md`](docs/FUNCTIONAL-AUDIT.md)
 - tyme 现代化：[`docs/TYME-MODERNIZATION.md`](docs/TYME-MODERNIZATION.md)
-- tyme 目录：[`libqimen/third_party/tyme4cpp/tyme/README.md`](libqimen/third_party/tyme4cpp/tyme/README.md)
+- tyme 目录：[`tyme/README.md`](https://github.com/wrz1911/tyme4cpp/blob/main/tyme/README.md)
 - ABI 迁移：[`docs/ABI-MODERNIZATION.md`](docs/ABI-MODERNIZATION.md)
 - 公共 API：[`docs/API-REFERENCE.md`](docs/API-REFERENCE.md)
 - ABI 审计：[`docs/ABI-AUDIT.md`](docs/ABI-AUDIT.md)
@@ -396,6 +396,7 @@ cmake --build build -j8
 ## 8. 许可
 
 - 项目 MIT；
-- 内置历法库许可保留在 `libqimen/third_party/tyme4cpp/LICENSE`；
+- 内置历法库许可保留在 `libqimen/third_party/tyme4cpp/LICENSE`；独立仓库许可
+  见 [`tyme4cpp LICENSE`](https://github.com/wrz1911/tyme4cpp/blob/main/LICENSE)；
 - 其他运行时许可保留在 `licenses/`；
 - 不提交开发期外部数据或第三方私有代码。

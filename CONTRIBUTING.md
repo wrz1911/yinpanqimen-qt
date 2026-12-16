@@ -85,6 +85,8 @@ python3 tools/swiss_precision_check.py --swiss-src /tmp/swisseph-src  # 外部 S
 
 - 项目以 MIT 许可发布；提交贡献即表示同意该贡献以 MIT 许可并入本项目；
 - `licenses/`、`libqimen/third_party/tyme4cpp/LICENSE` 等第三方版权与许可声明
+  （tyme4cpp 的独立仓库许可见
+  [`LICENSE`](https://github.com/wrz1911/tyme4cpp/blob/main/LICENSE)）
   必须保留；
 - 不要提交来源不明、无许可或与现有许可不兼容的代码、数据、参考站点资源。
 

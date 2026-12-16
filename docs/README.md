@@ -26,8 +26,8 @@
 | [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md) | 向量化、PGO、浮点与多线程实测结论 |
 | [`FUNCTIONAL-AUDIT.md`](FUNCTIONAL-AUDIT.md) | 全功能矩阵、Sanitizer 结果与剩余提升点 |
 | [`TYME-MODERNIZATION.md`](TYME-MODERNIZATION.md) | tyme 模块拆分、span 名称表与现代化路线 |
-| [`../libqimen/third_party/tyme4cpp/tyme/README.md`](../libqimen/third_party/tyme4cpp/tyme/README.md) | tyme 目录、include 规则与模块边界 |
-| [`../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md) | tyme 回归/精度/性能/上游对拍报告 |
+| [`tyme 库目录说明（独立仓库）`](https://github.com/wrz1911/tyme4cpp/blob/main/tyme/README.md) | tyme 目录、include 规则与模块边界 |
+| [`tyme 回归测试报告（独立仓库）`](https://github.com/wrz1911/tyme4cpp/blob/main/docs/REGRESSION-TEST-REPORT.md) | tyme 回归/精度/性能/上游对拍报告 |
 | [`ABI-MODERNIZATION.md`](ABI-MODERNIZATION.md) | qimen 公共结果结构的破坏性 ABI 迁移说明 |
 | [`API-REFERENCE.md`](API-REFERENCE.md) | 公共 API 入口、错误语义和下标契约 |
 | [`ABI-SURFACE.md`](ABI-SURFACE.md) | 由公共头自动生成的 ABI 字段/枚举表 |
@@ -73,7 +73,7 @@
   历史审计文档中的 `ctest`/UI smoke 记录是当时快照。测试项与标签以
   `tests/CMakeLists.txt` 和各测试注册为准，文档不复制易变的测试总数；
   节气/农历精度、范围与误差方向以
-  [`REGRESSION-TEST-REPORT.md`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)
+  [`tyme 回归测试报告`](https://github.com/wrz1911/tyme4cpp/blob/main/docs/REGRESSION-TEST-REPORT.md)
   为准（秒级残差统一按 project−oracle）；性能数据以
   [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md) 为准。摘要只引用这些
   来源，旧数字明确标注为历史或优化前。

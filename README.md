@@ -22,8 +22,8 @@ Linux 原生 Wayland 优先；Arch Linux 是第一平台，Windows / macOS 预�
 > 如果需要二进制，目前唯一的路径是拉取源码、按“快速开始”自行构建。仓库已经
 > 提供完整源码、文档、复现步骤与环境说明；当前也**没有 CI**。Linux 是第一平台，
 > Windows / macOS 的代码分支保留，但暂不构建、不验证。何时进入预发布，由作者
-> 认为项目真正适合预发布时决定，不设时间表。至少内置的 tyme4cpp fork 与回归
-> 报告已可独立作为参考。
+> 认为项目真正适合预发布时决定，不设时间表。至少独立开源的
+> [tyme4cpp fork](https://github.com/wrz1911/tyme4cpp) 与回归报告已可独立作为参考。
 >
 > 项目长期处于源代码开发状态，**不回避任何 Bug、问题报告或已知限制**；欢迎通过
 > GitHub Issue 反馈问题，或直接提交 Pull Request。
@@ -277,34 +277,34 @@ sudo cmake --install build-install
 | 平台 | 原生 Wayland；Vulkan 1.4 + synchronization2 |
 | 系统 | systemd 262 + sd-varlink；systemd user socket |
 | 构建 | CMake + Ninja；Release LTO 与 Linux 工具链加固 |
-| 历法 | [tyme4cpp](https://github.com/6tail/tyme4cpp)（MIT，内置） |
+| 历法 | [tyme4cpp 独立 fork](https://github.com/wrz1911/tyme4cpp)（MIT） |
 | 测试 | 按需 scopes（`abi`/`core`/`app`/`desktop`）；真实 KDE Wayland 桌面验收 |
 
 版本与编译器细节见 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) 与
 [`docs/CXX26.md`](docs/CXX26.md)。
 
-## 内置 tyme4cpp fork
+## tyme4cpp 独立 fork
 
-`libqimen/third_party/tyme4cpp` 是
-[tyme4cpp](https://github.com/6tail/tyme4cpp) 的 **fork**，不是未修改的上游副本。
+tyme4cpp fork 已作为独立开源项目发布：
+[`wrz1911/tyme4cpp`](https://github.com/wrz1911/tyme4cpp)。本 Qt 分支仍内置一份
+源码快照用于构建；历法库的文档、问题跟进、版本和许可以独立仓库为准。
 
 - 原作者：6tail；许可证：MIT；上游基线：`v1.2.1`（commit
   `a95c11d21c7f82ae1aa5aef2698bad3080757002`）；
-- 本项目**不再跟随上游更新**，fork 随 libqimen 一起演化、一起发布；
+- 独立 fork **不再跟随上游更新**，后续历法修改与版本以独立仓库为准；
 - fork 已升级到 C++26+，拆分 core/calendar/bazi/culture/internal，移除全局
   `using namespace`，修复 `DT_AT` 表长度等历法边界，并加入表驱动/缓存优化；
 - 通用八字神煞与节令/流月日时下沉到 `tyme::bazi`，强类型与
   `string_view` 进入公共契约；新增 API 不冒充上游兼容接口；
 - 与上游共同 API 对比、HKO/Zenodo/Swiss 精度和性能数据见
-  [`回归测试报告`](libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)。
+  [`回归测试报告`](https://github.com/wrz1911/tyme4cpp/blob/main/docs/REGRESSION-TEST-REPORT.md)。
 
 为什么 fork、具体改了什么、维护方式和限制见
-[`tyme4cpp/README.md`](libqimen/third_party/tyme4cpp/README.md)；
-变更明细见 [`FORK.md`](libqimen/third_party/tyme4cpp/FORK.md) 与
-[`BUNDLED.md`](libqimen/third_party/tyme4cpp/BUNDLED.md)。
+[`tyme4cpp/README.md`](https://github.com/wrz1911/tyme4cpp/blob/main/README.md)；
+变更明细见 [`FORK.md`](https://github.com/wrz1911/tyme4cpp/blob/main/FORK.md)。
 
-即便不关心奇门排盘，这个 fork 的 C++26 历法实现、回归测试与性能记录也可以独立
-作为参考。
+即便不关心奇门排盘，这个独立 fork 的 C++26 历法实现、回归测试与性能记录也可以
+独立作为参考。
 
 ## 精度验收
 
@@ -368,8 +368,9 @@ docs/             文档（入口见 docs/README.md）
 
 ## 许可
 
-MIT，作者地天泰。第三方许可保留在 `licenses/` 与
-`libqimen/third_party/tyme4cpp/LICENSE`。IAU 2000B 章动实现改编自 ERFA
+MIT，作者地天泰。第三方许可保留在 `licenses/`；tyme4cpp fork 的 MIT 许可与
+来源以独立仓库的 [`LICENSE`](https://github.com/wrz1911/tyme4cpp/blob/main/LICENSE)
+为准。IAU 2000B 章动实现改编自 ERFA
 （SOFA 派生），按 BSD-3-Clause 分发，全文见
 `licenses/erfa-BSD-3-Clause.txt`。
 

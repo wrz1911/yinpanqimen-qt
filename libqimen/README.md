@@ -48,18 +48,21 @@ ctest --test-dir build --output-on-failure
 
 要求 **C++26（强制基线，不降级）** 与 CMake ≥ 3.25；Qt 仅应用层需要。
 
-## 内置历法库
+## 历法库
 
-通用历法/节气/农历/干支/八字基础规则位于 `third_party/tyme4cpp/`。
-它是上游 v1.2.1 的 **fork**，已做 C++26、目录分层、节气/农历精度修复和性能优化；
-`libqimen` 只保留奇门产品规则、数据适配与错误包装。
+通用历法/节气/农历/干支/八字基础规则由独立开源项目
+[tyme4cpp](https://github.com/wrz1911/tyme4cpp) 提供；当前分支在
+`third_party/tyme4cpp/` 保留一份用于构建的快照。它是上游 v1.2.1 的
+**fork**，已做 C++26、目录分层、节气/农历精度修复和性能优化；`libqimen`
+只保留奇门产品规则、数据适配与错误包装。
 
+- 独立仓库：[`wrz1911/tyme4cpp`](https://github.com/wrz1911/tyme4cpp)
 - 为什么 fork、改了什么、性能与维护边界：
-  [`third_party/tyme4cpp/README.md`](third_party/tyme4cpp/README.md)
+  [`tyme4cpp README`](https://github.com/wrz1911/tyme4cpp/blob/main/README.md)
 - 共同 API 与 HKO/Zenodo/Swiss/上游对照：
-  [`tyme 回归报告`](third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)
-- 上游原文：[`UPSTREAM-README.md`](third_party/tyme4cpp/UPSTREAM-README.md)
-- 版本/许可/构建约束：[`BUNDLED.md`](third_party/tyme4cpp/BUNDLED.md)
+  [`tyme 回归报告`](https://github.com/wrz1911/tyme4cpp/blob/main/docs/REGRESSION-TEST-REPORT.md)
+- 上游原文：
+  [`UPSTREAM-README.md`](https://github.com/wrz1911/tyme4cpp/blob/main/UPSTREAM-README.md)
 
 公共 ABI 面、错误契约和审核范围见
 [`../docs/LIBQIMEN-AUDIT.md`](../docs/LIBQIMEN-AUDIT.md)。
@@ -67,5 +70,5 @@ ctest --test-dir build --output-on-failure
 ## 许可
 
 libqimen 与应用层均以 **MIT** 发布，Copyright (c) 2026 地天泰。
-内置历法库按其 MIT 许可证使用；完整许可见
-[`third_party/tyme4cpp/LICENSE`](third_party/tyme4cpp/LICENSE)。
+内置历法库按其 MIT 许可证使用；独立仓库许可见
+[`tyme4cpp LICENSE`](https://github.com/wrz1911/tyme4cpp/blob/main/LICENSE)。

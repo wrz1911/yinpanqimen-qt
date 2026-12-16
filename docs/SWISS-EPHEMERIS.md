@@ -1,6 +1,6 @@
 # Swiss Ephemeris 调研
 
-> 完整回归测试（含 1900–2052 与 1900–2100 分段、上游 tyme 对照）见 [`libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)。
+> 完整回归测试（含 1900–2052 与 1900–2100 分段、上游 tyme 对照）见 [`tyme 回归测试报告`](https://github.com/wrz1911/tyme4cpp/blob/main/docs/REGRESSION-TEST-REPORT.md)。
 
 > 结论先说：**Swiss Ephemeris 是天文星历的高精度压缩实现，不是中国农历的官方权威，也不能直接并入 MIT 项目。**
 > 适合作为独立验收 oracle，不适合作为 libqimen 的运行时依赖。

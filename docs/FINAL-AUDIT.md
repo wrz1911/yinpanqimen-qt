@@ -86,7 +86,7 @@ liu_yue / liu_ri / liu_shi
 
 > 本文件的 ASan/UBSan 全日期扫描与检查数属于收尾阶段历史快照；当前代码验证以
 > [`FUNCTIONAL-AUDIT.md`](FUNCTIONAL-AUDIT.md) 和
-> [`tyme 回归报告`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)
+> [`tyme 回归报告`](https://github.com/wrz1911/tyme4cpp/blob/main/docs/REGRESSION-TEST-REPORT.md)
 > 为准。
 
 ## 2. 明确保留的设计

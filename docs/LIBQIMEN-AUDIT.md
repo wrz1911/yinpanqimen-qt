@@ -2,7 +2,7 @@
 
 > 目的：确认 `libqimen` 与新 tyme 的分层、公共 ABI、错误契约、测试和文档达到同一维护标准。
 > 详细历史与回归方法见 [`ABI-AUDIT.md`](ABI-AUDIT.md)、[`../libqimen/README.md`](../libqimen/README.md)
-> 和 [`tyme 回归报告`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)。
+> 和 [`tyme 回归报告`](https://github.com/wrz1911/tyme4cpp/blob/main/docs/REGRESSION-TEST-REPORT.md)。
 
 ## 1. 公共 ABI 面
 
@@ -121,7 +121,7 @@ python3 tools/cross_validate_astronomy.py
 ```
 
 完整实现/性能/上游 tyme 对拍见
-[`tyme 回归报告`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)；
+[`tyme 回归报告`](https://github.com/wrz1911/tyme4cpp/blob/main/docs/REGRESSION-TEST-REPORT.md)；
 本文件只记录 libqimen 自身的 ABI 与维护边界，不重复报告数字。
 
 ## 7. 后续静态/边界审计发现

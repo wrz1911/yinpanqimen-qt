@@ -2,7 +2,7 @@
 
 > `tyme` 是通用历法/干支库，不依赖 qimen/app，也不包含 Qt。
 > 目录按领域分类，不再平铺。目录级说明见
-> [`../libqimen/third_party/tyme4cpp/tyme/README.md`](../libqimen/third_party/tyme4cpp/tyme/README.md)。
+> [`tyme/README.md`](https://github.com/wrz1911/tyme4cpp/blob/main/tyme/README.md)。
 
 ## 当前结构
 
@@ -81,7 +81,7 @@ GCC 16 / Clang 23 构建通过
 ```
 
 完整回归与上游/Swiss 对拍见
-[`REGRESSION-TEST-REPORT.md`](../libqimen/third_party/tyme4cpp/docs/REGRESSION-TEST-REPORT.md)；
+[`tyme 回归测试报告`](https://github.com/wrz1911/tyme4cpp/blob/main/docs/REGRESSION-TEST-REPORT.md)；
 历史性能/实验记录见 [`PERFORMANCE-EXPERIMENTS.md`](PERFORMANCE-EXPERIMENTS.md)。
 
 ## include 路径迁移

@@ -135,8 +135,8 @@ UI 纯化决策与 L1/L2 历史记录在项目外 data 归档，不提交。
 - 年份/大运/流年/流月/流日/流时选择、十神/神煞分类等规则在领域层；
 - UI 只做布局、颜色、字体、动画、链接导航；
 - 静态检查：`tools/check_core_no_qt.sh`。
-- 内置 tyme fork 的边界、融合与性能说明见
-  [`../libqimen/third_party/tyme4cpp/FORK.md`](../libqimen/third_party/tyme4cpp/FORK.md)。
+- 独立 tyme fork 的边界、融合与性能说明见
+  [`tyme4cpp FORK.md`](https://github.com/wrz1911/tyme4cpp/blob/main/FORK.md)。
 
 ## 7. 主题与原生渲染
 
